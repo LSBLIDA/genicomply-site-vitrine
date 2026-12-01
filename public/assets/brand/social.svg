@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#1e394e"/></pattern></defs>
   <path fill="#0b182b" d="M0 0h1200v630H0z"/><path fill="url(#grid)" d="M680 0h520v630H680z"/>
-  <g fill="none" stroke="#2dd4bf" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M182 182a43 43 0 1 0 6 49v-22h-39"/><path d="M139 224l-12-15 12-15" stroke="#fff" stroke-width="5"/></g>
+  <g transform="translate(102 158) scale(.4) translate(-86 -410)">
+    <rect x="86" y="410" width="268" height="268" rx="34" fill="#fff"/>
+    <path fill="#062747" d="M316 431H211c-62 0-113 51-113 113 0 63 50 114 113 114h67c34 0 62-27 62-61v-52h-53l-35 33h43v18c0 10-7 17-17 17h-65c-38 0-69-31-69-69 0-37 30-68 70-68h72q4 0 7-6z"/>
+    <path fill="#009e87" d="m189 530 12-11q4-4 8 1l23 23 47-46q4-4 8-4h26q7 0 4 6l-80 77q-6 5-12 0l-36-35q-5-5 0-11z"/>
+  </g>
   <text x="102" y="355" fill="#fff" font-family="Arial,sans-serif" font-size="92" font-weight="bold">GENI<tspan fill="#5eead4"> COMPLY</tspan></text>
-  <text x="107" y="423" fill="#c6d5e2" font-family="Arial,sans-serif" font-size="35">Intelligent Compliance Solutions</text>
+  <text x="107" y="423" fill="#c6d5e2" font-family="Arial,sans-serif" font-size="35">RegTech &amp; Banking Compliance</text>
   <g fill="none" stroke="#2dd4bf" stroke-width="2"><path d="M940 128v91l-87 50v107l87 50v87m0-294 87 50v107l-87 50m-87-157 87 53 87-53m-87 53v104"/><circle cx="940" cy="128" r="5"/><circle cx="940" cy="513" r="5"/></g>
 </svg>

@@ -9,7 +9,7 @@ Site institutionnel statique en français, anglais et arabe, avec mise en page R
 | `public/` | Racine Web prête à copier sur le serveur |
 | `public/assets/site.css` | Palette, typographie, composants et règles responsive |
 | `public/assets/site.js` | Menus, copie d’adresse, filtres d’articles et année du pied de page |
-| `public/assets/brand/` | Logos SVG clair et sombre, favicon et visuel de partage |
+| `public/assets/brand/` | Logo corporate fourni, favicon SVG et visuel de partage |
 | `content/site.json` | Domaine canonique, coordonnées, partenaires, crédits, logos, statuts et ordre des produits |
 | `content/{fr,en,ar}.mjs` | Textes de l’interface et des pages institutionnelles |
 | `content/products-{fr,en,ar}.mjs` | Fiches des sept solutions |
@@ -23,7 +23,7 @@ Les pages rendues contiennent leurs textes, images, liens et métadonnées dans 
 ## Modifier le site
 
 1. Pour les textes, ouvrez le fichier de la langue concernée dans `content/`. Le premier élément de chaque fiche produit est le sous-titre. L’ordre des champs est indiqué dans `content/products-fr.mjs`.
-2. Pour les logos et la favicon, remplacez les fichiers dans `public/assets/brand/` ou modifiez leurs chemins dans `content/site.json`. Utilisez les variables en tête de `public/assets/site.css` pour ajuster la palette.
+2. Pour les logos et la favicon, remplacez les fichiers dans `public/assets/brand/` ou modifiez leurs chemins dans `content/site.json`. Avec un futur logo déjà cadré, réglez `logoUsesSourceCanvas` sur `false`. Utilisez les variables en tête de `public/assets/site.css` pour ajuster la palette.
 3. Après une modification de contenu ou de configuration, actualisez les pages de la branche avant de les livrer. L’outil d’édition utilise uniquement les modules natifs de Node.js 24. Un changement de CSS ou de JavaScript navigateur prend effet directement dans `public/`.
 
 ```sh
