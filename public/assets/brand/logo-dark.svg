@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 191 38">
-  <rect width="38" height="38" rx="8" fill="#20384C"/>
-  <path d="M28 12a11 11 0 1 0 2 13v-6H19" fill="none" stroke="#2DD4BF" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="m17 23-3-4 3-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="49" y="26" font-family="Arial, sans-serif" font-size="19" font-weight="800" letter-spacing=".3" textLength="138" lengthAdjust="spacingAndGlyphs" fill="#fff">GENI<tspan fill="#5EEAD4"> COMPLY</tspan></text>
-</svg>

@@ -35,6 +35,11 @@ export function route(locale, key, articleSlug) {
 }
 
 const label = (t, key) => t.ui[key] ?? t.pages[key]?.[0];
+function brandImage(site, src) {
+  const [width, height] = site.logoUsesSourceCanvas ? [1448, 1086] : [191, 38];
+  const logo = `<img src="${esc(src)}" alt="${esc(site.name)}" width="${width}" height="${height}">`;
+  return site.logoUsesSourceCanvas ? `<span class="brand-crop">${logo}</span>` : logo;
+}
 const link = (locale, key, title, className = '') =>
   `<a class="${className}" href="${route(locale, key)}">${esc(title)}</a>`;
 const list = (items, className) =>
@@ -62,7 +67,7 @@ function header(site, t, locale, key, article) {
   return `<a class="skip" href="#main">${esc(t.ui.skip)}</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="${route(locale, 'home')}" aria-label="${esc(site.name)} · ${esc(t.ui.home)}">
-      <img src="${esc(site.logoLight)}" alt="${esc(site.name)}" width="191" height="38">
+      ${brandImage(site, site.logoLight)}
     </a>
     <details class="mobile-menu" data-popover><summary aria-controls="main-nav">${icon('menu')}<span>${esc(t.ui.menu)}</span></summary></details>
     <nav class="main-nav" id="main-nav" aria-label="${esc(t.ui.nav)}">
@@ -92,8 +97,8 @@ function footer(site, t, locale) {
   ].filter(Boolean);
   return `<footer class="site-footer"><div class="wrap">
     <div class="footer-grid">
-      <div><a class="brand" href="${route(locale, 'home')}"><img src="${esc(site.logoDark)}" width="191" height="38" alt="${esc(site.name)}"></a>
-        <p lang="en" dir="ltr">${esc(site.baseline)}</p></div>
+      <div><a class="brand${site.logoUsesSourceCanvas ? ' brand-plaque' : ''}" href="${route(locale, 'home')}">${brandImage(site, site.logoDark)}</a>
+        ${site.logoUsesSourceCanvas ? '' : `<p lang="en" dir="ltr">${esc(site.baseline)}</p>`}</div>
       <div><h2>${esc(t.ui.solutions)}</h2><div class="footer-products">${products.map(p => link(locale, p.id, p.name)).join('')}</div></div>
       <div><h2>${esc(t.ui.footer)}</h2>${['sectors', 'technology', 'security', 'resources', 'about'].map(id => link(locale, id, label(t, id))).join('')}</div>
       <div><h2>${esc(t.ui.contact)}</h2>${link(locale, 'contact', t.ui.contact)}${link(locale, 'demo', t.ui.demo)}${contacts.join('')}</div>
@@ -293,7 +298,7 @@ export function page(site, locale, key, articles, article) {
     '@type': article ? 'Article' : 'WebPage',
     name: title, description, url, inLanguage: locale,
     ...(article && { headline: title, datePublished: article.date }),
-    publisher: { '@type': 'Organization', name: site.name, url: site.origin, logo: site.origin + site.logoLight }
+    publisher: { '@type': 'Organization', name: site.name, url: site.origin, logo: site.origin + site.logoLight, slogan: site.baseline }
   };
   const body = article ? pageHero(t, locale, title, description, t.categories[article.category]) +
     `<article class="band"><div class="wrap article-body">
