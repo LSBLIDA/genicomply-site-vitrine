@@ -1,0 +1,20 @@
+name: Vérifications du site statique
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check public/assets/site.js
+      - run: node scripts/render.mjs --check
+      - run: node --test scripts/site.test.mjs

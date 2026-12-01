@@ -1,0 +1,79 @@
+# GENI COMPLY · Site vitrine
+
+Site institutionnel statique en français, anglais et arabe, avec mise en page RTL. Le répertoire **`public/` est le site déployable**. Il contient les pages HTML finales, les styles, les scripts natifs et les images. Nginx sert directement ces fichiers.
+
+## Structure
+
+| Emplacement | Contenu |
+| --- | --- |
+| `public/` | Racine Web prête à copier sur le serveur |
+| `public/assets/site.css` | Palette, typographie, composants et règles responsive |
+| `public/assets/site.js` | Menus, copie d’adresse, filtres d’articles et année du pied de page |
+| `public/assets/brand/` | Logos SVG clair et sombre, favicon et visuel de partage |
+| `content/site.json` | Domaine canonique, coordonnées, partenaires, crédits, logos, statuts et ordre des produits |
+| `content/{fr,en,ar}.mjs` | Textes de l’interface et des pages institutionnelles |
+| `content/products-{fr,en,ar}.mjs` | Fiches des sept solutions |
+| `content/routes.mjs` | Slugs localisés et catégories éditoriales |
+| `content/articles.json` | Articles, brouillons et traductions |
+| `scripts/` | Outils facultatifs d’édition et de vérification en JavaScript natif |
+| `docs/` | Déploiement aaPanel, contrôles et captures |
+
+Les pages rendues contiennent leurs textes, images, liens et métadonnées dans le HTML. Les lecteurs, moteurs de recherche et visiteurs peuvent consulter les pages sans JavaScript. Les menus et le workflow s’appuient sur les éléments HTML natifs `details` et `summary`.
+
+## Modifier le site
+
+1. Pour les textes, ouvrez le fichier de la langue concernée dans `content/`. Le premier élément de chaque fiche produit est le sous-titre. L’ordre des champs est indiqué dans `content/products-fr.mjs`.
+2. Pour les logos et la favicon, remplacez les fichiers dans `public/assets/brand/` ou modifiez leurs chemins dans `content/site.json`. Utilisez les variables en tête de `public/assets/site.css` pour ajuster la palette.
+3. Après une modification de contenu ou de configuration, actualisez les pages de la branche avant de les livrer. L’outil d’édition utilise uniquement les modules natifs de Node.js 24. Un changement de CSS ou de JavaScript navigateur prend effet directement dans `public/`.
+
+```sh
+node scripts/render.mjs
+node scripts/render.mjs --check
+node --test scripts/site.test.mjs
+```
+
+Le premier script écrit les fichiers HTML, le sitemap et les robots à partir des sources. Il retire de `public/` les anciennes pages qu’il avait générées lorsque leur route n’existe plus. Conservez les pages personnalisées et les images hors des entrées générées ou dans le dossier d’assets. L’exécution est facultative sur un poste d’édition et le serveur Web reçoit les fichiers produits.
+
+Les statuts acceptés sont `development`, `pilot`, `demo`, `commercial` et `upcoming`. Le tableau `products` fixe l’ordre. `enabled: false` retire la fiche et ses liens publics après actualisation. GeniAML est présenté comme un produit futur. Le périmètre proposé pour GeniRevision, affiché « À venir », porte sur le pilotage des revues KYC en complément de GeniKYC.
+
+### Coordonnées et domaine
+
+Renseignez `demoEmail` et `contactEmail` avec les adresses approuvées. Le site affiche un bouton ouvrant la messagerie et propose de copier l’adresse lorsque le navigateur le permet. Le sujet et le brouillon de demande sont traduits. Sans adresse, la page affiche un message de disponibilité et aucune tentative d’envoi.
+
+Vérifiez `origin` avant la mise en ligne. La valeur initiale correspond au domaine algérien envisagé. Le changement actualise les URL canoniques, les variantes linguistiques, le protocole Open Graph et le sitemap. `demoUrl` est réservé à un éventuel espace de démonstration explicitement approuvé pour consultation publique. Les liens d’environnements internes doivent suivre le circuit de partage privé de l’établissement.
+
+### Ressources
+
+La liste est vide à la livraison. Ajoutez des publications réelles et validées, avec une traduction complète dans les trois langues. Catégories autorisées : `kyc`, `aml`, `banking`, `ai`, `fraud`, `privacy`, `regulation`. Un article peut avoir `status: "draft"` ou `status: "published"`. Voici la structure d’un brouillon, à adapter dans `content/articles.json`.
+
+```json
+[
+  {
+    "slug": "titre-de-l-article",
+    "date": "2026-12-01",
+    "status": "draft",
+    "category": "kyc",
+    "text": {
+      "fr": ["Titre", "Résumé", [["Sous-titre", "Paragraphe"]]],
+      "en": ["Title", "Summary", [["Heading", "Paragraph"]]],
+      "ar": ["العنوان", "الملخص", [["عنوان فرعي", "فقرة"]]]
+    }
+  }
+]
+```
+
+Un champ facultatif `image` fournit le chemin à partir de `/assets/`, accompagné de `alt` contenant les textes alternatifs FR, EN et AR. L’accueil affiche les trois articles publiés les plus récents.
+
+### Validation juridique
+
+Les notices sont éditables et marquées comme brouillons. Tant que `legalApproved` vaut `false`, elles contiennent une directive `noindex` et restent hors du sitemap. Ce réglage n’est pas un contrôle d’accès. Avant publication, remplacer les éléments provisoires, contrôler l’identité de l’éditeur et de l’hébergeur, documenter les traitements de messagerie et les journaux d’hébergement, et faire relire les trois versions. Renseigner le crédit Tadjeddine & Partners uniquement après validation.
+
+## Aperçu et tests locaux
+
+```sh
+node scripts/preview.mjs
+```
+
+Ouvrez [l’accueil local](http://127.0.0.1:3100/fr/). Pour rejouer les vérifications visuelles, définissez `GENI_BROWSER` avec le chemin d’un binaire Chromium ou Edge disponible, puis lancez `node scripts/browser-check.mjs`. Les captures sont enregistrées dans `.qa/captures/` par défaut.
+
+Le workflow GitHub Actions exécute les vérifications du rendu statique et les tests HTTP/SEO sur les branches et PR. Consultez [le guide de déploiement](docs/deploiement-aapanel.md) et [les résultats de recette](docs/recette.md).

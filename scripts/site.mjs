@@ -1,0 +1,337 @@
+import fr from '../content/fr.mjs';
+import en from '../content/en.mjs';
+import ar from '../content/ar.mjs';
+import productsFr from '../content/products-fr.mjs';
+import productsEn from '../content/products-en.mjs';
+import productsAr from '../content/products-ar.mjs';
+import { routes, locales, categories } from '../content/routes.mjs';
+import { icon } from './icons.mjs';
+
+export const copy = { fr, en, ar };
+const translations = { fr: productsFr, en: productsEn, ar: productsAr };
+const legalPages = ['legal', 'privacy'];
+const languages = { fr: 'Français', en: 'English', ar: 'العربية' };
+const sectorIds = ['bank', 'finance', 'fintech', 'payment'];
+const menus = [
+  ['solutions', []],
+  ['sectors', ['bank', 'finance', 'fintech']],
+  ['technology', ['security']]
+];
+const modules = ['genikyc', 'geniocr', 'genifraud', 'geniscreen', 'genirisk', 'genikyc', 'genirevision', 'genirevision'];
+const flowIcons = ['document', 'scan', 'shield', 'search', 'chart', 'check', 'calendar', 'identity'];
+const legalSources = [
+  ['18-07', 'https://www.joradp.dz/FTP/jo-francais/2018/F2018034.pdf#page=10'],
+  ['25-11', 'https://www.joradp.dz/FTP/JO-FRANCAIS/2025/F2025048.pdf#page=14'],
+  ['2016/679', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj']
+];
+
+export const esc = value => String(value).replace(/[&<>"']/g, char =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
+export function route(locale, key, articleSlug) {
+  const index = locales.indexOf(locale);
+  const parts = articleSlug ? [routes.resources[index], articleSlug] : routes[key][index].split('/');
+  return '/' + [locale, ...parts.filter(Boolean)].map(encodeURIComponent).join('/') + '/';
+}
+
+const label = (t, key) => t.ui[key] ?? t.pages[key]?.[0];
+const link = (locale, key, title, className = '') =>
+  `<a class="${className}" href="${route(locale, key)}">${esc(title)}</a>`;
+const list = (items, className) =>
+  `<ul class="${className}">${items.map(item => `<li>${icon('check')}${esc(item)}</li>`).join('')}</ul>`;
+const panels = entries => entries.map(([title, description]) =>
+  `<article class="panel"><h2>${esc(title)}</h2><p>${esc(description)}</p></article>`).join('');
+const sectionIntro = ([eyebrow, title, intro]) => `<header class="section-intro">
+  <p class="eyebrow">${esc(eyebrow)}</p><h2>${esc(title)}</h2>${intro ? `<p>${esc(intro)}</p>` : ''}
+</header>`;
+
+function header(site, t, locale, key, article) {
+  const navLink = id => `<a href="${route(locale, id)}"${key === id ? ' aria-current="page"' : ''}>${esc(label(t, id))}</a>`;
+  const menuLinks = ([id, children]) => {
+    const items = id === 'solutions'
+      ? site.products.filter(product => product.enabled).map(product => `<a href="${route(locale, product.id)}">
+          <span class="icon-box">${icon(product.icon)}</span><span><b><bdi>${esc(product.name)}</bdi></b>
+          <small>${esc(translations[locale][product.id][0])}</small></span></a>`)
+      : children.map(navLink);
+    return `<details class="nav-item ${id}" data-popover>
+      <summary>${esc(t.ui[id])}${icon('chevron')}</summary>
+      <div class="popover"><div class="popover-items">${items.join('')}</div>
+      ${link(locale, id, id === 'solutions' ? t.ui.allSolutions : t.pages[id][0], 'popover-index')}</div>
+    </details>`;
+  };
+  return `<a class="skip" href="#main">${esc(t.ui.skip)}</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="${route(locale, 'home')}" aria-label="${esc(site.name)} · ${esc(t.ui.home)}">
+      <img src="${esc(site.logoLight)}" alt="${esc(site.name)}" width="191" height="38">
+    </a>
+    <details class="mobile-menu" data-popover><summary aria-controls="main-nav">${icon('menu')}<span>${esc(t.ui.menu)}</span></summary></details>
+    <nav class="main-nav" id="main-nav" aria-label="${esc(t.ui.nav)}">
+      ${navLink('home')}${menus.map(menuLinks).join('')}${navLink('resources')}${navLink('about')}
+      ${link(locale, 'demo', t.ui.demo, 'mobile-demo')}
+    </nav>
+    <div class="header-actions">
+      <details class="nav-item language" data-popover>
+        <summary aria-label="${esc(t.ui.language)}: ${languages[locale]}">${icon('globe')} <bdi>${locale.toUpperCase()}</bdi> ${icon('chevron')}</summary>
+        <div class="popover">
+          ${locales.map(lang => `<a href="${route(lang, key, article?.slug)}" lang="${lang}" hreflang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"${lang === locale ? ' aria-current="true"' : ''}>${languages[lang]}</a>`).join('')}
+        </div>
+      </details>
+      ${link(locale, 'demo', t.ui.demo, 'button button-primary header-demo')}
+    </div>
+  </div></header>`;
+}
+
+function footer(site, t, locale) {
+  const products = site.products.filter(product => product.enabled);
+  const contacts = [
+    site.contactEmail ? `<a href="mailto:${esc(site.contactEmail)}"><bdi>${esc(site.contactEmail)}</bdi></a>` : '',
+    site.phone ? `<a href="tel:${esc(site.phone.replace(/[^+\d]/g, ''))}"><bdi>${esc(site.phone)}</bdi></a>` : '',
+    site.address ? `<address>${esc(site.address)}</address>` : '',
+    ...site.socialLinks.map(({ label: name, url }) => `<a href="${esc(url)}">${esc(name)}</a>`),
+    ...site.partners.filter(partner => partner.url).map(partner => `<a href="${esc(partner.url)}"><bdi>${esc(partner.name)}</bdi></a>`)
+  ].filter(Boolean);
+  return `<footer class="site-footer"><div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="${route(locale, 'home')}"><img src="${esc(site.logoDark)}" width="191" height="38" alt="${esc(site.name)}"></a>
+        <p lang="en" dir="ltr">${esc(site.baseline)}</p></div>
+      <div><h2>${esc(t.ui.solutions)}</h2><div class="footer-products">${products.map(p => link(locale, p.id, p.name)).join('')}</div></div>
+      <div><h2>${esc(t.ui.footer)}</h2>${['sectors', 'technology', 'security', 'resources', 'about'].map(id => link(locale, id, label(t, id))).join('')}</div>
+      <div><h2>${esc(t.ui.contact)}</h2>${link(locale, 'contact', t.ui.contact)}${link(locale, 'demo', t.ui.demo)}${contacts.join('')}</div>
+    </div>
+    <div class="footer-bottom"><div>© <span data-year>${new Date().getUTCFullYear()}</span> <bdi>${esc(site.name)}</bdi>. ${esc(t.ui.rights)} ${esc(site.editorCredit)}</div>
+      <div>${link(locale, 'legal', t.ui.legal)}${link(locale, 'privacy', t.ui.privacy)}</div>
+    </div>
+  </div></footer>`;
+}
+
+function dashboard(t) {
+  const d = t.home.dash;
+  const stats = ['248', '08', '16'];
+  const statIcons = ['identity', 'bell', 'calendar'];
+  return `<figure class="dashboard">
+    <div class="dash-window">
+      <div class="dash-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span dir="ltr">GENI / KYC</span>${icon('lock')}</div>
+      <div class="dash-workspace">
+        <div class="dash-side" aria-hidden="true"><b dir="ltr">GENI<span>KYC</span></b><small>${esc(d.area)}</small>
+          ${d.menu.map((item, i) => `<span>${icon(['grid', 'identity', 'bell', 'calendar'][i])}${esc(item)}</span>`).join('')}
+        </div>
+        <div class="dash-main"><div class="dash-title">${esc(d.title)}${icon('grid')}</div>
+          <dl class="dash-stats">${d.stats.map((item,i) => `<div><dt>${icon(statIcons[i])}${esc(item)}</dt><dd>${stats[i]}</dd></div>`).join('')}</dl>
+          <div class="dash-widgets"><div class="dash-widget"><b>${esc(d.risk)}</b><div class="risk-bar" aria-hidden="true"></div>
+            <ul>${d.legend.map((item, i) => `<li><i></i>${esc(item)} <bdi>${[62, 27, 11][i]}%</bdi></li>`).join('')}</ul></div>
+          <div class="dash-widget"><b>${esc(d.reviews)}</b><ul class="review-list">${d.rows.map((item, i) => `<li>${icon('document')}<span>${esc(item)}</span><span>${esc(d.dates[i])}</span></li>`).join('')}</ul></div></div>
+        </div>
+      </div>
+    </div>
+    <figcaption><span class="indicator"></span>${esc(d.caption)}</figcaption>
+  </figure>`;
+}
+
+function sectors(t, locale) {
+  return `<div class="sector-grid">${sectorIds.map(id => {
+    const [title, description] = t.sectors[id];
+    return `<a class="sector-card" href="${route(locale, id === 'payment' ? 'fintech' : id)}">
+      <span class="icon-box">${icon(id)}</span><span><b>${esc(title)}</b><span>${esc(description)}</span></span>
+    </a>`;
+  }).join('')}</div>`;
+}
+
+function badge(t, product) {
+  return `<span class="badge badge-${product.status}"><i aria-hidden="true"></i>${esc(t.status[product.status])}</span>`;
+}
+
+function productCards(site, t, locale, ids) {
+  const products = site.products.filter(p => p.enabled && (!ids || ids.includes(p.id)));
+  return `<div class="product-grid">${products.map(product => {
+    const [subtitle, description] = translations[locale][product.id];
+    return `<article class="product-card ${product.id === 'genikyc' ? 'flagship' : ''}">
+      <div class="product-top"><span class="icon-box">${icon(product.icon)}</span>
+        ${product.id === 'genikyc' ? `<span class="flag-label">${esc(t.ui.flagship)}</span>` : ''}</div>
+      <h3><bdi>${esc(product.name)}</bdi></h3><p class="product-subtitle">${esc(subtitle)}</p>
+      <p>${esc(description)}</p><div class="product-bottom">${badge(t, product)}
+        ${link(locale, product.id, t.ui.details, 'text-link')}</div></article>`;
+  }).join('')}</div>`;
+}
+
+function workflow(site, t, locale) {
+  return `<div class="workflow">${t.workflow.map(([title, description], i) => {
+    const product = site.products.find(p => p.id === modules[i] && p.enabled)
+      ?? site.products.find(p => p.id === 'genikyc' && p.enabled);
+    return `<details class="flow-step" name="customer-flow"${i === 0 ? ' open' : ''}>
+      <summary><span class="icon-box">${icon(flowIcons[i])}</span><strong>${esc(title)}</strong>${icon('chevron')}</summary>
+      <div class="flow-body"><p>${esc(description)}</p>${product ? link(locale, product.id, product.name, 'pill') : ''}</div>
+    </details>`;
+  }).join('')}</div>`;
+}
+
+function partners(site, t) {
+  return `<div class="partner-grid">${site.partners.map((partner, i) => {
+    const name = `<bdi>${esc(partner.name)}</bdi>`;
+    const mark = partner.logo ? `<img src="${esc(partner.logo)}" alt="${esc(partner.name)}" loading="lazy" width="168" height="48">` : name;
+    return `<div class="partner"><span class="icon-box">${icon(i ? 'layers' : 'bank')}</span>
+      <div><strong>${partner.url ? `<a href="${esc(partner.url)}">${mark}</a>` : mark}</strong>
+        <p>${esc(t.home.partnerRoles[i] ?? '')}</p></div></div>`;
+  }).join('')}</div>`;
+}
+
+function articleCards(t, locale, articles) {
+  return `<div class="article-grid" data-articles>${articles.map(entry => {
+    const [title, intro] = entry.text[locale];
+    return `<article class="panel" data-category="${entry.category}">
+      <p class="eyebrow">${esc(t.categories[entry.category])}</p>
+      <h3><a href="${route(locale, 'resources', entry.slug)}">${esc(title)}</a></h3><p>${esc(intro)}</p>
+    </article>`;
+  }).join('')}</div>`;
+}
+
+function cta(t, locale) {
+  return `<section class="cta"><div class="wrap cta-inner"><div><h2>${esc(t.ui.cta)}</h2><p>${esc(t.ui.ctaText)}</p></div>
+    <div class="actions">${link(locale, 'demo', t.ui.demo, 'button button-accent')}${link(locale, 'contact', t.ui.contact, 'button button-outline')}</div>
+  </div></section>`;
+}
+
+function home(site, t, locale, articles) {
+  const h = t.home;
+  return `<section class="hero"><div class="wrap hero-inner">
+    <div class="hero-copy"><p class="hero-tag"><span class="indicator"></span>${esc(h.eyebrow)}</p>
+      <h1>${esc(h.title)} <em>${esc(h.accent)}</em></h1><p class="hero-intro">${esc(h.intro)}</p>
+      <div class="actions">${link(locale, 'demo', t.ui.demo, 'button button-accent')}${link(locale, 'solutions', t.ui.discover, 'button button-outline')}</div>
+      <p class="market">${icon('pin')}${esc(h.market)}</p>
+    </div>${dashboard(t)}
+  </div></section>
+  <section class="band sector-band"><div class="wrap">${sectionIntro(h.sectors)}${sectors(t, locale)}</div></section>
+  <section class="band soft"><div class="wrap">${sectionIntro(h.portfolio)}${productCards(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
+  <section class="band"><div class="wrap flow-layout">${sectionIntro(h.workflow)}${workflow(site, t, locale)}</div></section>
+  <section class="band soft"><div class="wrap">${sectionIntro(h.why)}<div class="strength-grid">${h.strengths.map(([title, desc], i) =>
+    `<article><span class="icon-box">${icon(['bank','pin','globe','grid','layers','shield'][i])}</span><h3>${esc(title)}</h3><p>${esc(desc)}</p></article>`).join('')}</div></div></section>
+  <section class="band architecture"><div class="wrap split">${sectionIntro(h.tech)}
+    <div class="architecture-panel">${list(h.techPoints, 'check-list')}
+    <div class="actions">${link(locale, 'technology', t.ui.technology, 'button button-accent')}${link(locale, 'security', t.ui.security, 'button button-outline')}</div></div></div></section>
+  <section class="band"><div class="wrap">${sectionIntro(h.partnership)}${partners(site, t)}</div></section>
+  <section class="band soft"><div class="wrap">${sectionIntro(h.insights)}
+    ${articles.length ? articleCards(t, locale, articles.slice(0, 3)) : `<p class="empty">${esc(t.ui.empty)}</p>`}
+    ${link(locale, 'resources', t.ui.resources, 'text-link')}</div></section>${cta(t, locale)}`;
+}
+
+function pageHero(t, locale, title, intro, eyebrow, extra = '', symbol = 'layers') {
+  return `<section class="page-hero"><div class="wrap">
+    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(title)}</h1><p>${esc(intro)}</p>${extra}</div>
+    <span class="hero-symbol">${icon(symbol)}</span>
+  </div></section>`;
+}
+
+function productPage(site, t, locale, product) {
+  const [subtitle, intro, problem, features, use, flow, benefits, integration, faq] = translations[locale][product.id];
+  const sections = [[t.ui.problem, problem], [t.ui.use, use], [t.ui.outcomes, benefits], [t.ui.integration, integration]];
+  const related = product.id === 'genikyc' ? ['geniocr', 'geniscreen', 'genirevision'] : ['genikyc', product.id === 'geniaml' ? 'genirisk' : 'genirevision'];
+  return pageHero(t, locale, product.name, subtitle, product.id === 'genikyc' ? t.ui.flagship : t.ui.product, `<div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div>`, product.icon) +
+    `<section class="band"><div class="wrap"><div class="lead-box"><p>${esc(intro)}</p><p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div>
+      <div class="panel-grid">${panels(sections)}</div>
+    </div></section>
+    <section class="band soft"><div class="wrap split">
+      <div><h2>${esc(t.ui.features)}</h2>${list(features, 'check-list')}</div>
+      <div><h2>${esc(t.ui.flow)}</h2><ol class="product-flow">${flow.map((step, i) => `<li><span class="icon-box">${icon(['document','grid','search','check'][i])}</span>${esc(step)}</li>`).join('')}</ol></div>
+    </div></section>
+    <section class="band"><div class="wrap split"><div><h2>${esc(t.ui.faq)}</h2>
+      ${faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+      <div><h2>${esc(t.ui.maturity)}</h2>${badge(t, product)}<p class="scope">${esc(t.ui.scope)}</p></div>
+    </div></section>
+    <section class="band soft"><div class="wrap"><h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, related.filter(id => id !== product.id))}</div></section>${cta(t, locale)}`;
+}
+
+function contact(site, t, locale, key) {
+  const demo = key === 'demo';
+  const address = (demo ? site.demoEmail : site.contactEmail);
+  const subject = demo ? t.ui.demoSubject : t.ui.emailSubject;
+  const url = `mailto:${address}?subject=${encodeURIComponent(subject)}${demo ? `&body=${encodeURIComponent(t.ui.demoBody)}` : ''}`;
+  return `<div class="contact-box"><span class="icon-box">${icon('mail')}</span>
+    <div>${address ? `<p><bdi>${esc(address)}</bdi></p><div class="actions">
+      <a class="button button-primary" href="${esc(url)}">${esc(t.ui.email)}</a>
+      <button type="button" class="button button-light" data-copy="${esc(address)}" data-success="${esc(t.ui.copied)}" data-failure="${esc(t.ui.copyFailed)}" hidden>${esc(t.ui.copy)}</button></div>
+      <p role="status" data-copy-status></p>` : `<p>${esc(t.ui.emailPending)}</p>`}
+      ${site.demoUrl && demo ? `<p><a href="${esc(site.demoUrl)}">${esc(t.ui.demo)}</a></p>` : ''}
+      ${link(locale, 'privacy', t.ui.privacy, 'text-link')}
+    </div></div>`;
+}
+
+function generic(site, t, locale, key, articles) {
+  const [title, intro, sections = []] = t.pages[key];
+  const extra = legalPages.includes(key) && !site.legalApproved ? `<p class="draft">${esc(t.ui.draft)}</p>` : '';
+  const symbols = { solutions:'grid', sectors:'bank', bank:'bank', finance:'finance', fintech:'payment', technology:'layers', security:'shield', resources:'document', about:'globe', contact:'mail', demo:'mail', legal:'document', privacy:'lock' };
+  let content = sections.length ? `<div class="panel-grid">${panels(sections)}</div>` : '';
+
+  if (key === 'solutions') content += productCards(site, t, locale) + `<p class="scope">${icon('document')}${esc(t.ui.scope)}</p>`;
+  if (key === 'sectors') content += sectors(t, locale);
+  if (['bank', 'finance', 'fintech'].includes(key)) content += `<h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, key === 'fintech' ? ['geniocr','genifraud','geniscreen'] : ['genikyc','genirisk','genirevision'])}`;
+  if (key === 'technology') content += `<p>${link(locale, 'security', t.ui.security, 'text-link')}</p>`;
+  if (key === 'security') content += `<p>${link(locale, 'privacy', t.ui.privacy, 'text-link')}</p>`;
+  if (key === 'about') content += `<div class="subsection">${sectionIntro(t.home.partnership)}${partners(site, t)}</div>`;
+  if (['contact', 'demo'].includes(key)) content = contact(site, t, locale, key) + content;
+  if (key === 'privacy') content += `<div class="subsection"><h2>${esc(t.ui.sources)}</h2>
+    <ul class="source-list">${legalSources.map(([name, url]) => `<li><a href="${url}"><bdi>${name}</bdi></a></li>`).join('')}</ul>
+    ${site.privacyEmail ? `<a href="mailto:${esc(site.privacyEmail)}"><bdi>${esc(site.privacyEmail)}</bdi></a>` : ''}</div>`;
+  if (key === 'resources') content += articles.length
+    ? `<div class="filters" hidden data-filters><label for="category">${esc(t.ui.category)}</label>
+       <select id="category"><option value="">${esc(t.ui.all)}</option>${categories.map(cat => `<option value="${cat}">${esc(t.categories[cat])}</option>`).join('')}</select></div>
+       ${articleCards(t, locale, articles)}<p hidden data-empty-category>${esc(t.ui.noMatches)}</p>`
+    : `<ul class="category-list">${categories.map(cat => `<li>${esc(t.categories[cat])}</li>`).join('')}</ul><p class="empty">${esc(t.ui.empty)}</p>`;
+  return pageHero(t, locale, title, intro, t.ui.institution, extra, symbols[key]) +
+    `<section class="band"><div class="wrap">${content}</div></section>` +
+    (legalPages.includes(key) || ['contact', 'demo'].includes(key) ? '' : cta(t, locale));
+}
+
+export function page(site, locale, key, articles, article) {
+  const t = copy[locale];
+  const product = site.products.find(p => p.id === key);
+  const productText = product && translations[locale][key];
+  const title = article?.text[locale][0] ?? (key === 'home' ? `${t.home.title} ${t.home.accent}` : product ? `${product.name} · ${productText[0]}` : t.pages[key][0]);
+  const description = article?.text[locale][1] ?? (key === 'home' ? t.home.intro : product ? productText[1] : t.pages[key][1]);
+  const url = site.origin + route(locale, key, article?.slug);
+  const alt = lang => site.origin + route(lang, key, article?.slug);
+  const structured = {
+    '@context': 'https://schema.org',
+    '@type': article ? 'Article' : 'WebPage',
+    name: title, description, url, inLanguage: locale,
+    ...(article && { headline: title, datePublished: article.date }),
+    publisher: { '@type': 'Organization', name: site.name, url: site.origin, logo: site.origin + site.logoLight }
+  };
+  const body = article ? pageHero(t, locale, title, description, t.categories[article.category]) +
+    `<article class="band"><div class="wrap article-body">
+      <p>${esc(t.ui.updated)} <time datetime="${esc(article.date)}">${new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(article.date))}</time></p>
+      ${article.image ? `<img class="article-image" src="${esc(article.image)}" alt="${esc(article.alt[locale])}" loading="lazy">` : ''}
+      ${panels(article.text[locale][2])}${link(locale, 'resources', t.ui.resources, 'text-link')}
+    </div></article>` : key === 'home' ? home(site, t, locale, articles)
+    : product ? productPage(site, t, locale, product) : generic(site, t, locale, key, articles);
+  return `<!doctype html>
+<!-- Generated by scripts/render.mjs -->
+<html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b182b">
+  <title>${esc(title)} | ${esc(site.name)}</title>
+  <meta name="description" content="${esc(description)}">
+  ${legalPages.includes(key) && !site.legalApproved ? '<meta name="robots" content="noindex">' : ''}
+  <link rel="canonical" href="${esc(url)}">
+  ${[...locales, 'x-default'].map(lang => `<link rel="alternate" hreflang="${lang}" href="${esc(alt(lang === 'x-default' ? 'fr' : lang))}">`).join('\n  ')}
+  <meta property="og:type" content="${article ? 'article' : 'website'}">
+  <meta property="og:site_name" content="${esc(site.name)}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${esc(url)}">
+  <meta property="og:locale" content="${{ fr: 'fr_FR', en: 'en_GB', ar: 'ar_DZ' }[locale]}">
+  <meta property="og:image" content="${esc(site.origin + site.socialImage)}">
+  <meta property="og:image:alt" content="${esc(site.name)}">
+  <link rel="icon" href="${esc(site.favicon)}" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">${JSON.stringify(structured).replace(/</g, '\\u003c')}</script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+${header(site, t, locale, key, article)}
+<main id="main" tabindex="-1">${body}</main>
+${footer(site, t, locale)}
+</body>
+</html>
+`;
+}
