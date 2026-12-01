@@ -1,0 +1,31 @@
+{
+  "name": "GENI COMPLY",
+  "baseline": "Intelligent Compliance Solutions",
+  "origin": "https://genicomply.dz",
+  "contactEmail": "",
+  "demoEmail": "",
+  "privacyEmail": "",
+  "phone": "",
+  "address": "",
+  "logoLight": "/assets/brand/logo-light.svg",
+  "logoDark": "/assets/brand/logo-dark.svg",
+  "favicon": "/assets/brand/favicon.svg",
+  "socialImage": "/assets/brand/social.png",
+  "partners": [
+    { "name": "GENI COMPLY", "logo": "", "url": "" },
+    { "name": "Tadjeddine & Partners", "logo": "", "url": "" }
+  ],
+  "editorCredit": "",
+  "legalApproved": false,
+  "demoUrl": "",
+  "socialLinks": [],
+  "products": [
+    { "id": "genikyc", "name": "GeniKYC", "status": "development", "icon": "identity", "enabled": true },
+    { "id": "geniocr", "name": "GeniOCR", "status": "development", "icon": "scan", "enabled": true },
+    { "id": "genirisk", "name": "GeniRisk", "status": "development", "icon": "chart", "enabled": true },
+    { "id": "genifraud", "name": "GeniFraud", "status": "development", "icon": "shield", "enabled": true },
+    { "id": "geniscreen", "name": "GeniScreen", "status": "development", "icon": "search", "enabled": true },
+    { "id": "genirevision", "name": "GeniRevision", "status": "upcoming", "icon": "calendar", "enabled": true },
+    { "id": "geniaml", "name": "GeniAML", "status": "upcoming", "icon": "pulse", "enabled": true }
+  ]
+}
