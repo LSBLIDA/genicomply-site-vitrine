@@ -9,6 +9,7 @@ import { route } from './site.mjs';
 import { locales, routes, families } from '../content/routes.mjs';
 import { references, productReferences } from '../content/references.mjs';
 import { serve } from './preview.mjs';
+import diagrams from '../content/diagrams.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(repo, 'public');
@@ -130,6 +131,33 @@ test('Familles de produits, textes de référence et contexte réglementaire', (
     assert.doesNotMatch(home, /class="empty"/);
   }
   assert.throws(() => render({ ...site, products: site.products.map((p, i) => i ? p : { ...p, family: 'inconnue' }) }, []), /Famille invalide/);
+});
+
+test('Tableau de bord de l’accueil et schémas explicatifs', () => {
+  const shape = value => Array.isArray(value) ? value.map(shape) : value && typeof value === 'object'
+    ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, shape(item)])) : typeof value;
+  for (const locale of locales) assert.deepEqual(shape(diagrams[locale]), shape(diagrams.fr), `${locale} : textes des schémas`);
+  const enabled = site.products.filter(p => p.enabled);
+  const block = (html, name) => html.match(new RegExp(`<figure class="diagram ${name}"[\\s\\S]*?</figure>`))?.[0] ?? '';
+  for (const locale of locales) {
+    const home = rendered.get(artifact(locale, 'home'));
+    const dashboard = home.match(/<figure class="dashboard">[\s\S]*?<\/figure>/)[0];
+    assert.equal(dashboard.match(/class="dash-family /g)?.length, families.length, `${locale} familles`);
+    assert.equal(dashboard.match(/<time>/g)?.length, 3, `${locale} journal d’audit`);
+    assert.doesNotMatch(dashboard, /dash-side|<a\b/, `${locale} : pas de faux menu ni de lien dans l’illustration`);
+    const lifecycle = block(home, 'lifecycle');
+    assert.equal(lifecycle.match(/class="lc-stage[ "]/g)?.length, 4, `${locale} cycle de vie`);
+    assert.match(lifecycle, /is-decision/);
+    const technology = block(rendered.get(artifact(locale, 'technology')), 'arch-diagram');
+    for (const product of enabled) {
+      for (const [name, html] of [['cycle de vie', lifecycle], ['architecture', technology]]) {
+        assert.ok(html.includes(`href="${route(locale, product.id)}"`), `${locale} ${name} ${product.id}`);
+      }
+    }
+    assert.equal(lifecycle.match(/dg-module is-upcoming/g)?.length ?? 0, enabled.filter(p => p.status === 'upcoming').length);
+    assert.equal(block(rendered.get(artifact(locale, 'security')), 'roles').match(/class="role-line /g)?.length, 3, `${locale} rôles`);
+    assert.equal(block(rendered.get(artifact(locale, 'regulation')), 'hierarchy').match(/class="hier-level /g)?.length, 4, `${locale} hiérarchie`);
+  }
 });
 
 test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () => {

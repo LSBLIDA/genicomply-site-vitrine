@@ -15,6 +15,7 @@ Site institutionnel statique en français, anglais et arabe, avec mise en page R
 | `content/products-{fr,en,ar}.mjs` | Fiches des sept solutions |
 | `content/routes.mjs` | Slugs localisés, catégories éditoriales et familles de produits |
 | `content/visuals.mjs` | Libellés des maquettes d’écran des fiches, de la section « Bénéficiaires effectifs » et de la démo de scan |
+| `content/diagrams.mjs` | Textes du tableau de bord de l’accueil et des schémas (cycle de vie, architecture, rôles, hiérarchie des textes) |
 | `content/references.mjs` | Textes réglementaires cités sur les fiches produits et la page « Contexte réglementaire » |
 | `content/articles.json` | Articles, brouillons et traductions |
 | `scripts/` | Outils facultatifs d’édition et de vérification en JavaScript natif |
@@ -77,6 +78,20 @@ Un champ facultatif `image` fournit le chemin à partir de `/assets/`, accompagn
 ### Validation juridique
 
 Les notices sont éditables et marquées comme brouillons. Tant que `legalApproved` vaut `false`, elles contiennent une directive `noindex` et restent hors du sitemap. Ce réglage n’est pas un contrôle d’accès. Avant publication, remplacer les éléments provisoires, contrôler l’identité de l’éditeur et de l’hébergeur, documenter les traitements de messagerie et les journaux d’hébergement, et faire relire les trois versions. Renseigner le crédit Tadjeddine & Partners uniquement après validation.
+
+## Tableau de bord et schémas
+
+Le tableau de bord de l’accueil et les quatre schémas sont produits par `scripts/diagrams.mjs` à partir de `content/diagrams.mjs`, en HTML et CSS : ils se traduisent, passent à la ligne et s’inversent en arabe sans image à régénérer.
+
+| Schéma | Page | Contenu |
+| --- | --- | --- |
+| Tableau de bord | Accueil (en-tête) | Indicateurs fictifs des trois familles, répartition des risques et journal d’audit |
+| Cycle de vie | Accueil | Entrée en relation, filtrage et risque, validation humaine, suivi continu, avec liens vers les fiches |
+| Architecture cible | Technologie | Canaux, API, plateforme GENI et services communs, sources externes, système d’information |
+| Séparation des rôles | Sécurité et données | Organe de surveillance et trois lignes (IIA 2020, règlement n° 11-08) |
+| Hiérarchie des textes | Contexte réglementaire | Référentiel international, lois, textes d’application, instructions, procédures internes |
+
+Les modules et familles viennent de `content/site.json` : un produit désactivé disparaît des schémas, et un module au statut `upcoming` y porte la mention « À venir ».
 
 ## Aperçu et tests locaux
 

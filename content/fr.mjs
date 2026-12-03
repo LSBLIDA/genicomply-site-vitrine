@@ -33,13 +33,6 @@ export default {
     eyebrow: 'RegTech · Conformité bancaire', title: 'Démontrez la maîtrise de vos risques.', accent: 'Une RegTech conçue pour les banques algériennes.',
     intro: 'Dossiers KYC, pièces en français et en arabe, filtrage, notation du risque et révisions : GENI COMPLY réunit ces contrôles dans des parcours traçables, où chaque décision reste revue et motivée par vos équipes.',
     market: 'Conçu à partir des besoins du marché algérien',
-    dash: {
-      caption: 'Illustration conceptuelle · Données fictives', title: 'Tableau de bord conformité', area: 'ESPACE KYC',
-      menu: ['Vue d’ensemble', 'Dossiers KYC', 'Alertes', 'Révisions'],
-      stats: ['Dossiers KYC', 'Alertes ouvertes', 'Révisions à venir'],
-      risk: 'Répartition des risques', legend: ['Faible', 'Modéré', 'Élevé'],
-      reviews: 'Échéances de révision', rows: ['Dossier KYC-1042', 'Dossier KYB-0288'], dates: ['12 déc.', '18 déc.']
-    },
     sectors: ['Secteurs d’activité', 'Pensé pour les acteurs de la finance'],
     portfolio: ['Gamme GENI', 'De la connaissance client à la maîtrise des risques', 'Explorez les modules selon vos besoins, de la collecte des pièces à la révision des dossiers.'],
     context: ['Contexte réglementaire', 'Hors de la liste grise : place à la preuve', 'Le GAFI a retiré l’Algérie de sa liste grise le 19 juin 2026. Le suivi se poursuit, et la Banque d’Algérie a fixé une procédure KYC commune. L’enjeu pour les établissements : démontrer, dossier par dossier, que les contrôles sont appliqués.'],

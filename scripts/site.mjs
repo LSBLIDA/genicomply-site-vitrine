@@ -8,6 +8,8 @@ import { routes, locales, categories, families } from '../content/routes.mjs';
 import { references, productReferences, referenceGroups } from '../content/references.mjs';
 import { icon } from './icons.mjs';
 import { productVisual, uboSection } from './visuals.mjs';
+import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
+import diagramText from '../content/diagrams.mjs';
 
 export const copy = { fr, en, ar };
 const translations = { fr: productsFr, en: productsEn, ar: productsAr };
@@ -114,29 +116,6 @@ function footer(site, t, locale) {
   </div></footer>`;
 }
 
-function dashboard(t) {
-  const d = t.home.dash;
-  const stats = ['248', '08', '16'];
-  const statIcons = ['identity', 'bell', 'calendar'];
-  return `<figure class="dashboard">
-    <div class="dash-window">
-      <div class="dash-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span dir="ltr">GENI / KYC</span>${icon('lock')}</div>
-      <div class="dash-workspace">
-        <div class="dash-side" aria-hidden="true"><b dir="ltr">GENI<span>KYC</span></b><small>${esc(d.area)}</small>
-          ${d.menu.map((item, i) => `<span>${icon(['grid', 'identity', 'bell', 'calendar'][i])}${esc(item)}</span>`).join('')}
-        </div>
-        <div class="dash-main"><div class="dash-title">${esc(d.title)}${icon('grid')}</div>
-          <dl class="dash-stats">${d.stats.map((item,i) => `<div><dt>${icon(statIcons[i])}${esc(item)}</dt><dd>${stats[i]}</dd></div>`).join('')}</dl>
-          <div class="dash-widgets"><div class="dash-widget"><b>${esc(d.risk)}</b><div class="risk-bar" aria-hidden="true"></div>
-            <ul>${d.legend.map((item, i) => `<li><i></i>${esc(item)} <bdi>${[62, 27, 11][i]}%</bdi></li>`).join('')}</ul></div>
-          <div class="dash-widget"><b>${esc(d.reviews)}</b><ul class="review-list">${d.rows.map((item, i) => `<li>${icon('document')}<span>${esc(item)}</span><span>${esc(d.dates[i])}</span></li>`).join('')}</ul></div></div>
-        </div>
-      </div>
-    </div>
-    <figcaption><span class="indicator"></span>${esc(d.caption)}</figcaption>
-  </figure>`;
-}
-
 function sectors(t, locale) {
   return `<div class="sector-grid">${sectorIds.map(id => {
     const [title, description] = t.sectors[id];
@@ -227,19 +206,22 @@ function cta(t, locale) {
 
 function home(site, t, locale, articles) {
   const h = t.home;
+  const lc = diagramText[locale].lifecycle;
+  const productHref = id => route(locale, id);
   return `<section class="hero"><div class="wrap hero-inner">
     <div class="hero-copy"><p class="hero-tag"><span class="indicator"></span>${esc(h.eyebrow)}</p>
       <h1>${esc(h.title)} <em>${esc(h.accent)}</em></h1><p class="hero-intro">${esc(h.intro)}</p>
       <div class="actions">${link(locale, 'demo', t.ui.demo, 'button button-accent')}${link(locale, 'solutions', t.ui.discover, 'button button-outline')}</div>
       <p class="market">${icon('pin')}${esc(h.market)}</p>
-    </div>${dashboard(t)}
+    </div>${homeDashboard(site, t, locale)}
   </div></section>
   <section class="band sector-band"><div class="wrap">${sectionIntro(h.sectors)}${sectors(t, locale)}</div></section>
   <section class="band soft"><div class="wrap">${sectionIntro(h.portfolio)}${familyGroups(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
   <section class="band context"><div class="wrap split">${sectionIntro(h.context)}
     <div class="context-panel">${list(h.contextPoints, 'check-list')}
     <div class="actions">${link(locale, 'regulation', t.ui.regulationCta, 'button button-primary')}</div></div></div></section>
-  <section class="band"><div class="wrap flow-layout">${sectionIntro(h.workflow)}${workflow(site, t, locale)}</div></section>
+  <section class="band"><div class="wrap">${sectionIntro([h.workflow[0], h.workflow[1], lc.intro])}${lifecycleDiagram(site, t, locale, productHref)}
+    <div class="flow-layout flow-detail"><div><h3>${esc(lc.detailTitle)}</h3><p>${esc(h.workflow[2])}</p></div>${workflow(site, t, locale)}</div></div></section>
   <section class="band soft"><div class="wrap">${sectionIntro(h.why)}<div class="strength-grid">${h.strengths.map(([title, desc], i) =>
     `<article><span class="icon-box">${icon(['bank','pin','globe','grid','layers','shield'][i])}</span><h3>${esc(title)}</h3><p>${esc(desc)}</p></article>`).join('')}</div></div></section>
   <section class="band architecture"><div class="wrap split">${sectionIntro(h.tech)}
@@ -313,8 +295,8 @@ function generic(site, t, locale, key, articles) {
   if (key === 'solutions') content += familyGroups(site, t, locale, 'h2') + `<p class="scope">${icon('document')}${esc(t.ui.scope)}</p>`;
   if (key === 'sectors') content += sectors(t, locale);
   if (['bank', 'finance', 'fintech'].includes(key)) content += `<h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, key === 'fintech' ? ['geniocr','genifraud','geniscreen'] : ['genikyc','genirisk','genirevision'])}`;
-  if (key === 'technology') content += `<p>${link(locale, 'security', t.ui.security, 'text-link')}</p>`;
-  if (key === 'security') content += `<p>${link(locale, 'privacy', t.ui.privacy, 'text-link')}</p>`;
+  if (key === 'technology') content = architectureDiagram(site, t, locale, id => route(locale, id)) + content + `<p>${link(locale, 'security', t.ui.security, 'text-link')}</p>`;
+  if (key === 'security') content = rolesDiagram(locale) + content + `<p>${link(locale, 'privacy', t.ui.privacy, 'text-link')}</p>`;
   if (key === 'about') content += `<div class="subsection">${sectionIntro(t.home.partnership)}${partners(site, t)}</div>`;
   if (key === 'demo') content = `<div class="subsection"><h2>${esc(t.demoSteps[0])}</h2><ol class="steps">${t.demoSteps[1].map(([step, text]) =>
     `<li><h3>${esc(step)}</h3><p>${esc(text)}</p></li>`).join('')}</ol></div>` + content;
@@ -347,7 +329,7 @@ function regulationPage(site, t, locale) {
       <div class="panel-grid">${r.impacts.map(([heading, text, ids]) => `<article class="panel"><h3>${esc(heading)}</h3><p>${esc(text)}</p>
         <p class="pill-row">${ids.map(productLink).join('')}</p></article>`).join('')}</div>
     </div></section>
-    <section class="band"><div class="wrap">${sectionIntro(r.textsIntro)}
+    <section class="band"><div class="wrap">${sectionIntro(r.textsIntro)}${hierarchyDiagram(locale)}
       ${referenceGroups.map(([group, ids]) => `<div class="reference-group"><h3>${esc(r.groups[group])}</h3>${referenceList(locale, ids)}</div>`).join('')}
       <p class="scope">${icon('document')}${esc(r.disclaimer)}</p>
     </div></section>${cta(t, locale)}`;
