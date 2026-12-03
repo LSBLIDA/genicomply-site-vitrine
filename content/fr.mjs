@@ -20,7 +20,7 @@ export default {
     empty: 'Aucune publication pour le moment.', category: 'Catégorie', all: 'Toutes', noMatches: 'Aucune publication dans cette catégorie.',
     updated: 'Publié le', notFound: 'Page introuvable', homepage: 'Retour à l’accueil',
     midCta: '{product} vous intéresse ? Présentez-nous vos parcours et vos contraintes.',
-    sourcesNote: 'Liste indicative, qui ne constitue pas un avis juridique.', regulationCta: 'Lire le contexte réglementaire'
+    sourcesNote: 'Liste indicative, qui ne constitue pas un avis juridique.', amlTitle: 'Volet LCB-FT', amlIntro: 'Les obligations auxquelles ce module répond :', regulationCta: 'Lire le contexte réglementaire'
   },
   families: {
     onboarding: ['Entrée en relation', 'Constituer un dossier complet : pièces, données extraites et contrôles documentaires.'],
@@ -119,6 +119,15 @@ export default {
       ['Correspondance', 'Les liens email ouvrent votre logiciel de messagerie. Si vous envoyez un message, son contenu et vos coordonnées pourront être utilisés pour répondre à votre demande. Évitez les informations bancaires et les pièces d’identité.'],
       ['Cadre et contact', 'La version définitive précisera le responsable du traitement, le contact pour les demandes relatives aux données, les finalités, les destinataires, les durées et les éventuels transferts. La revue prend en compte la loi algérienne n° 18-07 modifiée et complétée par la loi n° 25-11, ainsi que le RGPD dans son champ d’application.']]]
   },
+  aml: {
+    genikyc: ['Identifier et vérifier le client, son représentant et ses bénéficiaires effectifs avant l’entrée en relation et pendant toute sa durée', 'Conserver les pièces et la trace des vérifications', 'Adapter la vigilance au niveau de risque du client', 'Documenter les contrôles dans le dispositif de contrôle interne'],
+    geniocr: ['Vérifier l’identité à partir de documents fiables', 'Protéger les données personnelles traitées dans les dossiers'],
+    genifraud: ['Détecter les pièces incohérentes ou falsifiées lors de la vérification d’identité', 'Documenter les anomalies et, si nécessaire, étayer une déclaration de soupçon à la CTRF'],
+    geniscreen: ['Appliquer sans délai les mesures de gel aux personnes et entités inscrites sur les listes de l’ONU et la liste nationale', 'Identifier les personnes politiquement exposées et appliquer une vigilance renforcée', 'Filtrer les listes appliquées par les correspondants étrangers : OFAC, Union européenne, Royaume-Uni'],
+    genirisk: ['Classer chaque client selon l’auto-évaluation des risques de l’établissement', 'Renforcer les mesures pour les PPE et les pays à haut risque'],
+    genirevision: ['Tenir à jour les informations du client pendant toute la relation', 'Réviser plus souvent les clients à risque élevé et tracer chaque révision'],
+    geniaml: ['Surveiller les opérations au regard du profil du client', 'Déclarer à la CTRF les opérations suspectes, selon les procédures de l’établissement']
+  },
   demoSteps: ['Comment se déroule l’échange', [
     ['Vous nous écrivez', 'Présentez votre établissement, vos priorités et les modules qui vous intéressent, sans joindre de données clients.'],
     ['Un premier échange de cadrage', 'Nous revenons vers vous pour comprendre vos parcours actuels, vos contraintes réglementaires et votre système d’information.'],
@@ -128,7 +137,8 @@ export default {
     timelineIntro: ['Chronologie', 'Un cadre profondément renforcé depuis 2023', 'Lois, décrets et textes de la Banque d’Algérie se sont succédé pendant la période de surveillance renforcée du GAFI.'],
     timeline: [
       ['Février 2023', 'La loi n° 23-01 modifie et complète la loi n° 05-01 relative à la prévention et à la lutte contre le blanchiment d’argent et le financement du terrorisme.'],
-      ['Novembre 2023', 'Des décrets exécutifs précisent le dispositif, dont la supervision fondée sur les risques et le registre public des bénéficiaires effectifs tenu au CNRC.'],
+      ['Juin 2023', 'La loi n° 23-09 portant loi monétaire et bancaire remplace l’ordonnance n° 03-11 relative à la monnaie et au crédit. Le règlement n° 11-08 sur le contrôle interne des banques reste la référence du dispositif de contrôle.'],
+      ['Novembre 2023', 'Quatre décrets exécutifs du 29 novembre 2023 (n° 23-428 à 23-431) précisent le dispositif : gel des fonds, registre public des bénéficiaires effectifs tenu au CNRC, supervision fondée sur les risques et comité de suivi des sanctions internationales ciblées.'],
       ['Juillet 2024', 'La Banque d’Algérie adopte le règlement n° 24-03 relatif à la prévention et à la lutte contre le blanchiment d’argent, le financement du terrorisme et le financement de la prolifération.'],
       ['Octobre 2024', 'Le GAFI place l’Algérie sous surveillance renforcée, dite « liste grise », assortie d’un plan d’action.'],
       ['Mars 2025', 'Trois décrets exécutifs encadrent le gel et la saisie des fonds, le comité de suivi des sanctions internationales ciblées et la liste nationale des personnes et entités terroristes.'],

@@ -435,6 +435,11 @@ summary .icon:last-child { inline-size: .9rem; block-size: .9rem; }
 .ubo-tags .pv-chip { font-size: .74rem; }
 .ubo-person.is-ubo .ubo-no, .ubo-person:not(.is-ubo) .ubo-yes, .ubo-person:not(.is-ubo) .ubo-screen { display: none; }
 
+.aml-box { background: #f2fbf9; border: 1px solid #b9dcd4; border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+.aml-box > p { margin-block: .3rem .8rem; }
+.aml-box .check-list li { align-items: start; }
+.aml-box .check-list .icon { margin-block-start: .2rem; }
+.aml-box + details.refs { margin-block-start: 1rem; }
 /* Textes de référence repliés sur les fiches */
 details.refs > summary { display: flex; align-items: center; gap: .5rem; font-weight: 760; font-size: 1.2rem; color: var(--ink); padding-block: .5rem; border-block-start: 1px solid var(--line); }
 details.refs > summary .icon:last-child { margin-inline-start: auto; }

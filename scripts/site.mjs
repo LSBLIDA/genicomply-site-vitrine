@@ -281,6 +281,7 @@ function productPage(site, t, locale, product) {
     <section class="band"><div class="wrap split"><div><h2>${esc(t.ui.faq)}</h2>
       ${faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
       <div><h2>${esc(t.ui.maturity)}</h2>${badge(t, product)}<p class="scope">${esc(t.ui.scope)}</p>
+        <div class="subsection aml-box"><h2>${esc(t.ui.amlTitle)}</h2><p>${esc(t.ui.amlIntro)}</p>${list(t.aml[product.id], 'check-list')}</div>
         <details class="subsection refs"><summary>${esc(t.ui.sources)} <span class="refs-count">(${productReferences[product.id].length})</span>${icon('chevron')}</summary>
           ${referenceList(locale, productReferences[product.id])}
           <p class="note">${esc(t.ui.sourcesNote)} ${link(locale, 'regulation', t.pages.regulation[0], 'text-link')}</p></details></div>

@@ -20,7 +20,7 @@ export default {
     empty: 'There are no publications yet.', category: 'Category', all: 'All', noMatches: 'There are no publications in this category.',
     updated: 'Published on', notFound: 'Page not found', homepage: 'Back to home',
     midCta: 'Interested in {product}? Tell us about your workflows and constraints.',
-    sourcesNote: 'Indicative list, not legal advice.', regulationCta: 'Read the regulatory context'
+    sourcesNote: 'Indicative list, not legal advice.', amlTitle: 'AML/CFT obligations', amlIntro: 'The obligations this module addresses:', regulationCta: 'Read the regulatory context'
   },
   families: {
     onboarding: ['Onboarding', 'Build a complete file: documents, extracted data and document checks.'],
@@ -119,6 +119,15 @@ export default {
       ['Correspondence', 'Email links open your email app. If you send a message, its contents and your contact information may be used to respond. Please avoid banking information and identity documents.'],
       ['Framework and contact', 'The final notice will specify the controller, privacy contact, purposes, recipients, retention and any transfers. The review takes into account Algerian Law No. 18-07 as amended and supplemented by Law No. 25-11, and the GDPR where applicable.']]]
   },
+  aml: {
+    genikyc: ['Identify and verify the customer, their representative and beneficial owners before onboarding and throughout the relationship', 'Keep documents and a record of checks', 'Match due diligence to the customer’s risk level', 'Record checks within the internal control framework'],
+    geniocr: ['Verify identity using reliable documents', 'Protect the personal data processed in customer files'],
+    genifraud: ['Detect inconsistent or forged documents during identity verification', 'Record anomalies and, where needed, support a suspicious transaction report to the CTRF'],
+    geniscreen: ['Apply freezing measures without delay to persons and entities on UN lists and the national list', 'Identify politically exposed persons and apply enhanced due diligence', 'Screen against lists applied by foreign correspondents: OFAC, European Union, United Kingdom'],
+    genirisk: ['Classify each customer using the institution’s risk self-assessment', 'Apply enhanced measures to PEPs and high-risk countries'],
+    genirevision: ['Keep customer information up to date throughout the relationship', 'Review high-risk customers more often and record each review'],
+    geniaml: ['Monitor transactions against the customer’s profile', 'Report suspicious transactions to the CTRF, following the institution’s procedures']
+  },
   demoSteps: ['How the conversation works', [
     ['You write to us', 'Describe your institution, your priorities and the modules that interest you, without attaching customer data.'],
     ['An initial scoping call', 'We get back to you to understand your current workflows, regulatory constraints and information systems.'],
@@ -128,7 +137,8 @@ export default {
     timelineIntro: ['Timeline', 'A substantially strengthened framework since 2023', 'Laws, decrees and Bank of Algeria texts followed one another while Algeria was under increased FATF monitoring.'],
     timeline: [
       ['February 2023', 'Law No. 23-01 amends and supplements Law No. 05-01 on preventing and combating money laundering and terrorist financing.'],
-      ['November 2023', 'Executive decrees set out the framework in more detail, including risk-based supervision and the public register of beneficial owners kept by the CNRC.'],
+      ['June 2023', 'Law No. 23-09 on the monetary and banking law replaces Ordinance No. 03-11 on money and credit. Regulation No. 11-08 on banks’ internal control remains the reference for the control framework.'],
+      ['November 2023', 'Four executive decrees of 29 November 2023 (Nos. 23-428 to 23-431) set out the framework: asset freezing, the public register of beneficial owners kept by the CNRC, risk-based supervision and the targeted international sanctions committee.'],
       ['July 2024', 'The Bank of Algeria adopts Regulation No. 24-03 on preventing and combating money laundering, terrorist financing and proliferation financing.'],
       ['October 2024', 'The FATF places Algeria under increased monitoring, known as the “grey list”, with an action plan.'],
       ['March 2025', 'Three executive decrees govern the freezing and seizure of funds, the targeted international sanctions committee and the national list of terrorist persons and entities.'],

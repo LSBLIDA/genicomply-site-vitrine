@@ -86,11 +86,29 @@ export const references = {
   'dec-25-sanctions': {
     url: 'https://www.mfa.gov.dz/targeted-international-sanctions-committee/legal-framework-1',
     fr: ['Décrets exécutifs n° 25-101, 25-102 et 25-103 du 12 mars 2025 : gel et/ou saisie des fonds, comité de suivi des sanctions internationales ciblées, liste nationale des personnes et entités terroristes',
-      'Obligations de filtrage et de gel à l’égard des personnes et entités inscrites sur les listes des Nations unies et sur la liste nationale.'],
+      'Obligations de filtrage et de gel à l’égard des personnes et entités inscrites sur les listes des Nations unies et sur la liste nationale. Le décret n° 25-101 abroge le décret n° 23-428 du 29 novembre 2023.'],
     en: ['Executive Decrees Nos. 25-101, 25-102 and 25-103 of 12 March 2025: freezing and/or seizure of funds, the targeted international sanctions committee and the national list of terrorist persons and entities',
-      'Screening and freezing duties for persons and entities on United Nations lists and the national list.'],
+      'Screening and freezing duties for persons and entities on United Nations lists and the national list. Decree No. 25-101 repeals Decree No. 23-428 of 29 November 2023.'],
     ar: ['المراسيم التنفيذية رقم 25-101 و25-102 و25-103 المؤرخة في 12 مارس 2025: تجميد و/أو حجز الأموال، ولجنة متابعة العقوبات الدولية المستهدفة، والقائمة الوطنية للأشخاص والكيانات الإرهابية',
-      'التزامات الفحص والتجميد تجاه الأشخاص والكيانات المدرجة في قوائم الأمم المتحدة وفي القائمة الوطنية.']
+      'التزامات الفحص والتجميد تجاه الأشخاص والكيانات المدرجة في قوائم الأمم المتحدة وفي القائمة الوطنية. ويلغي المرسوم رقم 25-101 المرسوم رقم 23-428 المؤرخ في 29 نوفمبر 2023.']
+  },
+  'loi-23-09': {
+    url: 'https://www.bank-of-algeria.dz/loi-monnaie-et-credit/',
+    fr: ['Loi n° 23-09 du 21 juin 2023 portant loi monétaire et bancaire',
+      'Cadre général de l’activité bancaire ; elle remplace l’ordonnance n° 03-11 relative à la monnaie et au crédit.'],
+    en: ['Law No. 23-09 of 21 June 2023 on the monetary and banking law',
+      'The general framework for banking activity; it replaces Ordinance No. 03-11 on money and credit.'],
+    ar: ['القانون رقم 23-09 المؤرخ في 21 يونيو 2023 المتضمن القانون النقدي والمصرفي',
+      'الإطار العام للنشاط المصرفي، وقد حلّ محل الأمر رقم 03-11 المتعلق بالنقد والقرض.']
+  },
+  'reg-11-08': {
+    url: 'https://www.bank-of-algeria.dz/controle-interne-et-lutte-anti-blanchiment/',
+    fr: ['Règlement de la Banque d’Algérie n° 11-08 du 28 novembre 2011 relatif au contrôle interne des banques et établissements financiers',
+      'Cadre du contrôle interne, dont relèvent la fonction conformité et les contrôles LCB-FT ; toujours visé par les textes de 2025.'],
+    en: ['Bank of Algeria Regulation No. 11-08 of 28 November 2011 on internal control of banks and financial institutions',
+      'The internal control framework covering the compliance function and AML/CFT controls; still cited in 2025 texts.'],
+    ar: ['نظام بنك الجزائر رقم 11-08 المؤرخ في 28 نوفمبر 2011 المتعلق بالرقابة الداخلية للبنوك والمؤسسات المالية',
+      'إطار الرقابة الداخلية الذي تندرج فيه وظيفة الامتثال وضوابط مكافحة غسل الأموال وتمويل الإرهاب، ولا تزال نصوص 2025 تستند إليه.']
   },
   'reg-24-03': {
     url: 'https://www.bank-of-algeria.dz/stoodroa/2025/10/REG-N%C2%B025-14-FR.pdf',
@@ -168,19 +186,19 @@ export const references = {
 
 // Textes affichés sur chaque fiche produit, du plus spécifique au plus général.
 export const productReferences = {
-  genikyc: ['instr-04-2026', 'ld-02-2025', 'be-registre', 'gafi-bo', 'gafi-recos', 'reg-24-03', 'loi-05-01'],
+  genikyc: ['instr-04-2026', 'ld-02-2025', 'be-registre', 'gafi-bo', 'gafi-recos', 'reg-24-03', 'reg-11-08', 'loi-05-01'],
   geniocr: ['instr-04-2026', 'loi-18-07'],
   genifraud: ['instr-04-2026', 'ld-02-2025', 'ctrf'],
   geniscreen: ['onu-liste', 'dec-25-sanctions', 'ofac-sdn', 'ue-liste', 'uk-liste', 'ld-04-2025', 'ld-05-2025', 'gafi-recos'],
   genirisk: ['ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'gafi-recos', 'reg-24-03'],
-  genirevision: ['instr-04-2026', 'ld-02-2025', 'reg-24-03'],
-  geniaml: ['loi-05-01', 'reg-24-03', 'ld-05-2025', 'gafi-recos', 'ctrf']
+  genirevision: ['instr-04-2026', 'ld-02-2025', 'reg-24-03', 'reg-11-08'],
+  geniaml: ['loi-05-01', 'reg-24-03', 'reg-11-08', 'ld-05-2025', 'gafi-recos', 'ctrf']
 };
 
 // Regroupement sur la page « Contexte réglementaire ».
 export const referenceGroups = [
   ['intl', ['gafi-recos', 'gafi-bo', 'onu-liste', 'ofac-sdn', 'ue-liste', 'uk-liste']],
   ['law', ['loi-05-01', 'dec-23-430', 'be-registre', 'dec-25-sanctions']],
-  ['bank', ['reg-24-03', 'instr-04-2026', 'ld-02-2025', 'ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'ctrf']],
+  ['bank', ['loi-23-09', 'reg-11-08', 'reg-24-03', 'instr-04-2026', 'ld-02-2025', 'ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'ctrf']],
   ['data', ['loi-18-07']]
 ];

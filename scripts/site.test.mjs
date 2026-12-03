@@ -121,6 +121,7 @@ test('Familles de produits, textes de référence et contexte réglementaire', (
       assert.equal(sheet.match(/<details class="faq">/g)?.length, 6, `${locale} ${product.id} FAQ`);
       assert.equal(sheet.match(/class="reference-list"[\s\S]*?<\/ul>/)[0].match(/<li>/g).length, productReferences[product.id].length);
       assert.ok(sheet.includes(`href="${route(locale, 'regulation')}"`));
+      assert.match(sheet, /class="subsection aml-box"/, `${locale} ${product.id} volet LCB-FT`);
     }
     const regulation = rendered.get(artifact(locale, 'regulation'));
     for (const [id, { url }] of Object.entries(references)) assert.ok(regulation.includes(`href="${url.replace(/&/g, '&amp;')}"`), `${locale} ${id}`);
