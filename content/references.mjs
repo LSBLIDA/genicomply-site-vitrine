@@ -2,6 +2,60 @@
 // Chaque entrée : lien officiel (HTTPS) puis, par langue, [intitulé, utilité pour le lecteur].
 // Vérifier les intitulés et liens au Journal officiel avant toute mise à jour.
 export const references = {
+  'gafi-recos': {
+    url: 'https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html',
+    fr: ['Recommandations du GAFI : normes internationales de lutte contre le blanchiment de capitaux et le financement du terrorisme et de la prolifération',
+      'Notamment R.1 (approche par les risques), R.6 et R.7 (sanctions financières ciblées), R.10 (vigilance), R.12 (PPE), R.20 (déclaration de soupçon), R.24 (bénéficiaires effectifs).'],
+    en: ['FATF Recommendations: international standards on combating money laundering and the financing of terrorism and proliferation',
+      'In particular R.1 (risk-based approach), R.6 and R.7 (targeted financial sanctions), R.10 (customer due diligence), R.12 (PEPs), R.20 (suspicious transaction reporting), R.24 (beneficial ownership).'],
+    ar: ['توصيات مجموعة العمل المالي: المعايير الدولية لمكافحة غسل الأموال وتمويل الإرهاب وتمويل الانتشار',
+      'لا سيما التوصية 1 (النهج القائم على المخاطر)، و6 و7 (العقوبات المالية المستهدفة)، و10 (العناية الواجبة)، و12 (الأشخاص المعرّضون سياسيًا)، و20 (الإبلاغ عن المعاملات المشبوهة)، و24 (المستفيدون الحقيقيون).']
+  },
+  'gafi-bo': {
+    url: 'https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-Beneficial-Ownership-Legal-Persons.html',
+    fr: ['Guide du GAFI sur les bénéficiaires effectifs des personnes morales (Recommandation 24, 2023)',
+      'La note interprétative cite un seuil de détention à titre d’exemple : 25 %. Le guide existe aussi en français et en arabe.'],
+    en: ['FATF Guidance on Beneficial Ownership of Legal Persons (Recommendation 24, 2023)',
+      'The interpretive note gives an example ownership threshold of 25%. The guidance is also available in French and Arabic.'],
+    ar: ['إرشادات مجموعة العمل المالي بشأن المستفيدين الحقيقيين من الأشخاص الاعتبارية (التوصية 24، 2023)',
+      'تذكر المذكرة التفسيرية عتبة ملكية على سبيل المثال: 25%. والإرشادات متاحة أيضًا بالعربية والفرنسية.']
+  },
+  'onu-liste': {
+    url: 'https://www.un.org/securitycouncil/content/un-sc-consolidated-list',
+    fr: ['Liste récapitulative du Conseil de sécurité des Nations unies',
+      'Personnes et entités visées par les sanctions du Conseil de sécurité ; elle fonde les obligations de gel des fonds en Algérie.'],
+    en: ['United Nations Security Council Consolidated List',
+      'Individuals and entities subject to Security Council sanctions; it underpins asset freezing duties in Algeria.'],
+    ar: ['القائمة الموحدة لمجلس الأمن التابع للأمم المتحدة',
+      'الأشخاص والكيانات الخاضعون لعقوبات مجلس الأمن، وعليها تقوم التزامات تجميد الأموال في الجزائر.']
+  },
+  'ofac-sdn': {
+    url: 'https://ofac.treasury.gov/sanctions-list-service',
+    fr: ['Liste SDN de l’OFAC (Trésor américain) et autres listes de l’OFAC',
+      'Appliquée par les banques correspondantes pour les opérations en dollars et avec des contreparties américaines.'],
+    en: ['OFAC SDN List (US Treasury) and other OFAC lists',
+      'Applied by correspondent banks to US dollar transactions and US counterparties.'],
+    ar: ['قائمة SDN لمكتب مراقبة الأصول الأجنبية (وزارة الخزانة الأمريكية) وقوائمه الأخرى',
+      'تطبّقها البنوك المراسلة على المعاملات بالدولار ومع الأطراف الأمريكية.']
+  },
+  'ue-liste': {
+    url: 'https://eu-sanctions-compliance-helpdesk.europa.eu/resources_fr',
+    fr: ['Liste consolidée des personnes, groupes et entités faisant l’objet de sanctions financières de l’Union européenne',
+      'Pertinente pour les flux avec l’Union européenne et les correspondants européens.'],
+    en: ['Consolidated list of persons, groups and entities subject to EU financial sanctions',
+      'Relevant to flows with the European Union and European correspondent banks.'],
+    ar: ['القائمة الموحدة للأشخاص والمجموعات والكيانات الخاضعة للعقوبات المالية للاتحاد الأوروبي',
+      'ذات صلة بالتدفقات مع الاتحاد الأوروبي والبنوك المراسلة الأوروبية.']
+  },
+  'uk-liste': {
+    url: 'https://www.gov.uk/government/publications/the-uk-sanctions-list',
+    fr: ['UK Sanctions List (Royaume-Uni)',
+      'Seule source officielle des désignations britanniques depuis la fermeture de la liste consolidée de l’OFSI le 28 janvier 2026.'],
+    en: ['UK Sanctions List (United Kingdom)',
+      'The only official source of UK designations since the OFSI Consolidated List closed on 28 January 2026.'],
+    ar: ['قائمة العقوبات البريطانية (UK Sanctions List)',
+      'المصدر الرسمي الوحيد للتصنيفات البريطانية منذ إغلاق القائمة الموحدة لمكتب OFSI في 28 يناير 2026.']
+  },
   'loi-05-01': {
     url: 'https://www.joradp.dz/FTP/JO-FRANCAIS/2025/F2025048.pdf',
     fr: ['Loi n° 05-01 du 6 février 2005 relative à la prévention et à la lutte contre le blanchiment d’argent et le financement du terrorisme, modifiée et complétée, notamment par les lois n° 23-01 du 7 février 2023 et n° 25-10 du 24 juillet 2025',
@@ -114,17 +168,18 @@ export const references = {
 
 // Textes affichés sur chaque fiche produit, du plus spécifique au plus général.
 export const productReferences = {
-  genikyc: ['instr-04-2026', 'ld-02-2025', 'be-registre', 'reg-24-03', 'loi-05-01'],
+  genikyc: ['instr-04-2026', 'ld-02-2025', 'be-registre', 'gafi-bo', 'gafi-recos', 'reg-24-03', 'loi-05-01'],
   geniocr: ['instr-04-2026', 'loi-18-07'],
   genifraud: ['instr-04-2026', 'ld-02-2025', 'ctrf'],
-  geniscreen: ['dec-25-sanctions', 'ld-04-2025', 'ld-05-2025'],
-  genirisk: ['ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'reg-24-03'],
+  geniscreen: ['onu-liste', 'dec-25-sanctions', 'ofac-sdn', 'ue-liste', 'uk-liste', 'ld-04-2025', 'ld-05-2025', 'gafi-recos'],
+  genirisk: ['ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'gafi-recos', 'reg-24-03'],
   genirevision: ['instr-04-2026', 'ld-02-2025', 'reg-24-03'],
-  geniaml: ['loi-05-01', 'reg-24-03', 'ld-05-2025', 'ctrf']
+  geniaml: ['loi-05-01', 'reg-24-03', 'ld-05-2025', 'gafi-recos', 'ctrf']
 };
 
 // Regroupement sur la page « Contexte réglementaire ».
 export const referenceGroups = [
+  ['intl', ['gafi-recos', 'gafi-bo', 'onu-liste', 'ofac-sdn', 'ue-liste', 'uk-liste']],
   ['law', ['loi-05-01', 'dec-23-430', 'be-registre', 'dec-25-sanctions']],
   ['bank', ['reg-24-03', 'instr-04-2026', 'ld-02-2025', 'ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'ctrf']],
   ['data', ['loi-18-07']]

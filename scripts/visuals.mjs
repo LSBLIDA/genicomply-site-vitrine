@@ -90,6 +90,7 @@ function screen(v, locale) {
   const kinds = ['warn', 'ok', 'warn'];
   return frame(v, 'geniscreen', 'SCREEN', `<div class="pv-head"><b>${esc(s.title)}</b>${chip('warn', s.status)}</div>
     <div class="pv-queue">${s.queue.map(([label, count]) => `<div><span>${esc(label)}</span><b>${count}</b></div>`).join('')}</div>
+    <div class="pv-sources"><span class="pv-label">${esc(s.sources)}</span>${s.sourceNames.map(name => chip('ok', name)).join('')}</div>
     <div class="pv-card"><div class="pv-pair"><div><span class="pv-label">${esc(s.client)}</span><b><bdi>K. B•••••</bdi></b></div>
       <div class="pv-sim"><span>${esc(s.similarity)}</span><b><bdi>${pct(locale, 87)}</bdi></b></div>
       <div><span class="pv-label">${esc(s.entry)}</span><b><bdi>K. B•••••i</bdi></b><small>${esc(s.list)}</small></div></div>
@@ -135,7 +136,7 @@ export function productVisual(locale, id) {
 
 // Structure de détention fictive : la détention effective est calculée ici, pas saisie.
 const ownership = { a: 35, b: 50, e: 15, viaB: { c: 60, d: 40 } };
-export const uboThreshold = 20;
+export const uboThreshold = 25; // Seuil de référence cité par le GAFI (note interprétative de la R.24), paramétrable.
 
 export function uboSection(locale) {
   const u = labels[locale].ubo;

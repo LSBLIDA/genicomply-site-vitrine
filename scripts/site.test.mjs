@@ -139,7 +139,7 @@ test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () =>
     }
     const kyc = rendered.get(artifact(locale, 'genikyc'));
     assert.equal(kyc.match(/<li class="ubo-person/g)?.length, 4);
-    assert.equal(kyc.match(/<li class="ubo-person is-ubo"/g)?.length, 3, 'seuil par défaut : 20 %');
+    assert.equal(kyc.match(/<li class="ubo-person is-ubo"/g)?.length, 2, 'seuil par défaut : 25 % (GAFI)');
     assert.match(kyc, /data-ubo-control hidden/);
     const fraud = rendered.get(artifact(locale, 'genifraud'));
     assert.match(fraud, /data-scan/);

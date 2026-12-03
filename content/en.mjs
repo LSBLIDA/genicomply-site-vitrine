@@ -43,7 +43,7 @@ export default {
     sectors: ['Industries', 'Designed for financial organisations'],
     portfolio: ['GENI range', 'From customer due diligence to risk management', 'Explore the modules that fit your needs, from collecting documents to reviewing customer files.'],
     context: ['Regulatory context', 'Off the grey list: now comes the evidence', 'The FATF removed Algeria from its grey list on 19 June 2026. Monitoring continues, and the Bank of Algeria has set a common KYC procedure. For institutions, the task now is to show, file by file, that controls are applied.'],
-    contextPoints: ['Instruction No. 04-2026: a unified KYC procedure', '2025 guidelines: risk-based approach, PEPs, high-risk countries', 'March 2025 decrees: asset freezing and sanctions lists', 'Public register of beneficial owners kept by the CNRC'],
+    contextPoints: ['Instruction No. 04-2026: a unified KYC procedure', '2025 guidelines: risk-based approach, PEPs, high-risk countries', 'UN and national list screening (asset freezing), plus OFAC, EU and UK', 'Beneficial owners: FATF 25% reference threshold and CNRC public register'],
     workflow: ['Customer lifecycle', 'One record from onboarding to review', 'Explore each step to see where the GENI modules are designed to support your teams.'],
     why: ['Our approach', 'RegTech grounded in banking practice', 'The project draws on banking expertise and close knowledge of the Algerian market: its regulations, administrative documents and languages.'],
     strengths: [
@@ -142,10 +142,10 @@ export default {
       ['Demonstrate effectiveness, file by file', 'Be able to show what was checked, by whom, when and on what basis, and retrieve it during an internal audit or inspection.', ['genikyc', 'genirevision']],
       ['Apply a unified KYC procedure', 'Identify and verify the customer, their representative and beneficial owners before onboarding and throughout the relationship.', ['genikyc', 'geniocr', 'genifraud']],
       ['Match due diligence to risk', 'Classify customers using the institution’s risk self-assessment and apply enhanced measures to PEPs and high-risk countries.', ['genirisk', 'geniscreen']],
-      ['Screen and freeze without delay', 'Check customers against United Nations sanctions lists and the national list, and document how each match is handled.', ['geniscreen']]
+      ['Screen and freeze without delay', 'Check customers against United Nations lists and the national list, which underpin asset freezing, and against OFAC, EU and UK lists applied by foreign correspondent banks. Document how each match is handled.', ['geniscreen']]
     ],
-    textsIntro: ['Reference texts', 'The key texts to know', 'Links to official publications. The texts cited on each product page come from this list.'],
-    groups: { law: 'Laws and decrees', bank: 'Bank of Algeria and CTRF', data: 'Personal data protection' },
+    textsIntro: ['Reference texts', 'The key texts to know', 'FATF standards, United Nations, OFAC, European Union and United Kingdom sanctions lists, then Algerian texts. Links to official publications; the texts cited on each product page come from this list.'],
+    groups: { intl: 'FATF standards and international sanctions lists', law: 'Algerian laws and decrees', bank: 'Bank of Algeria and CTRF', data: 'Personal data protection' },
     disclaimer: 'Informative summary based on published texts, as of 3 December 2026. It is not legal advice: refer to the Official Journal and Bank of Algeria publications.'
   }
 };

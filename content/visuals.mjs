@@ -9,7 +9,7 @@ export default {
       title: 'Dossier KYB-0288', subtitle: 'Société cliente · SARL', docs: 'Pièces du dossier', progress: '6 / 7 pièces',
       items: ['Statuts', 'Extrait du registre du commerce', 'Attestation d’immatriculation fiscale', 'Pièce d’identité du gérant', 'Liste des associés', 'Justificatif du siège'],
       flow: 'Circuit de validation', steps: ['Agence', 'Conformité', 'Direction'],
-      ubo: 'Bénéficiaires effectifs', uboValue: '3 identifiés', next: 'Prochaine revue', nextValue: 'Décembre 2027'
+      ubo: 'Bénéficiaires effectifs', uboValue: '2 identifiés', next: 'Prochaine revue', nextValue: 'Décembre 2027'
     },
     geniocr: {
       title: 'Extraction · pièce d’identité', source: 'Pièce source', fields: 'Champs extraits', confidence: 'Confiance',
@@ -28,7 +28,8 @@ export default {
       title: 'Correspondance potentielle', queue: [['À qualifier', '12'], ['Escaladées', '2'], ['Faux positifs', '31']],
       client: 'Client', entry: 'Entrée de liste', list: 'Liste de sanctions (exemple)', similarity: 'Similarité',
       rows: [['Nom', 'Proche'], ['Date de naissance', 'Différente'], ['Nationalité', 'Identique']],
-      actions: ['Faux positif', 'Escalader'], status: 'En attente de qualification'
+      actions: ['Faux positif', 'Escalader'], status: 'En attente de qualification',
+      sources: 'Listes interrogées', sourceNames: ['ONU', 'Liste nationale', 'OFAC SDN', 'UE', 'Royaume-Uni', 'PPE']
     },
     genirisk: {
       title: 'Évaluation du risque client', level: 'Risque modéré', scale: ['Faible', 'Modéré', 'Élevé'],
@@ -46,10 +47,10 @@ export default {
     ubo: {
       eyebrow: 'Bénéficiaires effectifs',
       title: 'Remonter la chaîne de détention jusqu’aux personnes physiques',
-      intro: 'GeniKYC est conçu pour calculer la détention effective de chaque personne, directe ou indirecte, identifier les bénéficiaires effectifs selon le seuil de l’établissement et soumettre chacun au filtrage.',
+      intro: 'GeniKYC est conçu pour calculer la détention effective de chaque personne, directe ou indirecte, identifier les bénéficiaires effectifs au-delà du seuil de 25 % retenu comme référence par le GAFI, et soumettre chacun au filtrage. L’établissement peut abaisser ce seuil selon la réglementation applicable et son approche par les risques.',
       points: ['Saisie ou import de la structure de détention, niveau par niveau', 'Calcul automatique de la détention indirecte à travers les sociétés intermédiaires', 'Filtrage de chaque bénéficiaire effectif et historisation des vérifications', 'À défaut de détenteur au-dessus du seuil, orientation vers la personne qui exerce le contrôle'],
       company: 'Société cliente SARL', names: { a: 'Associé A', b: 'Holding B (SPA)', c: 'Associé C', d: 'Associée D', e: 'Associé E' },
-      tree: 'Structure de détention', result: 'Personnes physiques', threshold: 'Seuil de détention', thresholdNote: 'Paramétré par l’établissement',
+      tree: 'Structure de détention', result: 'Personnes physiques', threshold: 'Seuil de détention', thresholdNote: '25 % : seuil de référence du GAFI · paramétrable par l’établissement',
       direct: 'Détention directe', indirect: 'Via Holding B', effective: 'Détention effective',
       isUbo: 'Bénéficiaire effectif', below: 'Sous le seuil',
       screening: { clear: 'Filtrage : aucune correspondance', pep: 'PPE : correspondance à examiner' },
@@ -63,7 +64,7 @@ export default {
       title: 'KYB file 0288', subtitle: 'Corporate customer · LLC', docs: 'File documents', progress: '6 / 7 documents',
       items: ['Articles of association', 'Trade register extract', 'Tax registration certificate', 'Manager’s identity document', 'List of shareholders', 'Proof of registered office'],
       flow: 'Approval workflow', steps: ['Branch', 'Compliance', 'Management'],
-      ubo: 'Beneficial owners', uboValue: '3 identified', next: 'Next review', nextValue: 'December 2027'
+      ubo: 'Beneficial owners', uboValue: '2 identified', next: 'Next review', nextValue: 'December 2027'
     },
     geniocr: {
       title: 'Extraction · identity document', source: 'Source document', fields: 'Extracted fields', confidence: 'Confidence',
@@ -82,7 +83,8 @@ export default {
       title: 'Potential match', queue: [['To review', '12'], ['Escalated', '2'], ['False positives', '31']],
       client: 'Customer', entry: 'List entry', list: 'Sanctions list (example)', similarity: 'Similarity',
       rows: [['Name', 'Close'], ['Date of birth', 'Different'], ['Nationality', 'Same']],
-      actions: ['False positive', 'Escalate'], status: 'Awaiting review'
+      actions: ['False positive', 'Escalate'], status: 'Awaiting review',
+      sources: 'Lists screened', sourceNames: ['UN', 'National list', 'OFAC SDN', 'EU', 'United Kingdom', 'PEPs']
     },
     genirisk: {
       title: 'Customer risk assessment', level: 'Moderate risk', scale: ['Low', 'Moderate', 'High'],
@@ -100,10 +102,10 @@ export default {
     ubo: {
       eyebrow: 'Beneficial owners',
       title: 'Follow the ownership chain to the natural persons behind it',
-      intro: 'GeniKYC is designed to calculate each person’s effective ownership, direct or indirect, identify beneficial owners using the institution’s threshold and screen each of them.',
+      intro: 'GeniKYC is designed to calculate each person’s effective ownership, direct or indirect, identify beneficial owners above the 25% threshold the FATF uses as a reference, and screen each of them. The institution can lower the threshold according to applicable regulations and its risk-based approach.',
       points: ['Enter or import the ownership structure, level by level', 'Automatic calculation of indirect ownership through intermediate companies', 'Screening of each beneficial owner, with a record of every check', 'If no holder reaches the threshold, the file points to the person exercising control'],
       company: 'Corporate customer LLC', names: { a: 'Shareholder A', b: 'Holding B (JSC)', c: 'Shareholder C', d: 'Shareholder D', e: 'Shareholder E' },
-      tree: 'Ownership structure', result: 'Natural persons', threshold: 'Ownership threshold', thresholdNote: 'Set by the institution',
+      tree: 'Ownership structure', result: 'Natural persons', threshold: 'Ownership threshold', thresholdNote: '25%: FATF reference threshold · adjustable by the institution',
       direct: 'Direct ownership', indirect: 'Through Holding B', effective: 'Effective ownership',
       isUbo: 'Beneficial owner', below: 'Below threshold',
       screening: { clear: 'Screening: no match', pep: 'PEP: match to review' },
@@ -117,7 +119,7 @@ export default {
       title: 'ملف مؤسسة 0288', subtitle: 'شركة عميلة · ش.ذ.م.م', docs: 'مستندات الملف', progress: '6 / 7 مستندات',
       items: ['القانون الأساسي', 'مستخرج السجل التجاري', 'شهادة التسجيل الجبائي', 'وثيقة هوية المسيّر', 'قائمة الشركاء', 'إثبات المقر'],
       flow: 'مسار الاعتماد', steps: ['الفرع', 'الامتثال', 'الإدارة'],
-      ubo: 'المستفيدون الحقيقيون', uboValue: 'تم تحديد 3', next: 'المراجعة القادمة', nextValue: 'ديسمبر 2027'
+      ubo: 'المستفيدون الحقيقيون', uboValue: 'تم تحديد 2', next: 'المراجعة القادمة', nextValue: 'ديسمبر 2027'
     },
     geniocr: {
       title: 'الاستخراج · وثيقة هوية', source: 'المستند الأصلي', fields: 'الحقول المستخرجة', confidence: 'درجة الثقة',
@@ -136,7 +138,8 @@ export default {
       title: 'تطابق محتمل', queue: [['للدراسة', '12'], ['محالة', '2'], ['تطابقات كاذبة', '31']],
       client: 'العميل', entry: 'قيد في القائمة', list: 'قائمة عقوبات (مثال)', similarity: 'نسبة التشابه',
       rows: [['الاسم', 'متقارب'], ['تاريخ الميلاد', 'مختلف'], ['الجنسية', 'مطابقة']],
-      actions: ['تطابق كاذب', 'إحالة'], status: 'في انتظار الدراسة'
+      actions: ['تطابق كاذب', 'إحالة'], status: 'في انتظار الدراسة',
+      sources: 'القوائم المعتمدة', sourceNames: ['الأمم المتحدة', 'القائمة الوطنية', 'OFAC SDN', 'الاتحاد الأوروبي', 'المملكة المتحدة', 'الأشخاص المعرّضون سياسيًا']
     },
     genirisk: {
       title: 'تقييم مخاطر العميل', level: 'مخاطر متوسطة', scale: ['منخفضة', 'متوسطة', 'مرتفعة'],
@@ -154,10 +157,10 @@ export default {
     ubo: {
       eyebrow: 'المستفيدون الحقيقيون',
       title: 'تتبّع سلسلة الملكية حتى الأشخاص الطبيعيين',
-      intro: 'صُمّم GeniKYC لاحتساب نسبة الملكية الفعلية لكل شخص، مباشرة كانت أو غير مباشرة، وتحديد المستفيدين الحقيقيين وفق العتبة التي تعتمدها المؤسسة، وفحص كل واحد منهم.',
+      intro: 'صُمّم GeniKYC لاحتساب نسبة الملكية الفعلية لكل شخص، مباشرة كانت أو غير مباشرة، وتحديد المستفيدين الحقيقيين فوق عتبة 25% التي تعتمدها مجموعة العمل المالي مرجعًا، وفحص كل واحد منهم. ويمكن للمؤسسة خفض هذه العتبة وفق التنظيم المطبّق ونهجها القائم على المخاطر.',
       points: ['إدخال هيكل الملكية أو استيراده مستوى بمستوى', 'احتساب الملكية غير المباشرة تلقائيًا عبر الشركات الوسيطة', 'فحص كل مستفيد حقيقي وتوثيق عمليات التحقق', 'إذا لم يبلغ أي مالك العتبة، يوجّه الملف إلى الشخص الذي يمارس السيطرة'],
       company: 'شركة عميلة ش.ذ.م.م', names: { a: 'الشريك أ', b: 'الشركة القابضة ب (ش.م.أ)', c: 'الشريك ج', d: 'الشريكة د', e: 'الشريك هـ' },
-      tree: 'هيكل الملكية', result: 'الأشخاص الطبيعيون', threshold: 'عتبة الملكية', thresholdNote: 'تحددها المؤسسة',
+      tree: 'هيكل الملكية', result: 'الأشخاص الطبيعيون', threshold: 'عتبة الملكية', thresholdNote: '25%: العتبة المرجعية لمجموعة العمل المالي · قابلة للضبط من قبل المؤسسة',
       direct: 'ملكية مباشرة', indirect: 'عبر الشركة القابضة ب', effective: 'الملكية الفعلية',
       isUbo: 'مستفيد حقيقي', below: 'دون العتبة',
       screening: { clear: 'الفحص: لا تطابق', pep: 'شخص معرّض سياسيًا: تطابق للدراسة' },

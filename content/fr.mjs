@@ -43,7 +43,7 @@ export default {
     sectors: ['Secteurs d’activité', 'Pensé pour les acteurs de la finance'],
     portfolio: ['Gamme GENI', 'De la connaissance client à la maîtrise des risques', 'Explorez les modules selon vos besoins, de la collecte des pièces à la révision des dossiers.'],
     context: ['Contexte réglementaire', 'Hors de la liste grise : place à la preuve', 'Le GAFI a retiré l’Algérie de sa liste grise le 19 juin 2026. Le suivi se poursuit, et la Banque d’Algérie a fixé une procédure KYC commune. L’enjeu pour les établissements : démontrer, dossier par dossier, que les contrôles sont appliqués.'],
-    contextPoints: ['Instruction n° 04-2026 : une procédure KYC unifiée', 'Lignes directrices 2025 : approche fondée sur les risques, PPE, pays à haut risque', 'Décrets de mars 2025 : gel des fonds et listes de sanctions', 'Registre public des bénéficiaires effectifs tenu au CNRC'],
+    contextPoints: ['Instruction n° 04-2026 : une procédure KYC unifiée', 'Lignes directrices 2025 : approche fondée sur les risques, PPE, pays à haut risque', 'Filtrage ONU et liste nationale (gel des fonds), plus OFAC, UE et Royaume-Uni', 'Bénéficiaires effectifs : seuil de référence de 25 % du GAFI et registre public du CNRC'],
     workflow: ['Cycle de vie client', 'Un même dossier, de l’entrée en relation à la révision', 'Explorez chaque étape pour voir quels modules sont appelés à intervenir.'],
     why: ['Notre approche', 'Une RegTech ancrée dans la réalité bancaire', 'Le projet s’appuie sur une expertise bancaire et une connaissance fine du marché algérien : ses textes, ses documents administratifs et ses langues.'],
     strengths: [
@@ -142,10 +142,10 @@ export default {
       ['Démontrer l’efficacité, dossier par dossier', 'Pouvoir montrer ce qui a été vérifié, par qui, quand et sur quelle base, et le retrouver lors d’un contrôle interne ou d’une inspection.', ['genikyc', 'genirevision']],
       ['Appliquer une procédure KYC unifiée', 'Identifier et vérifier le client, son représentant et ses bénéficiaires effectifs avant l’entrée en relation, puis tout au long de la relation.', ['genikyc', 'geniocr', 'genifraud']],
       ['Adapter la vigilance au risque', 'Classer les clients selon l’auto-évaluation des risques de l’établissement et renforcer les mesures pour les PPE et les pays à haut risque.', ['genirisk', 'geniscreen']],
-      ['Filtrer et geler sans délai', 'Confronter la clientèle aux listes de sanctions des Nations unies et à la liste nationale, et documenter le traitement de chaque correspondance.', ['geniscreen']]
+      ['Filtrer et geler sans délai', 'Confronter la clientèle aux listes des Nations unies et à la liste nationale, qui fondent le gel des fonds, ainsi qu’aux listes OFAC, UE et Royaume-Uni appliquées par les correspondants étrangers. Documenter le traitement de chaque correspondance.', ['geniscreen']]
     ],
-    textsIntro: ['Textes de référence', 'Les principaux textes à connaître', 'Liens vers les publications officielles. Les textes cités sur chaque fiche produit proviennent de cette liste.'],
-    groups: { law: 'Lois et décrets', bank: 'Banque d’Algérie et CTRF', data: 'Protection des données personnelles' },
+    textsIntro: ['Textes de référence', 'Les principaux textes à connaître', 'Normes du GAFI, listes de sanctions de l’ONU, de l’OFAC, de l’Union européenne et du Royaume-Uni, puis textes algériens. Liens vers les publications officielles ; les textes cités sur chaque fiche produit proviennent de cette liste.'],
+    groups: { intl: 'Normes du GAFI et listes de sanctions internationales', law: 'Lois et décrets algériens', bank: 'Banque d’Algérie et CTRF', data: 'Protection des données personnelles' },
     disclaimer: 'Synthèse informative établie à partir des textes publiés, à jour au 3 décembre 2026. Elle ne constitue pas un avis juridique : référez-vous au Journal officiel et aux publications de la Banque d’Algérie.'
   }
 };

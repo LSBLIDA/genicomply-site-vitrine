@@ -46,7 +46,7 @@ Vérifiez `origin` avant la mise en ligne. La valeur initiale correspond au doma
 
 ### Maquettes d’écran, bénéficiaires effectifs et scan documentaire
 
-Chaque fiche produit affiche en tête une maquette d’écran aux données fictives, générée par `scripts/visuals.mjs` à partir des libellés de `content/visuals.mjs`. La fiche GeniKYC contient une section « Bénéficiaires effectifs » : la détention indirecte est calculée à partir de la structure fictive définie dans `scripts/visuals.mjs`, et le seuil par défaut (`uboThreshold`, 20 %) est réglable dans la page. La fiche GeniFraud présente une démo de scan documentaire. Sans JavaScript, ces deux éléments affichent leur état final ; `public/assets/site.js` ajoute l’animation, le bouton « Rejouer » et le curseur de seuil. Les barres de mesure sont en SVG, car la CSP de production interdit les attributs `style`.
+Chaque fiche produit affiche en tête une maquette d’écran aux données fictives, générée par `scripts/visuals.mjs` à partir des libellés de `content/visuals.mjs`. La fiche GeniKYC contient une section « Bénéficiaires effectifs » : la détention indirecte est calculée à partir de la structure fictive définie dans `scripts/visuals.mjs`, et le seuil par défaut (`uboThreshold`, 25 %, seuil de référence cité par le GAFI) est réglable dans la page. La fiche GeniFraud présente une démo de scan documentaire. Sans JavaScript, ces deux éléments affichent leur état final ; `public/assets/site.js` ajoute l’animation, le bouton « Rejouer » et le curseur de seuil. Les barres de mesure sont en SVG, car la CSP de production interdit les attributs `style`.
 
 ### Textes de référence et contexte réglementaire
 
