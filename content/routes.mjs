@@ -18,6 +18,7 @@ export const routes = {
   technology: ['technologie', 'technology', 'التكنولوجيا'],
   security: ['securite-et-donnees', 'security-and-data', 'أمن-البيانات'],
   resources: ['ressources', 'resources', 'الموارد'],
+  regulation: ['contexte-reglementaire', 'regulatory-context', 'الإطار-التنظيمي'],
   about: ['a-propos', 'about', 'من-نحن'],
   contact: ['contact', 'contact', 'اتصل-بنا'],
   demo: ['demonstration', 'demo', 'عرض-توضيحي'],
@@ -26,3 +27,6 @@ export const routes = {
 };
 
 export const categories = ['kyc', 'aml', 'banking', 'ai', 'fraud', 'privacy', 'regulation'];
+
+// Familles de la gamme, dans l’ordre d’affichage. Chaque produit de site.json en déclare une.
+export const families = ['onboarding', 'screening', 'monitoring'];

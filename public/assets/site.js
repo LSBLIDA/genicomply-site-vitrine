@@ -54,3 +54,94 @@ if (filters) {
   select.addEventListener('change', filter);
   filter();
 }
+
+// Démo de scan documentaire (GeniFraud) : le HTML affiche l’état final ; le script rejoue l’analyse.
+function initScan(figure) {
+  const checks = Array.from(figure.querySelectorAll('.scan-checks li'));
+  const targets = Array.from(figure.querySelectorAll('.scan-target'));
+  const replay = figure.querySelector('[data-scan-replay]');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+  const flagsOf = target => target.dataset.flags.split(' ').map(Number);
+  function reset() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    figure.classList.remove('scan-complete');
+    figure.classList.add('scan-running');
+    for (const check of checks) check.classList.remove('is-done', 'is-active');
+    for (const target of targets) target.classList.remove('is-flagged');
+    for (const badge of figure.querySelectorAll('.scan-badge')) badge.classList.remove('is-on');
+  }
+  function finish() {
+    figure.classList.remove('scan-running');
+    figure.classList.add('scan-complete');
+  }
+  function run() {
+    reset();
+    let flag = 0;
+    checks.forEach((check, i) => {
+      timers.push(setTimeout(() => check.classList.add('is-active'), 250 + i * 750));
+      timers.push(setTimeout(() => {
+        check.classList.remove('is-active');
+        check.classList.add('is-done');
+        if (check.classList.contains('is-flag')) {
+          flag += 1;
+          const current = flag;
+          for (const target of targets) if (flagsOf(target).includes(current)) target.classList.add('is-flagged');
+          for (const badge of figure.querySelectorAll('.scan-badge')) if (Number(badge.textContent) === current) badge.classList.add('is-on');
+        }
+      }, 800 + i * 750));
+    });
+    timers.push(setTimeout(finish, 900 + checks.length * 750));
+  }
+  for (const badge of figure.querySelectorAll('.scan-badge')) badge.classList.add('is-on');
+  if (replay) {
+    replay.hidden = false;
+    replay.addEventListener('click', () => (still ? finish() : run()));
+  }
+  if (still || !('IntersectionObserver' in window)) return;
+  const watcher = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      watcher.disconnect();
+      run();
+    }
+  }, { threshold: 0.4 });
+  watcher.observe(figure);
+}
+
+// Bénéficiaires effectifs (GeniKYC) : seuil réglable, recalcul des bénéficiaires.
+function initUbo(explorer) {
+  const control = explorer.querySelector('[data-ubo-control]');
+  const input = control?.querySelector('input');
+  if (!input) return;
+  const output = control.querySelector('output');
+  const summary = explorer.querySelector('[data-ubo-summary]');
+  const templates = JSON.parse(explorer.dataset.summary);
+  const fr = explorer.dataset.locale === 'fr';
+  const people = Array.from(explorer.querySelectorAll('.ubo-person'));
+  function update() {
+    const threshold = Number(input.value);
+    let count = 0;
+    for (const person of people) {
+      const yes = Number(person.dataset.share) >= threshold;
+      if (yes) count += 1;
+      for (const node of explorer.querySelectorAll(`[data-person="${person.dataset.person}"]`)) node.classList.toggle('is-ubo', yes);
+      const mark = person.querySelector('.mark');
+      mark.setAttribute('x1', threshold);
+      mark.setAttribute('x2', threshold);
+    }
+    output.textContent = fr ? `${threshold} %` : `${threshold}%`;
+    summary.textContent = templates[Math.min(count, 2)].replace('{n}', count).replace('{t}', threshold);
+  }
+  control.hidden = false;
+  input.addEventListener('input', update);
+  update();
+}
+
+function initDemos(root) {
+  for (const figure of root.querySelectorAll('[data-scan]')) initScan(figure);
+  for (const explorer of root.querySelectorAll('[data-ubo]')) initUbo(explorer);
+}
+
+window.GENI = { initDemos };
+initDemos(document);

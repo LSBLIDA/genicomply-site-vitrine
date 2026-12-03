@@ -4,9 +4,9 @@
 
 | Contrôle | Résultat |
 | --- | --- |
-| Rendu statique | 67 fichiers générés puis comparés aux sources, dont 63 pages localisées |
-| Tests automatisés | 7 tests réussis avec Node.js 24 |
-| Routes et liens | Toutes les destinations internes référencées existent. Les 63 pages répondent en HTTP 200 dans l’aperçu local. Une route absente répond en 404. |
+| Rendu statique | 70 fichiers générés puis comparés aux sources, dont 66 pages localisées |
+| Tests automatisés | 9 tests réussis |
+| Routes et liens | Toutes les destinations internes référencées existent. Les 66 pages répondent en HTTP 200 dans l’aperçu local. Une route absente répond en 404. |
 | SEO | Titre, description, canonique, variantes `hreflang`, Open Graph, données structurées, robots et sitemap vérifiés |
 | Multilingue et responsive | Accueils FR, EN et AR testés dans Microsoft Edge à 320, 768 et 1 440 px. Direction RTL et absence de débordement horizontal vérifiées. |
 | Navigation et accessibilité | Lien d’évitement, ouverture et fermeture des menus au clavier, sélection de langue, étapes du workflow et repères dans l’arbre d’accessibilité vérifiés |
