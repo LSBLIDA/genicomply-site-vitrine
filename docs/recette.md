@@ -5,7 +5,7 @@
 | Contrôle | Résultat |
 | --- | --- |
 | Rendu statique | 70 fichiers générés puis comparés aux sources, dont 66 pages localisées |
-| Tests automatisés | 8 tests réussis |
+| Tests automatisés | 9 tests réussis |
 | Routes et liens | Toutes les destinations internes référencées existent. Les 66 pages répondent en HTTP 200 dans l’aperçu local. Une route absente répond en 404. |
 | SEO | Titre, description, canonique, variantes `hreflang`, Open Graph, données structurées, robots et sitemap vérifiés |
 | Multilingue et responsive | Accueils FR, EN et AR testés dans Microsoft Edge à 320, 768 et 1 440 px. Direction RTL et absence de débordement horizontal vérifiées. |

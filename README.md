@@ -14,6 +14,7 @@ Site institutionnel statique en français, anglais et arabe, avec mise en page R
 | `content/{fr,en,ar}.mjs` | Textes de l’interface et des pages institutionnelles |
 | `content/products-{fr,en,ar}.mjs` | Fiches des sept solutions |
 | `content/routes.mjs` | Slugs localisés, catégories éditoriales et familles de produits |
+| `content/visuals.mjs` | Libellés des maquettes d’écran des fiches, de la section « Bénéficiaires effectifs » et de la démo de scan |
 | `content/references.mjs` | Textes réglementaires cités sur les fiches produits et la page « Contexte réglementaire » |
 | `content/articles.json` | Articles, brouillons et traductions |
 | `scripts/` | Outils facultatifs d’édition et de vérification en JavaScript natif |
@@ -42,6 +43,10 @@ Les statuts acceptés sont `development`, `pilot`, `demo`, `commercial` et `upco
 Renseignez `demoEmail` et `contactEmail` avec les adresses approuvées. Le site affiche un bouton ouvrant la messagerie et propose de copier l’adresse lorsque le navigateur le permet. Le sujet et le brouillon de demande sont traduits. Sans adresse, la page affiche un message de disponibilité et aucune tentative d’envoi.
 
 Vérifiez `origin` avant la mise en ligne. La valeur initiale correspond au domaine algérien envisagé. Le changement actualise les URL canoniques, les variantes linguistiques, le protocole Open Graph et le sitemap. `demoUrl` est réservé à un éventuel espace de démonstration explicitement approuvé pour consultation publique. Les liens d’environnements internes doivent suivre le circuit de partage privé de l’établissement.
+
+### Maquettes d’écran, bénéficiaires effectifs et scan documentaire
+
+Chaque fiche produit affiche en tête une maquette d’écran aux données fictives, générée par `scripts/visuals.mjs` à partir des libellés de `content/visuals.mjs`. La fiche GeniKYC contient une section « Bénéficiaires effectifs » : la détention indirecte est calculée à partir de la structure fictive définie dans `scripts/visuals.mjs`, et le seuil par défaut (`uboThreshold`, 20 %) est réglable dans la page. La fiche GeniFraud présente une démo de scan documentaire. Sans JavaScript, ces deux éléments affichent leur état final ; `public/assets/site.js` ajoute l’animation, le bouton « Rejouer » et le curseur de seuil. Les barres de mesure sont en SVG, car la CSP de production interdit les attributs `style`.
 
 ### Textes de référence et contexte réglementaire
 

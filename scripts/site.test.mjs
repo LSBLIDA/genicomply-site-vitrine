@@ -131,6 +131,25 @@ test('Familles de produits, textes de référence et contexte réglementaire', (
   assert.throws(() => render({ ...site, products: site.products.map((p, i) => i ? p : { ...p, family: 'inconnue' }) }, []), /Famille invalide/);
 });
 
+test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () => {
+  for (const locale of locales) {
+    for (const product of site.products.filter(p => p.enabled)) {
+      const sheet = rendered.get(artifact(locale, product.id));
+      assert.match(sheet, new RegExp(`<figure class="pv pv-${product.id}"`), `${locale} ${product.id}`);
+    }
+    const kyc = rendered.get(artifact(locale, 'genikyc'));
+    assert.equal(kyc.match(/<li class="ubo-person/g)?.length, 4);
+    assert.equal(kyc.match(/<li class="ubo-person is-ubo"/g)?.length, 3, 'seuil par défaut : 20 %');
+    assert.match(kyc, /data-ubo-control hidden/);
+    const fraud = rendered.get(artifact(locale, 'genifraud'));
+    assert.match(fraud, /data-scan/);
+    assert.equal(fraud.match(/class="scan-badge"/g)?.length, 4);
+    assert.match(fraud, /data-scan-replay hidden/);
+  }
+  // La CSP de production (style-src 'self') bloque les attributs style.
+  for (const [file, html] of rendered) if (file.endsWith('.html')) assert.doesNotMatch(html, /\sstyle="/, file);
+});
+
 test('HTTP : toutes les pages localisées, assets et réponse 404', async () => {
   const server = serve(0);
   await once(server, 'listening');

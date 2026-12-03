@@ -1,0 +1,167 @@
+// Libellés des maquettes d’écran (données fictives) affichées sur les fiches produits,
+// de la section « Bénéficiaires effectifs » (GeniKYC) et de la démo de scan (GeniFraud).
+// Les valeurs chiffrées et la structure de détention sont définies dans scripts/visuals.mjs.
+export default {
+  fr: {
+    caption: 'Illustration conceptuelle · Données fictives',
+    state: { ok: 'Vérifiée', missing: 'Manquante', review: 'À vérifier', done: 'Validé', current: 'En cours', todo: 'À venir' },
+    genikyc: {
+      title: 'Dossier KYB-0288', subtitle: 'Société cliente · SARL', docs: 'Pièces du dossier', progress: '6 / 7 pièces',
+      items: ['Statuts', 'Extrait du registre du commerce', 'Attestation d’immatriculation fiscale', 'Pièce d’identité du gérant', 'Liste des associés', 'Justificatif du siège'],
+      flow: 'Circuit de validation', steps: ['Agence', 'Conformité', 'Direction'],
+      ubo: 'Bénéficiaires effectifs', uboValue: '3 identifiés', next: 'Prochaine revue', nextValue: 'Décembre 2027'
+    },
+    geniocr: {
+      title: 'Extraction · pièce d’identité', source: 'Pièce source', fields: 'Champs extraits', confidence: 'Confiance',
+      rows: ['Nom', 'Prénom', 'الاسم', 'Date de naissance', 'Numéro de pièce', 'Commune de naissance'], check: 'À vérifier', ok: 'Validé'
+    },
+    genifraud: {
+      title: 'Contrôle documentaire', card: 'PIÈCE D’IDENTITÉ', specimen: 'SPÉCIMEN',
+      cardFields: ['Nom', 'Prénom', 'Né(e) le', 'N°'],
+      checks: [['Format du numéro', 'flag'], ['Police des caractères', 'flag'], ['Cohérence des dates entre les pièces', 'flag'], ['Zone photo', 'flag'], ['Correspondance avec la déclaration', 'ok'], ['Date d’expiration', 'ok']],
+      pending: 'En attente', okLabel: 'Conforme', flagLabel: 'Signal',
+      scanning: 'Analyse en cours…', result: '4 signaux à examiner', priority: 'Priorité élevée',
+      actions: ['Demander une pièce', 'Escalader', 'Documenter'], replay: 'Rejouer l’analyse',
+      note: 'Un signal n’est pas une preuve : l’analyste examine la pièce et décide.'
+    },
+    geniscreen: {
+      title: 'Correspondance potentielle', queue: [['À qualifier', '12'], ['Escaladées', '2'], ['Faux positifs', '31']],
+      client: 'Client', entry: 'Entrée de liste', list: 'Liste de sanctions (exemple)', similarity: 'Similarité',
+      rows: [['Nom', 'Proche'], ['Date de naissance', 'Différente'], ['Nationalité', 'Identique']],
+      actions: ['Faux positif', 'Escalader'], status: 'En attente de qualification'
+    },
+    genirisk: {
+      title: 'Évaluation du risque client', level: 'Risque modéré', scale: ['Faible', 'Modéré', 'Élevé'],
+      factors: 'Contribution des facteurs', rows: ['Base de la grille', 'Activité', 'Pays et zones', 'Produits et canaux', 'Statut PPE', 'Résultats du filtrage', 'Ancienneté de la relation'],
+      version: 'Grille v3 · novembre 2026'
+    },
+    genirevision: {
+      title: 'Campagne de révision · décembre', counts: ['À revoir', 'En cours', 'En retard', 'Clôturées'],
+      list: 'Dossiers prioritaires', rows: [['KYC-1042', 'Échéance périodique', '12 déc.'], ['KYB-0288', 'Changement d’actionnaire', 'Prioritaire'], ['KYC-0977', 'Pièce expirée', '18 déc.']]
+    },
+    geniaml: {
+      title: 'Alerte · écart au profil', chart: 'Montants journaliers sur 30 jours', rule: 'Règle : écart au profil d’activité attendu',
+      facts: [['Montant du jour', '× 6 la moyenne'], ['Risque client', 'Modéré'], ['Statut', 'À examiner']], roadmap: 'Scénario illustratif · module à venir'
+    },
+    ubo: {
+      eyebrow: 'Bénéficiaires effectifs',
+      title: 'Remonter la chaîne de détention jusqu’aux personnes physiques',
+      intro: 'GeniKYC est conçu pour calculer la détention effective de chaque personne, directe ou indirecte, identifier les bénéficiaires effectifs selon le seuil de l’établissement et soumettre chacun au filtrage.',
+      points: ['Saisie ou import de la structure de détention, niveau par niveau', 'Calcul automatique de la détention indirecte à travers les sociétés intermédiaires', 'Filtrage de chaque bénéficiaire effectif et historisation des vérifications', 'À défaut de détenteur au-dessus du seuil, orientation vers la personne qui exerce le contrôle'],
+      company: 'Société cliente SARL', names: { a: 'Associé A', b: 'Holding B (SPA)', c: 'Associé C', d: 'Associée D', e: 'Associé E' },
+      tree: 'Structure de détention', result: 'Personnes physiques', threshold: 'Seuil de détention', thresholdNote: 'Paramétré par l’établissement',
+      direct: 'Détention directe', indirect: 'Via Holding B', effective: 'Détention effective',
+      isUbo: 'Bénéficiaire effectif', below: 'Sous le seuil',
+      screening: { clear: 'Filtrage : aucune correspondance', pep: 'PPE : correspondance à examiner' },
+      summary: ['Aucun détenteur n’atteint {t} % : le dossier oriente vers la personne qui exerce le contrôle.', '1 bénéficiaire effectif au seuil de {t} %', '{n} bénéficiaires effectifs au seuil de {t} %']
+    }
+  },
+  en: {
+    caption: 'Concept illustration · Fictional data',
+    state: { ok: 'Verified', missing: 'Missing', review: 'To check', done: 'Approved', current: 'In progress', todo: 'Next' },
+    genikyc: {
+      title: 'KYB file 0288', subtitle: 'Corporate customer · LLC', docs: 'File documents', progress: '6 / 7 documents',
+      items: ['Articles of association', 'Trade register extract', 'Tax registration certificate', 'Manager’s identity document', 'List of shareholders', 'Proof of registered office'],
+      flow: 'Approval workflow', steps: ['Branch', 'Compliance', 'Management'],
+      ubo: 'Beneficial owners', uboValue: '3 identified', next: 'Next review', nextValue: 'December 2027'
+    },
+    geniocr: {
+      title: 'Extraction · identity document', source: 'Source document', fields: 'Extracted fields', confidence: 'Confidence',
+      rows: ['Surname', 'First name', 'الاسم', 'Date of birth', 'Document number', 'Place of birth'], check: 'To check', ok: 'Approved'
+    },
+    genifraud: {
+      title: 'Document check', card: 'IDENTITY DOCUMENT', specimen: 'SPECIMEN',
+      cardFields: ['Surname', 'First name', 'Born', 'No.'],
+      checks: [['Number format', 'flag'], ['Character font', 'flag'], ['Date consistency across documents', 'flag'], ['Photo area', 'flag'], ['Match with declared data', 'ok'], ['Expiry date', 'ok']],
+      pending: 'Pending', okLabel: 'Consistent', flagLabel: 'Signal',
+      scanning: 'Analysing…', result: '4 signals to review', priority: 'High priority',
+      actions: ['Request a document', 'Escalate', 'Record'], replay: 'Replay the analysis',
+      note: 'A signal is not proof: the analyst examines the document and decides.'
+    },
+    geniscreen: {
+      title: 'Potential match', queue: [['To review', '12'], ['Escalated', '2'], ['False positives', '31']],
+      client: 'Customer', entry: 'List entry', list: 'Sanctions list (example)', similarity: 'Similarity',
+      rows: [['Name', 'Close'], ['Date of birth', 'Different'], ['Nationality', 'Same']],
+      actions: ['False positive', 'Escalate'], status: 'Awaiting review'
+    },
+    genirisk: {
+      title: 'Customer risk assessment', level: 'Moderate risk', scale: ['Low', 'Moderate', 'High'],
+      factors: 'Factor contributions', rows: ['Matrix baseline', 'Business activity', 'Countries and regions', 'Products and channels', 'PEP status', 'Screening results', 'Length of relationship'],
+      version: 'Matrix v3 · November 2026'
+    },
+    genirevision: {
+      title: 'Review campaign · December', counts: ['To review', 'In progress', 'Overdue', 'Closed'],
+      list: 'Priority files', rows: [['KYC-1042', 'Periodic review', '12 Dec'], ['KYB-0288', 'Change of shareholder', 'Priority'], ['KYC-0977', 'Expired document', '18 Dec']]
+    },
+    geniaml: {
+      title: 'Alert · profile deviation', chart: 'Daily amounts over 30 days', rule: 'Rule: deviation from expected activity profile',
+      facts: [['Today’s amount', '6 × the average'], ['Customer risk', 'Moderate'], ['Status', 'To review']], roadmap: 'Illustrative scenario · upcoming module'
+    },
+    ubo: {
+      eyebrow: 'Beneficial owners',
+      title: 'Follow the ownership chain to the natural persons behind it',
+      intro: 'GeniKYC is designed to calculate each person’s effective ownership, direct or indirect, identify beneficial owners using the institution’s threshold and screen each of them.',
+      points: ['Enter or import the ownership structure, level by level', 'Automatic calculation of indirect ownership through intermediate companies', 'Screening of each beneficial owner, with a record of every check', 'If no holder reaches the threshold, the file points to the person exercising control'],
+      company: 'Corporate customer LLC', names: { a: 'Shareholder A', b: 'Holding B (JSC)', c: 'Shareholder C', d: 'Shareholder D', e: 'Shareholder E' },
+      tree: 'Ownership structure', result: 'Natural persons', threshold: 'Ownership threshold', thresholdNote: 'Set by the institution',
+      direct: 'Direct ownership', indirect: 'Through Holding B', effective: 'Effective ownership',
+      isUbo: 'Beneficial owner', below: 'Below threshold',
+      screening: { clear: 'Screening: no match', pep: 'PEP: match to review' },
+      summary: ['No holder reaches {t}%: the file points to the person exercising control.', '1 beneficial owner at a {t}% threshold', '{n} beneficial owners at a {t}% threshold']
+    }
+  },
+  ar: {
+    caption: 'تصوّر توضيحي · بيانات افتراضية',
+    state: { ok: 'تم التحقق', missing: 'ناقص', review: 'للتحقق', done: 'معتمد', current: 'قيد المعالجة', todo: 'لاحقًا' },
+    genikyc: {
+      title: 'ملف مؤسسة 0288', subtitle: 'شركة عميلة · ش.ذ.م.م', docs: 'مستندات الملف', progress: '6 / 7 مستندات',
+      items: ['القانون الأساسي', 'مستخرج السجل التجاري', 'شهادة التسجيل الجبائي', 'وثيقة هوية المسيّر', 'قائمة الشركاء', 'إثبات المقر'],
+      flow: 'مسار الاعتماد', steps: ['الفرع', 'الامتثال', 'الإدارة'],
+      ubo: 'المستفيدون الحقيقيون', uboValue: 'تم تحديد 3', next: 'المراجعة القادمة', nextValue: 'ديسمبر 2027'
+    },
+    geniocr: {
+      title: 'الاستخراج · وثيقة هوية', source: 'المستند الأصلي', fields: 'الحقول المستخرجة', confidence: 'درجة الثقة',
+      rows: ['اللقب', 'الاسم', 'Nom', 'تاريخ الميلاد', 'رقم الوثيقة', 'بلدية الميلاد'], check: 'للتحقق', ok: 'معتمد'
+    },
+    genifraud: {
+      title: 'التحقق من المستند', card: 'وثيقة هوية', specimen: 'نموذج',
+      cardFields: ['اللقب', 'الاسم', 'تاريخ الميلاد', 'الرقم'],
+      checks: [['صيغة الرقم', 'flag'], ['نوع الخط', 'flag'], ['اتساق التواريخ بين المستندات', 'flag'], ['منطقة الصورة', 'flag'], ['المطابقة مع البيانات المصرّح بها', 'ok'], ['تاريخ انتهاء الصلاحية', 'ok']],
+      pending: 'في الانتظار', okLabel: 'مطابق', flagLabel: 'مؤشر',
+      scanning: 'جارٍ التحليل…', result: '4 مؤشرات للفحص', priority: 'أولوية مرتفعة',
+      actions: ['طلب مستند', 'إحالة', 'توثيق'], replay: 'إعادة التحليل',
+      note: 'المؤشر ليس دليلًا: يفحص المحلل المستند ويتخذ القرار.'
+    },
+    geniscreen: {
+      title: 'تطابق محتمل', queue: [['للدراسة', '12'], ['محالة', '2'], ['تطابقات كاذبة', '31']],
+      client: 'العميل', entry: 'قيد في القائمة', list: 'قائمة عقوبات (مثال)', similarity: 'نسبة التشابه',
+      rows: [['الاسم', 'متقارب'], ['تاريخ الميلاد', 'مختلف'], ['الجنسية', 'مطابقة']],
+      actions: ['تطابق كاذب', 'إحالة'], status: 'في انتظار الدراسة'
+    },
+    genirisk: {
+      title: 'تقييم مخاطر العميل', level: 'مخاطر متوسطة', scale: ['منخفضة', 'متوسطة', 'مرتفعة'],
+      factors: 'مساهمة العوامل', rows: ['أساس المصفوفة', 'النشاط', 'البلدان والمناطق', 'المنتجات والقنوات', 'صفة الشخص المعرّض سياسيًا', 'نتائج الفحص', 'أقدمية العلاقة'],
+      version: 'المصفوفة الإصدار 3 · نوفمبر 2026'
+    },
+    genirevision: {
+      title: 'حملة المراجعة · ديسمبر', counts: ['للمراجعة', 'قيد المعالجة', 'متأخرة', 'منتهية'],
+      list: 'ملفات ذات أولوية', rows: [['KYC-1042', 'مراجعة دورية', '12 ديسمبر'], ['KYB-0288', 'تغيّر في المساهمين', 'أولوية'], ['KYC-0977', 'مستند منتهي الصلاحية', '18 ديسمبر']]
+    },
+    geniaml: {
+      title: 'تنبيه · انحراف عن النمط', chart: 'المبالغ اليومية خلال 30 يومًا', rule: 'القاعدة: انحراف عن نمط النشاط المتوقع',
+      facts: [['مبلغ اليوم', '6 أضعاف المتوسط'], ['مخاطر العميل', 'متوسطة'], ['الحالة', 'للفحص']], roadmap: 'سيناريو توضيحي · وحدة قادمة'
+    },
+    ubo: {
+      eyebrow: 'المستفيدون الحقيقيون',
+      title: 'تتبّع سلسلة الملكية حتى الأشخاص الطبيعيين',
+      intro: 'صُمّم GeniKYC لاحتساب نسبة الملكية الفعلية لكل شخص، مباشرة كانت أو غير مباشرة، وتحديد المستفيدين الحقيقيين وفق العتبة التي تعتمدها المؤسسة، وفحص كل واحد منهم.',
+      points: ['إدخال هيكل الملكية أو استيراده مستوى بمستوى', 'احتساب الملكية غير المباشرة تلقائيًا عبر الشركات الوسيطة', 'فحص كل مستفيد حقيقي وتوثيق عمليات التحقق', 'إذا لم يبلغ أي مالك العتبة، يوجّه الملف إلى الشخص الذي يمارس السيطرة'],
+      company: 'شركة عميلة ش.ذ.م.م', names: { a: 'الشريك أ', b: 'الشركة القابضة ب (ش.م.أ)', c: 'الشريك ج', d: 'الشريكة د', e: 'الشريك هـ' },
+      tree: 'هيكل الملكية', result: 'الأشخاص الطبيعيون', threshold: 'عتبة الملكية', thresholdNote: 'تحددها المؤسسة',
+      direct: 'ملكية مباشرة', indirect: 'عبر الشركة القابضة ب', effective: 'الملكية الفعلية',
+      isUbo: 'مستفيد حقيقي', below: 'دون العتبة',
+      screening: { clear: 'الفحص: لا تطابق', pep: 'شخص معرّض سياسيًا: تطابق للدراسة' },
+      summary: ['لا يبلغ أي مالك عتبة {t}%: يوجّه الملف إلى الشخص الذي يمارس السيطرة.', 'عدد المستفيدين الحقيقيين عند عتبة {t}%: 1', 'عدد المستفيدين الحقيقيين عند عتبة {t}%: {n}']
+    }
+  }
+};

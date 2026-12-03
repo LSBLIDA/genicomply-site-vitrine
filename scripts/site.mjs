@@ -7,6 +7,7 @@ import productsAr from '../content/products-ar.mjs';
 import { routes, locales, categories, families } from '../content/routes.mjs';
 import { references, productReferences, referenceGroups } from '../content/references.mjs';
 import { icon } from './icons.mjs';
+import { productVisual, uboSection } from './visuals.mjs';
 
 export const copy = { fr, en, ar };
 const translations = { fr: productsFr, en: productsEn, ar: productsAr };
@@ -261,21 +262,28 @@ function productPage(site, t, locale, product) {
   const [subtitle, intro, problem, features, use, flow, benefits, integration, faq] = translations[locale][product.id];
   const sections = [[t.ui.problem, problem], [t.ui.use, use], [t.ui.outcomes, benefits], [t.ui.integration, integration]];
   const related = product.id === 'genikyc' ? ['geniocr', 'geniscreen', 'genirevision'] : ['genikyc', product.id === 'geniaml' ? 'genirisk' : 'genirevision'];
-  return pageHero(t, locale, product.name, subtitle, product.id === 'genikyc' ? t.ui.flagship : t.ui.product, `<div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div>`, product.icon) +
-    `<section class="band"><div class="wrap"><div class="lead-box"><p>${esc(intro)}</p></div>
+  const eyebrow = product.id === 'genikyc' ? t.ui.flagship : t.ui.product;
+  return `<section class="page-hero product-hero"><div class="wrap">
+    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
+      <p class="product-hero-sub">${esc(subtitle)}</p><p>${esc(intro)}</p>
+      <div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div></div>
+    <div class="product-visual">${productVisual(locale, product.id)}</div>
+  </div></section>
+    <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
     </div></section>
     <section class="band soft"><div class="wrap split">
       <div><h2>${esc(t.ui.features)}</h2>${list(features, 'check-list')}</div>
       <div><h2>${esc(t.ui.flow)}</h2><ol class="product-flow">${flow.map((step, i) => `<li><span class="icon-box">${icon(['document','grid','search','check'][i])}</span>${esc(step)}</li>`).join('')}</ol></div>
-    </div></section>
+    </div></section>${product.id === 'genikyc' ? uboSection(locale) : ''}
     <section class="inline-cta"><div class="wrap inline-cta-inner"><p>${esc(t.ui.midCta.replace('{product}', product.name))}</p>
       ${link(locale, 'demo', t.ui.demo, 'button button-primary')}</div></section>
     <section class="band"><div class="wrap split"><div><h2>${esc(t.ui.faq)}</h2>
       ${faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
       <div><h2>${esc(t.ui.maturity)}</h2>${badge(t, product)}<p class="scope">${esc(t.ui.scope)}</p>
-        <div class="subsection"><h2>${esc(t.ui.sources)}</h2>${referenceList(locale, productReferences[product.id])}
-        <p class="note">${esc(t.ui.sourcesNote)} ${link(locale, 'regulation', t.pages.regulation[0], 'text-link')}</p></div></div>
+        <details class="subsection refs"><summary>${esc(t.ui.sources)} <span class="refs-count">(${productReferences[product.id].length})</span>${icon('chevron')}</summary>
+          ${referenceList(locale, productReferences[product.id])}
+          <p class="note">${esc(t.ui.sourcesNote)} ${link(locale, 'regulation', t.pages.regulation[0], 'text-link')}</p></details></div>
     </div></section>
     <section class="band soft"><div class="wrap"><h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, related.filter(id => id !== product.id))}</div></section>${cta(t, locale)}`;
 }
