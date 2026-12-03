@@ -33,13 +33,6 @@ export default {
     eyebrow: 'RegTech · Banking compliance', title: 'Demonstrate control of your risks.', accent: 'RegTech built for Algerian banks.',
     intro: 'KYC files, documents in French and Arabic, screening, risk scoring and reviews: GENI COMPLY brings these checks together in traceable workflows where your teams review and justify every decision.',
     market: 'Designed around the needs of the Algerian market',
-    dash: {
-      caption: 'Concept illustration · Fictional data', title: 'Compliance dashboard', area: 'KYC WORKSPACE',
-      menu: ['Overview', 'KYC files', 'Alerts', 'Reviews'],
-      stats: ['KYC files', 'Open alerts', 'Upcoming reviews'],
-      risk: 'Risk distribution', legend: ['Low', 'Moderate', 'High'],
-      reviews: 'Upcoming review dates', rows: ['KYC file 1042', 'KYB file 0288'], dates: ['12 Dec', '18 Dec']
-    },
     sectors: ['Industries', 'Designed for financial organisations'],
     portfolio: ['GENI range', 'From customer due diligence to risk management', 'Explore the modules that fit your needs, from collecting documents to reviewing customer files.'],
     context: ['Regulatory context', 'Off the grey list: now comes the evidence', 'The FATF removed Algeria from its grey list on 19 June 2026. Monitoring continues, and the Bank of Algeria has set a common KYC procedure. For institutions, the task now is to show, file by file, that controls are applied.'],
