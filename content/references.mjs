@@ -1,0 +1,131 @@
+// Textes de référence cités sur les fiches produits et la page « Contexte réglementaire ».
+// Chaque entrée : lien officiel (HTTPS) puis, par langue, [intitulé, utilité pour le lecteur].
+// Vérifier les intitulés et liens au Journal officiel avant toute mise à jour.
+export const references = {
+  'loi-05-01': {
+    url: 'https://www.joradp.dz/FTP/JO-FRANCAIS/2025/F2025048.pdf',
+    fr: ['Loi n° 05-01 du 6 février 2005 relative à la prévention et à la lutte contre le blanchiment d’argent et le financement du terrorisme, modifiée et complétée, notamment par les lois n° 23-01 du 7 février 2023 et n° 25-10 du 24 juillet 2025',
+      'Socle des obligations des assujettis : vigilance à l’égard de la clientèle, conservation des documents, déclaration de soupçon.'],
+    en: ['Law No. 05-01 of 6 February 2005 on preventing and combating money laundering and terrorist financing, as amended and supplemented, in particular by Law No. 23-01 of 7 February 2023 and Law No. 25-10 of 24 July 2025',
+      'The basis for obliged entities’ duties: customer due diligence, record keeping and suspicious transaction reporting.'],
+    ar: ['القانون رقم 05-01 المؤرخ في 6 فبراير 2005 المتعلق بالوقاية من تبييض الأموال وتمويل الإرهاب ومكافحتهما، المعدّل والمتمّم، لا سيما بالقانون رقم 23-01 المؤرخ في 7 فبراير 2023 والقانون رقم 25-10 المؤرخ في 24 يوليو 2025',
+      'الأساس القانوني لالتزامات الخاضعين: واجب اليقظة تجاه العملاء وحفظ الوثائق والإخطار بالشبهة.']
+  },
+  'dec-23-430': {
+    url: 'https://mfa.gov.dz/media/Decret_n23-430_Finale_Fr.pdf',
+    fr: ['Décret exécutif n° 23-430 du 29 novembre 2023 fixant les conditions et modalités d’exercice des missions des autorités de régulation, de contrôle et/ou de surveillance à l’égard des assujettis',
+      'Cadre de la supervision fondée sur les risques, dont l’identification des personnes politiquement exposées et des bénéficiaires effectifs.'],
+    en: ['Executive Decree No. 23-430 of 29 November 2023 on how regulatory, control and supervisory authorities carry out their AML/CFT duties towards obliged entities',
+      'Framework for risk-based supervision, including identifying politically exposed persons and beneficial owners.'],
+    ar: ['المرسوم التنفيذي رقم 23-430 المؤرخ في 29 نوفمبر 2023 الذي يحدد شروط وكيفيات ممارسة سلطات الضبط و/أو الرقابة و/أو الإشراف لمهامها تجاه الخاضعين',
+      'إطار الرقابة القائمة على المخاطر، بما في ذلك تحديد الأشخاص المعرّضين سياسيًا والمستفيدين الحقيقيين.']
+  },
+  'be-registre': {
+    url: 'https://commerce.gov.dz/fr/actualites/communique-sur-la-declaration-du-beneficiaire-effectif',
+    fr: ['Décret exécutif n° 23-429 du 29 novembre 2023 relatif au registre public des bénéficiaires effectifs des personnes morales de droit algérien, tenu au CNRC, révisé par le décret exécutif n° 26-163 du 20 avril 2026',
+      'Source de référence pour vérifier les bénéficiaires effectifs déclarés par une société cliente.'],
+    en: ['Executive Decree No. 23-429 of 29 November 2023 on the public register of beneficial owners of Algerian legal entities, kept by the CNRC, revised by Executive Decree No. 26-163 of 20 April 2026',
+      'A reference source for checking the beneficial owners declared by a corporate customer.'],
+    ar: ['المرسوم التنفيذي رقم 23-429 المؤرخ في 29 نوفمبر 2023 المتعلق بالسجل العمومي للمستفيدين الحقيقيين من الأشخاص المعنوية الخاضعة للقانون الجزائري لدى المركز الوطني للسجل التجاري، المراجَع بالمرسوم التنفيذي رقم 26-163 المؤرخ في 20 أبريل 2026',
+      'مصدر مرجعي للتحقق من المستفيدين الحقيقيين الذين تصرّح بهم الشركة العميلة.']
+  },
+  'dec-25-sanctions': {
+    url: 'https://www.mfa.gov.dz/targeted-international-sanctions-committee/legal-framework-1',
+    fr: ['Décrets exécutifs n° 25-101, 25-102 et 25-103 du 12 mars 2025 : gel et/ou saisie des fonds, comité de suivi des sanctions internationales ciblées, liste nationale des personnes et entités terroristes',
+      'Obligations de filtrage et de gel à l’égard des personnes et entités inscrites sur les listes des Nations unies et sur la liste nationale.'],
+    en: ['Executive Decrees Nos. 25-101, 25-102 and 25-103 of 12 March 2025: freezing and/or seizure of funds, the targeted international sanctions committee and the national list of terrorist persons and entities',
+      'Screening and freezing duties for persons and entities on United Nations lists and the national list.'],
+    ar: ['المراسيم التنفيذية رقم 25-101 و25-102 و25-103 المؤرخة في 12 مارس 2025: تجميد و/أو حجز الأموال، ولجنة متابعة العقوبات الدولية المستهدفة، والقائمة الوطنية للأشخاص والكيانات الإرهابية',
+      'التزامات الفحص والتجميد تجاه الأشخاص والكيانات المدرجة في قوائم الأمم المتحدة وفي القائمة الوطنية.']
+  },
+  'reg-24-03': {
+    url: 'https://www.bank-of-algeria.dz/stoodroa/2025/10/REG-N%C2%B025-14-FR.pdf',
+    fr: ['Règlement de la Banque d’Algérie n° 24-03 du 24 juillet 2024 relatif à la prévention et à la lutte contre le blanchiment d’argent, le financement du terrorisme et le financement de la prolifération des armes de destruction massive, modifié et complété par le règlement n° 25-14 du 24 septembre 2025',
+      'Dispositif LBC/FT/FP attendu des banques, établissements financiers et services financiers d’Algérie Poste.'],
+    en: ['Bank of Algeria Regulation No. 24-03 of 24 July 2024 on preventing and combating money laundering, terrorist financing and proliferation financing, as amended and supplemented by Regulation No. 25-14 of 24 September 2025',
+      'The AML/CFT/CPF framework expected of banks, financial institutions and Algérie Poste financial services.'],
+    ar: ['نظام بنك الجزائر رقم 24-03 المؤرخ في 24 يوليو 2024 المتعلق بالوقاية من تبييض الأموال وتمويل الإرهاب وتمويل انتشار أسلحة الدمار الشامل ومكافحتها، المعدّل والمتمّم بالنظام رقم 25-14 المؤرخ في 24 سبتمبر 2025',
+      'المنظومة المطلوبة من البنوك والمؤسسات المالية والمصالح المالية لبريد الجزائر.']
+  },
+  'instr-04-2026': {
+    url: 'https://www.bank-of-algeria.dz/controle-interne-et-lutte-anti-blanchiment/',
+    fr: ['Instruction de la Banque d’Algérie n° 04-2026 du 30 avril 2026 fixant la procédure de connaissance clientèle (KYC) applicable aux banques, établissements financiers et services financiers d’Algérie Poste',
+      'Procédure commune d’identification et de vérification du client, de son représentant et de ses bénéficiaires effectifs.'],
+    en: ['Bank of Algeria Instruction No. 04-2026 of 30 April 2026 setting the know-your-customer (KYC) procedure for banks, financial institutions and Algérie Poste financial services',
+      'A common procedure for identifying and verifying customers, their representatives and beneficial owners.'],
+    ar: ['تعليمة بنك الجزائر رقم 04-2026 المؤرخة في 30 أبريل 2026 التي تحدد إجراء معرفة العميل المطبّق على البنوك والمؤسسات المالية والمصالح المالية لبريد الجزائر',
+      'إجراء موحّد لتحديد هوية العميل وممثله والمستفيدين الحقيقيين والتحقق منها.']
+  },
+  'ld-02-2025': {
+    url: 'https://www.bank-of-algeria.dz/les-lignes-directrice/',
+    fr: ['Lignes directrices de la Banque d’Algérie n° 02/2025 du 26 mai 2025 relatives au devoir de vigilance',
+      'Mesures de vigilance à appliquer selon le profil du client, à l’entrée en relation et tout au long de la relation.'],
+    en: ['Bank of Algeria Guidelines No. 02/2025 of 26 May 2025 on customer due diligence',
+      'Due diligence measures to apply according to the customer’s profile, at onboarding and throughout the relationship.'],
+    ar: ['الخطوط التوجيهية لبنك الجزائر رقم 02/2025 المؤرخة في 26 مايو 2025 المتعلقة بواجب اليقظة',
+      'تدابير اليقظة الواجب تطبيقها بحسب ملف العميل عند بدء العلاقة وطوال مدتها.']
+  },
+  'ld-03-2025': {
+    url: 'https://www.bank-of-algeria.dz/les-lignes-directrice/',
+    fr: ['Lignes directrices de la Banque d’Algérie n° 03/2025 du 8 juillet 2025 relatives à l’auto-évaluation des risques et à l’approche fondée sur les risques',
+      'Base de la classification des clients et de l’intensité des contrôles.'],
+    en: ['Bank of Algeria Guidelines No. 03/2025 of 8 July 2025 on risk self-assessment and the risk-based approach',
+      'The basis for classifying customers and calibrating the intensity of checks.'],
+    ar: ['الخطوط التوجيهية لبنك الجزائر رقم 03/2025 المؤرخة في 8 يوليو 2025 المتعلقة بالتقييم الذاتي للمخاطر والنهج القائم على المخاطر',
+      'أساس تصنيف العملاء وتحديد مستوى عمليات التحقق.']
+  },
+  'ld-04-2025': {
+    url: 'https://www.bank-of-algeria.dz/les-lignes-directrice/',
+    fr: ['Lignes directrices de la Banque d’Algérie n° 04/2025 du 26 octobre 2025 relatives aux personnes politiquement exposées',
+      'Identification des PPE et mesures de vigilance renforcée associées.'],
+    en: ['Bank of Algeria Guidelines No. 04/2025 of 26 October 2025 on politically exposed persons',
+      'Identifying PEPs and the related enhanced due diligence measures.'],
+    ar: ['الخطوط التوجيهية لبنك الجزائر رقم 04/2025 المؤرخة في 26 أكتوبر 2025 المتعلقة بالأشخاص المعرّضين سياسيًا',
+      'تحديد الأشخاص المعرّضين سياسيًا وتدابير اليقظة المشددة المرتبطة بهم.']
+  },
+  'ld-05-2025': {
+    url: 'https://www.bank-of-algeria.dz/les-lignes-directrice/',
+    fr: ['Lignes directrices de la Banque d’Algérie n° 05/2025 du 26 octobre 2025 relatives aux relations avec les pays à haut risque',
+      'Critères géographiques à intégrer dans l’évaluation du risque et la surveillance.'],
+    en: ['Bank of Algeria Guidelines No. 05/2025 of 26 October 2025 on relationships with high-risk countries',
+      'Geographic criteria to build into risk assessment and monitoring.'],
+    ar: ['الخطوط التوجيهية لبنك الجزائر رقم 05/2025 المؤرخة في 26 أكتوبر 2025 المتعلقة بالعلاقات مع البلدان عالية المخاطر',
+      'معايير جغرافية تُدرج في تقييم المخاطر والمراقبة.']
+  },
+  ctrf: {
+    url: 'https://www.bank-of-algeria.dz/instructions-de-la-ctrf/',
+    fr: ['Instructions de la Cellule de traitement du renseignement financier (CTRF)',
+      'Modalités de déclaration de soupçon et de vigilance attendues des assujettis.'],
+    en: ['Instructions of the Financial Intelligence Processing Unit (CTRF)',
+      'How obliged entities are expected to report suspicions and apply due diligence.'],
+    ar: ['تعليمات خلية معالجة الاستعلام المالي',
+      'كيفيات الإخطار بالشبهة وتدابير اليقظة المطلوبة من الخاضعين.']
+  },
+  'loi-18-07': {
+    url: 'https://www.joradp.dz/FTP/jo-francais/2018/F2018034.pdf#page=10',
+    fr: ['Loi n° 18-07 du 10 juin 2018 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée et complétée par la loi n° 25-11 du 24 juillet 2025',
+      'Cadre applicable aux pièces d’identité et données personnelles traitées dans les dossiers clients.'],
+    en: ['Law No. 18-07 of 10 June 2018 on protecting individuals in the processing of personal data, as amended and supplemented by Law No. 25-11 of 24 July 2025',
+      'The framework for identity documents and personal data handled in customer files.'],
+    ar: ['القانون رقم 18-07 المؤرخ في 10 يونيو 2018 المتعلق بحماية الأشخاص الطبيعيين في مجال معالجة المعطيات ذات الطابع الشخصي، المعدّل والمتمّم بالقانون رقم 25-11 المؤرخ في 24 يوليو 2025',
+      'الإطار المطبّق على وثائق الهوية والمعطيات الشخصية في ملفات العملاء.']
+  }
+};
+
+// Textes affichés sur chaque fiche produit, du plus spécifique au plus général.
+export const productReferences = {
+  genikyc: ['instr-04-2026', 'ld-02-2025', 'be-registre', 'reg-24-03', 'loi-05-01'],
+  geniocr: ['instr-04-2026', 'loi-18-07'],
+  genifraud: ['instr-04-2026', 'ld-02-2025', 'ctrf'],
+  geniscreen: ['dec-25-sanctions', 'ld-04-2025', 'ld-05-2025'],
+  genirisk: ['ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'reg-24-03'],
+  genirevision: ['instr-04-2026', 'ld-02-2025', 'reg-24-03'],
+  geniaml: ['loi-05-01', 'reg-24-03', 'ld-05-2025', 'ctrf']
+};
+
+// Regroupement sur la page « Contexte réglementaire ».
+export const referenceGroups = [
+  ['law', ['loi-05-01', 'dec-23-430', 'be-registre', 'dec-25-sanctions']],
+  ['bank', ['reg-24-03', 'instr-04-2026', 'ld-02-2025', 'ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'ctrf']],
+  ['data', ['loi-18-07']]
+];

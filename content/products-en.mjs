@@ -8,7 +8,12 @@ export default {
     ['Create the file', 'Collect and check documents', 'Approve and record the decision', 'Schedule the next review'],
     'Give teams a shared view of incomplete files, pending tasks and deadlines, with the context of each decision.',
     'The planned customer record coordinates exchanges with GeniOCR, GeniFraud, GeniScreen and GeniRisk. Interfaces and access levels will be agreed with each institution.',
-    [['Does the scope include businesses?', 'Yes. KYB, representatives and beneficial owners are in scope.'], ['Can a review be started outside the normal cycle?', 'Event-driven reviews are planned alongside periodic reviews.']]
+    [['Does the scope include businesses?', 'Yes. KYB, representatives and beneficial owners are in scope.'], ['Can a review be started outside the normal cycle?', 'Event-driven reviews are planned alongside periodic reviews.'],
+     ['Does GeniKYC follow the Bank of Algeria KYC instruction?', 'The file is organised around identifying and verifying the customer, their representative and beneficial owners, before and during the relationship. Mapping to your internal procedures is done during scoping.'],
+     ['Do required documents vary by customer?', 'Yes. The institution sets a document checklist per segment: individual, sole trader, company, association or occasional customer.'],
+     ['How are decisions recorded?', 'Each step keeps the author, date, documents consulted and the reason for the decision. The history can be presented during an internal audit or inspection.'],
+     ['Can GeniKYC be used without the other modules?', 'Yes. GeniKYC is the foundation of the file; GeniOCR, GeniScreen, GeniRisk or GeniFraud can be added over time.']
+    ]
   ],
   geniocr: [
     'Intelligent document processing',
@@ -19,7 +24,12 @@ export default {
     ['Receive the document', 'Identify the document type', 'Extract fields', 'Confirm values'],
     'Reduce re-entry and make discrepancies or uncertain values easier to spot.',
     'The planned API exchanges documents and structured results. Formats, confidence thresholds and error handling remain to be validated.',
-    [['Which languages are planned?', 'French and Arabic, with a focus on Algerian administrative documents.'], ['Can extracted data be corrected?', 'The planned workflow lets authorised staff verify and correct fields.']]
+    [['Which languages are planned?', 'French and Arabic, with a focus on Algerian administrative documents.'], ['Can extracted data be corrected?', 'The planned workflow lets authorised staff verify and correct fields.'],
+     ['Which documents are covered?', 'Common KYC and KYB documents: identity documents, trade register extracts, tax registration certificates, articles of association and proof of address. The list is agreed with each institution.'],
+     ['What happens if the image quality is poor?', 'The field is flagged as uncertain, or the document is sent back for a new capture. No doubtful value is accepted without human verification.'],
+     ['Are documents reused for other purposes?', 'No. GeniOCR is designed to process documents only for the customer’s file, in line with the institution’s retention policy and Law No. 18-07.'],
+     ['Can GeniOCR be used beyond KYC?', 'The customer file is the first use case. Other document flows, such as credit or merchant files, may be explored later.']
+    ]
   ],
   genirisk: [
     'Customer risk scoring',
@@ -30,7 +40,12 @@ export default {
     ['Gather risk factors', 'Apply the rules', 'Review contributing factors', 'Record the assessment'],
     'Make assessments more consistent and easier to review using the factors and scoring model version.',
     'The planned engine receives KYC attributes and returns a detailed assessment according to rules the institution approves.',
-    [['Who sets the weights?', 'The goal is to let institutions configure their own scoring matrix and approve changes.'], ['Will results be explainable?', 'Reporting the factors and their contributions is part of the planned scope.']]
+    [['Who sets the weights?', 'The goal is to let institutions configure their own scoring matrix and approve changes.'], ['Will results be explainable?', 'Reporting the factors and their contributions is part of the planned scope.'],
+     ['Which factors can the scoring matrix include?', 'Customer type, business activity, countries and regions, products and channels, PEP status, screening results and length of relationship, according to the matrix the institution defines.'],
+     ['How does GeniRisk fit the risk-based approach?', 'It applies, customer by customer, the classification derived from the institution’s risk self-assessment, in line with Bank of Algeria guidelines.'],
+     ['What happens when the matrix changes?', 'Each matrix version is dated. Assessments stay linked to the version used, and a reassessment can be run on the files concerned.'],
+     ['Can an analyst override a risk level?', 'An override is possible depending on permissions, with a mandatory reason and a retained history.']
+    ]
   ],
   genifraud: [
     'Document fraud detection',
@@ -41,7 +56,12 @@ export default {
     ['Receive documents', 'Compare signals and fields', 'Flag discrepancies', 'Assess through human review'],
     'Prioritise documents for review and retain the evidence supporting the analyst’s decision.',
     'Document alerts are intended to add context and affected fields to the customer’s KYC record.',
-    [['What type of fraud does it address?', 'GeniFraud focuses on risks in documents and their data.'], ['Does an alert establish fraud?', 'An alert is a signal to investigate. The planned workflow includes human review.']]
+    [['What type of fraud does it address?', 'GeniFraud focuses on risks in documents and their data.'], ['Does an alert establish fraud?', 'An alert is a signal to investigate. The planned workflow includes human review.'],
+     ['Which checks are planned?', 'Consistency of information across documents, checks on formats, numbers and dates, comparison with declared data and detection of visual signs of editing.'],
+     ['How are false alerts kept down?', 'Active checks and their thresholds are configurable. Analysts’ conclusions are used to tune the rules.'],
+     ['What happens to a confirmed anomaly?', 'The analyst records the conclusion in the file. Next steps, from requesting an additional document to filing a suspicious transaction report, follow the institution’s procedures.'],
+     ['Does GeniFraud replace examining originals?', 'No. It helps focus the examination on the documents and fields that warrant it.']
+    ]
   ],
   geniscreen: [
     'Sanctions and PEP screening',
@@ -52,7 +72,12 @@ export default {
     ['Select the lists', 'Search for matches', 'Assess the results', 'Record and repeat checks'],
     'Make checks reproducible and document false positives, escalations and re-screening decisions.',
     'List sources, access and update frequency will be agreed with each institution. The KYC record receives information relevant to reviewing a match.',
-    [['Which lists will be used?', 'Sources, coverage and update frequency will be defined during scoping.'], ['How will similar names be handled?', 'The planned workflow provides comparison data, human review and recorded decision reasons.']]
+    [['Which lists will be used?', 'Sources, coverage and update frequency will be defined during scoping.'], ['How will similar names be handled?', 'The planned workflow provides comparison data, human review and recorded decision reasons.'],
+     ['Are United Nations lists and the national list covered?', 'The intended scope includes the Security Council consolidated list and the national list of terrorist persons and entities, given the freezing duties under Algerian regulations, as well as the lists the institution selects.'],
+     ['Are politically exposed persons covered?', 'Yes, including family members and close associates, depending on the sources selected.'],
+     ['What happens when a list is updated?', 'The customer base is re-screened after each update so that new matches can be handled promptly.'],
+     ['Can screening be called from another system?', 'An API is planned for real-time onboarding and for batch processing.']
+    ]
   ],
   genirevision: [
     'KYC review management',
@@ -63,7 +88,12 @@ export default {
     ['Identify the need for review', 'Assign and prioritise the file', 'Update documents and checks', 'Close and record the review'],
     'Balance workloads across campaigns and make deadlines, overdue reviews and decisions more visible.',
     'GeniRevision is planned as a specialist review coordination module linked to GeniKYC. File sharing and access rules remain to be validated.',
-    [['How does it complement GeniKYC?', 'GeniKYC covers the full customer record. GeniRevision focuses on managing reviews and deadlines.'], ['Are out-of-cycle reviews planned?', 'Yes, they are part of the proposed scope.']]
+    [['How does it complement GeniKYC?', 'GeniKYC covers the full customer record. GeniRevision focuses on managing reviews and deadlines.'], ['Are out-of-cycle reviews planned?', 'Yes, they are part of the proposed scope.'],
+     ['Does the tool impose review frequencies?', 'No. They follow the institution’s policy, usually by risk level, and are configured accordingly.'],
+     ['Which events can trigger a review?', 'A change of shareholder or director, an expired document, a new screening result, a higher risk level or a reported unusual transaction.'],
+     ['How is a review campaign tracked?', 'By team or branch: files to review, in progress, overdue and closed.'],
+     ['Why is GeniRevision marked “Upcoming”?', 'Its scope is being defined and will be refined with the first interested institutions.']
+    ]
   ],
   geniaml: [
     'AML/CFT transaction monitoring',
@@ -74,6 +104,11 @@ export default {
     ['Gather transactions', 'Evaluate signals', 'Review alerts', 'Record follow-up'],
     'Give analysts shared context for prioritising and documenting alerts.',
     'Transaction feeds, rules and interfaces remain to be specified. The current priority is defining scope and dependencies.',
-    [['What is the timetable?', 'GeniAML is a future product. No availability date has been announced.'], ['How does it relate to GeniFraud?', 'GeniAML targets transactions. GeniFraud focuses on document checks.']]
+    [['What is the timetable?', 'GeniAML is a future product. No availability date has been announced.'], ['How does it relate to GeniFraud?', 'GeniAML targets transactions. GeniFraud focuses on document checks.'],
+     ['What data will be needed?', 'Transaction feeds from the core banking system, customer profile data and the risk level assigned by GeniRisk.'],
+     ['Will GeniAML file suspicious transaction reports?', 'The decision to report rests with the institution and its compliance officer. The aim is to prepare a documented alert that makes analysis easier.'],
+     ['Will high-risk countries be taken into account?', 'Rules will be able to include the geographic criteria the institution defines, including jurisdictions identified by the FATF and the Bank of Algeria.'],
+     ['How can we contribute to the roadmap?', 'Describe your monitoring needs through the demo request page: these conversations shape the module’s scope.']
+    ]
   ]
 };

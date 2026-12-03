@@ -9,7 +9,12 @@ export default {
     ['Créer le dossier', 'Recueillir et vérifier les pièces', 'Valider et tracer la décision', 'Planifier la prochaine revue'],
     'Donner une visibilité commune sur les dossiers incomplets, les tâches en attente et les échéances, et retrouver le contexte de chaque décision.',
     'Le dossier cible coordonne les échanges avec GeniOCR, GeniFraud, GeniScreen et GeniRisk. Les interfaces et niveaux d’accès seront définis avec l’établissement.',
-    [['Le produit cible-t-il les entreprises ?', 'Oui. Le périmètre cible inclut le KYB, les représentants et les bénéficiaires effectifs.'], ['Peut-on déclencher une révision hors cycle ?', 'Les révisions événementielles font partie du périmètre cible, en complément des échéances périodiques.']]
+    [['Le produit cible-t-il les entreprises ?', 'Oui. Le périmètre cible inclut le KYB, les représentants et les bénéficiaires effectifs.'], ['Peut-on déclencher une révision hors cycle ?', 'Les révisions événementielles font partie du périmètre cible, en complément des échéances périodiques.'],
+     ['GeniKYC suit-il l’instruction KYC de la Banque d’Algérie ?', 'Le dossier est structuré autour des étapes d’identification et de vérification du client, de son représentant et de ses bénéficiaires effectifs, avant et pendant la relation. La correspondance avec vos procédures internes est établie lors du cadrage.'],
+     ['Les pièces demandées varient-elles selon le client ?', 'Oui. L’établissement paramètre une liste de pièces par segment : particulier, professionnel, société, association ou client occasionnel.'],
+     ['Comment les décisions sont-elles tracées ?', 'Chaque étape conserve l’auteur, la date, les pièces consultées et le motif de la décision. L’historique peut être présenté lors d’un contrôle interne ou d’une inspection.'],
+     ['Peut-on utiliser GeniKYC sans les autres modules ?', 'Oui. GeniKYC constitue le socle du dossier ; GeniOCR, GeniScreen, GeniRisk ou GeniFraud peuvent s’y ajouter progressivement.']
+    ]
   ],
   geniocr: [
     'Traitement intelligent des documents',
@@ -20,7 +25,12 @@ export default {
     ['Recevoir la pièce', 'Identifier le type de document', 'Extraire les champs', 'Confirmer les valeurs'],
     'Réduire la ressaisie et rendre les divergences ou valeurs incertaines plus faciles à repérer.',
     'L’intégration cible prévoit un échange API des documents et des résultats structurés. Formats, seuils de confiance et traitement des erreurs restent à qualifier.',
-    [['Quelles langues sont visées ?', 'Le français et l’arabe, notamment pour des documents administratifs algériens.'], ['Une extraction peut-elle être corrigée ?', 'Le parcours cible prévoit la vérification et la correction des champs par une personne habilitée.']]
+    [['Quelles langues sont visées ?', 'Le français et l’arabe, notamment pour des documents administratifs algériens.'], ['Une extraction peut-elle être corrigée ?', 'Le parcours cible prévoit la vérification et la correction des champs par une personne habilitée.'],
+     ['Quels documents sont visés ?', 'Les pièces courantes d’un dossier KYC ou KYB : pièce d’identité, extrait du registre du commerce, attestation d’immatriculation fiscale, statuts, justificatif de domicile. La liste est fixée avec chaque établissement.'],
+     ['Que se passe-t-il si l’image est de mauvaise qualité ?', 'Le champ est signalé comme incertain, ou la pièce est renvoyée pour une nouvelle capture. Aucune valeur douteuse n’est validée sans vérification humaine.'],
+     ['Les pièces sont-elles réutilisées à d’autres fins ?', 'Non. GeniOCR est conçu pour traiter les pièces uniquement pour le dossier du client, selon la politique de conservation de l’établissement et la loi n° 18-07.'],
+     ['GeniOCR peut-il servir hors KYC ?', 'Le dossier client est le premier cas d’usage. D’autres flux documentaires, comme les dossiers de crédit ou de commerçants, pourront être étudiés ensuite.']
+    ]
   ],
   genirisk: [
     'Évaluation du risque client',
@@ -31,7 +41,12 @@ export default {
     ['Rassembler les facteurs', 'Appliquer les règles', 'Examiner les contributions', 'Archiver l’évaluation'],
     'Harmoniser les évaluations et faciliter leur revue à partir des facteurs de risque et de la version de la grille.',
     'Le moteur cible est conçu pour recevoir des attributs du dossier KYC et restituer une évaluation détaillée, selon des règles approuvées par l’établissement.',
-    [['Qui fixe les pondérations ?', 'L’objectif est de laisser l’établissement configurer sa grille et valider les modifications.'], ['Les résultats seront-ils explicables ?', 'La restitution des facteurs et de leur contribution est prévue dans le périmètre cible.']]
+    [['Qui fixe les pondérations ?', 'L’objectif est de laisser l’établissement configurer sa grille et valider les modifications.'], ['Les résultats seront-ils explicables ?', 'La restitution des facteurs et de leur contribution est prévue dans le périmètre cible.'],
+     ['Quels facteurs peuvent entrer dans la grille ?', 'Type de client, activité, pays et zones géographiques, produits et canaux, statut de PPE, résultats du filtrage, ancienneté de la relation, selon la grille définie par l’établissement.'],
+     ['Comment GeniRisk s’inscrit-il dans l’approche fondée sur les risques ?', 'Il applique, client par client, la classification issue de l’auto-évaluation des risques de l’établissement, dans la logique des lignes directrices de la Banque d’Algérie.'],
+     ['Que se passe-t-il quand la grille change ?', 'Chaque version de la grille est datée. Les évaluations restent rattachées à la version utilisée, et une réévaluation peut être lancée sur les dossiers concernés.'],
+     ['Un analyste peut-il modifier un niveau de risque ?', 'Une dérogation est possible selon les habilitations, avec un motif obligatoire et un historique conservé.']
+    ]
   ],
   genifraud: [
     'Détection des anomalies documentaires',
@@ -42,7 +57,12 @@ export default {
     ['Recevoir les pièces', 'Comparer les indices et les champs', 'Signaler les écarts', 'Qualifier en revue humaine'],
     'Prioriser les pièces à examiner et conserver les éléments qui justifient la décision de l’analyste.',
     'Les alertes documentaires sont destinées à enrichir le dossier KYC avec les champs concernés et le contexte du signal.',
-    [['Quel type de fraude est visé ?', 'GeniFraud couvre les risques associés aux pièces et données documentaires.'], ['Une alerte constitue-t-elle une preuve ?', 'Une alerte est un signal à vérifier. Le parcours cible prévoit une revue humaine.']]
+    [['Quel type de fraude est visé ?', 'GeniFraud couvre les risques associés aux pièces et données documentaires.'], ['Une alerte constitue-t-elle une preuve ?', 'Une alerte est un signal à vérifier. Le parcours cible prévoit une revue humaine.'],
+     ['Quels contrôles sont prévus ?', 'Cohérence des informations entre les pièces, vérification des formats, des numéros et des dates, comparaison avec les données déclarées et recherche d’indices visuels de retouche.'],
+     ['Comment limiter les fausses alertes ?', 'Les contrôles actifs et leurs seuils sont paramétrables. Les conclusions des analystes servent à ajuster les règles.'],
+     ['Que devient une anomalie confirmée ?', 'L’analyste documente sa conclusion dans le dossier. La suite à donner, de la demande de pièce complémentaire à la déclaration de soupçon, relève des procédures de l’établissement.'],
+     ['GeniFraud remplace-t-il l’examen des originaux ?', 'Non. Il aide à cibler l’examen sur les pièces et les champs qui le justifient.']
+    ]
   ],
   geniscreen: [
     'Filtrage sanctions et personnes politiquement exposées',
@@ -53,7 +73,12 @@ export default {
     ['Sélectionner les listes', 'Rechercher des correspondances', 'Qualifier les résultats', 'Tracer et relancer les vérifications'],
     'Rendre les contrôles reproductibles et mieux documenter les faux positifs, les escalades et les réexamens.',
     'Les sources de listes, leur accès et leur fréquence de mise à jour seront définis avec l’établissement. Le dossier reçoit les données utiles à la qualification.',
-    [['Quelles listes seront utilisées ?', 'Le choix des sources, leur couverture et leur fréquence de mise à jour seront définis lors du cadrage.'], ['Comment qualifier un homonyme ?', 'Le parcours cible prévoit des éléments de comparaison, une revue et des motifs de décision.']]
+    [['Quelles listes seront utilisées ?', 'Le choix des sources, leur couverture et leur fréquence de mise à jour seront définis lors du cadrage.'], ['Comment qualifier un homonyme ?', 'Le parcours cible prévoit des éléments de comparaison, une revue et des motifs de décision.'],
+     ['Les listes des Nations unies et la liste nationale sont-elles couvertes ?', 'Le périmètre cible inclut la liste récapitulative du Conseil de sécurité et la liste nationale des personnes et entités terroristes, compte tenu des obligations de gel prévues par la réglementation algérienne, ainsi que les listes retenues par l’établissement.'],
+     ['Les personnes politiquement exposées sont-elles couvertes ?', 'Oui, y compris les membres de leur famille et les personnes qui leur sont étroitement associées, selon les sources retenues.'],
+     ['Que se passe-t-il quand une liste est mise à jour ?', 'Un nouveau filtrage de la clientèle est prévu à chaque mise à jour, afin de traiter rapidement les nouvelles correspondances.'],
+     ['Le filtrage peut-il être appelé depuis un autre système ?', 'Une interface API est prévue pour l’entrée en relation en temps réel et pour les traitements par lots.']
+    ]
   ],
   genirevision: [
     'Pilotage des révisions KYC',
@@ -64,7 +89,12 @@ export default {
     ['Repérer le besoin de révision', 'Affecter et prioriser le dossier', 'Actualiser pièces et contrôles', 'Clôturer et historiser la revue'],
     'Mieux répartir la charge des campagnes et rendre les échéances, retards et décisions plus visibles.',
     'GeniRevision est envisagé comme un volet spécialisé de suivi et d’orchestration en lien avec GeniKYC. Le partage des dossiers et des droits d’accès reste à valider.',
-    [['Quelle complémentarité avec GeniKYC ?', 'GeniKYC couvre le dossier client dans son ensemble. GeniRevision cible le pilotage des revues et des échéances.'], ['Les révisions hors cycle sont-elles prévues ?', 'Oui, elles font partie du périmètre envisagé.']]
+    [['Quelle complémentarité avec GeniKYC ?', 'GeniKYC couvre le dossier client dans son ensemble. GeniRevision cible le pilotage des revues et des échéances.'], ['Les révisions hors cycle sont-elles prévues ?', 'Oui, elles font partie du périmètre envisagé.'],
+     ['Les fréquences de révision sont-elles imposées par l’outil ?', 'Non. Elles découlent de la politique de l’établissement, généralement par niveau de risque, et sont paramétrées.'],
+     ['Quels événements peuvent déclencher une révision ?', 'Un changement d’actionnaire ou de dirigeant, une pièce expirée, un nouveau résultat de filtrage, une hausse du niveau de risque ou une opération inhabituelle signalée.'],
+     ['Comment suivre une campagne de révision ?', 'Par équipe ou par agence : dossiers à revoir, en cours, en retard et clôturés.'],
+     ['Pourquoi GeniRevision est-il « À venir » ?', 'Son périmètre est en cours de cadrage et sera précisé avec les premiers établissements intéressés.']
+    ]
   ],
   geniaml: [
     'Surveillance transactionnelle LCB-FT',
@@ -75,6 +105,11 @@ export default {
     ['Rassembler les opérations', 'Évaluer les signaux', 'Examiner les alertes', 'Documenter la suite'],
     'Donner aux analystes un contexte commun pour prioriser et documenter les alertes.',
     'Les flux de transactions, règles et interfaces restent à spécifier. La priorité actuelle porte sur le cadrage du périmètre et de ses dépendances.',
-    [['Quel est le calendrier ?', 'GeniAML est un produit futur. Aucune date de disponibilité n’est annoncée.'], ['Quelle est sa relation avec GeniFraud ?', 'GeniAML vise l’analyse des transactions. GeniFraud concerne le contrôle des pièces documentaires.']]
+    [['Quel est le calendrier ?', 'GeniAML est un produit futur. Aucune date de disponibilité n’est annoncée.'], ['Quelle est sa relation avec GeniFraud ?', 'GeniAML vise l’analyse des transactions. GeniFraud concerne le contrôle des pièces documentaires.'],
+     ['Quelles données seront nécessaires ?', 'Les flux d’opérations issus du système central, les données du profil client et le niveau de risque attribué par GeniRisk.'],
+     ['GeniAML rédigera-t-il les déclarations de soupçon ?', 'La décision de déclarer appartient à l’établissement et à son responsable conformité. L’objectif est de préparer une alerte documentée qui facilite l’analyse.'],
+     ['Les pays à haut risque seront-ils pris en compte ?', 'Les règles pourront intégrer les critères géographiques définis par l’établissement, dont les juridictions signalées par le GAFI et la Banque d’Algérie.'],
+     ['Comment contribuer à la feuille de route ?', 'Décrivez vos besoins de surveillance via la page de demande de démonstration : ces échanges orientent le cadrage du module.']
+    ]
   ]
 };

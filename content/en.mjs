@@ -9,7 +9,7 @@ export default {
     scope: 'The features described are the intended scope of the GENI range, which is under development and being prepared for wider use.',
     cta: 'Let’s improve your compliance processes together.', ctaText: 'Tell us about your organisation and priorities so we can identify which GENI solutions fit your teams’ needs.',
     footer: 'Useful links', rights: 'All rights reserved.', institution: 'GENI COMPLY',
-    problem: 'Business challenges', features: 'Planned capabilities', use: 'Use cases',
+    problem: 'Business challenges', features: 'Capabilities', use: 'Use cases',
     flow: 'Example workflow', outcomes: 'Expected benefits', integration: 'Architecture and integration',
     faq: 'Frequently asked questions', related: 'Related solutions', sources: 'Reference texts',
     email: 'Open my email app', copy: 'Copy email address', copied: 'Address copied',
@@ -18,13 +18,20 @@ export default {
     demoBody: 'Hello,\n\nI would like to discuss a GENI demo.\n\nName and role:\nInstitution and country:\nSolutions of interest:\nContext:\n\nKind regards,',
     draft: 'Working draft pending review before publication.',
     empty: 'There are no publications yet.', category: 'Category', all: 'All', noMatches: 'There are no publications in this category.',
-    updated: 'Published on', notFound: 'Page not found', homepage: 'Back to home'
+    updated: 'Published on', notFound: 'Page not found', homepage: 'Back to home',
+    midCta: 'Interested in {product}? Tell us about your workflows and constraints.',
+    sourcesNote: 'Indicative list, not legal advice.', regulationCta: 'Read the regulatory context'
+  },
+  families: {
+    onboarding: ['Onboarding', 'Build a complete file: documents, extracted data and document checks.'],
+    screening: ['Screening and risk', 'Check customers against lists and assign an explainable risk level.'],
+    monitoring: ['Ongoing monitoring', 'Keep files up to date and monitor the relationship over time.']
   },
   status: { development: 'In development', pilot: 'In pilot', demo: 'Available for demo', commercial: 'Commercially available', upcoming: 'Upcoming' },
   categories: { kyc: 'KYC and KYB', aml: 'AML/CFT', banking: 'Banking compliance', ai: 'Artificial intelligence', fraud: 'Document fraud', privacy: 'Data protection', regulation: 'Regulation' },
   home: {
-    eyebrow: 'RegTech · Banking compliance', title: 'Manage your risks.', accent: 'Simplify compliance.',
-    intro: 'GENI COMPLY designs intelligent solutions to digitise customer due diligence, improve compliance processes and strengthen banking risk management.',
+    eyebrow: 'RegTech · Banking compliance', title: 'Demonstrate control of your risks.', accent: 'RegTech built for Algerian banks.',
+    intro: 'KYC files, documents in French and Arabic, screening, risk scoring and reviews: GENI COMPLY brings these checks together in traceable workflows where your teams review and justify every decision.',
     market: 'Designed around the needs of the Algerian market',
     dash: {
       caption: 'Concept illustration · Fictional data', title: 'Compliance dashboard', area: 'KYC WORKSPACE',
@@ -35,17 +42,19 @@ export default {
     },
     sectors: ['Industries', 'Designed for financial organisations'],
     portfolio: ['GENI range', 'From customer due diligence to risk management', 'Explore the modules that fit your needs, from collecting documents to reviewing customer files.'],
+    context: ['Regulatory context', 'Off the grey list: now comes the evidence', 'The FATF removed Algeria from its grey list on 19 June 2026. Monitoring continues, and the Bank of Algeria has set a common KYC procedure. For institutions, the task now is to show, file by file, that controls are applied.'],
+    contextPoints: ['Instruction No. 04-2026: a unified KYC procedure', '2025 guidelines: risk-based approach, PEPs, high-risk countries', 'March 2025 decrees: asset freezing and sanctions lists', 'Public register of beneficial owners kept by the CNRC'],
     workflow: ['Customer lifecycle', 'One record from onboarding to review', 'Explore each step to see where the GENI modules are designed to support your teams.'],
-    why: ['Our approach', 'RegTech grounded in banking practice', 'The project draws on banking expertise and knowledge of the Algerian market. Its planned capabilities will be validated as development progresses.'],
+    why: ['Our approach', 'RegTech grounded in banking practice', 'The project draws on banking expertise and close knowledge of the Algerian market: its regulations, administrative documents and languages.'],
     strengths: [
       ['Banking expertise', 'Workflows informed by the day-to-day responsibilities of compliance and operations teams.'],
-      ['Algerian context', 'Design informed by local regulatory needs and administrative documents.'],
-      ['French and Arabic', 'Multilingual workflows and a focus on processing documents in French and Arabic.'],
-      ['Configurable rules', 'Approval workflows and risk settings designed to adapt to internal policies.'],
-      ['Modular architecture', 'API integration points and a deployment option on customer infrastructure under consideration.'],
-      ['Traceable decisions', 'Plans for control histories, human review and business and technical support.']
+      ['Algerian context', 'Controls aligned with Algerian regulations and local administrative documents.'],
+      ['French and Arabic', 'Multilingual workflows and data extraction from documents in French and Arabic.'],
+      ['Configurable rules', 'Approval workflows and risk settings adapted to internal policies.'],
+      ['Modular architecture', 'Modules that integrate through APIs, designed for deployment on the institution’s own infrastructure.'],
+      ['Traceable decisions', 'A history of checks, human reviews and the reason for each decision.']
     ],
-    tech: ['Architecture and security', 'Controls your teams can explain', 'Document intelligence and AI are intended to assist analysts. The planned architecture includes APIs, access management and logging so teams can document decisions and review sensitive cases.'],
+    tech: ['Architecture and security', 'Controls your teams can explain', 'Document intelligence and AI support analysts without deciding for them. APIs, access management and logging document every decision and make human review easier.'],
     techPoints: ['Access control', 'API integration', 'Logging and auditability', 'Human review'],
     partnership: ['Expertise and partnership', 'Two areas of expertise for compliance teams', 'GENI COMPLY contributes banking expertise. Tadjeddine & Partners contributes technology, regulatory and software publishing expertise.'],
     partnerRoles: ['Banking expertise', 'Technology and regulatory expertise'],
@@ -83,15 +92,18 @@ export default {
       ['Exception handling', 'Refer poor-quality documents and ambiguous matches for human review.'],
       ['File follow-up', 'Keep an audit trail and plan periodic reviews, including for merchants.']]],
     technology: ['Technology and architecture', 'A modular architecture designed to work with institutions’ existing systems.', [
-      ['Document intelligence', 'OCR and extraction are designed to structure data from local French and Arabic documents. Uncertain fields go to human review.'],
-      ['Integration and modularity', 'APIs are being considered to connect GENI engines to onboarding and record management tools. Interface contracts, volumes and timing remain to be validated.'],
-      ['Deployment options', 'Deployment on customer infrastructure is under consideration. Requirements, operating responsibilities and recovery arrangements will be defined with each institution.']]],
-    security: ['Security and data protection', 'Data protection and human review guide the design of the GENI range.', [
-      ['Access and separation of duties', 'The planned architecture includes role-based permissions and separate roles for preparing, approving and reviewing files.'],
-      ['Traceability', 'The goal is to log operations and document human interventions and the origin of results.'],
-      ['Minimisation and retention', 'Project scoping should identify necessary data, retention periods, log access and how to handle requests concerning personal data.'],
-      ['Review and validation', 'Authorised teams should be able to review sensitive checks. Controls and deployment options will be assessed against the customer’s context.']]],
+      ['Document intelligence', 'OCR and extraction structure data from local documents in French and Arabic. Uncertain fields are flagged and confirmed by an analyst.'],
+      ['Integration and modularity', 'Each GENI engine is designed to connect through APIs to onboarding and file management tools. Interface contracts, volumes and timing are agreed with each institution.'],
+      ['Deployment options', 'The range is designed for installation on the institution’s own infrastructure. Requirements, operating responsibilities and recovery plans are set with its teams.']]],
+    security: ['Security and data protection', 'The security, data protection and AI governance principles that guide the design of the GENI range.', [
+      ['Access and separation of duties', 'Role-based permissions and separate roles for preparing, approving and reviewing files: no one approves alone what they prepared.'],
+      ['Traceability', 'Operations are logged: who viewed or changed a file, when and on what basis. The origin of every automated result remains identifiable.'],
+      ['AI governance', 'AI suggests, the analyst decides. Every automated result shows its source and confidence level, no decision adverse to a customer is taken without human review, and the rules and models used are versioned.'],
+      ['Data location', 'The range is designed for deployment on the institution’s infrastructure, so that customer documents and data stay within its perimeter and under its control.'],
+      ['Minimisation and retention', 'Only data needed for the file is processed. Retention periods, log access and data subject requests follow the institution’s policy and Law No. 18-07.'],
+      ['Review and validation', 'Sensitive checks remain subject to review by authorised teams. Security measures are assessed with each institution according to its context and requirements.']]],
     resources: ['Resources and news', 'Publications on customer due diligence, compliance and RegTech design.'],
+    regulation: ['Regulatory context', 'The Algerian texts that shape customer due diligence and AML/CFT, and what they mean for compliance teams.'],
     about: ['About GENI COMPLY', 'GENI COMPLY designs technology for banking and financial compliance. GENI is the main brand for its range.', [
       ['Where we start', 'The Algerian market guides the workflows, reference documents and multilingual approach. We aim to adapt the range over time to other African and international markets.'],
       ['Developing the range', 'The range is under development and being prepared for wider use. Discussions with practitioners help define use cases, integration prerequisites and validation milestones.']]],
@@ -106,5 +118,34 @@ export default {
       ['Website visits', 'The website has no forms or advertising trackers. The hosting server may record technical information. Log settings and retention are subject to review.'],
       ['Correspondence', 'Email links open your email app. If you send a message, its contents and your contact information may be used to respond. Please avoid banking information and identity documents.'],
       ['Framework and contact', 'The final notice will specify the controller, privacy contact, purposes, recipients, retention and any transfers. The review takes into account Algerian Law No. 18-07 as amended and supplemented by Law No. 25-11, and the GDPR where applicable.']]]
+  },
+  demoSteps: ['How the conversation works', [
+    ['You write to us', 'Describe your institution, your priorities and the modules that interest you, without attaching customer data.'],
+    ['An initial scoping call', 'We get back to you to understand your current workflows, regulatory constraints and information systems.'],
+    ['A tailored presentation', 'Depending on each module’s maturity: example workflows, mock-ups or a demo, always with fictional data.']]],
+  regulation: {
+    asOf: 'Summary as of 3 December 2026',
+    timelineIntro: ['Timeline', 'A substantially strengthened framework since 2023', 'Laws, decrees and Bank of Algeria texts followed one another while Algeria was under increased FATF monitoring.'],
+    timeline: [
+      ['February 2023', 'Law No. 23-01 amends and supplements Law No. 05-01 on preventing and combating money laundering and terrorist financing.'],
+      ['November 2023', 'Executive decrees set out the framework in more detail, including risk-based supervision and the public register of beneficial owners kept by the CNRC.'],
+      ['July 2024', 'The Bank of Algeria adopts Regulation No. 24-03 on preventing and combating money laundering, terrorist financing and proliferation financing.'],
+      ['October 2024', 'The FATF places Algeria under increased monitoring, known as the “grey list”, with an action plan.'],
+      ['March 2025', 'Three executive decrees govern the freezing and seizure of funds, the targeted international sanctions committee and the national list of terrorist persons and entities.'],
+      ['May – July 2025', 'The Bank of Algeria issues guidelines on customer due diligence and risk self-assessment. Laws No. 25-10 (AML/CFT) and No. 25-11 (personal data) are enacted on 24 July.'],
+      ['September – October 2025', 'Regulation No. 25-14 supplements Regulation No. 24-03. New guidelines cover politically exposed persons and high-risk countries.'],
+      ['April 2026', 'Instruction No. 04-2026 sets a common KYC procedure for banks, financial institutions and Algérie Poste financial services. FATF experts carry out their on-site visit.'],
+      ['June 2026', 'On 19 June, the FATF removes Algeria from its grey list. Follow-up now sits with the regional body, MENAFATF.']
+    ],
+    impactIntro: ['What it means', 'Four expectations for compliance teams', 'Leaving the grey list does not close the matter: attention turns to how well controls work over time.'],
+    impacts: [
+      ['Demonstrate effectiveness, file by file', 'Be able to show what was checked, by whom, when and on what basis, and retrieve it during an internal audit or inspection.', ['genikyc', 'genirevision']],
+      ['Apply a unified KYC procedure', 'Identify and verify the customer, their representative and beneficial owners before onboarding and throughout the relationship.', ['genikyc', 'geniocr', 'genifraud']],
+      ['Match due diligence to risk', 'Classify customers using the institution’s risk self-assessment and apply enhanced measures to PEPs and high-risk countries.', ['genirisk', 'geniscreen']],
+      ['Screen and freeze without delay', 'Check customers against United Nations sanctions lists and the national list, and document how each match is handled.', ['geniscreen']]
+    ],
+    textsIntro: ['Reference texts', 'The key texts to know', 'Links to official publications. The texts cited on each product page come from this list.'],
+    groups: { law: 'Laws and decrees', bank: 'Bank of Algeria and CTRF', data: 'Personal data protection' },
+    disclaimer: 'Informative summary based on published texts, as of 3 December 2026. It is not legal advice: refer to the Official Journal and Bank of Algeria publications.'
   }
 };

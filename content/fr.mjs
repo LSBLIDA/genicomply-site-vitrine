@@ -9,7 +9,7 @@ export default {
     scope: 'Les fonctionnalités présentées décrivent le périmètre cible de la gamme, en cours de développement et d’industrialisation.',
     cta: 'Transformons ensemble vos processus de conformité.', ctaText: 'Échangeons sur votre organisation, vos priorités et les solutions GENI pertinentes pour vos équipes.',
     footer: 'Liens utiles', rights: 'Tous droits réservés.', institution: 'GENI COMPLY',
-    problem: 'Enjeux métier', features: 'Fonctionnalités cibles', use: 'Cas d’usage',
+    problem: 'Enjeux métier', features: 'Fonctionnalités', use: 'Cas d’usage',
     flow: 'Parcours illustratif', outcomes: 'Bénéfices attendus', integration: 'Architecture et intégration',
     faq: 'Questions fréquentes', related: 'Solutions associées', sources: 'Textes de référence',
     email: 'Ouvrir ma messagerie', copy: 'Copier l’adresse', copied: 'Adresse copiée',
@@ -18,13 +18,20 @@ export default {
     demoBody: 'Bonjour,\n\nJe souhaite échanger sur une démonstration GENI.\n\nNom et fonction :\nÉtablissement et pays :\nSolutions qui m’intéressent :\nContexte :\n\nCordialement,',
     draft: 'Version de travail soumise à validation avant la mise en ligne.',
     empty: 'Aucune publication pour le moment.', category: 'Catégorie', all: 'Toutes', noMatches: 'Aucune publication dans cette catégorie.',
-    updated: 'Publié le', notFound: 'Page introuvable', homepage: 'Retour à l’accueil'
+    updated: 'Publié le', notFound: 'Page introuvable', homepage: 'Retour à l’accueil',
+    midCta: '{product} vous intéresse ? Présentez-nous vos parcours et vos contraintes.',
+    sourcesNote: 'Liste indicative, qui ne constitue pas un avis juridique.', regulationCta: 'Lire le contexte réglementaire'
+  },
+  families: {
+    onboarding: ['Entrée en relation', 'Constituer un dossier complet : pièces, données extraites et contrôles documentaires.'],
+    screening: ['Filtrage et risque', 'Confronter le client aux listes et lui attribuer un niveau de risque explicable.'],
+    monitoring: ['Suivi continu', 'Tenir le dossier à jour et surveiller la relation dans la durée.']
   },
   status: { development: 'En développement', pilot: 'En phase pilote', demo: 'Disponible en démonstration', commercial: 'Commercialisable', upcoming: 'À venir' },
   categories: { kyc: 'KYC et KYB', aml: 'LCB-FT', banking: 'Conformité bancaire', ai: 'Intelligence artificielle', fraud: 'Fraude documentaire', privacy: 'Protection des données', regulation: 'Réglementation' },
   home: {
-    eyebrow: 'RegTech · Conformité bancaire', title: 'Maîtrisez vos risques.', accent: 'Simplifiez votre conformité.',
-    intro: 'GENI COMPLY conçoit des solutions intelligentes pour digitaliser la connaissance client, optimiser les processus de conformité et renforcer la maîtrise des risques bancaires.',
+    eyebrow: 'RegTech · Conformité bancaire', title: 'Démontrez la maîtrise de vos risques.', accent: 'Une RegTech conçue pour les banques algériennes.',
+    intro: 'Dossiers KYC, pièces en français et en arabe, filtrage, notation du risque et révisions : GENI COMPLY réunit ces contrôles dans des parcours traçables, où chaque décision reste revue et motivée par vos équipes.',
     market: 'Conçu à partir des besoins du marché algérien',
     dash: {
       caption: 'Illustration conceptuelle · Données fictives', title: 'Tableau de bord conformité', area: 'ESPACE KYC',
@@ -35,17 +42,19 @@ export default {
     },
     sectors: ['Secteurs d’activité', 'Pensé pour les acteurs de la finance'],
     portfolio: ['Gamme GENI', 'De la connaissance client à la maîtrise des risques', 'Explorez les modules selon vos besoins, de la collecte des pièces à la révision des dossiers.'],
+    context: ['Contexte réglementaire', 'Hors de la liste grise : place à la preuve', 'Le GAFI a retiré l’Algérie de sa liste grise le 19 juin 2026. Le suivi se poursuit, et la Banque d’Algérie a fixé une procédure KYC commune. L’enjeu pour les établissements : démontrer, dossier par dossier, que les contrôles sont appliqués.'],
+    contextPoints: ['Instruction n° 04-2026 : une procédure KYC unifiée', 'Lignes directrices 2025 : approche fondée sur les risques, PPE, pays à haut risque', 'Décrets de mars 2025 : gel des fonds et listes de sanctions', 'Registre public des bénéficiaires effectifs tenu au CNRC'],
     workflow: ['Cycle de vie client', 'Un même dossier, de l’entrée en relation à la révision', 'Explorez chaque étape pour voir quels modules sont appelés à intervenir.'],
-    why: ['Notre approche', 'Une RegTech ancrée dans la réalité bancaire', 'Le projet s’appuie sur une expertise bancaire et une connaissance du marché algérien. Le périmètre technique reste à valider au fil du développement.'],
+    why: ['Notre approche', 'Une RegTech ancrée dans la réalité bancaire', 'Le projet s’appuie sur une expertise bancaire et une connaissance fine du marché algérien : ses textes, ses documents administratifs et ses langues.'],
     strengths: [
       ['Expertise bancaire', 'Des parcours conçus à partir du travail des équipes conformité et opérations.'],
-      ['Contexte algérien', 'Une conception qui prend en compte les besoins réglementaires et les documents administratifs locaux.'],
-      ['Français et arabe', 'Des parcours multilingues et un objectif de traitement de documents en français et en arabe.'],
-      ['Règles configurables', 'Des circuits de validation et des paramètres de risque adaptables aux politiques internes.'],
-      ['Architecture modulaire', 'Des points d’intégration API et une option de déploiement sur l’infrastructure du client à l’étude.'],
-      ['Décisions traçables', 'Un objectif d’historisation des contrôles, de revue humaine et d’accompagnement métier et technique.']
+      ['Contexte algérien', 'Des contrôles alignés sur la réglementation algérienne et les documents administratifs locaux.'],
+      ['Français et arabe', 'Des parcours multilingues et une extraction des documents en français et en arabe.'],
+      ['Règles configurables', 'Des circuits de validation et des paramètres de risque adaptés aux politiques internes.'],
+      ['Architecture modulaire', 'Des modules intégrables par API, pensés pour un déploiement sur l’infrastructure de l’établissement.'],
+      ['Décisions traçables', 'Un historique des contrôles, de la revue humaine et du motif de chaque décision.']
     ],
-    tech: ['Architecture et sécurité', 'Des contrôles que vos équipes peuvent expliquer', 'Intelligence documentaire et IA assistent les équipes. L’architecture cible prévoit des API, une gestion des accès et une journalisation pour documenter les décisions et faciliter la revue humaine.'],
+    tech: ['Architecture et sécurité', 'Des contrôles que vos équipes peuvent expliquer', 'Intelligence documentaire et IA assistent les analystes sans décider à leur place. API, gestion des accès et journalisation documentent chaque décision et facilitent la revue humaine.'],
     techPoints: ['Contrôle des accès', 'Intégration par API', 'Journalisation et auditabilité', 'Revue humaine'],
     partnership: ['Expertise et partenariat', 'Deux expertises au service des équipes conformité', 'GENI COMPLY apporte l’expertise métier bancaire. Tadjeddine & Partners apporte une expertise technologique, réglementaire et d’édition de logiciels.'],
     partnerRoles: ['Expertise métier bancaire', 'Expertise technologique et réglementaire'],
@@ -83,15 +92,18 @@ export default {
       ['Gestion des exceptions', 'Orienter vers la revue humaine les pièces de qualité insuffisante ou les correspondances ambiguës.'],
       ['Suivi des dossiers', 'Conserver une piste de contrôle et prévoir la révision des profils, y compris pour les commerçants.']]],
     technology: ['Technologie et architecture', 'Une architecture cible modulaire, conçue pour s’intégrer aux systèmes d’information des établissements.', [
-      ['Intelligence documentaire', 'L’OCR et les méthodes d’extraction visent à structurer les données issues de pièces locales en français et en arabe. Les champs incertains sont destinés à la vérification humaine.'],
-      ['Intégration et modularité', 'Des interfaces API sont envisagées pour relier les moteurs GENI aux outils d’acquisition et de gestion des dossiers. Les contrats d’interface, volumes et délais restent à qualifier.'],
-      ['Modes de déploiement', 'Une installation sur l’infrastructure de l’établissement est envisagée. Les prérequis, responsabilités d’exploitation et dispositifs de reprise seront définis avec les équipes concernées.']]],
-    security: ['Sécurité et protection des données', 'La protection des données et la revue humaine guident la conception de la gamme GENI.', [
-      ['Accès et séparation des rôles', 'L’architecture cible prévoit des habilitations par rôle et une séparation entre préparation, validation et contrôle du dossier.'],
-      ['Traçabilité des opérations', 'L’objectif est de journaliser les traitements et de documenter les interventions humaines et l’origine des résultats.'],
-      ['Minimisation et conservation', 'Le cadrage doit préciser les données nécessaires, les durées de conservation, les accès aux journaux et le traitement des demandes relatives aux données.'],
-      ['Revue et qualification', 'Les contrôles sensibles doivent pouvoir être revus par les équipes habilitées. Les mesures et options de déploiement seront qualifiées suivant le contexte du client.']]],
+      ['Intelligence documentaire', 'L’OCR et l’extraction structurent les données des pièces locales, en français et en arabe. Les champs incertains sont signalés puis confirmés par un analyste.'],
+      ['Intégration et modularité', 'Chaque moteur GENI est conçu pour s’intégrer par API aux outils d’entrée en relation et de gestion des dossiers. Contrats d’interface, volumes et délais sont définis avec chaque établissement.'],
+      ['Modes de déploiement', 'La gamme est pensée pour une installation sur l’infrastructure de l’établissement. Prérequis, responsabilités d’exploitation et plan de reprise sont fixés avec ses équipes.']]],
+    security: ['Sécurité et protection des données', 'Les principes de sécurité, de protection des données et de gouvernance de l’IA qui guident la conception de la gamme GENI.', [
+      ['Accès et séparation des rôles', 'Habilitations par rôle et séparation entre préparation, validation et contrôle du dossier : personne ne valide seul ce qu’il a préparé.'],
+      ['Traçabilité des opérations', 'Les traitements sont journalisés : qui a consulté ou modifié un dossier, quand et sur quelle base. L’origine de chaque résultat automatique reste identifiable.'],
+      ['Gouvernance de l’IA', 'L’IA propose, l’analyste décide. Chaque résultat automatique indique sa source et son niveau de confiance, aucune décision défavorable au client n’est prise sans revue humaine, et les règles et modèles utilisés sont versionnés.'],
+      ['Localisation des données', 'La gamme est conçue pour être déployée sur l’infrastructure de l’établissement, afin que les pièces et données clients restent dans son périmètre et sous son contrôle.'],
+      ['Minimisation et conservation', 'Seules les données utiles au dossier sont traitées. Durées de conservation, accès aux journaux et demandes des personnes concernées suivent la politique de l’établissement et la loi n° 18-07.'],
+      ['Revue et qualification', 'Les contrôles sensibles restent soumis à la revue des équipes habilitées. Les mesures de sécurité sont qualifiées avec chaque établissement, selon son contexte et ses exigences.']]],
     resources: ['Ressources et actualités', 'Publications sur la connaissance client, la conformité et la conception de solutions RegTech.'],
+    regulation: ['Contexte réglementaire', 'Les textes algériens qui structurent la connaissance client et la LCB-FT, et ce qu’ils impliquent pour les équipes conformité.'],
     about: ['À propos de GENI COMPLY', 'GENI COMPLY conçoit des solutions technologiques pour la conformité bancaire et financière. GENI est la marque principale de sa gamme.', [
       ['Notre point de départ', 'Le marché algérien guide la conception des parcours, le choix des documents d’étude et l’approche multilingue. Notre ambition est d’adapter progressivement la gamme à d’autres marchés africains et internationaux.'],
       ['Développement de la gamme', 'La gamme est en cours de développement et d’industrialisation. Les échanges métiers servent à qualifier les cas d’usage, les prérequis d’intégration et les étapes de validation.']]],
@@ -106,5 +118,34 @@ export default {
       ['Visite du site', 'Le site ne contient ni formulaire ni traceur publicitaire. Le serveur d’hébergement peut enregistrer des informations techniques. La configuration effective des journaux et leur durée de conservation restent à valider.'],
       ['Correspondance', 'Les liens email ouvrent votre logiciel de messagerie. Si vous envoyez un message, son contenu et vos coordonnées pourront être utilisés pour répondre à votre demande. Évitez les informations bancaires et les pièces d’identité.'],
       ['Cadre et contact', 'La version définitive précisera le responsable du traitement, le contact pour les demandes relatives aux données, les finalités, les destinataires, les durées et les éventuels transferts. La revue prend en compte la loi algérienne n° 18-07 modifiée et complétée par la loi n° 25-11, ainsi que le RGPD dans son champ d’application.']]]
+  },
+  demoSteps: ['Comment se déroule l’échange', [
+    ['Vous nous écrivez', 'Présentez votre établissement, vos priorités et les modules qui vous intéressent, sans joindre de données clients.'],
+    ['Un premier échange de cadrage', 'Nous revenons vers vous pour comprendre vos parcours actuels, vos contraintes réglementaires et votre système d’information.'],
+    ['Une présentation adaptée', 'Selon la maturité de chaque module : parcours illustratifs, maquettes ou démonstration, toujours avec des données fictives.']]],
+  regulation: {
+    asOf: 'Synthèse à jour au 3 décembre 2026',
+    timelineIntro: ['Chronologie', 'Un cadre profondément renforcé depuis 2023', 'Lois, décrets et textes de la Banque d’Algérie se sont succédé pendant la période de surveillance renforcée du GAFI.'],
+    timeline: [
+      ['Février 2023', 'La loi n° 23-01 modifie et complète la loi n° 05-01 relative à la prévention et à la lutte contre le blanchiment d’argent et le financement du terrorisme.'],
+      ['Novembre 2023', 'Des décrets exécutifs précisent le dispositif, dont la supervision fondée sur les risques et le registre public des bénéficiaires effectifs tenu au CNRC.'],
+      ['Juillet 2024', 'La Banque d’Algérie adopte le règlement n° 24-03 relatif à la prévention et à la lutte contre le blanchiment d’argent, le financement du terrorisme et le financement de la prolifération.'],
+      ['Octobre 2024', 'Le GAFI place l’Algérie sous surveillance renforcée, dite « liste grise », assortie d’un plan d’action.'],
+      ['Mars 2025', 'Trois décrets exécutifs encadrent le gel et la saisie des fonds, le comité de suivi des sanctions internationales ciblées et la liste nationale des personnes et entités terroristes.'],
+      ['Mai – juillet 2025', 'La Banque d’Algérie publie des lignes directrices sur le devoir de vigilance et l’auto-évaluation des risques. Les lois n° 25-10 (LCB-FT) et n° 25-11 (données personnelles) sont promulguées le 24 juillet.'],
+      ['Septembre – octobre 2025', 'Le règlement n° 25-14 complète le règlement n° 24-03. De nouvelles lignes directrices portent sur les personnes politiquement exposées et les pays à haut risque.'],
+      ['Avril 2026', 'L’instruction n° 04-2026 fixe une procédure KYC commune aux banques, aux établissements financiers et aux services financiers d’Algérie Poste. Les experts du GAFI effectuent leur visite sur place.'],
+      ['Juin 2026', 'Le 19 juin, le GAFI retire l’Algérie de sa liste grise. Le suivi relève désormais de l’organe régional, le GAFIMOAN.']
+    ],
+    impactIntro: ['Ce que cela implique', 'Quatre attentes pour les équipes conformité', 'La sortie de la liste grise ne referme pas le sujet : l’attention se porte sur l’efficacité des dispositifs dans la durée.'],
+    impacts: [
+      ['Démontrer l’efficacité, dossier par dossier', 'Pouvoir montrer ce qui a été vérifié, par qui, quand et sur quelle base, et le retrouver lors d’un contrôle interne ou d’une inspection.', ['genikyc', 'genirevision']],
+      ['Appliquer une procédure KYC unifiée', 'Identifier et vérifier le client, son représentant et ses bénéficiaires effectifs avant l’entrée en relation, puis tout au long de la relation.', ['genikyc', 'geniocr', 'genifraud']],
+      ['Adapter la vigilance au risque', 'Classer les clients selon l’auto-évaluation des risques de l’établissement et renforcer les mesures pour les PPE et les pays à haut risque.', ['genirisk', 'geniscreen']],
+      ['Filtrer et geler sans délai', 'Confronter la clientèle aux listes de sanctions des Nations unies et à la liste nationale, et documenter le traitement de chaque correspondance.', ['geniscreen']]
+    ],
+    textsIntro: ['Textes de référence', 'Les principaux textes à connaître', 'Liens vers les publications officielles. Les textes cités sur chaque fiche produit proviennent de cette liste.'],
+    groups: { law: 'Lois et décrets', bank: 'Banque d’Algérie et CTRF', data: 'Protection des données personnelles' },
+    disclaimer: 'Synthèse informative établie à partir des textes publiés, à jour au 3 décembre 2026. Elle ne constitue pas un avis juridique : référez-vous au Journal officiel et aux publications de la Banque d’Algérie.'
   }
 };

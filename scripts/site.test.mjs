@@ -6,7 +6,8 @@ import { once } from 'node:events';
 import test from 'node:test';
 import { render } from './render.mjs';
 import { route } from './site.mjs';
-import { locales, routes } from '../content/routes.mjs';
+import { locales, routes, families } from '../content/routes.mjs';
+import { references, productReferences } from '../content/references.mjs';
 import { serve } from './preview.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
@@ -108,6 +109,26 @@ test('Une publication validée possède trois pages avec contenu échappé', () 
     assert.ok(result.get(artifact(locale, 'resources')).includes(route(locale, 'resources', article.slug)));
   }
   assert.throws(() => render(site, [{ ...article, text: { fr: text.fr } }]));
+});
+
+test('Familles de produits, textes de référence et contexte réglementaire', () => {
+  for (const locale of locales) {
+    const solutions = rendered.get(artifact(locale, 'solutions'));
+    assert.equal(solutions.match(/class="family"/g)?.length, families.length);
+    for (const product of site.products.filter(p => p.enabled)) {
+      assert.ok(solutions.includes(`href="${route(locale, product.id)}"`), `${locale} ${product.id}`);
+      const sheet = rendered.get(artifact(locale, product.id));
+      assert.equal(sheet.match(/<details class="faq">/g)?.length, 6, `${locale} ${product.id} FAQ`);
+      assert.equal(sheet.match(/class="reference-list"[\s\S]*?<\/ul>/)[0].match(/<li>/g).length, productReferences[product.id].length);
+      assert.ok(sheet.includes(`href="${route(locale, 'regulation')}"`));
+    }
+    const regulation = rendered.get(artifact(locale, 'regulation'));
+    for (const [id, { url }] of Object.entries(references)) assert.ok(regulation.includes(`href="${url.replace(/&/g, '&amp;')}"`), `${locale} ${id}`);
+    const home = rendered.get(artifact(locale, 'home'));
+    assert.ok(home.includes(`href="${route(locale, 'regulation')}"`));
+    assert.doesNotMatch(home, /class="empty"/);
+  }
+  assert.throws(() => render({ ...site, products: site.products.map((p, i) => i ? p : { ...p, family: 'inconnue' }) }, []), /Famille invalide/);
 });
 
 test('HTTP : toutes les pages localisées, assets et réponse 404', async () => {

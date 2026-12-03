@@ -21,12 +21,12 @@
   "demoUrl": "",
   "socialLinks": [],
   "products": [
-    { "id": "genikyc", "name": "GeniKYC", "status": "development", "icon": "identity", "enabled": true },
-    { "id": "geniocr", "name": "GeniOCR", "status": "development", "icon": "scan", "enabled": true },
-    { "id": "genirisk", "name": "GeniRisk", "status": "development", "icon": "chart", "enabled": true },
-    { "id": "genifraud", "name": "GeniFraud", "status": "development", "icon": "shield", "enabled": true },
-    { "id": "geniscreen", "name": "GeniScreen", "status": "development", "icon": "search", "enabled": true },
-    { "id": "genirevision", "name": "GeniRevision", "status": "upcoming", "icon": "calendar", "enabled": true },
-    { "id": "geniaml", "name": "GeniAML", "status": "upcoming", "icon": "pulse", "enabled": true }
+    { "id": "genikyc", "name": "GeniKYC", "status": "development", "icon": "identity", "family": "onboarding", "enabled": true },
+    { "id": "geniocr", "name": "GeniOCR", "status": "development", "icon": "scan", "family": "onboarding", "enabled": true },
+    { "id": "genifraud", "name": "GeniFraud", "status": "development", "icon": "shield", "family": "onboarding", "enabled": true },
+    { "id": "geniscreen", "name": "GeniScreen", "status": "development", "icon": "search", "family": "screening", "enabled": true },
+    { "id": "genirisk", "name": "GeniRisk", "status": "development", "icon": "chart", "family": "screening", "enabled": true },
+    { "id": "genirevision", "name": "GeniRevision", "status": "upcoming", "icon": "calendar", "family": "monitoring", "enabled": true },
+    { "id": "geniaml", "name": "GeniAML", "status": "upcoming", "icon": "pulse", "family": "monitoring", "enabled": true }
   ]
 }
