@@ -242,8 +242,14 @@ summary .icon:last-child { inline-size: .9rem; block-size: .9rem; }
 .reference-list li { display: grid; gap: .2rem; padding: .75rem .9rem; background: white; border: 1px solid var(--line); border-inline-start: 3px solid var(--teal); border-radius: .45rem; }
 .reference-list a { font-weight: 650; line-height: 1.4; }
 .reference-list span { color: var(--muted); font-size: .92rem; line-height: 1.45; }
-.reference-group + .reference-group { margin-block-start: 1.8rem; }
-.reference-group h3 { font-size: 1.15rem; }
+.reference-group { background: var(--soft); border: 1px solid #c9d8ee; border-inline-start: 6px solid var(--navy); border-radius: .55rem; padding: 1rem 1.2rem .6rem; }
+.reference-group + .reference-group { margin-block-start: 1.1rem; }
+.reference-group h3 { font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); }
+[dir="rtl"] .reference-group h3 { letter-spacing: normal; }
+.reference-group:nth-of-type(3), .reference-group:nth-of-type(4) { border-inline-start-color: #1e4fa3; }
+.reference-group .reference-list { gap: 0; margin-block-start: .5rem; }
+.reference-group .reference-list li { background: transparent; border: 0; border-block-end: 1px dashed #d3deea; border-radius: 0; padding: .5rem 0; }
+.reference-group .reference-list li:last-child { border-block-end: 0; }
 .note { font-size: .9rem; margin-block-start: .8rem; }
 .note .text-link { display: inline; }
 

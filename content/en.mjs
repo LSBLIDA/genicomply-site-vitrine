@@ -96,7 +96,7 @@ export default {
       ['Integration and modularity', 'Each GENI engine is designed to connect through APIs to onboarding and file management tools. Interface contracts, volumes and timing are agreed with each institution.'],
       ['Deployment options', 'The range is designed for installation on the institution’s own infrastructure. Requirements, operating responsibilities and recovery plans are set with its teams.']]],
     security: ['Security and data protection', 'The security, data protection and AI governance principles that guide the design of the GENI range.', [
-      ['Access and separation of duties', 'Role-based permissions and separate roles for preparing, approving and reviewing files: no one approves alone what they prepared.'],
+      ['Access and separation of duties', 'Role-based permissions and separate roles for preparing, approving and reviewing files, in the spirit of the three lines model: operations, compliance, internal audit. No one approves alone what they prepared.'],
       ['Traceability', 'Operations are logged: who viewed or changed a file, when and on what basis. The origin of every automated result remains identifiable.'],
       ['AI governance', 'AI suggests, the analyst decides. Every automated result shows its source and confidence level, no decision adverse to a customer is taken without human review, and the rules and models used are versioned.'],
       ['Data location', 'The range is designed for deployment on the institution’s infrastructure, so that customer documents and data stay within its perimeter and under its control.'],
@@ -139,8 +139,9 @@ export default {
       ['February 2023', 'Law No. 23-01 amends and supplements Law No. 05-01 on preventing and combating money laundering and terrorist financing.'],
       ['June 2023', 'Law No. 23-09 on the monetary and banking law replaces Ordinance No. 03-11 on money and credit. Regulation No. 11-08 on banks’ internal control remains the reference for the control framework.'],
       ['November 2023', 'Four executive decrees of 29 November 2023 (Nos. 23-428 to 23-431) set out the framework: asset freezing, the public register of beneficial owners kept by the CNRC, risk-based supervision and the targeted international sanctions committee.'],
-      ['July 2024', 'The Bank of Algeria adopts Regulation No. 24-03 on preventing and combating money laundering, terrorist financing and proliferation financing.'],
+      ['July 2024', 'The Bank of Algeria adopts Regulation No. 24-03 on preventing and combating money laundering, terrorist financing and proliferation financing. Executive Decree No. 24-242 governs obliged entities’ internal control programmes.'],
       ['October 2024', 'The FATF places Algeria under increased monitoring, known as the “grey list”, with an action plan.'],
+      ['November 2024', 'Instruction No. 03-2024 sets out customer due diligence; guidelines cover identifying and verifying beneficial owners.'],
       ['March 2025', 'Three executive decrees govern the freezing and seizure of funds, the targeted international sanctions committee and the national list of terrorist persons and entities.'],
       ['May – July 2025', 'The Bank of Algeria issues guidelines on customer due diligence and risk self-assessment. Laws No. 25-10 (AML/CFT) and No. 25-11 (personal data) are enacted on 24 July.'],
       ['September – October 2025', 'Regulation No. 25-14 supplements Regulation No. 24-03. New guidelines cover politically exposed persons and high-risk countries.'],
@@ -154,8 +155,8 @@ export default {
       ['Match due diligence to risk', 'Classify customers using the institution’s risk self-assessment and apply enhanced measures to PEPs and high-risk countries.', ['genirisk', 'geniscreen']],
       ['Screen and freeze without delay', 'Check customers against United Nations lists and the national list, which underpin asset freezing, and against OFAC, EU and UK lists applied by foreign correspondent banks. Document how each match is handled.', ['geniscreen']]
     ],
-    textsIntro: ['Reference texts', 'The key texts to know', 'FATF standards, United Nations, OFAC, European Union and United Kingdom sanctions lists, then Algerian texts. Links to official publications; the texts cited on each product page come from this list.'],
-    groups: { intl: 'FATF standards and international sanctions lists', law: 'Algerian laws and decrees', bank: 'Bank of Algeria and CTRF', data: 'Personal data protection' },
+    textsIntro: ['Reference texts', 'The GENI COMPLY reference framework', 'Banking and prudential law, the anti-money laundering framework, internal control standards and international standards, with links to official publications. The texts cited on each product page come from this list.'],
+    groups: { 'bank-law': 'National banking and prudential law', aml: 'National anti-money laundering framework', 'ic-intl': 'International internal control standards', intl: 'International financial compliance standards', lists: 'Reference sanctions lists', data: 'Personal data protection' },
     disclaimer: 'Informative summary based on published texts, as of 3 December 2026. It is not legal advice: refer to the Official Journal and Bank of Algeria publications.'
   }
 };

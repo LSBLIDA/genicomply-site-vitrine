@@ -96,7 +96,7 @@ export default {
       ['Intégration et modularité', 'Chaque moteur GENI est conçu pour s’intégrer par API aux outils d’entrée en relation et de gestion des dossiers. Contrats d’interface, volumes et délais sont définis avec chaque établissement.'],
       ['Modes de déploiement', 'La gamme est pensée pour une installation sur l’infrastructure de l’établissement. Prérequis, responsabilités d’exploitation et plan de reprise sont fixés avec ses équipes.']]],
     security: ['Sécurité et protection des données', 'Les principes de sécurité, de protection des données et de gouvernance de l’IA qui guident la conception de la gamme GENI.', [
-      ['Accès et séparation des rôles', 'Habilitations par rôle et séparation entre préparation, validation et contrôle du dossier : personne ne valide seul ce qu’il a préparé.'],
+      ['Accès et séparation des rôles', 'Habilitations par rôle et séparation entre préparation, validation et contrôle du dossier, dans l’esprit du modèle des trois lignes : opérations, conformité, audit interne. Personne ne valide seul ce qu’il a préparé.'],
       ['Traçabilité des opérations', 'Les traitements sont journalisés : qui a consulté ou modifié un dossier, quand et sur quelle base. L’origine de chaque résultat automatique reste identifiable.'],
       ['Gouvernance de l’IA', 'L’IA propose, l’analyste décide. Chaque résultat automatique indique sa source et son niveau de confiance, aucune décision défavorable au client n’est prise sans revue humaine, et les règles et modèles utilisés sont versionnés.'],
       ['Localisation des données', 'La gamme est conçue pour être déployée sur l’infrastructure de l’établissement, afin que les pièces et données clients restent dans son périmètre et sous son contrôle.'],
@@ -139,8 +139,9 @@ export default {
       ['Février 2023', 'La loi n° 23-01 modifie et complète la loi n° 05-01 relative à la prévention et à la lutte contre le blanchiment d’argent et le financement du terrorisme.'],
       ['Juin 2023', 'La loi n° 23-09 portant loi monétaire et bancaire remplace l’ordonnance n° 03-11 relative à la monnaie et au crédit. Le règlement n° 11-08 sur le contrôle interne des banques reste la référence du dispositif de contrôle.'],
       ['Novembre 2023', 'Quatre décrets exécutifs du 29 novembre 2023 (n° 23-428 à 23-431) précisent le dispositif : gel des fonds, registre public des bénéficiaires effectifs tenu au CNRC, supervision fondée sur les risques et comité de suivi des sanctions internationales ciblées.'],
-      ['Juillet 2024', 'La Banque d’Algérie adopte le règlement n° 24-03 relatif à la prévention et à la lutte contre le blanchiment d’argent, le financement du terrorisme et le financement de la prolifération.'],
+      ['Juillet 2024', 'La Banque d’Algérie adopte le règlement n° 24-03 relatif à la prévention et à la lutte contre le blanchiment d’argent, le financement du terrorisme et le financement de la prolifération. Le décret exécutif n° 24-242 encadre les programmes de contrôle interne des assujettis.'],
       ['Octobre 2024', 'Le GAFI place l’Algérie sous surveillance renforcée, dite « liste grise », assortie d’un plan d’action.'],
+      ['Novembre 2024', 'L’instruction n° 03-2024 précise le devoir de vigilance ; des lignes directrices encadrent l’identification et la vérification des bénéficiaires effectifs.'],
       ['Mars 2025', 'Trois décrets exécutifs encadrent le gel et la saisie des fonds, le comité de suivi des sanctions internationales ciblées et la liste nationale des personnes et entités terroristes.'],
       ['Mai – juillet 2025', 'La Banque d’Algérie publie des lignes directrices sur le devoir de vigilance et l’auto-évaluation des risques. Les lois n° 25-10 (LCB-FT) et n° 25-11 (données personnelles) sont promulguées le 24 juillet.'],
       ['Septembre – octobre 2025', 'Le règlement n° 25-14 complète le règlement n° 24-03. De nouvelles lignes directrices portent sur les personnes politiquement exposées et les pays à haut risque.'],
@@ -154,8 +155,8 @@ export default {
       ['Adapter la vigilance au risque', 'Classer les clients selon l’auto-évaluation des risques de l’établissement et renforcer les mesures pour les PPE et les pays à haut risque.', ['genirisk', 'geniscreen']],
       ['Filtrer et geler sans délai', 'Confronter la clientèle aux listes des Nations unies et à la liste nationale, qui fondent le gel des fonds, ainsi qu’aux listes OFAC, UE et Royaume-Uni appliquées par les correspondants étrangers. Documenter le traitement de chaque correspondance.', ['geniscreen']]
     ],
-    textsIntro: ['Textes de référence', 'Les principaux textes à connaître', 'Normes du GAFI, listes de sanctions de l’ONU, de l’OFAC, de l’Union européenne et du Royaume-Uni, puis textes algériens. Liens vers les publications officielles ; les textes cités sur chaque fiche produit proviennent de cette liste.'],
-    groups: { intl: 'Normes du GAFI et listes de sanctions internationales', law: 'Lois et décrets algériens', bank: 'Banque d’Algérie et CTRF', data: 'Protection des données personnelles' },
+    textsIntro: ['Textes de référence', 'Le cadre de référence de GENI COMPLY', 'Droit bancaire et prudentiel, dispositif anti-blanchiment, standards de contrôle interne et normes internationales, avec des liens vers les publications officielles. Les textes cités sur chaque fiche produit proviennent de cette liste.'],
+    groups: { 'bank-law': 'Droit bancaire et prudentiel national', aml: 'Dispositif national de lutte anti-blanchiment', 'ic-intl': 'Standards internationaux de contrôle interne', intl: 'Normes internationales de conformité financière', lists: 'Listes de sanctions de référence', data: 'Protection des données personnelles' },
     disclaimer: 'Synthèse informative établie à partir des textes publiés, à jour au 3 décembre 2026. Elle ne constitue pas un avis juridique : référez-vous au Journal officiel et aux publications de la Banque d’Algérie.'
   }
 };
