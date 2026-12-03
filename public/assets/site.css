@@ -459,6 +459,58 @@ details.refs > summary .icon:last-child { margin-inline-start: auto; }
 details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .refs-count { color: var(--muted); font-weight: 600; }
 
+/* Fiches « vitrine » : enjeux en exergue et blocs fonctionnels illustrés */
+.lead { margin-block-start: .8rem; color: var(--ink); font-size: clamp(1.08rem, 1.5vw, 1.24rem); line-height: 1.6; }
+.panel-accent { background: #f2fbf9; border-color: #b9dcd4; box-shadow: inset 4px 0 0 var(--teal); }
+[dir="rtl"] .panel-accent { box-shadow: inset -4px 0 0 var(--teal); }
+.split .lead + .subsection { margin-block-start: 1.6rem; }
+.subsection > h2 + p { margin-block-start: .5rem; }
+.feature-blocks { display: grid; gap: clamp(2.6rem, 5vw, 4.2rem); margin-block-start: 1.8rem; }
+.feature-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.feature-block.is-reversed .fb-text { order: 2; }
+.fb-text h3 { font-size: clamp(1.3rem, 2.2vw, 1.65rem); letter-spacing: -.02em; }
+.fb-text > p { margin-block: .65rem 1rem; font-size: 1.02rem; }
+.fb-text .check-list li { align-items: start; }
+.fb-text .check-list .icon { margin-block-start: .2rem; }
+.fbv { overflow: hidden; min-inline-size: 0; border: 1px solid #c9d8e2; border-radius: .85rem; background: #f3f8fa; color: #22384c; box-shadow: 0 1rem 2.5rem #0b182b1f; }
+.fbv-body { display: grid; gap: .6rem; padding: .9rem; font-size: .84rem; line-height: 1.4; }
+.fbv-body p { color: inherit; }
+.fbv-body .icon { inline-size: 1rem; block-size: 1rem; }
+.fbv-groups { display: grid; gap: .55rem; }
+.fbv-group { padding: .55rem .7rem; background: white; border: 1px solid #dce6ec; border-inline-start: 4px solid var(--teal); border-radius: .45rem; }
+.fbv-group.is-foreign { border-inline-start-color: #1e4fa3; }
+.fbv-group.is-pep { border-inline-start-color: #b9892e; }
+.fbv-group ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.fbv-group li { display: grid; grid-template-columns: minmax(6.5rem, auto) minmax(0, 1fr) auto; align-items: center; gap: .5rem; padding: .3rem 0; }
+.fbv-group li + li { border-block-start: 1px solid #edf2f5; }
+.fbv-group li b { color: #112b40; }
+.fbv-group li > span:not(.pv-chip) { color: #5b6f80; }
+.fbv-variants { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.fbv-key { min-inline-size: 4.5rem; color: #5b6f80; font-size: .76rem; font-weight: 700; }
+.fbv-name { padding: .2rem .6rem; background: white; border: 1px solid #c9d8e2; border-radius: 1rem; color: #112b40; font-weight: 650; }
+.fbv-compare { margin-block-start: .2rem; background: white; border: 1px solid #dce6ec; border-radius: .45rem; }
+.fbv-compare th { padding-inline-start: .6rem; }
+.fbv-compare td:nth-child(2) { display: flex; align-items: center; gap: .35rem; min-block-size: 2rem; }
+.fbv-compare td:last-child { display: table-cell; padding-inline-end: .6rem; }
+.fbv-result { display: flex; align-items: center; gap: .4rem; padding: .5rem .65rem; border-radius: .45rem; background: #fdf0d2; color: #7a4e05 !important; font-weight: 700; }
+.fbv-timeline, .fbv-pipeline { list-style: none; margin: 0; padding: 0; display: grid; }
+.fbv-timeline { gap: .5rem; }
+.fbv-timeline li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: .6rem; padding: .6rem .7rem; background: white; border: 1px solid #dce6ec; border-inline-start: 4px solid #9fb4c2; border-radius: .45rem; }
+.fbv-timeline li.is-human { border-inline-start-color: var(--teal); }
+.fbv-timeline time { color: #5b6f80; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fbv-timeline :is(b, span, em) { display: block; }
+.fbv-timeline b { color: #112b40; }
+.fbv-timeline div > span { color: #455b6f; }
+.fbv-timeline em { display: inline-flex; align-items: center; gap: .25rem; margin-block-start: .3rem; color: var(--teal); font-size: .76rem; font-style: normal; font-weight: 700; }
+.fbv-timeline em .icon { inline-size: .85rem; block-size: .85rem; }
+.fbv-pipeline { position: relative; gap: .9rem; padding-block: .2rem; }
+.fbv-pipeline::before { content: ""; position: absolute; inset-block: 1.2rem; inset-inline-start: 1.05rem; inline-size: 2px; background: #b9d3d8; }
+.fbv-pipeline li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7rem; }
+.fbv-pipeline .icon-box { inline-size: 2.2rem; block-size: 2.2rem; background: white; border: 1px solid #b9d3d8; }
+.fbv-pipeline li:nth-child(3) .icon-box { background: #fdf0d2; border-color: #ecd39a; color: #7a4e05; }
+.fbv-pipeline b { color: #112b40; font-size: .9rem; }
+.fbv-pipeline small { color: #5b6f80; font-weight: 650; }
+
 /* Schémas : cycle de vie, architecture, séparation des rôles, hiérarchie des textes */
 .diagram { padding: clamp(1rem, 2.5vw, 1.6rem); background: var(--soft); border: 1px solid var(--line); border-radius: 1.1rem; }
 .diagram > figcaption { display: flex; align-items: center; gap: .45rem; margin-block-start: 1rem; color: var(--muted); font-size: .86rem; line-height: 1.4; }
@@ -614,6 +666,8 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
   .footer-products { grid-template-columns: 1fr; }
 }
 @media (max-width: 44rem) {
+  .feature-block { grid-template-columns: minmax(0, 1fr); }
+  .feature-block.is-reversed .fb-text { order: 0; }
   .lc-stages, .roles-lines { grid-template-columns: minmax(0, 1fr); }
   .lc-stage:nth-child(n) .lc-arrow, .role-line .lc-arrow { display: grid; inset-inline-start: 50%; inset-block-start: -1.55rem; translate: -50% 0; }
   [dir="rtl"] :is(.lc-stage, .role-line) .lc-arrow { translate: 50% 0; }
@@ -637,6 +691,8 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
   .hero-symbol { display: none; }
 }
 @media (max-width: 32rem) {
+  .fbv-group li { grid-template-columns: minmax(0, 1fr) auto; }
+  .fbv-group li > span:not(.pv-chip) { grid-column: 1 / -1; grid-row: 2; }
   .dash-families, .dash-widgets { grid-template-columns: minmax(0, 1fr); }
   .dash-modules { display: none; }
   .hier-intl ul { grid-template-columns: minmax(0, 1fr); }

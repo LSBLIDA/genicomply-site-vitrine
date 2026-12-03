@@ -65,18 +65,18 @@ export default {
   ],
   geniscreen: [
     'Sanctions and PEP screening',
-    'Assess potential matches and keep a record of checks and how they were resolved.',
-    'Spelling variants and similar names can produce ambiguous matches. Analysts need context and the source of each match.',
+    'GeniScreen checks your customers and their beneficial owners against sanctions and PEP lists, in Arabic and French, and keeps a record of how every match was resolved.',
+    'One name can be written many ways: Mohamed, Mohammed, محمد. Namesakes trigger waves of alerts, and every dismissed match must be justified. For the UN and national lists, freezing measures apply without delay.',
     ['Screening of customers and beneficial owners', 'UN Consolidated List and Algerian national list (asset freezing)', 'OFAC (SDN), European Union and United Kingdom lists', 'Other lists according to the institution’s policy', 'Politically exposed persons (PEPs) and their associates', 'Potential match management', 'Re-screening after every list update', 'False-positive handling', 'Screening history'],
-    'Re-screening flags a name match. An analyst compares the available details, records the conclusion and retains the history.',
-    ['Select the lists', 'Search for matches', 'Assess the results', 'Record and repeat checks'],
-    'Make checks reproducible and document false positives, escalations and re-screening decisions.',
-    'List sources, access and update frequency will be agreed with each institution. The KYC record receives information relevant to reviewing a match.',
-    [['Which lists will be used?', 'The intended scope covers the UN Security Council Consolidated List and the Algerian national list, which underpin freezing duties, as well as the OFAC (SDN), European Union and United Kingdom lists. Other lists can be added according to the institution’s policy.'], ['How will similar names be handled?', 'The planned workflow provides comparison data, human review and recorded decision reasons.'],
+    'The UN Security Council adds a person to its Consolidated List. As soon as the list is updated, GeniScreen re-screens the customer base and flags two potential matches. The analyst dismisses the first, a namesake with a different date of birth, and escalates the second to the head of compliance, who decides on the freeze.',
+    ['Choose the lists', 'Screen the customer and beneficial owners', 'Resolve each match', 'Re-screen after every update'],
+    'Less time lost on namesakes, documented and repeatable decisions, and a dated record of every check to show during an inspection.',
+    'GeniScreen is called by API: in real time at onboarding, or in batches for the whole portfolio. List sources and update frequency are agreed with your institution.',
+    [['Which lists are screened?', 'The UN Security Council Consolidated List and the Algerian national list, which underpin freezing duties, as well as the OFAC (SDN), European Union and United Kingdom lists. Other lists can be added according to the institution’s policy.'], ['How is a namesake dismissed?', 'The analyst compares the date of birth, nationality and available identifiers, then dismisses the match with a mandatory reason. The reason and the details reviewed stay in the history.'],
      ['Why also screen against OFAC, EU and UK lists?', 'Not all of these lists fall under Algerian law, but correspondent banks and foreign partners apply them. Screening against them reduces the risk of international transactions being blocked or rejected.'],
      ['Are politically exposed persons covered?', 'Yes, including family members and close associates, depending on the sources selected.'],
-     ['What happens when a list is updated?', 'The customer base is re-screened after each update so that new matches can be handled promptly.'],
-     ['Can screening be called from another system?', 'An API is planned for real-time onboarding and for batch processing.']
+     ['What happens when a list is updated?', 'The whole customer base is re-screened, and new matches go straight to the analyst’s queue.'],
+     ['Can screening be called from another system?', 'Yes, by API: in real time at onboarding, and in batches for the existing portfolio.']
     ]
   ],
   genirevision: [

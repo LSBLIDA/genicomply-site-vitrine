@@ -15,6 +15,7 @@ Site institutionnel statique en français, anglais et arabe, avec mise en page R
 | `content/products-{fr,en,ar}.mjs` | Fiches des sept solutions |
 | `content/routes.mjs` | Slugs localisés, catégories éditoriales et familles de produits |
 | `content/visuals.mjs` | Libellés des maquettes d’écran des fiches, de la section « Bénéficiaires effectifs » et de la démo de scan |
+| `content/blocks.mjs` | Blocs « fonctionnalités » illustrés des fiches produits (texte, points clés, illustration) |
 | `content/diagrams.mjs` | Textes du tableau de bord de l’accueil et des schémas (cycle de vie, architecture, rôles, hiérarchie des textes) |
 | `content/references.mjs` | Textes réglementaires cités sur les fiches produits et la page « Contexte réglementaire » |
 | `content/articles.json` | Articles, brouillons et traductions |
@@ -78,6 +79,10 @@ Un champ facultatif `image` fournit le chemin à partir de `/assets/`, accompagn
 ### Validation juridique
 
 Les notices sont éditables et marquées comme brouillons. Tant que `legalApproved` vaut `false`, elles contiennent une directive `noindex` et restent hors du sitemap. Ce réglage n’est pas un contrôle d’accès. Avant publication, remplacer les éléments provisoires, contrôler l’identité de l’éditeur et de l’hébergeur, documenter les traitements de messagerie et les journaux d’hébergement, et faire relire les trois versions. Renseigner le crédit Tadjeddine & Partners uniquement après validation.
+
+## Fiches produits illustrées
+
+Une fiche qui possède des blocs dans `content/blocks.mjs` suit une mise en page « vitrine » : enjeux et bénéfices en exergue, puis des blocs de fonctionnalités où le texte alterne avec une illustration (données fictives), puis le cas d’usage, l’intégration et le parcours. Le rendu est dans `scripts/blocks.mjs`. Une fiche sans blocs garde la liste simple des fonctionnalités. GeniScreen est la première fiche à suivre ce modèle.
 
 ## Tableau de bord et schémas
 

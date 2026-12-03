@@ -10,6 +10,7 @@ import { icon } from './icons.mjs';
 import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
+import { hasBlocks, featureBlocks } from './blocks.mjs';
 
 export const copy = { fr, en, ar };
 const translations = { fr: productsFr, en: productsEn, ar: productsAr };
@@ -245,19 +246,33 @@ function productPage(site, t, locale, product) {
   const sections = [[t.ui.problem, problem], [t.ui.use, use], [t.ui.outcomes, benefits], [t.ui.integration, integration]];
   const related = product.id === 'genikyc' ? ['geniocr', 'geniscreen', 'genirevision'] : ['genikyc', product.id === 'geniaml' ? 'genirisk' : 'genirevision'];
   const eyebrow = product.id === 'genikyc' ? t.ui.flagship : t.ui.product;
+  const flowList = `<ol class="product-flow">${flow.map((step, i) => `<li><span class="icon-box">${icon(['document','grid','search','check'][i])}</span>${esc(step)}</li>`).join('')}</ol>`;
+  // Fiche « vitrine » : enjeux et bénéfices, blocs illustrés, puis cas d’usage et parcours.
+  const showcase = hasBlocks(locale, product.id) ? `
+    <section class="band"><div class="wrap split">
+      <div><h2>${esc(t.ui.problem)}</h2><p class="lead">${esc(problem)}</p></div>
+      <article class="panel panel-accent"><h2>${esc(t.ui.outcomes)}</h2><p>${esc(benefits)}</p></article>
+    </div></section>
+    <section class="band soft"><div class="wrap"><h2>${esc(t.ui.features)}</h2>${featureBlocks(locale, product.id, product.name.replace(/^Geni/, '').toUpperCase())}</div></section>
+    <section class="band"><div class="wrap split">
+      <div><h2>${esc(t.ui.use)}</h2><p class="lead">${esc(use)}</p>
+        <div class="subsection"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div>
+      <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
+    </div></section>` : '';
   return `<section class="page-hero product-hero"><div class="wrap">
     <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
       <p class="product-hero-sub">${esc(subtitle)}</p><p>${esc(intro)}</p>
       <div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div></div>
     <div class="product-visual">${productVisual(locale, product.id)}</div>
   </div></section>
+${hasBlocks(locale, product.id) ? showcase : `
     <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
     </div></section>
     <section class="band soft"><div class="wrap split">
       <div><h2>${esc(t.ui.features)}</h2>${list(features, 'check-list')}</div>
-      <div><h2>${esc(t.ui.flow)}</h2><ol class="product-flow">${flow.map((step, i) => `<li><span class="icon-box">${icon(['document','grid','search','check'][i])}</span>${esc(step)}</li>`).join('')}</ol></div>
-    </div></section>${product.id === 'genikyc' ? uboSection(locale) : ''}
+      <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
+    </div></section>`}${product.id === 'genikyc' ? uboSection(locale) : ''}
     <section class="inline-cta"><div class="wrap inline-cta-inner"><p>${esc(t.ui.midCta.replace('{product}', product.name))}</p>
       ${link(locale, 'demo', t.ui.demo, 'button button-primary')}</div></section>
     <section class="band"><div class="wrap split"><div><h2>${esc(t.ui.faq)}</h2>

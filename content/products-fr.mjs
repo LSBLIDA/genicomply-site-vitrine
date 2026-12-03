@@ -66,18 +66,18 @@ export default {
   ],
   geniscreen: [
     'Filtrage sanctions et personnes politiquement exposées',
-    'Examiner les correspondances potentielles et conserver la trace des vérifications et de leur qualification.',
-    'Les variantes orthographiques et les homonymes produisent des rapprochements ambigus. Les analystes ont besoin de contexte et de l’origine des correspondances.',
+    'GeniScreen confronte vos clients et leurs bénéficiaires effectifs aux listes de sanctions et de PPE, en arabe comme en français, et garde la trace de chaque correspondance qualifiée.',
+    'Un même nom s’écrit de plusieurs façons : Mohamed, Mohammed, محمد. Les homonymes génèrent des alertes en série, et chaque correspondance écartée doit pouvoir être justifiée. Pour les listes de l’ONU et la liste nationale, les mesures de gel s’appliquent sans délai.',
     ['Screening des clients et des bénéficiaires effectifs', 'Liste récapitulative de l’ONU et liste nationale algérienne (gel des fonds)', 'Listes OFAC (SDN), Union européenne et Royaume-Uni', 'Autres listes selon la politique de l’établissement', 'Personnes politiquement exposées (PPE) et leurs proches', 'Gestion des correspondances potentielles', 'Nouveau screening à chaque mise à jour des listes', 'Gestion des faux positifs', 'Traçabilité des vérifications'],
-    'Un rapprochement de nom apparaît lors d’un nouveau screening. L’analyste compare les éléments disponibles, documente sa conclusion et conserve l’historique.',
-    ['Sélectionner les listes', 'Rechercher des correspondances', 'Qualifier les résultats', 'Tracer et relancer les vérifications'],
-    'Rendre les contrôles reproductibles et mieux documenter les faux positifs, les escalades et les réexamens.',
-    'Les sources de listes, leur accès et leur fréquence de mise à jour seront définis avec l’établissement. Le dossier reçoit les données utiles à la qualification.',
-    [['Quelles listes seront utilisées ?', 'Le périmètre cible couvre la liste récapitulative du Conseil de sécurité de l’ONU et la liste nationale algérienne, qui fondent les obligations de gel, ainsi que les listes OFAC (SDN), de l’Union européenne et du Royaume-Uni. D’autres listes peuvent s’ajouter selon la politique de l’établissement.'], ['Comment qualifier un homonyme ?', 'Le parcours cible prévoit des éléments de comparaison, une revue et des motifs de décision.'],
+    'Le Conseil de sécurité ajoute une personne à sa liste récapitulative. Dès la mise à jour, GeniScreen refiltre la clientèle et signale deux correspondances potentielles. L’analyste écarte la première, un homonyme né à une autre date, et transmet la seconde au responsable conformité, qui décide du gel.',
+    ['Choisir les listes', 'Filtrer le client et ses bénéficiaires', 'Qualifier chaque correspondance', 'Refiltrer à chaque mise à jour'],
+    'Moins de temps perdu sur les homonymes, des décisions motivées et reproductibles, et une trace datée de chaque vérification à présenter lors d’un contrôle.',
+    'GeniScreen s’appelle par API : en temps réel à l’entrée en relation, ou par lots pour l’ensemble du portefeuille. Les sources de listes et leur fréquence de mise à jour sont définies avec votre établissement.',
+    [['Quelles listes sont filtrées ?', 'La liste récapitulative du Conseil de sécurité de l’ONU et la liste nationale algérienne, qui fondent les obligations de gel, ainsi que les listes OFAC (SDN), de l’Union européenne et du Royaume-Uni. D’autres listes peuvent s’ajouter selon la politique de l’établissement.'], ['Comment un homonyme est-il écarté ?', 'L’analyste compare la date de naissance, la nationalité et les identifiants disponibles, puis écarte la correspondance avec un motif obligatoire. Le motif et les éléments consultés restent dans l’historique.'],
      ['Pourquoi filtrer aussi les listes OFAC, UE et Royaume-Uni ?', 'Ces listes ne relèvent pas toutes du droit algérien, mais les banques correspondantes et les partenaires étrangers les appliquent. Les filtrer réduit le risque de blocage ou de rejet des opérations internationales.'],
      ['Les personnes politiquement exposées sont-elles couvertes ?', 'Oui, y compris les membres de leur famille et les personnes qui leur sont étroitement associées, selon les sources retenues.'],
-     ['Que se passe-t-il quand une liste est mise à jour ?', 'Un nouveau filtrage de la clientèle est prévu à chaque mise à jour, afin de traiter rapidement les nouvelles correspondances.'],
-     ['Le filtrage peut-il être appelé depuis un autre système ?', 'Une interface API est prévue pour l’entrée en relation en temps réel et pour les traitements par lots.']
+     ['Que se passe-t-il quand une liste est mise à jour ?', 'Toute la clientèle est refiltrée, et les nouvelles correspondances arrivent directement dans la file de l’analyste.'],
+     ['Le filtrage peut-il être appelé depuis un autre système ?', 'Oui, par API : en temps réel lors de l’entrée en relation, et par lots pour le portefeuille existant.']
     ]
   ],
   genirevision: [
