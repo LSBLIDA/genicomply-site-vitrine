@@ -82,7 +82,7 @@ Les notices sont éditables et marquées comme brouillons. Tant que `legalApprov
 
 ## Fiches produits illustrées
 
-Une fiche qui possède des blocs dans `content/blocks.mjs` suit une mise en page « vitrine » : enjeux et bénéfices en exergue, puis des blocs de fonctionnalités où le texte alterne avec une illustration (données fictives), puis le cas d’usage, l’intégration et le parcours. Le rendu est dans `scripts/blocks.mjs`. Une fiche sans blocs garde la liste simple des fonctionnalités. GeniScreen est la première fiche à suivre ce modèle.
+Une fiche qui possède des blocs dans `content/blocks.mjs` suit une mise en page « vitrine » : enjeux et bénéfices en exergue, puis des blocs de fonctionnalités où le texte alterne avec une illustration (données fictives), puis le cas d’usage, l’intégration et le parcours. Le rendu est dans `scripts/blocks.mjs`. Une fiche sans blocs garde la liste simple des fonctionnalités. Les sept fiches suivent ce modèle ; types d’illustration : `groups`, `compare`, `timeline`, `pipeline`, `checklist`, `bars`, `counts`.
 
 ## Tableau de bord et schémas
 

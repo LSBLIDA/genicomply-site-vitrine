@@ -493,6 +493,13 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .fbv-compare td:nth-child(2) { display: flex; align-items: center; gap: .35rem; min-block-size: 2rem; }
 .fbv-compare td:last-child { display: table-cell; padding-inline-end: .6rem; }
 .fbv-result { display: flex; align-items: center; gap: .4rem; padding: .5rem .65rem; border-radius: .45rem; background: #fdf0d2; color: #7a4e05 !important; font-weight: 700; }
+.fbv-result.is-danger { background: #fde3e1; color: #9b2c25 !important; }
+.fbv-check li > span:not(.pv-chip) { color: #22384c; }
+.fbv-check .icon { color: var(--teal); }
+.fbv-body .pv-card { background: white; }
+.fbv-bars { padding: .6rem .7rem; background: white; border: 1px solid #dce6ec; border-radius: .45rem; gap: .5rem; }
+.fbv-bars li { grid-template-columns: minmax(0, 1fr) 7rem 2.2rem; }
+.fbv-bars .is-neg .fill { fill: #8aa4b4; }
 .fbv-timeline, .fbv-pipeline { list-style: none; margin: 0; padding: 0; display: grid; }
 .fbv-timeline { gap: .5rem; }
 .fbv-timeline li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: .6rem; padding: .6rem .7rem; background: white; border: 1px solid #dce6ec; border-inline-start: 4px solid #9fb4c2; border-radius: .45rem; }
@@ -507,7 +514,7 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .fbv-pipeline::before { content: ""; position: absolute; inset-block: 1.2rem; inset-inline-start: 1.05rem; inline-size: 2px; background: #b9d3d8; }
 .fbv-pipeline li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7rem; }
 .fbv-pipeline .icon-box { inline-size: 2.2rem; block-size: 2.2rem; background: white; border: 1px solid #b9d3d8; }
-.fbv-pipeline li:nth-child(3) .icon-box { background: #fdf0d2; border-color: #ecd39a; color: #7a4e05; }
+.fbv-pipeline li.is-alert .icon-box { background: #fdf0d2; border-color: #ecd39a; color: #7a4e05; }
 .fbv-pipeline b { color: #112b40; font-size: .9rem; }
 .fbv-pipeline small { color: #5b6f80; font-weight: 650; }
 

@@ -10,6 +10,7 @@ import { locales, routes, families } from '../content/routes.mjs';
 import { references, productReferences } from '../content/references.mjs';
 import { serve } from './preview.mjs';
 import diagrams from '../content/diagrams.mjs';
+import blocks from '../content/blocks.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(repo, 'public');
@@ -157,6 +158,20 @@ test('Tableau de bord de l’accueil et schémas explicatifs', () => {
     assert.equal(lifecycle.match(/dg-module is-upcoming/g)?.length ?? 0, enabled.filter(p => p.status === 'upcoming').length);
     assert.equal(block(rendered.get(artifact(locale, 'security')), 'roles').match(/class="role-line /g)?.length, 3, `${locale} rôles`);
     assert.equal(block(rendered.get(artifact(locale, 'regulation')), 'hierarchy').match(/class="hier-level /g)?.length, 4, `${locale} hiérarchie`);
+  }
+});
+
+test('Fiches illustrées : blocs et illustrations dans les trois langues', () => {
+  for (const product of site.products.filter(p => p.enabled)) {
+    const count = blocks.fr[product.id]?.length;
+    assert.ok(count >= 3, `${product.id} : au moins trois blocs`);
+    for (const locale of locales) {
+      assert.equal(blocks[locale][product.id].length, count, `${locale} ${product.id}`);
+      blocks[locale][product.id].forEach((block, i) => assert.equal(block.visual, blocks.fr[product.id][i].visual, `${locale} ${product.id} ${i}`));
+      const sheet = rendered.get(artifact(locale, product.id));
+      assert.equal(sheet.match(/<article class="feature-block/g)?.length, count, `${locale} ${product.id} rendu`);
+      assert.equal(sheet.match(/class="fbv"/g)?.length, count);
+    }
   }
 });
 
