@@ -171,6 +171,7 @@ test('Fiches illustrées : blocs et illustrations dans les trois langues', () =>
       const sheet = rendered.get(artifact(locale, product.id));
       assert.equal(sheet.match(/<article class="feature-block/g)?.length, count, `${locale} ${product.id} rendu`);
       assert.equal(sheet.match(/class="fbv"/g)?.length, count);
+      assert.ok(sheet.includes(`<p class="product-tagline">`) && blocks[locale].taglines[product.id], `${locale} ${product.id} promesse`);
     }
   }
 });

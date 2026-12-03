@@ -10,7 +10,7 @@ import { icon } from './icons.mjs';
 import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
-import { hasBlocks, featureBlocks } from './blocks.mjs';
+import { hasBlocks, featureBlocks, tagline } from './blocks.mjs';
 
 export const copy = { fr, en, ar };
 const translations = { fr: productsFr, en: productsEn, ar: productsAr };
@@ -261,7 +261,7 @@ function productPage(site, t, locale, product) {
     </div></section>` : '';
   return `<section class="page-hero product-hero"><div class="wrap">
     <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
-      <p class="product-hero-sub">${esc(subtitle)}</p><p>${esc(intro)}</p>
+      ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="product-hero-sub">${esc(subtitle)}</p><p>${esc(intro)}</p>
       <div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div></div>
     <div class="product-visual">${productVisual(locale, product.id)}</div>
   </div></section>

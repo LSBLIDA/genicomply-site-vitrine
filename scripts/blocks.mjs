@@ -41,6 +41,7 @@ const visuals = {
     <div class="pv-card"><p class="pv-label">${esc(v.rowsTitle)}</p><ul class="pv-list">${v.rows.map(([label, value, tone]) => `<li>${icon('bank')}<span>${esc(label)}</span>${chip(tone, value)}</li>`).join('')}</ul></div>`
 };
 
+export const tagline = (locale, id) => blocks[locale]?.taglines?.[id] ?? '';
 export const hasBlocks = (locale, id) => Boolean(blocks[locale]?.[id]);
 
 export function featureBlocks(locale, id, label) {

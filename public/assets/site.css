@@ -459,6 +459,10 @@ details.refs > summary .icon:last-child { margin-inline-start: auto; }
 details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .refs-count { color: var(--muted); font-weight: 600; }
 
+/* Promesse en tête de fiche */
+.product-hero .page-hero-text > p.product-tagline:not(.eyebrow) { margin-block: -.2rem .6rem; color: white; font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 720; line-height: 1.25; letter-spacing: -.02em; }
+[dir="rtl"] .product-hero .page-hero-text > p.product-tagline:not(.eyebrow) { letter-spacing: normal; line-height: 1.45; }
+
 /* Fiches « vitrine » : enjeux en exergue et blocs fonctionnels illustrés */
 .lead { margin-block-start: .8rem; color: var(--ink); font-size: clamp(1.08rem, 1.5vw, 1.24rem); line-height: 1.6; }
 .panel-accent { background: #f2fbf9; border-color: #b9dcd4; box-shadow: inset 4px 0 0 var(--teal); }
