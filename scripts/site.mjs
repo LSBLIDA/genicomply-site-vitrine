@@ -15,6 +15,7 @@ import clmText from '../content/clm.mjs';
 import visualText from '../content/visuals.mjs';
 import schemaText from '../content/clm-schema.mjs';
 import peopleText from '../content/people.mjs';
+import photoText from '../content/clm-photo.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
 import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
@@ -392,6 +393,11 @@ ${productBottom(site, locale, product, { t, link, faq: (lang, id) => translation
     <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p></div>
     <ol class="clm-steps">${clm.points.map(([title, text], i) => `<li><span class="clm-num">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
   </div></section>
+  ${(() => { const ph = photoText[locale][product.id]; if (!ph) return ''; const [eb, ti, tx, alt] = ph;
+    return `<section class="band clm-photo"><div class="wrap clm-photo-grid">
+    <div class="clm-photo-text"><p class="eyebrow">${esc(eb)}</p><h2>${esc(ti)}</h2><p>${esc(tx)}</p></div>
+    <div class="clm-wins" role="img" aria-label="${esc(alt)}">${[1, 2, 3, 4, 5, 6, 7].map(i => i === 2 ? '<span class="clm-pipe clm-pipe-2 clm-pipe-empty" aria-hidden="true"></span>' : `<span class="clm-pipe clm-pipe-${i}" aria-hidden="true"><img src="/assets/solutions/${product.id}.jpg" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>
+  </div></section>`; })()}
   <section class="band clm-show"><div class="wrap">${(() => {
     const [dTitle, dDesc, dIcon] = visualText[locale].deck[product.id];
     const [show, hide] = { fr: ['Afficher le résultat', 'Masquer le résultat'], en: ['Show the result', 'Hide the result'], ar: ['عرض النتيجة', 'إخفاء النتيجة'] }[locale];

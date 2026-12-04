@@ -1790,3 +1790,48 @@ button, input, select { font-family: inherit; }
 @media (max-width: 62rem) { .people-split { grid-template-columns: minmax(0, 1fr); } .people-split .people-head { margin-block-end: .5rem; } }
 
 .intro-video .video-text > p:not(.eyebrow) + p:not(.video-lang) { margin-block-start: .9rem; }
+
+/* Une photo par solution, vue à travers trois ouvertures (rectangle, tube, arche) */
+.clm-photo { background: #fffdf9; padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
+.clm-photo-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.clm-photo-text h2 { font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: 1.2; margin-block: .4rem .8rem; }
+.clm-photo-text p:last-child { color: var(--muted); line-height: 1.7; }
+.clm-wins { position: relative; aspect-ratio: 760 / 500; }
+.clm-wins::after { content: ""; position: absolute; inset-inline: -1.2rem; inset-block-end: -1px; block-size: 3px; border-radius: 2px; background: #94a03e; }
+.clm-win { position: absolute; overflow: hidden; box-shadow: 0 24px 44px -30px rgb(15 47 42 / .55); }
+.clm-win img { position: absolute; max-inline-size: none; object-fit: cover; }
+.clm-win-rect { left: 0; top: 24%; width: 32.9%; height: 76%; border-radius: 1.6rem; }
+.clm-win-rect img { width: 303.95%; height: 131.58%; left: 0; top: -31.58%; }
+.clm-win-tube { left: 36.84%; top: 0; width: 22.37%; height: 100%; border-radius: 999px; }
+.clm-win-tube img { width: 447.06%; height: 100%; left: -164.7%; top: 0; }
+.clm-win-arch { left: 63.16%; top: 30%; width: 36.84%; height: 70%; border-radius: 999px 999px 1.6rem 1.6rem; }
+.clm-win-arch img { width: 271.43%; height: 142.86%; left: -171.43%; top: -42.86%; }
+@media (max-width: 62rem) { .clm-photo-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Photo par solution, style tubes (inspiré Fenergo, ajusté : vert GENI, tube vide cerclé d'olive) */
+.clm-photo { background: radial-gradient(120% 140% at 85% 10%, #1d4a40 0%, #0f2f2a 55%, #0b2622 100%); color: #f4f8f5; padding-block: 0; overflow: hidden; }
+.clm-photo-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; }
+.clm-photo-text { padding-block: clamp(3rem, 6vw, 5rem); }
+.clm-photo-text .eyebrow { color: #9fd9c9; background: rgb(60 201 173 / .12); }
+.clm-photo-text h2 { color: #f4f8f5; }
+.clm-photo-text p:last-child { color: #c9dbd5; }
+.clm-wins { position: relative; aspect-ratio: 760 / 600; }
+.clm-wins::after { display: none; }
+.clm-pipe { position: absolute; overflow: hidden; border-radius: 999px; }
+.clm-pipe img { position: absolute; max-inline-size: none; object-fit: cover; }
+.clm-pipe-empty { border: 2px solid #94a03e; background: rgb(148 160 62 / .08); }
+.clm-pipe-1 { left: 1.32%; top: 13.33%; width: 15.79%; height: 56.67%; }
+.clm-pipe-1 img { width: 633.33%; height: 176.47%; left: -8.33%; top: -23.53%; }
+.clm-pipe-2 { left: 1.32%; top: 75.00%; width: 15.79%; height: 33.33%; }
+.clm-pipe-2 img { width: 633.33%; height: 300.00%; left: -8.33%; top: -225.00%; }
+.clm-pipe-3 { left: 22.37%; top: 23.33%; width: 15.79%; height: 80.00%; }
+.clm-pipe-3 img { width: 633.33%; height: 125.00%; left: -141.67%; top: -29.17%; }
+.clm-pipe-4 { left: 43.42%; top: 5.00%; width: 15.79%; height: 55.00%; }
+.clm-pipe-4 img { width: 633.33%; height: 181.82%; left: -275.00%; top: -9.09%; }
+.clm-pipe-5 { left: 43.42%; top: 65.00%; width: 15.79%; height: 43.33%; }
+.clm-pipe-5 img { width: 633.33%; height: 230.77%; left: -275.00%; top: -150.00%; }
+.clm-pipe-6 { left: 64.47%; top: 31.67%; width: 15.79%; height: 73.33%; }
+.clm-pipe-6 img { width: 633.33%; height: 136.36%; left: -408.33%; top: -43.18%; }
+.clm-pipe-7 { left: 85.53%; top: 53.33%; width: 14.47%; height: 55.00%; }
+.clm-pipe-7 img { width: 690.91%; height: 181.82%; left: -590.91%; top: -96.97%; }
+@media (max-width: 62rem) { .clm-photo-text { padding-block-end: 0; } }
