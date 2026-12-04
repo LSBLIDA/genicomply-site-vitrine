@@ -84,7 +84,7 @@ export default {
     [
      ['Quelles listes sont filtrées ?', 'La liste récapitulative du Conseil de sécurité de l’ONU et la liste nationale algérienne, qui fondent les obligations de gel, ainsi que les listes OFAC (SDN), de l’Union européenne et du Royaume-Uni. D’autres listes peuvent s’ajouter selon la politique de l’établissement.'],
      ['Comment un homonyme est-il écarté ?', 'L’analyste compare la date de naissance, la nationalité et les identifiants disponibles, puis écarte la correspondance avec un motif obligatoire. Le motif et les éléments consultés restent dans l’historique.'],
-     ['Pourquoi filtrer aussi les listes OFAC, UE et Royaume-Uni ?', 'Ces listes ne relèvent pas toutes du droit algérien, mais les banques correspondantes et les partenaires étrangers les appliquent. Les filtrer réduit le risque de blocage ou de rejet des opérations internationales.'],
+     ['Les noms des clients sont-ils envoyés à l’étranger ?', 'Non. Seules les listes internationales de sanctions sont récupérées ; la comparaison avec vos clients se fait en Algérie, sur la plateforme hébergée par GENI ou installée chez vous.'],
      ['Les personnes politiquement exposées sont-elles couvertes ?', 'Oui, y compris les membres de leur famille et les personnes qui leur sont étroitement associées, selon les sources retenues.'],
      ['Que se passe-t-il quand une liste est mise à jour ?', 'Toute la clientèle est refiltrée, et les nouvelles correspondances arrivent directement dans la file de l’analyste.'],
      ['Le filtrage peut-il être appelé depuis un autre système ?', 'Oui, par API : en temps réel lors de l’entrée en relation, et par lots pour le portefeuille existant.']

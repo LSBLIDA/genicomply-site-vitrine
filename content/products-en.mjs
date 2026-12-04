@@ -83,7 +83,7 @@ export default {
     [
      ['Which lists are screened?', 'The UN Security Council Consolidated List and the Algerian national list, which underpin freezing duties, as well as the OFAC (SDN), European Union and United Kingdom lists. Other lists can be added according to the institution’s policy.'],
      ['How is a namesake dismissed?', 'The analyst compares the date of birth, nationality and available identifiers, then dismisses the match with a mandatory reason. The reason and the details reviewed stay in the history.'],
-     ['Why also screen against OFAC, EU and UK lists?', 'Not all of these lists fall under Algerian law, but correspondent banks and foreign partners apply them. Screening against them reduces the risk of international transactions being blocked or rejected.'],
+     ['Are customer names sent abroad?', 'No. Only the international sanctions lists are retrieved; matching against your customers runs in Algeria, on the platform hosted by GENI or installed at your premises.'],
      ['Are politically exposed persons covered?', 'Yes, including family members and close associates, depending on the sources selected.'],
      ['What happens when a list is updated?', 'The whole customer base is re-screened, and new matches go straight to the analyst’s queue.'],
      ['Can screening be called from another system?', 'Yes, by API: in real time at onboarding, and in batches for the existing portfolio.']

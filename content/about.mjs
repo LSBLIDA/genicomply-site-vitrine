@@ -33,7 +33,7 @@ export const fiches = [
 export default {
   fr: {
     sovereignty: {
-      eyebrow: 'Protection des données', title: 'La loi n° 18-07 au cœur de GENI. Vos données hébergées en Algérie.',
+      eyebrow: 'Protection des données', title: 'La loi n° 18-07 au cœur de GENI. Vos données restent en Algérie.',
       intro: 'La loi n° 18-07 relative à la protection des données personnelles, modifiée et complétée par la loi n° 25-11 du 24 juillet 2025, encadre chaque traitement : finalité, sécurité, durées de conservation, délégué à la protection des données, registres et transferts vers l’étranger.',
       points: [
         ['pin', 'Hébergé en Algérie', 'Hébergement par GENI en Algérie ou installation chez vous : les données des clients restent en Algérie.'],
@@ -95,7 +95,7 @@ export default {
   },
   en: {
     sovereignty: {
-      eyebrow: 'Data protection', title: 'Law No. 18-07 at the heart of GENI. Your data hosted in Algeria.',
+      eyebrow: 'Data protection', title: 'Law No. 18-07 at the heart of GENI. Your data stays in Algeria.',
       intro: 'Law No. 18-07 on personal data protection, amended and supplemented by Law No. 25-11 of 24 July 2025, governs every processing operation: purpose, security, retention periods, data protection officer, records and transfers abroad.',
       points: [
         ['pin', 'Hosted in Algeria', 'Hosted by GENI in Algeria or installed on your premises: customer data stays in Algeria.'],
@@ -157,7 +157,7 @@ export default {
   },
   ar: {
     sovereignty: {
-      eyebrow: 'حماية المعطيات', title: 'القانون رقم 18-07 في صميم GENI. بياناتك مستضافة في الجزائر.',
+      eyebrow: 'حماية المعطيات', title: 'القانون رقم 18-07 في صميم GENI. بياناتك تبقى في الجزائر.',
       intro: 'يؤطّر القانون رقم 18-07 المتعلق بحماية المعطيات الشخصية، المعدّل والمتمّم بالقانون رقم 25-11 المؤرخ في 24 يوليو 2025، كل معالجة: الغاية والأمن ومدد الحفظ ومندوب حماية المعطيات والسجلات والنقل نحو الخارج.',
       points: [
         ['pin', 'مستضاف في الجزائر', 'استضافة لدى GENI في الجزائر أو تثبيت لديكم: تبقى بيانات العملاء في الجزائر.'],
