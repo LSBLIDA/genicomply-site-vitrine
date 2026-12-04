@@ -212,13 +212,16 @@ function workflow(site, t, locale) {
 }
 
 function partners(site, t) {
-  return `<div class="partner-grid">${site.partners.map((partner, i) => {
+  const cards = site.partners.map((partner, i) => {
+    const [tag, role, points] = t.home.partnerRoles[i] ?? ['', '', []];
     const name = `<bdi>${esc(partner.name)}</bdi>`;
     const mark = partner.logo ? `<img src="${esc(partner.logo)}" alt="${esc(partner.name)}" loading="lazy" width="168" height="48">` : name;
-    return `<div class="partner"><span class="icon-box">${icon(i ? 'layers' : 'bank')}</span>
-      <div><strong>${partner.url ? `<a href="${esc(partner.url)}">${mark}</a>` : mark}</strong>
-        <p>${esc(t.home.partnerRoles[i] ?? '')}</p></div></div>`;
-  }).join('')}</div>`;
+    return `<article class="partner-card"><header><span class="icon-box">${icon(i ? 'layers' : 'bank')}</span><div><p class="partner-tag">${esc(tag)}</p>
+      <h3>${partner.url ? `<a href="${esc(partner.url)}">${mark}</a>` : mark}</h3></div></header>
+      <p class="partner-role">${esc(role)}</p><ul>${points.map(point => `<li>${icon('check')}${esc(point)}</li>`).join('')}</ul></article>`;
+  });
+  return `<div class="partner-duo">${cards.join('<span class="partner-plus" aria-hidden="true">+</span>')}</div>
+    <p class="partner-result">${icon('arrow')}${esc(t.home.partnerResult)}</p>`;
 }
 
 function articleCards(t, locale, articles) {

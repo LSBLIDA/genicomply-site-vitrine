@@ -50,8 +50,9 @@ export default {
     tech: ['Architecture et sécurité', 'L’IA propose. Vos équipes décident.', 'Chaque résultat automatique montre sa source et son niveau de confiance ; chaque décision garde son auteur, son motif et sa date.'],
     techPoints: ['Accès par rôle', 'Intégration par API', 'Journal d’audit', 'Données en Algérie'],
     techDemo: { title: 'Exemple · dossier KYC-1042', caption: 'Illustration · données fictives', rows: [['Signal', 'Date de naissance différente entre deux pièces', 'GeniFraud'], ['Confiance', '82 %', 82], ['Proposition', 'Demander une pièce complémentaire', ''], ['Décision', 'Analyste conformité · motif saisi', 'human'], ['Journal', 'Horodaté · 09:42', '']] },
-    partnership: ['Expertise et partenariat', 'Deux expertises au service des équipes conformité', 'GENI COMPLY apporte l’expertise métier bancaire. Tadjeddine & Partners apporte une expertise technologique, réglementaire et d’édition de logiciels.'],
-    partnerRoles: ['Expertise métier bancaire : des parcours conçus à partir du travail réel des équipes conformité et opérations, et des textes algériens.', 'Expertise technologique, réglementaire et d’édition de logiciels : architecture, développement et évolution de la gamme.'],
+    partnership: ['Expertise et partenariat', 'Le métier et la technologie, réunis.', 'GENI COMPLY connaît le travail des équipes conformité ; Tadjeddine & Partners conçoit et fait évoluer la gamme.'],
+    partnerRoles: [['Métier', 'Expertise métier bancaire', ['Parcours conçus à partir du travail réel des équipes conformité et opérations', 'Lecture des textes algériens et des attentes des inspections', 'Cas d’usage qualifiés avec les équipes métier']], ['Technologie', 'Expertise technologique, réglementaire et d’édition de logiciels', ['Architecture et développement de la gamme', 'Sécurité et protection des données dès la conception', 'Industrialisation et évolution des modules']]],
+    partnerResult: 'La gamme GENI : sept modules conçus pour le cadre algérien',
     insights: ['Ressources', 'Publications et éclairages', 'Retrouvez ici les publications de GENI COMPLY au fur et à mesure de leur mise en ligne.']
   },
   sectors: {

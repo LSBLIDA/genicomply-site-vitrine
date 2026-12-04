@@ -50,8 +50,9 @@ export default {
     tech: ['Architecture and security', 'AI suggests. Your teams decide.', 'Every automated result shows its source and confidence level; every decision keeps its author, reason and date.'],
     techPoints: ['Role-based access', 'API integration', 'Audit trail', 'Data in Algeria'],
     techDemo: { title: 'Example · file KYC-1042', caption: 'Illustration · fictional data', rows: [['Signal', 'Date of birth differs between two documents', 'GeniFraud'], ['Confidence', '82%', 82], ['Suggestion', 'Request an additional document', ''], ['Decision', 'Compliance analyst · reason recorded', 'human'], ['Log', 'Time-stamped · 09:42', '']] },
-    partnership: ['Expertise and partnership', 'Two areas of expertise for compliance teams', 'GENI COMPLY contributes banking expertise. Tadjeddine & Partners contributes technology, regulatory and software publishing expertise.'],
-    partnerRoles: ['Banking expertise: journeys designed from the real work of compliance and operations teams, and from Algerian texts.', 'Technology, regulatory and software publishing expertise: architecture, development and evolution of the range.'],
+    partnership: ['Expertise and partnership', 'Business know-how and technology, together.', 'GENI COMPLY knows how compliance teams work; Tadjeddine & Partners designs and evolves the range.'],
+    partnerRoles: [['Business', 'Banking expertise', ['Journeys designed from the real work of compliance and operations teams', 'Reading of Algerian texts and inspection expectations', 'Use cases qualified with business teams']], ['Technology', 'Technology, regulatory and software publishing expertise', ['Architecture and development of the range', 'Security and data protection by design', 'Industrialisation and evolution of the modules']]],
+    partnerResult: 'The GENI range: seven modules designed for the Algerian framework',
     insights: ['Resources', 'Publications and insights', 'Find publications from GENI COMPLY here as they become available.']
   },
   sectors: {

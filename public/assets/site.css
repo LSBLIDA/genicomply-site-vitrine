@@ -1095,3 +1095,19 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .ai-points svg { inline-size: .9rem; block-size: .9rem; color: #2dd4bf; }
 @media (max-width: 30rem) { .ai-demo-row { grid-template-columns: 1fr; gap: .2rem; } }
 [dir="rtl"] .ai-demo-bar { transform: scaleX(-1); }
+
+/* Partenariat : deux expertises, un résultat */
+.partner-duo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 1rem; margin-block-start: 1.75rem; }
+.partner-card { padding: 1.4rem 1.5rem; border: 1px solid #d8e1e8; border-radius: 16px; background: white; }
+.partner-card header { display: flex; align-items: center; gap: .9rem; margin-block-end: .8rem; }
+.partner-tag { margin: 0; color: #0e5c50; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+[dir="rtl"] .partner-tag { letter-spacing: normal; }
+.partner-card h3 { margin: .1rem 0 0; font-size: 1.2rem; }
+.partner-role { margin: 0 0 .8rem; color: #24323e; font-weight: 600; }
+.partner-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.partner-card li { display: flex; gap: .5rem; align-items: flex-start; color: #44525e; font-size: .94rem; line-height: 1.5; }
+.partner-card li svg { flex: none; inline-size: 1rem; block-size: 1rem; margin-block-start: .2rem; color: #1fbfa4; }
+.partner-plus { align-self: center; display: grid; place-items: center; inline-size: 2.6rem; block-size: 2.6rem; border-radius: 50%; background: #0e3b3a; color: #8ce9d6; font-size: 1.4rem; font-weight: 700; }
+.partner-result { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: 1rem 0 0; padding: .9rem 1.2rem; border-radius: 12px; background: #0e3b3a; color: white; font-weight: 700; text-align: center; }
+.partner-result svg { inline-size: 1.1rem; block-size: 1.1rem; color: #8ce9d6; transform: rotate(90deg); }
+@media (max-width: 52rem) { .partner-duo { grid-template-columns: 1fr; } .partner-plus { justify-self: center; } }
