@@ -149,9 +149,31 @@ function initDiagnostic(form) {
   const answered = () => names.filter(name => form.querySelector(`input[name="${name}"]:checked`)).length;
   const level = ratio => ratio >= .8 ? ['good', 'ok'] : ratio >= .45 ? ['mid', 'warn'] : ['low', 'danger'];
   const update = () => { progress.textContent = form.dataset.progressLabel.replace('{n}', answered()).replace('{total}', total); };
-  progress.hidden = false;
-  update();
-  form.addEventListener('change', () => { update(); if (answered() === total) error.hidden = true; });
+  // Une question par écran, avec barre de progression ; sans JavaScript, tout reste affiché.
+  const questions = Array.from(form.querySelectorAll('.diag-q'));
+  const nav = form.querySelector('[data-diag-nav]');
+  const submit = form.querySelector('button[type=submit]').closest('.actions');
+  let current = 0;
+  const show = index => {
+    current = Math.max(0, Math.min(index, questions.length - 1));
+    questions.forEach((q, i) => { q.hidden = i !== current; });
+    for (const fieldset of form.querySelectorAll('.diag-domain')) fieldset.hidden = !fieldset.contains(questions[current]);
+    nav.querySelector('[data-diag-count]').textContent = form.dataset.questionLabel.replace('{n}', current + 1).replace('{total}', questions.length);
+    nav.querySelector('[data-diag-bar]').setAttribute('width', String(Math.round(answered() / total * 100)));
+    nav.querySelector('[data-diag-prev]').disabled = current === 0;
+    submit.hidden = current !== questions.length - 1 || answered() < total;
+  };
+  form.classList.add('is-stepped');
+  nav.hidden = false;
+  nav.querySelector('[data-diag-prev]').addEventListener('click', () => show(current - 1));
+  form.addEventListener('change', event => {
+    update();
+    if (answered() === total) error.hidden = true;
+    const index = questions.findIndex(q => q.contains(event.target));
+    if (index < questions.length - 1) setTimeout(() => { show(index + 1); questions[index + 1].querySelector('input').focus({ preventScroll: true }); }, 220);
+    else { show(index); submit.querySelector('button').focus(); }
+  });
+  show(0);
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (answered() < total) { error.hidden = false; error.focus?.(); return; }
@@ -184,6 +206,7 @@ function initDiagnostic(form) {
     form.reset();
     result.hidden = true;
     update();
+    show(0);
     form.scrollIntoView({ block: 'start' });
   });
 }

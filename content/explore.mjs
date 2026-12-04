@@ -19,6 +19,7 @@ export default {
       ]
     },
     diagnostic: {
+      promise: '10 questions · 2 minutes · résultat immédiat', previous: 'Précédent', questionOf: 'Question {n} sur {total}',
       answers: [['Oui, systématiquement', 2], ['En partie', 1], ['Non', 0]],
       domains: [
         ['kyc', 'Connaissance client', ['genikyc'], 'Centraliser les dossiers et documenter les bénéficiaires effectifs donne une base solide à tout le dispositif.', [
@@ -107,6 +108,7 @@ export default {
       ]
     },
     diagnostic: {
+      promise: '10 questions · 2 minutes · instant result', previous: 'Previous', questionOf: 'Question {n} of {total}',
       answers: [['Yes, systematically', 2], ['Partly', 1], ['No', 0]],
       domains: [
         ['kyc', 'Customer due diligence', ['genikyc'], 'Centralising files and documenting beneficial owners gives the whole framework a solid base.', [
@@ -195,6 +197,7 @@ export default {
       ]
     },
     diagnostic: {
+      promise: '10 أسئلة · دقيقتان · نتيجة فورية', previous: 'السابق', questionOf: 'السؤال {n} من {total}',
       answers: [['نعم، بشكل منتظم', 2], ['جزئيًا', 1], ['لا', 0]],
       domains: [
         ['kyc', 'معرفة العميل', ['genikyc'], 'مركزة الملفات وتوثيق المستفيدين الحقيقيين يمنحان المنظومة كلها أساسًا متينًا.', [

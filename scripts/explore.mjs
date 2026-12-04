@@ -34,7 +34,11 @@ export function diagnosticContent(site, locale, ctx) {
       <svg class="pv-meter diag-meter" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="0" height="10" data-meter/></svg>
       <p>${esc(advice)}</p><p class="diag-mods"><span>${esc(d.modules)} :</span> ${modules.filter(enabled).map(id => ctx.link(locale, id, site.products.find(p => p.id === id).name, 'pill')).join('')}</p></li>`).join('');
   const levels = JSON.stringify(d.levels);
-  return `<form class="diag" data-diagnostic data-levels="${esc(levels)}" data-progress-label="${esc(d.progress)}" data-total="${total}" novalidate>
+  return `<form class="diag" data-diagnostic data-question-label="${esc(d.questionOf)}" data-levels="${esc(levels)}" data-progress-label="${esc(d.progress)}" data-total="${total}" novalidate>
+      <p class="diag-promise">${icon('chart')}${esc(d.promise)}</p>
+      <div class="diag-nav" data-diag-nav hidden><span class="diag-count" data-diag-count aria-live="polite"></span>
+        <svg class="pv-meter diag-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="0" height="10" data-diag-bar/></svg>
+        <button type="button" class="button button-outline-dark" data-diag-prev>${esc(d.previous)}</button></div>
       <p class="diag-progress" data-progress hidden aria-live="polite"></p>
       ${domains}
       <p class="diag-error" data-error hidden role="alert">${esc(d.required)}</p>

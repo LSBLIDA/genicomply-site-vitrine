@@ -489,6 +489,14 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .diag-options input:checked + span { background: var(--teal); border-color: var(--teal); color: white; }
 .diag-options input:focus-visible + span { outline: 3px solid var(--aqua); outline-offset: 2px; }
 .diag-options label:hover span { border-color: var(--teal); }
+.diag-promise { display: inline-flex; align-items: center; gap: .45rem; justify-self: start; padding: .35rem .8rem; border-radius: 2rem; background: #dff6ee; color: #076357 !important; font-weight: 720; }
+.diag-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .8rem; }
+.diag-count { font-weight: 760; color: var(--ink); }
+.diag-bar { inline-size: 100%; block-size: .5rem; }
+.diag.is-stepped .diag-progress { display: none; }
+.diag.is-stepped .diag-q { border: 0; margin: 0; padding: 0; }
+.diag.is-stepped .diag-q > p { font-size: 1.15rem; }
+.diag.is-stepped .diag-domain { min-block-size: 13rem; }
 .diag-error { color: #9b2c25 !important; font-weight: 700; }
 .diag-result { margin-block-start: 2rem; padding: clamp(1.1rem, 3vw, 1.8rem); border: 1px solid #b9dcd4; border-radius: 1.1rem; background: #f2fbf9; max-inline-size: 54rem; }
 .diag-overall { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .8rem 1.2rem; }
