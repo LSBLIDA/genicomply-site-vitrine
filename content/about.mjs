@@ -19,7 +19,7 @@ export const watch = [
   ['gafi-liste-grise-2024', '2024-10-25', 'aml', 'gafi'], ['ue-ai-act-2024', '2024-08-01', 'ai', 'ue'], ['reg-24-03', '2024-07-24', 'aml', 'dz'], ['dec-24-242', '2024-07-23', 'aml', 'dz'],
   ['ue-amlr-2024', '2024-05-31', 'aml', 'ue'],
   ['be-registre', '2023-11-29', 'kyc', 'dz'], ['dec-23-430', '2023-11-29', 'regulation', 'dz'], ['dec-23-431', '2023-11-29', 'aml', 'dz'],
-  ['loi-23-09', '2023-06-21', 'banking', 'dz'], ['gafi-rem-2023', '2023-05', 'aml', 'gafi'], ['loi-23-01', '2023-02-07', 'aml', 'dz']
+  ['gafi-rem-2023', '2023-07-12', 'aml', 'gafi'], ['loi-23-09', '2023-06-21', 'banking', 'dz'], ['loi-23-01', '2023-02-07', 'aml', 'dz']
 ];
 
 export const fiches = [

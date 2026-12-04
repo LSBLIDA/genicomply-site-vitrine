@@ -131,11 +131,20 @@ export default {
     ['Un premier échange de cadrage', 'Nous revenons vers vous pour comprendre vos parcours actuels, vos contraintes réglementaires et votre système d’information.'],
     ['Une présentation adaptée', 'Selon la maturité de chaque module : parcours illustratifs, maquettes ou démonstration, toujours avec des données fictives.']]],
   regulation: {
+    brief: ['L’Algérie en bref', [
+      ['Autorités de contrôle', 'Banque d’Algérie et Commission bancaire (banques, établissements financiers, services financiers d’Algérie Poste) · Commission de supervision des assurances'],
+      ['Cellule de renseignement financier', 'CTRF : reçoit et analyse les déclarations de soupçon'],
+      ['Protection des données', 'ANPDP · loi n° 18-07 modifiée par la loi n° 25-11'],
+      ['Textes clés', 'Loi n° 05-01 modifiée · règlement n° 24-03 · instruction KYC n° 04-2026'],
+      ['Statut GAFI', 'Sortie de la liste grise le 19 juin 2026 · suivi par le GAFIMOAN']
+    ]],
+    watchLink: 'Toute la veille réglementaire, avec les échéances à venir',
     asOf: 'Synthèse à jour au 3 décembre 2026',
     timelineIntro: ['Chronologie', 'Un cadre profondément renforcé depuis 2023', 'Lois, décrets et textes de la Banque d’Algérie se sont succédé pendant la période de surveillance renforcée du GAFI.'],
     timeline: [
       ['Février 2023', 'La loi n° 23-01 modifie et complète la loi n° 05-01 relative à la prévention et à la lutte contre le blanchiment d’argent et le financement du terrorisme.'],
       ['Juin 2023', 'La loi n° 23-09 portant loi monétaire et bancaire remplace l’ordonnance n° 03-11 relative à la monnaie et au crédit. Le règlement n° 11-08 sur le contrôle interne des banques reste la référence du dispositif de contrôle.'],
+      ['Juillet 2023', 'Le GAFIMOAN publie le rapport d’évaluation mutuelle de l’Algérie (12 juillet), fondé sur une visite sur place de l’été 2022 : il sert de base au plan d’action.'],
       ['Novembre 2023', 'Quatre décrets exécutifs du 29 novembre 2023 (n° 23-428 à 23-431) précisent le dispositif : gel des fonds, registre public des bénéficiaires effectifs tenu au CNRC, supervision fondée sur les risques et comité de suivi des sanctions internationales ciblées.'],
       ['Juillet 2024', 'La Banque d’Algérie adopte le règlement n° 24-03 relatif à la prévention et à la lutte contre le blanchiment d’argent, le financement du terrorisme et le financement de la prolifération. Le décret exécutif n° 24-242 encadre les programmes de contrôle interne des assujettis.'],
       ['Octobre 2024', 'Le GAFI place l’Algérie sous surveillance renforcée, dite « liste grise », assortie d’un plan d’action.'],
@@ -143,8 +152,9 @@ export default {
       ['Mars 2025', 'Trois décrets exécutifs encadrent le gel et la saisie des fonds, le comité de suivi des sanctions internationales ciblées et la liste nationale des personnes et entités terroristes.'],
       ['Mai – juillet 2025', 'La Banque d’Algérie publie des lignes directrices sur le devoir de vigilance et l’auto-évaluation des risques. Les lois n° 25-10 (LCB-FT) et n° 25-11 (données personnelles) sont promulguées le 24 juillet.'],
       ['Septembre – octobre 2025', 'Le règlement n° 25-14 complète le règlement n° 24-03. De nouvelles lignes directrices portent sur les personnes politiquement exposées et les pays à haut risque.'],
+      ['Février 2026', 'Le 13 février, le GAFI juge le plan d’action de l’Algérie substantiellement achevé et prévoit une visite sur place.'],
       ['Avril 2026', 'L’instruction n° 04-2026 fixe une procédure KYC commune aux banques, aux établissements financiers et aux services financiers d’Algérie Poste. Les experts du GAFI effectuent leur visite sur place.'],
-      ['Juin 2026', 'Le 19 juin, le GAFI retire l’Algérie de sa liste grise. Le suivi relève désormais de l’organe régional, le GAFIMOAN.']
+      ['Juin 2026', 'Après le rapport de suivi du GAFIMOAN (31 mai), le GAFI retire l’Algérie de sa liste grise le 19 juin. Le suivi relève désormais de l’organe régional, le GAFIMOAN.']
     ],
     impactIntro: ['Ce que cela implique', 'Quatre attentes pour les équipes conformité', 'La sortie de la liste grise ne referme pas le sujet : l’attention se porte sur l’efficacité des dispositifs dans la durée.'],
     impacts: [

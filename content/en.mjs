@@ -131,11 +131,20 @@ export default {
     ['An initial scoping call', 'We get back to you to understand your current workflows, regulatory constraints and information systems.'],
     ['A tailored presentation', 'Depending on each module’s maturity: example workflows, mock-ups or a demo, always with fictional data.']]],
   regulation: {
+    brief: ['Algeria at a glance', [
+      ['Supervisors', 'Bank of Algeria and Banking Commission (banks, financial institutions, Algérie Poste financial services) · Insurance Supervision Commission'],
+      ['Financial intelligence unit', 'CTRF: receives and analyses suspicious transaction reports'],
+      ['Data protection', 'ANPDP · Law No. 18-07 as amended by Law No. 25-11'],
+      ['Key texts', 'Law No. 05-01 as amended · Regulation No. 24-03 · KYC Instruction No. 04-2026'],
+      ['FATF status', 'Removed from the grey list on 19 June 2026 · follow-up by MENAFATF']
+    ]],
+    watchLink: 'Full regulatory watch, with upcoming deadlines',
     asOf: 'Summary as of 3 December 2026',
     timelineIntro: ['Timeline', 'A substantially strengthened framework since 2023', 'Laws, decrees and Bank of Algeria texts followed one another while Algeria was under increased FATF monitoring.'],
     timeline: [
       ['February 2023', 'Law No. 23-01 amends and supplements Law No. 05-01 on preventing and combating money laundering and terrorist financing.'],
       ['June 2023', 'Law No. 23-09 on the monetary and banking law replaces Ordinance No. 03-11 on money and credit. Regulation No. 11-08 on banks’ internal control remains the reference for the control framework.'],
+      ['July 2023', 'MENAFATF publishes Algeria’s Mutual Evaluation Report (12 July), based on an on-site visit in summer 2022: it underpins the action plan.'],
       ['November 2023', 'Four executive decrees of 29 November 2023 (Nos. 23-428 to 23-431) set out the framework: asset freezing, the public register of beneficial owners kept by the CNRC, risk-based supervision and the targeted international sanctions committee.'],
       ['July 2024', 'The Bank of Algeria adopts Regulation No. 24-03 on preventing and combating money laundering, terrorist financing and proliferation financing. Executive Decree No. 24-242 governs obliged entities’ internal control programmes.'],
       ['October 2024', 'The FATF places Algeria under increased monitoring, known as the “grey list”, with an action plan.'],
@@ -143,8 +152,9 @@ export default {
       ['March 2025', 'Three executive decrees govern the freezing and seizure of funds, the targeted international sanctions committee and the national list of terrorist persons and entities.'],
       ['May – July 2025', 'The Bank of Algeria issues guidelines on customer due diligence and risk self-assessment. Laws No. 25-10 (AML/CFT) and No. 25-11 (personal data) are enacted on 24 July.'],
       ['September – October 2025', 'Regulation No. 25-14 supplements Regulation No. 24-03. New guidelines cover politically exposed persons and high-risk countries.'],
+      ['February 2026', 'On 13 February, the FATF finds Algeria’s action plan substantially completed and plans an on-site visit.'],
       ['April 2026', 'Instruction No. 04-2026 sets a common KYC procedure for banks, financial institutions and Algérie Poste financial services. FATF experts carry out their on-site visit.'],
-      ['June 2026', 'On 19 June, the FATF removes Algeria from its grey list. Follow-up now sits with the regional body, MENAFATF.']
+      ['June 2026', 'After MENAFATF’s follow-up report (31 May), the FATF removes Algeria from its grey list on 19 June. Follow-up now sits with the regional body, MENAFATF.']
     ],
     impactIntro: ['What it means', 'Four expectations for compliance teams', 'Leaving the grey list does not close the matter: attention turns to how well controls work over time.'],
     impacts: [

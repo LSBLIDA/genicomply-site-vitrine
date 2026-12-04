@@ -374,8 +374,11 @@ function regulationPage(site, t, locale) {
     return product ? link(locale, id, product.name, 'pill') : '';
   };
   return pageHero(t, locale, title, intro, t.ui.institution, `<p class="as-of">${esc(r.asOf)}</p>`, 'document') +
-    `<section class="band"><div class="wrap split">${sectionIntro(r.timelineIntro)}
-      <ol class="timeline">${r.timeline.map(([date, text]) => `<li><time>${esc(date)}</time><p>${esc(text)}</p></li>`).join('')}</ol>
+    `<section class="band brief-band"><div class="wrap"><div class="country-brief"><h2>${esc(r.brief[0])}</h2>
+      <dl>${r.brief[1].map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></div></div></section>
+    <section class="band"><div class="wrap split">${sectionIntro(r.timelineIntro)}
+      <div><ol class="timeline">${r.timeline.map(([date, text]) => `<li><time>${esc(date)}</time><p>${esc(text)}</p></li>`).join('')}</ol>
+      <p><a class="text-link" href="${route(locale, 'resources')}#veille">${esc(r.watchLink)}</a></p></div>
     </div></section>
     <section class="band soft"><div class="wrap">${sectionIntro(r.impactIntro)}
       <div class="panel-grid">${r.impacts.map(([heading, text, ids]) => `<article class="panel"><h3>${esc(heading)}</h3><p>${esc(text)}</p>

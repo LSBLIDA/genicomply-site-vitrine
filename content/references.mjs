@@ -85,11 +85,11 @@ export const references = {
   },
   'gafi-rem-2023': {
     url: 'https://www.fatf-gafi.org/en/publications/Mutualevaluations/Mer-Algeria-2023.html',
-    fr: ['GAFIMOAN — Rapport d’évaluation mutuelle de l’Algérie (mai 2023)',
+    fr: ['GAFIMOAN — Rapport d’évaluation mutuelle de l’Algérie (12 juillet 2023)',
       'Évalue l’efficacité du dispositif algérien de LBC/FT ; ses recommandations ont guidé les textes adoptés depuis.'],
-    en: ['MENAFATF — Mutual Evaluation Report of Algeria (May 2023)',
+    en: ['MENAFATF — Mutual Evaluation Report of Algeria (12 July 2023)',
       'Assesses the effectiveness of Algeria’s AML/CFT regime; its recommendations shaped the texts adopted since.'],
-    ar: ['مينافاتف — تقرير التقييم المتبادل للجزائر (مايو 2023)',
+    ar: ['مينافاتف — تقرير التقييم المتبادل للجزائر (12 يوليو 2023)',
       'يقيّم فعالية المنظومة الجزائرية لمكافحة غسل الأموال وتمويل الإرهاب، وقد وجّهت توصياته النصوص المعتمدة منذ ذلك الحين.']
   },
   'gafi-liste-grise-2024': {
