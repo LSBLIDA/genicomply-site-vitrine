@@ -424,7 +424,25 @@ function clmSchema(locale, product) {
     ${out ? `<circle cx="${x + 70}" cy="152" r="15" fill="#3cc9ad"/><path d="M${x + 63} 152l5 5 9-10" fill="none" stroke="#0f2f2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
       : `<rect x="${x + 54}" y="136" width="32" height="34" rx="5" fill="none" stroke="#9fd9c9" stroke-width="1.5"/><path d="M${x + 61} 147h18M${x + 61} 154h18M${x + 61} 161h11" stroke="#9fd9c9" stroke-width="1.5" stroke-linecap="round"/>`}
     <text x="${x + 70}" y="196" text-anchor="middle" font-size="12" fill="#f4f8f5">${esc(label)}</text></g>`;
-  const lines = [1, 2, 3, 4].map(i => `<rect x="${rtl ? 254 : 330}" y="${150 + i * 20}" width="${[110, 90, 120, 70][i - 1]}" height="7" rx="3.5" fill="#d6e2e8"/><circle cx="${rtl ? 382 : 318}" cy="${153.5 + i * 20}" r="5" fill="${i === 4 && product.status === 'upcoming' ? '#e8a857' : '#3cc9ad'}"/>`).join('');
+  // Écran central : scan d'une pièce d'identité fictive, et les contrôles du module à côté.
+  const X = (x, w = 0) => rtl ? 720 - x - w : x;
+  const idLabel = { fr: 'PIÈCE D’IDENTITÉ', en: 'ID DOCUMENT', ar: 'بطاقة التعريف' }[locale];
+  const card = `<rect x="${X(211, 156)}" y="120" width="156" height="104" rx="8" fill="#f6e4dd" stroke="#e2c3b8"/>
+    <rect x="${X(211, 156)}" y="120" width="156" height="17" rx="8" fill="#e9cbc0"/><rect x="${X(211, 156)}" y="129" width="156" height="8" fill="#e9cbc0"/>
+    <text x="${X(289)}" y="132" text-anchor="middle" font-size="7.5" font-weight="700" letter-spacing=".6" fill="#7a4b3f">${esc(idLabel)}</text>
+    <rect x="${X(220, 40)}" y="144" width="40" height="50" rx="4" fill="#ffffff" stroke="#e2c3b8"/>
+    <circle cx="${X(240)}" cy="162" r="9" fill="#a9bdb7"/><path d="M${X(rtl ? 254 : 226)} 192c2-11 8-14 14-14s12 3 14 14z" fill="#a9bdb7"/>
+    ${[150, 161, 172, 183].map((y, i) => `<rect x="${X(268, [86, 70, 80, 56][i])}" y="${y}" width="${[86, 70, 80, 56][i]}" height="5" rx="2.5" fill="#d9b6aa"/>`).join('')}
+    <text x="${X(289)}" y="207" text-anchor="middle" direction="ltr" font-size="7" font-family="monospace" fill="#8a6a60">IDDZA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text>
+    <text x="${X(289)}" y="217" text-anchor="middle" direction="ltr" font-size="7" font-family="monospace" fill="#8a6a60">&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text>
+    <path d="M${X(203)} 124V112H${X(215)}M${X(375)} 124V112H${X(363)}M${X(203)} 220V232H${X(215)}M${X(375)} 220V232H${X(363)}" fill="none" stroke="#3cc9ad" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="${X(205, 168)}" y="176" width="168" height="2.5" rx="1.25" fill="#3cc9ad" fill-opacity=".75"/>`;
+  const checks = tags.map((tag, i) => {
+    const warn = i === 2 && product.status === 'upcoming';
+    return `<rect x="${X(384, 126)}" y="${128 + i * 32}" width="126" height="24" rx="12" fill="#f1f6f4"/>
+    <circle cx="${X(397)}" cy="${140 + i * 32}" r="7" fill="${warn ? '#e8a857' : '#3cc9ad'}"/><path d="M${X(397) - 3.5} ${140 + i * 32}l2.5 2.5 4.5-5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="${X(410)}" y="${144 + i * 32}" text-anchor="start" font-size="10" fill="#163a33">${esc(tag)}</text>`; }).join('');
+  const lines = card + checks + `<rect x="${X(384, 126)}" y="226" width="126" height="20" rx="10" fill="#163a33"/><text x="${X(447)}" y="239.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff">${esc({ fr: 'Résultat prêt', en: 'Result ready', ar: 'النتيجة جاهزة' }[locale])}</text>`;
   return `<svg class="clm-schema" viewBox="0 0 720 280" role="img" aria-label="${esc([input, product.name, output].join(' → '))}">
     ${tags.map((tag, i) => `<g><rect x="${tx[i] - 56}" y="8" width="112" height="28" rx="14" fill="#3cc9ad"/><text x="${tx[i]}" y="26.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f2f2a">${esc(tag)}</text>
       <path d="M${tx[i]} 36V82" stroke="#3cc9ad" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/></g>`).join('')}
@@ -432,8 +450,7 @@ function clmSchema(locale, product) {
     <rect x="203" y="90" width="314" height="174" rx="9" fill="#ffffff"/>
     <circle cx="217" cy="103" r="3.5" fill="#e88a7d"/><circle cx="228" cy="103" r="3.5" fill="#e8c357"/><circle cx="239" cy="103" r="3.5" fill="#3cc9ad"/>
     <text x="${rtl ? 505 : 255}" y="107" text-anchor="${rtl ? 'end' : 'start'}" direction="ltr" font-size="11" font-weight="600" fill="#163a33">${esc(product.name)}</text>
-    <rect x="${rtl ? 398 : 215}" y="128" width="104" height="118" rx="8" fill="#e8f2f0"/><rect x="${rtl ? 414 : 231}" y="144" width="40" height="48" rx="5" fill="#c9ddd8"/><rect x="${rtl ? 414 : 231}" y="204" width="72" height="7" rx="3.5" fill="#c9ddd8"/><rect x="${rtl ? 414 : 231}" y="218" width="52" height="7" rx="3.5" fill="#c9ddd8"/>
-    <rect x="${rtl ? 254 : 330}" y="132" width="80" height="9" rx="4.5" fill="#163a33" fill-opacity=".8"/>${lines}
+    ${lines}
     <path d="M${rtl ? 574 : 146} 168H${rtl ? 532 : 188}" stroke="#9fd9c9" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
     <path d="M${rtl ? 188 : 532} 168H${rtl ? 148 : 572}" stroke="#3cc9ad" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
     <path d="${rtl ? 'M154 162l-7 6 7 6' : 'M566 162l7 6-7 6'}" fill="none" stroke="#3cc9ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
