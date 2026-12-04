@@ -11,7 +11,7 @@ import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
-import { solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
+import { resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -266,10 +266,10 @@ function home(site, t, locale, articles) {
     ${link(locale, 'resources', t.ui.resources, 'text-link')}</div></section>` : ''}${cta(t, locale)}`;
 }
 
-function pageHero(t, locale, title, intro, eyebrow, extra = '', symbol = 'layers') {
+function pageHero(t, locale, title, intro, eyebrow, extra = '', symbol = 'layers', aside = '') {
   return `<section class="page-hero"><div class="wrap">
     <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(title)}</h1><p>${esc(intro)}</p>${extra}</div>
-    <span class="hero-symbol">${icon(symbol)}</span>
+    ${aside || `<span class="hero-symbol">${icon(symbol)}</span>`}
   </div></section>`;
 }
 
@@ -360,7 +360,8 @@ function generic(site, t, locale, key, articles) {
        <select id="category"><option value="">${esc(t.ui.all)}</option>${categories.map(cat => `<option value="${cat}">${esc(t.categories[cat])}</option>`).join('')}</select></div>
        ${articleCards(t, locale, articles)}<p hidden data-empty-category>${esc(t.ui.noMatches)}</p>`
     : `<ul class="category-list">${categories.map(cat => `<li>${esc(t.categories[cat])}</li>`).join('')}</ul><p class="empty">${esc(t.ui.empty)}</p>` });
-  return pageHero(t, locale, title, intro, t.ui.institution, extra, symbols[key]) +
+  const rh = key === 'resources' ? resourcesHero(locale) : null;
+  return pageHero(t, locale, title, intro, t.ui.institution, extra + (rh?.extra ?? ''), symbols[key], rh?.aside ?? '') +
     `<section class="band"><div class="wrap">${content}</div></section>` +
     (legalPages.includes(key) || ['contact', 'demo'].includes(key) ? '' : cta(t, locale));
 }

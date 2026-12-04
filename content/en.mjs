@@ -100,7 +100,7 @@ export default {
       ['Data location', 'Hosted by GENI in Algeria or installed at the institution: either way, customer documents and data stay in Algeria. Only international sanctions lists are retrieved from abroad.'],
       ['Minimisation and retention', 'Only data needed for the file is processed. Retention periods, log access and data subject requests follow the institution’s policy and Law No. 18-07.'],
       ['Review and validation', 'Sensitive checks remain subject to review by authorised teams. Security measures are assessed with each institution according to its context and requirements.']]],
-    resources: ['Resources and news', 'Guided paths, practical guides and Algerian regulatory watch: understand your obligations and see what has changed.'],
+    resources: ['Resources and news', 'Guided paths, practical guides and Algerian and international regulatory watch: understand your obligations and see what has changed.'],
     regulation: ['Regulatory context', 'The Algerian texts that shape customer due diligence and AML/CFT, and what they mean for compliance teams.'],
     about: ['About GENI COMPLY', 'GENI COMPLY designs technology for banking and financial compliance. GENI is the main brand for its range.', [
       ['Where we start', 'The Algerian market guides the workflows, reference documents and multilingual approach. We aim to adapt the range over time to other African and international markets.'],

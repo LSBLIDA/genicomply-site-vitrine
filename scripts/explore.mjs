@@ -170,8 +170,8 @@ export function resourcesContent(site, locale, ctx) {
       <footer><p class="pill-row"><span>${esc(l.modules)} :</span>${modules.filter(enabled).map(m => ctx.link(locale, m, enabled(m).name, 'pill')).join('')}</p>
         <details class="fiche-refs"><summary>${esc(l.refs)} (${refs.length})${icon('chevron')}</summary>${ctx.refs(refs)}</details></footer></article>`;
   };
-  return `<section class="resources-block">${intro(r.startTitle)}<div class="resource-grid">${cards}</div></section>
-    <section class="resources-block">${intro(r.fichesTitle)}<div class="fiche-grid">${fiches.map(fiche).join('')}</div>
+  return `<section class="resources-block" id="parcours">${intro(r.startTitle)}<div class="resource-grid">${cards}</div></section>
+    <section class="resources-block" id="fiches">${intro(r.fichesTitle)}<div class="fiche-grid">${fiches.map(fiche).join('')}</div>
       <p class="scope">${icon('document')}${esc(l.note)}</p></section>
     ${watchContent(locale)}
     ${ctx.hasArticles ? `<section class="resources-block">${intro(r.articlesTitle)}${ctx.articles}</section>` : ''}`;
@@ -251,4 +251,18 @@ export function solutionsContent(site, locale, ctx) {
       <ol class="need-chain">${modules.map(chip).join('')}</ol></li>`).join('')}</ol></section>
     <section class="resources-block">${intro(sp.base)}
     <ul class="base-grid">${sp.baseList.map(([symbol, title, desc]) => `<li><span class="icon-box">${icon(symbol)}</span><div><h3>${esc(title)}</h3><p>${esc(desc)}</p></div></li>`).join('')}</ul></section>`;
+}
+
+// Haut de la page Ressources : accès rapides et trois dernières évolutions de la veille.
+export function resourcesHero(locale, today = new Date().toISOString().slice(0, 10)) {
+  const w = aboutText[locale].resources.watch;
+  const past = ([, date]) => (date.length === 4 ? `${date}-12-31` : date.length === 7 ? `${date}-31` : date) <= today;
+  const latest = watch.filter(past).slice(0, 3);
+  return {
+    extra: `<nav class="hero-jump" aria-label="${esc(w.latest)}">${w.jump.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</nav>`,
+    aside: `<aside class="hero-latest"><p class="hero-latest-title">${icon('bell')}${esc(w.latest)}</p>
+      <ol>${latest.map(([id, date, , scope]) => `<li><time datetime="${date}">${esc(watchDate(locale, date))}</time><span class="watch-scope is-${scope}">${esc(w.scopes[scope])}</span>
+        <a href="${references[id].url}" rel="noopener">${esc(references[id][locale][0])}</a></li>`).join('')}</ol>
+      <a class="hero-latest-all" href="#veille">${esc(w.seeAll)}${icon('arrow')}</a></aside>`
+  };
 }

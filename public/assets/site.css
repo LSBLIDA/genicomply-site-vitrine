@@ -1008,3 +1008,23 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .base-grid p { margin: 0; color: #44525e; font-size: .92rem; }
 @media (max-width: 60rem) { .base-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .need-list > li { grid-template-columns: 1fr; gap: .75rem; } }
 @media (max-width: 30rem) { .base-grid { grid-template-columns: 1fr; } }
+
+/* Ressources : haut de page */
+.hero-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: 1.4rem; }
+.hero-jump a { padding: .45rem .9rem; border: 1px solid rgb(140 233 214 / .4); border-radius: 999px; color: white; font-weight: 650; font-size: .92rem; text-decoration: none; background: rgb(140 233 214 / .08); }
+.hero-jump a:hover, .hero-jump a:focus-visible { background: #8ce9d6; color: #0b182b; }
+.hero-latest { flex: 0 0 min(26rem, 40%); padding: 1.25rem 1.35rem; border: 1px solid rgb(255 255 255 / .14); border-radius: 16px; background: rgb(255 255 255 / .06); }
+.hero-latest-title { display: flex; align-items: center; gap: .45rem; margin: 0 0 .8rem; color: #8ce9d6; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+[dir="rtl"] .hero-latest-title { letter-spacing: normal; }
+.hero-latest-title svg { inline-size: 1rem; block-size: 1rem; }
+.hero-latest ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
+.hero-latest li { display: grid; grid-template-columns: auto 1fr; gap: .25rem .5rem; align-items: center; padding-block-end: .85rem; border-block-end: 1px solid rgb(255 255 255 / .1); }
+.hero-latest time { color: #c6d5e2; font-size: .82rem; font-weight: 600; }
+.hero-latest .watch-scope { justify-self: start; background: rgb(255 255 255 / .9); }
+.hero-latest li a { grid-column: 1 / -1; color: white; font-size: .92rem; font-weight: 600; line-height: 1.4; text-decoration: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hero-latest li a:hover, .hero-latest li a:focus-visible { text-decoration: underline; }
+.hero-latest-all { display: inline-flex; align-items: center; gap: .35rem; margin-block-start: .9rem; color: #8ce9d6; font-weight: 700; text-decoration: none; }
+.hero-latest-all svg { inline-size: 1rem; block-size: 1rem; }
+[dir="rtl"] .hero-latest-all svg { transform: scaleX(-1); }
+@media (max-width: 60rem) { .page-hero > .wrap:has(.hero-latest) { flex-direction: column; align-items: stretch; } .hero-latest { flex-basis: auto; } }
+.resources-block[id] { scroll-margin-block-start: 6rem; }
