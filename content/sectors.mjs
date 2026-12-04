@@ -18,7 +18,7 @@ export const sectorExtras = {
   finance: { visual: ['genikyc', 0], refs: ['instr-04-2026', 'loi-23-09', 'reg-24-03', 'ld-02-2025', 'ld-03-2025', 'gafi-bo'] },
   fintech: { visual: ['geniocr', 1], refs: ['instr-04-2026', 'reg-24-03', 'ld-02-2025', 'ld-06-2025', 'loi-18-07'] },
   insurance: { visual: ['genirisk', 0], refs: ['csa-reg-01-2024', 'csa-instr-01-2024', 'csa-ld-2025', 'cna-guide-2026'] },
-  post: { visual: ['geniscreen', 3], refs: ['loi-05-01', 'instr-04-2026', 'reg-24-03', 'ba-esr-2025', 'onu-liste', 'dec-25-sanctions'] }
+  post: { visual: ['geniscreen', 3], refs: ['loi-05-01', 'ba-esr-2025', 'onu-liste', 'dec-25-sanctions'] }
 };
 
 export default {
