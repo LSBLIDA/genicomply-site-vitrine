@@ -1279,3 +1279,33 @@ h2 { letter-spacing: -.015em; }
 .hero h1.hero-hook { font-size: clamp(2.3rem, 3.7vw, 3.8rem); }
 .hero h1.hero-hook em { color: var(--aqua-light); }
 [dir="rtl"] .hero h1.hero-hook { line-height: 1.3; letter-spacing: normal; }
+
+/* Accroche v2 : composition centrée, accent sable (et non plus vert clair) */
+.hero { background-color: #0a1f1c;
+  background-image: radial-gradient(ellipse 60% 45% at 50% 100%, rgb(242 198 128 / .16), transparent 70%), radial-gradient(ellipse 50% 40% at 50% 0, rgb(255 255 255 / .05), transparent 70%); }
+.hero-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 2.6rem; padding-block: 4.5rem 3rem; min-block-size: 0; }
+.hero-copy { max-inline-size: 54rem; display: flex; flex-direction: column; align-items: center; }
+.hero h1.hero-hook { font-size: clamp(2.4rem, 5vw, 4.6rem); }
+.hero-hook span, .hero-hook em { display: inline; }
+.hero h1.hero-hook em { color: transparent; background: linear-gradient(90deg, #f6d29a, #e8a857); -webkit-background-clip: text; background-clip: text; }
+.hero-accent { margin-block-end: .5rem; }
+.hero-intro { max-inline-size: 46rem; }
+.hero .actions { justify-content: center; }
+.hero .button-accent { background: #f2c680; color: #2b1d07; box-shadow: 0 .5rem 1.4rem rgb(242 198 128 / .25); }
+.hero .button-accent:hover { background: #f6d6a2; }
+.hero-tag { color: #f2c680; border-color: rgb(242 198 128 / .35); }
+.hero-tag .indicator { background: #f2c680; }
+.market { justify-content: center; }
+.market .icon { color: #f2c680; }
+.hero-visual { inline-size: min(100%, 60rem); text-align: start; }
+.hero-radar { inset-block-start: 0; inline-size: 120%; }
+.radar-rings { stroke: rgb(242 198 128 / .13); }
+.radar-sweep path { fill: rgb(242 198 128 / .07); }
+.radar-dots circle { fill: #8fe3cf; }
+.hero .dash-human { inset-inline-start: auto; inset-inline-end: -2rem; inset-block-start: -1.6rem; inset-block-end: auto; border-radius: 1rem 1rem .3rem 1rem; }
+[dir="rtl"] .hero .dash-human { border-radius: 1rem 1rem 1rem .3rem; }
+.hero figcaption { justify-content: center; margin-block-start: 1.1rem; }
+@media (max-width: 62rem) { .hero .dash-human { position: static; margin: 0 auto .8rem; } .hero-inner { padding-block: 3rem 2rem; } }
+.hero-radar { inset-block-start: 45%; inline-size: 105%; }
+@media (max-width: 62rem) { .hero-radar { display: none; } }
+.radar-dots circle { r: 2.6px; } .radar-dots .is-alert { r: 3.2px; }
