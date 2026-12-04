@@ -13,7 +13,7 @@ export default {
     },
     geniocr: {
       title: 'Extraction · pièce d’identité', source: 'Pièce source', fields: 'Champs extraits', confidence: 'Confiance',
-      rows: ['Nom', 'Prénom', 'الاسم', 'Date de naissance', 'Numéro de pièce', 'Commune de naissance'], check: 'À vérifier', ok: 'Validé'
+      rows: ['Nom', 'Prénom', 'الاسم', 'Date de naissance', 'Numéro de pièce', 'Commune de naissance'], check: 'À vérifier', ok: 'Lu'
     },
     genifraud: {
       title: 'Contrôle documentaire', card: 'PIÈCE D’IDENTITÉ', specimen: 'SPÉCIMEN',
@@ -68,7 +68,7 @@ export default {
     },
     geniocr: {
       title: 'Extraction · identity document', source: 'Source document', fields: 'Extracted fields', confidence: 'Confidence',
-      rows: ['Surname', 'First name', 'الاسم', 'Date of birth', 'Document number', 'Place of birth'], check: 'To check', ok: 'Approved'
+      rows: ['Surname', 'First name', 'الاسم', 'Date of birth', 'Document number', 'Place of birth'], check: 'To check', ok: 'Read'
     },
     genifraud: {
       title: 'Document check', card: 'IDENTITY DOCUMENT', specimen: 'SPECIMEN',
@@ -123,7 +123,7 @@ export default {
     },
     geniocr: {
       title: 'الاستخراج · وثيقة هوية', source: 'المستند الأصلي', fields: 'الحقول المستخرجة', confidence: 'درجة الثقة',
-      rows: ['اللقب', 'الاسم', 'Nom', 'تاريخ الميلاد', 'رقم الوثيقة', 'بلدية الميلاد'], check: 'للتحقق', ok: 'معتمد'
+      rows: ['اللقب', 'الاسم', 'Nom', 'تاريخ الميلاد', 'رقم الوثيقة', 'بلدية الميلاد'], check: 'للتحقق', ok: 'مقروء'
     },
     genifraud: {
       title: 'التحقق من المستند', card: 'وثيقة هوية', specimen: 'نموذج',

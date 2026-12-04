@@ -276,7 +276,8 @@ function pageHero(t, locale, title, intro, eyebrow, extra = '', symbol = 'layers
 function productPage(site, t, locale, product) {
   const [subtitle, intro, problem, features, use, flow, benefits, integration, faq] = translations[locale][product.id];
   const sections = [[t.ui.problem, problem], [t.ui.use, use], [t.ui.outcomes, benefits], [t.ui.integration, integration]];
-  const related = product.id === 'genikyc' ? ['geniocr', 'geniscreen', 'genirevision'] : ['genikyc', product.id === 'geniaml' ? 'genirisk' : 'genirevision'];
+  const related = { genikyc: ['geniocr', 'geniscreen', 'genirevision'], geniocr: ['genikyc', 'genifraud'], genifraud: ['geniocr', 'genikyc'],
+    geniscreen: ['genirisk', 'genikyc'], genirisk: ['geniscreen', 'genikyc'], genirevision: ['genikyc', 'geniscreen'], geniaml: ['genirisk', 'geniscreen'] }[product.id] ?? ['genikyc'];
   const eyebrow = product.id === 'genikyc' ? t.ui.flagship : t.ui.product;
   const flowList = `<ol class="product-flow">${flow.map((step, i) => `<li><span class="icon-box">${icon(['document','grid','search','check'][i])}</span>${esc(step)}</li>`).join('')}</ol>`;
   // Fiche « vitrine » : enjeux et bénéfices, blocs illustrés, puis cas d’usage et parcours.
