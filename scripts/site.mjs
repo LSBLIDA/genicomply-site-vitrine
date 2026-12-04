@@ -278,7 +278,7 @@ function home(site, t, locale, articles) {
   </div><svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path class="wave-back" d="M0 60 C240 10 480 110 720 70 S1200 20 1440 60 V120 H0 Z"/>
     <path class="wave-front" d="M0 90 C300 40 520 120 760 92 S1180 50 1440 88 V120 H0 Z"/></svg></section>
-  <section class="band intro-video"><div class="wrap">${videoLayout({ ...t.ui.videoIa, ...h.introBlock }, 'geni-ia')}</div></section>
+  <section class="band intro-video"><div class="wrap">${videoLayout(h.introBlock, 'geni-presentation')}</div></section>
   <section class="band profiles-band"><div class="wrap">${sectionIntro(profileIntro(locale))}${profileCards(locale, link)}</div></section>
   <section class="band"><div class="wrap">${sectionIntro(h.portfolio)}${familyGroups(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
   ${benefits(h.benefits)}
