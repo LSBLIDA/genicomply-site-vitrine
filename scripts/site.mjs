@@ -14,6 +14,7 @@ import exploreText from '../content/explore.mjs';
 import clmText from '../content/clm.mjs';
 import visualText from '../content/visuals.mjs';
 import schemaText from '../content/clm-schema.mjs';
+import peopleText from '../content/people.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
 import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
@@ -291,6 +292,10 @@ function home(site, t, locale, articles) {
     <path class="wave-back" d="M0 60 C240 10 480 110 720 70 S1200 20 1440 60 V120 H0 Z"/>
     <path class="wave-front" d="M0 90 C300 40 520 120 760 92 S1180 50 1440 88 V120 H0 Z"/></svg></section>
   <section class="band intro-video"><div class="wrap">${videoLayout(h.introBlock, 'geni-presentation')}</div></section>
+  ${(() => { const pp = peopleText[locale]; return `<section class="band people-band"><div class="wrap">
+    <div class="people-head"><p class="eyebrow">${esc(pp.eyebrow)}</p><h2>${esc(pp.title)}</h2><p>${esc(pp.text)}</p></div>
+    <div class="people-grid">${pp.photos.map(([cap, alt], i) => `<figure class="people-photo"><img src="/assets/people/equipe-${i + 1}.jpg" alt="${esc(alt)}" width="960" height="640" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
+  </div></section>`; })()}
   <section class="band profiles-band"><div class="wrap">${sectionIntro(profileIntro(locale))}${profileCards(locale, link)}</div></section>
   <section class="band"><div class="wrap">${sectionIntro(h.portfolio)}${familyGroups(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
   ${benefits(h.benefits)}
