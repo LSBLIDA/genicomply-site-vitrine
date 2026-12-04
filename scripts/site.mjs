@@ -291,7 +291,7 @@ function home(site, t, locale, articles) {
   <section class="band intro-text"><div class="wrap intro-split"><div><p class="eyebrow">${esc(h.introBlock.eyebrow)}</p><h2>${esc(h.introBlock.title)}</h2></div>
     <div class="intro-paras">${[].concat(h.introBlock.text).map(par => `<p>${esc(par)}</p>`).join('')}</div></div></section>
   ${(() => { const pp = peopleText[locale]; return `<section class="band people-band"><div class="wrap people-split">
-    <div class="people-head"><p class="eyebrow">${esc(pp.eyebrow)}</p><h2>${esc(pp.title)}</h2><p>${esc(pp.text)}</p></div>
+    <div class="people-head"><p class="eyebrow">${esc(pp.eyebrow)}</p><h2>${esc(pp.title)}</h2><p>${esc(pp.text)}</p>${credit(locale, ...pp.photos.map((_, i) => `people/equipe-${i + 1}.jpg`))}</div>
     <div class="people-grid">${pp.photos.map(([cap, alt], i) => `<figure class="people-photo"><img src="/assets/people/equipe-${i + 1}.jpg" alt="${esc(alt)}" width="960" height="560" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
   </div></section>`; })()}
   <section class="band profiles-band"><div class="wrap">${sectionIntro(profileIntro(locale))}${profileCards(locale, link)}</div></section>

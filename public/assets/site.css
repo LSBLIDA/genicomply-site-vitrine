@@ -1883,3 +1883,5 @@ button, input, select { font-family: inherit; }
 .photo-credit a:hover, .photo-credit a:focus-visible { opacity: 1; }
 .clm-photo-text .photo-credit { color: #c9dbd5; }
 .clm-photo-text > p:not(.eyebrow):not(.photo-credit) { color: #c9dbd5; line-height: 1.7; }
+.people-head > p:not(.eyebrow):not(.photo-credit) { color: var(--muted); line-height: 1.7; }
+.people-head .photo-credit { color: #4f6a64; }
