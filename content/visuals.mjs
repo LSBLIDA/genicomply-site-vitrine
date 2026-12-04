@@ -3,6 +3,15 @@
 // Les valeurs chiffrées et la structure de détention sont définies dans scripts/visuals.mjs.
 export default {
   fr: {
+    deck: {
+      genikyc: ['Dossier client', 'Pièces, bénéficiaires effectifs et validation au même endroit.', 'identity', 'Bénéficiaires effectifs', '2 identifiés'],
+      geniocr: ['Lecture des pièces', 'Champs extraits en français et en arabe, chacun avec son niveau de confiance.', 'scan', 'Champs extraits', '6'],
+      genifraud: ['Contrôle documentaire', 'Chaque signal est expliqué ; l’analyste examine et décide.', 'shield', 'Signaux à examiner', '4'],
+      geniscreen: ['Filtrage des listes', 'Sanctions et PPE : chaque correspondance est qualifiée et tracée.', 'search', 'À qualifier', '12'],
+      genirisk: ['Notation du risque', 'Un niveau de risque expliqué, facteur par facteur.', 'chart', 'Niveau', 'Risque modéré'],
+      genirevision: ['Campagne de révision', 'Les dossiers à revoir, classés par priorité et par échéance.', 'calendar', 'Dossiers prioritaires', '3'],
+      geniaml: ['Surveillance des opérations', 'Un écart au profil attendu devient une alerte documentée.', 'pulse', 'Montant du jour', '× 6 la moyenne']
+    },
     caption: 'Illustration conceptuelle · Données fictives',
     state: { ok: 'Vérifiée', missing: 'Manquante', review: 'À vérifier', done: 'Validé', current: 'En cours', todo: 'À venir' },
     genikyc: {
@@ -58,6 +67,15 @@ export default {
     }
   },
   en: {
+    deck: {
+      genikyc: ['Customer file', 'Documents, beneficial owners and approval in one place.', 'identity', 'Beneficial owners', '2 identified'],
+      geniocr: ['Document reading', 'Fields extracted in French and Arabic, each with its confidence level.', 'scan', 'Fields extracted', '6'],
+      genifraud: ['Document checks', 'Every signal is explained; the analyst reviews and decides.', 'shield', 'Signals to review', '4'],
+      geniscreen: ['List screening', 'Sanctions and PEPs: every match is qualified and logged.', 'search', 'To qualify', '12'],
+      genirisk: ['Risk scoring', 'A risk level explained factor by factor.', 'chart', 'Level', 'Medium risk'],
+      genirevision: ['Review campaign', 'Files to review, ranked by priority and due date.', 'calendar', 'Priority files', '3'],
+      geniaml: ['Transaction monitoring', 'A deviation from the expected profile becomes a documented alert.', 'pulse', 'Today’s amount', '× 6 the average']
+    },
     caption: 'Concept illustration · Fictional data',
     state: { ok: 'Verified', missing: 'Missing', review: 'To check', done: 'Approved', current: 'In progress', todo: 'Next' },
     genikyc: {
@@ -113,6 +131,15 @@ export default {
     }
   },
   ar: {
+    deck: {
+      genikyc: ['ملف العميل', 'الوثائق والمستفيدون الفعليون والمصادقة في مكان واحد.', 'identity', 'المستفيدون الفعليون', '2 محدَّدان'],
+      geniocr: ['قراءة الوثائق', 'حقول مستخرجة بالعربية والفرنسية، لكل منها مستوى ثقة.', 'scan', 'الحقول المستخرجة', '6'],
+      genifraud: ['فحص الوثائق', 'تُشرح كل إشارة، ويفحص المحلل ويقرّر.', 'shield', 'إشارات للفحص', '4'],
+      geniscreen: ['فحص القوائم', 'العقوبات والأشخاص المعرّضون سياسيًا: تُكيَّف كل حالة تطابق وتُوثَّق.', 'search', 'للدراسة', '12'],
+      genirisk: ['تقييم المخاطر', 'مستوى مخاطر مشروح عاملًا بعامل.', 'chart', 'المستوى', 'مخاطر متوسطة'],
+      genirevision: ['حملة المراجعة', 'الملفات الواجب مراجعتها مرتبة حسب الأولوية والموعد.', 'calendar', 'ملفات ذات أولوية', '3'],
+      geniaml: ['مراقبة العمليات', 'يتحوّل الانحراف عن الملف المتوقع إلى تنبيه موثَّق.', 'pulse', 'مبلغ اليوم', '× 6 المتوسط']
+    },
     caption: 'تصوّر توضيحي · بيانات افتراضية',
     state: { ok: 'تم التحقق', missing: 'ناقص', review: 'للتحقق', done: 'معتمد', current: 'قيد المعالجة', todo: 'لاحقًا' },
     genikyc: {

@@ -12,9 +12,13 @@ const chip = (kind, text) => `<span class="pv-chip ${kind}">${esc(text)}</span>`
 const meter = (value, mark) => `<svg class="pv-meter" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="${value}" height="10"/>${mark === undefined ? '' : `<line class="mark" x1="${mark}" x2="${mark}" y1="-5" y2="15"/>`}</svg>`;
 
 function frame(v, id, label, body, attrs = '') {
-  return `<figure class="pv pv-${id}"${attrs}>
-    <div class="pv-window"><div class="dash-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span dir="ltr">GENI / ${label}</span>${icon('lock')}</div>
+  const [title, desc, symbol, kpiLabel, kpiValue] = v.deck[id];
+  return `<figure class="pv pv-${id} pv-deck"${attrs}>
+    <svg class="pv-link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M92 4 C100 30 98 60 88 96"/></svg>
+    <div class="pv-window"><header class="pv-cardhead"><h3>${esc(title)}</h3><p>${esc(desc)}</p></header>
     <div class="pv-body">${body}</div></div>
+    <span class="pv-node" aria-hidden="true">${icon(symbol)}</span>
+    <p class="stk-kpi pv-kpi"><small>${esc(kpiLabel)}</small><b>${esc(kpiValue)}</b></p>
     <figcaption><span class="indicator"></span>${esc(v.caption)}</figcaption>
   </figure>`;
 }

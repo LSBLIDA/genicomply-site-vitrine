@@ -1446,3 +1446,31 @@ button, input, select { font-family: inherit; }
 .hero .stack .dash-human { inset-block-start: 60%; }
 .hero .stack figcaption { inset-block-end: -1.6rem; }
 .stk-risk ul { display: grid; gap: .15rem; } .stk-risk ul li { inline-size: max-content; }
+
+/* Fiches : visuel en carte titrée, pastille ronde, pointillés et carte de chiffre */
+.pv-deck { position: relative; padding: 1.6rem 2rem 1.6rem 0; padding-inline: 0 2rem; }
+.pv-deck .pv-window { position: relative; z-index: 1; border: 1px solid #e6ebe8; border-radius: .9rem; background: white; color: #163a33; box-shadow: 0 1.4rem 3rem rgb(9 30 26 / .3); }
+.pv-cardhead { padding: 1rem 1.2rem .4rem; padding-inline-end: 3.4rem; }
+.pv-cardhead h3 { margin: 0; font-size: 1.1rem; font-weight: 500; color: #163a33; letter-spacing: -.01em; }
+.pv-cardhead p { margin: .2rem 0 0; font-size: .8rem; line-height: 1.45; color: #6a7a74; }
+.pv-deck .pv-body { background: white; }
+.pv-deck .pv-card { background: #fbfcfb; border-color: #e9eeeb; border-radius: .6rem; }
+.pv-node { position: absolute; z-index: 3; inset-block-start: .4rem; inset-inline-end: .6rem; display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border-radius: 50%; background: white; color: #0b7563; border: 2px solid #3cc9ad; box-shadow: 0 0 0 .35rem rgb(60 201 173 / .2), 0 .6rem 1.2rem rgb(9 30 26 / .25); }
+.pv-node .icon { inline-size: 1.35rem !important; block-size: 1.35rem !important; color: #0b7563 !important; }
+.pv-link { position: absolute; z-index: 0; inset-block: 1.8rem 4rem; inset-inline-end: 0; inline-size: 3rem; block-size: auto; fill: none; stroke: #3cc9ad; stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pv-link path { vector-effect: non-scaling-stroke; }
+[dir="rtl"] .pv-link { transform: scaleX(-1); }
+.pv-kpi { position: absolute !important; inset-inline-end: 0; inset-block-end: 3.2rem; z-index: 4; }
+.pv-deck figcaption { margin-block-start: 1.4rem; }
+@media (max-width: 62rem) { .pv-deck { padding-inline-end: 0; } .pv-link { display: none; } .pv-kpi { position: static !important; justify-self: start; margin-block-start: .8rem; display: inline-grid; } .pv-node { inset-inline-end: .6rem; inset-block-start: 2rem; } }
+.pv-kpi { inset-block-end: 1.1rem; }
+
+/* Blocs illustrés des fiches : même carte titrée que les autres tableaux */
+.fbv { position: relative; overflow: visible; border: 1px solid #e6ebe8; border-radius: .9rem; background: white; color: #163a33; box-shadow: 0 1.2rem 2.6rem rgb(9 30 26 / .12); }
+.fbv-head h4 { margin: 0; font-size: 1rem; font-weight: 500; color: #163a33; letter-spacing: -.01em; }
+.fbv-head p { font-weight: 600; color: #0b7563; }
+.fbv-node { inset-block-start: -1.1rem; inset-inline-end: -1.1rem; inline-size: 2.6rem; block-size: 2.6rem; }
+.fbv-node .icon { inline-size: 1.15rem !important; block-size: 1.15rem !important; }
+.fbv-body { border-block-start: 1px solid #eef2f0; }
+.fbv .fbv-group, .fbv .fbv-compare, .fbv .pv-card { background: #fbfcfb; border-color: #e9eeeb; }
+@media (max-width: 44rem) { .fbv-node { inset-inline-end: .5rem; inset-block-start: -1rem; } }

@@ -216,7 +216,7 @@ test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () =>
   for (const locale of locales) {
     for (const product of site.products.filter(p => p.enabled)) {
       const sheet = rendered.get(artifact(locale, product.id));
-      assert.match(sheet, new RegExp(`<figure class="pv pv-${product.id}"`), `${locale} ${product.id}`);
+      assert.match(sheet, new RegExp(`<figure class="pv pv-${product.id}[ "]`), `${locale} ${product.id}`);
     }
     const kyc = rendered.get(artifact(locale, 'genikyc'));
     assert.equal(kyc.match(/<li class="ubo-person/g)?.length, 4);
