@@ -52,15 +52,16 @@ export default {
         ['pin', 'Conçu pour le cadre algérien', 'Procédure KYC de la Banque d’Algérie, liste nationale, documents en arabe et en français : le cadre local est le point de départ, pas une adaptation.'],
         ['user', 'L’IA assiste, l’humain décide', 'Les moteurs proposent, contrôlent et expliquent. Chaque décision reste prise par une personne habilitée.'],
         ['document', 'Tout est tracé', 'Chaque pièce, contrôle et décision garde son auteur, sa date et son motif, prêts pour le contrôle interne et l’inspection.'],
-        ['lock', 'Vos données protégées', 'Hébergement par GENI en Algérie ou installation chez l’établissement, dans le respect de la loi n° 18-07 modifiée par la loi n° 25-11.']
+        ['layers', 'Pensé pour cinq secteurs', 'Banques, établissements financiers, FinTech, assurances et services financiers postaux : un même socle, adapté aux obligations de chacun.']
       ],
       frameworkTitle: 'Notre cadre de référence',
-      frameworkIntro: 'Quatre blocs de textes guident la conception de la gamme.',
+      frameworkIntro: 'Cinq blocs de textes guident la conception de la gamme.',
       framework: [
         ['bank', 'Droit bancaire et prudentiel national', 'Loi n° 23-09, règlement n° 11-08 sur le contrôle interne, règlements prudentiels.'],
-        ['shield', 'Dispositif national LCB-FT', 'Loi n° 05-01 modifiée, règlement n° 24-03, décrets d’application, instructions et lignes directrices.'],
+        ['shield', 'Dispositif national LCB-FT', 'Loi n° 05-01 modifiée, règlement n° 24-03, décrets d’application, instructions et lignes directrices, et textes de la Commission de supervision des assurances.'],
         ['layers', 'Standards de contrôle interne', 'COSO 2013, modèle des trois lignes de l’IIA, principes du Comité de Bâle.'],
-        ['globe', 'Normes internationales', 'Recommandations du GAFI et principes de l’OCDE.']
+        ['globe', 'Normes internationales', 'Recommandations du GAFI et principes de l’OCDE.'],
+        ['lock', 'Données, cybersécurité et IA', 'Loi n° 18-07 modifiée par la loi n° 25-11, décret présidentiel n° 26-07 sur la cybersécurité, règlement européen sur l’intelligence artificielle.']
       ],
       frameworkCta: 'Voir le contexte réglementaire',
       rangeTitle: 'La gamme aujourd’hui',
@@ -113,15 +114,16 @@ export default {
         ['pin', 'Built for the Algerian framework', 'Bank of Algeria KYC procedure, national list, documents in Arabic and French: the local framework is the starting point, not an adaptation.'],
         ['user', 'AI assists, people decide', 'The engines suggest, check and explain. Every decision is taken by an authorised person.'],
         ['document', 'Everything is traceable', 'Each document, check and decision keeps its author, date and reason, ready for internal control and inspections.'],
-        ['lock', 'Your data protected', 'Hosting by GENI in Algeria or installation at the institution, in line with Law No. 18-07 as amended by Law No. 25-11.']
+        ['layers', 'Built for five sectors', 'Banks, financial institutions, FinTech, insurance and postal financial services: one foundation, adapted to each one’s obligations.']
       ],
       frameworkTitle: 'Our reference framework',
-      frameworkIntro: 'Four groups of texts guide the design of the range.',
+      frameworkIntro: 'Five groups of texts guide the design of the range.',
       framework: [
         ['bank', 'National banking and prudential law', 'Law No. 23-09, Regulation No. 11-08 on internal control, prudential regulations.'],
-        ['shield', 'National AML/CFT framework', 'Law No. 05-01 as amended, Regulation No. 24-03, implementing decrees, instructions and guidelines.'],
+        ['shield', 'National AML/CFT framework', 'Law No. 05-01 as amended, Regulation No. 24-03, implementing decrees, instructions and guidelines, and texts of the Insurance Supervision Commission.'],
         ['layers', 'Internal control standards', 'COSO 2013, the IIA Three Lines Model, Basel Committee principles.'],
-        ['globe', 'International standards', 'FATF Recommendations and OECD principles.']
+        ['globe', 'International standards', 'FATF Recommendations and OECD principles.'],
+        ['lock', 'Data, cybersecurity and AI', 'Law No. 18-07 as amended by Law No. 25-11, Presidential Decree No. 26-07 on cybersecurity, the EU Artificial Intelligence Act.']
       ],
       frameworkCta: 'See the regulatory context',
       rangeTitle: 'The range today',
@@ -174,15 +176,16 @@ export default {
         ['pin', 'مصمَّم للإطار الجزائري', 'إجراء معرفة العميل لبنك الجزائر، والقائمة الوطنية، والمستندات بالعربية والفرنسية: الإطار المحلي نقطة الانطلاق وليس تكييفًا لاحقًا.'],
         ['user', 'الذكاء الاصطناعي يساعد والإنسان يقرّر', 'تقترح المحركات وتتحقق وتشرح، ويبقى كل قرار بيد شخص مؤهَّل.'],
         ['document', 'كل شيء قابل للتتبّع', 'يحتفظ كل مستند وتحقق وقرار بصاحبه وتاريخه وتعليله، جاهزًا للرقابة الداخلية والتفتيش.'],
-        ['lock', 'بياناتك محمية', 'استضافة لدى GENI في الجزائر أو تثبيت لدى المؤسسة، وفق القانون رقم 18-07 المعدّل بالقانون رقم 25-11.']
+        ['layers', 'مصمَّم لخمسة قطاعات', 'البنوك والمؤسسات المالية والتقنية المالية والتأمينات والخدمات المالية البريدية: أساس واحد يتكيّف مع التزامات كل قطاع.']
       ],
       frameworkTitle: 'إطارنا المرجعي',
-      frameworkIntro: 'أربع مجموعات من النصوص توجّه تصميم المجموعة.',
+      frameworkIntro: 'خمس مجموعات من النصوص توجّه تصميم المجموعة.',
       framework: [
         ['bank', 'القانون المصرفي والاحترازي الوطني', 'القانون رقم 23-09، والنظام رقم 11-08 المتعلق بالرقابة الداخلية، والأنظمة الاحترازية.'],
-        ['shield', 'المنظومة الوطنية لمكافحة غسل الأموال وتمويل الإرهاب', 'القانون رقم 05-01 المعدّل، والنظام رقم 24-03، والمراسيم التطبيقية، والتعليمات والخطوط التوجيهية.'],
+        ['shield', 'المنظومة الوطنية لمكافحة غسل الأموال وتمويل الإرهاب', 'القانون رقم 05-01 المعدّل، والنظام رقم 24-03، والمراسيم التطبيقية، والتعليمات والخطوط التوجيهية، ونصوص لجنة الإشراف على التأمينات.'],
         ['layers', 'معايير الرقابة الداخلية', 'COSO 2013، ونموذج الخطوط الثلاثة لمعهد المدققين الداخليين، ومبادئ لجنة بازل.'],
-        ['globe', 'المعايير الدولية', 'توصيات مجموعة العمل المالي ومبادئ منظمة التعاون الاقتصادي والتنمية.']
+        ['globe', 'المعايير الدولية', 'توصيات مجموعة العمل المالي ومبادئ منظمة التعاون الاقتصادي والتنمية.'],
+        ['lock', 'البيانات والأمن السيبراني والذكاء الاصطناعي', 'القانون رقم 18-07 المعدّل بالقانون رقم 25-11، والمرسوم الرئاسي رقم 26-07 المتعلق بالأمن السيبراني، واللائحة الأوروبية للذكاء الاصطناعي.']
       ],
       frameworkCta: 'اطّلع على الإطار التنظيمي',
       rangeTitle: 'المجموعة اليوم',
