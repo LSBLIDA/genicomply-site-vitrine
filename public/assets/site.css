@@ -1885,3 +1885,7 @@ button, input, select { font-family: inherit; }
 .clm-photo-text > p:not(.eyebrow):not(.photo-credit) { color: #c9dbd5; line-height: 1.7; }
 .people-head > p:not(.eyebrow):not(.photo-credit) { color: var(--muted); line-height: 1.7; }
 .people-head .photo-credit { color: #4f6a64; }
+
+/* Accueil : une seule photo, la conseillère au guichet */
+.people-single { margin: 0; border-radius: 1.6rem; overflow: hidden; box-shadow: 0 30px 60px -38px rgb(15 47 42 / .6); }
+.people-single img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 60% 50%; }
