@@ -13,12 +13,12 @@ export default {
     },
     geniocr: {
       title: 'Extraction · pièce d’identité', source: 'Pièce source', fields: 'Champs extraits', confidence: 'Confiance',
-      rows: ['Nom', 'Prénom', 'الاسم', 'Date de naissance', 'Numéro de pièce', 'Commune de naissance'], check: 'À vérifier', ok: 'Validé'
+      rows: ['Nom', 'Prénom', 'الاسم', 'Date de naissance', 'Numéro de pièce', 'Commune de naissance'], check: 'À vérifier', ok: 'Lu'
     },
     genifraud: {
       title: 'Contrôle documentaire', card: 'PIÈCE D’IDENTITÉ', specimen: 'SPÉCIMEN',
       cardFields: ['Nom', 'Prénom', 'Né(e) le', 'N°'],
-      checks: [['Format du numéro', 'flag'], ['Police des caractères', 'flag'], ['Cohérence des dates entre les pièces', 'flag'], ['Zone photo', 'flag'], ['Correspondance avec la déclaration', 'ok'], ['Date d’expiration', 'ok']],
+      checks: [['Format du numéro', 'flag'], ['Police des caractères', 'flag'], ['Cohérence des dates entre les pièces', 'flag'], ['Zone photo', 'flag'], ['Correspondance avec la déclaration', 'ok'], ['Vérification auprès d’une source officielle', 'ok'], ['Date d’expiration', 'ok']],
       pending: 'En attente', okLabel: 'Conforme', flagLabel: 'Signal',
       scanning: 'Analyse en cours…', result: '4 signaux à examiner', priority: 'Priorité élevée',
       actions: ['Demander une pièce', 'Escalader', 'Documenter'], replay: 'Rejouer l’analyse',
@@ -29,15 +29,15 @@ export default {
       client: 'Client', entry: 'Entrée de liste', list: 'Liste de sanctions (exemple)', similarity: 'Similarité',
       rows: [['Nom', 'Proche'], ['Date de naissance', 'Différente'], ['Nationalité', 'Identique']],
       actions: ['Faux positif', 'Escalader'], status: 'En attente de qualification',
-      sources: 'Listes interrogées', sourceNames: ['ONU', 'Liste nationale', 'OFAC SDN', 'UE', 'Royaume-Uni', 'PPE']
+      sources: 'Listes interrogées', sourceNames: ['Liste nationale', 'ONU', 'OFAC SDN', 'UE', 'Royaume-Uni', 'PPE']
     },
     genirisk: {
       title: 'Évaluation du risque client', level: 'Risque modéré', scale: ['Faible', 'Modéré', 'Élevé'],
       factors: 'Contribution des facteurs', rows: ['Base de la grille', 'Activité', 'Pays et zones', 'Produits et canaux', 'Statut PPE', 'Résultats du filtrage', 'Ancienneté de la relation'],
-      version: 'Grille v3 · novembre 2026'
+      version: 'Grille v3 · juin 2026'
     },
     genirevision: {
-      title: 'Campagne de révision · décembre', counts: ['À revoir', 'En cours', 'En retard', 'Clôturées'],
+      title: 'Campagne de révision · décembre', counts: ['À revoir', 'En cours', 'En retard', 'Clôturés'],
       list: 'Dossiers prioritaires', rows: [['KYC-1042', 'Échéance périodique', '12 déc.'], ['KYB-0288', 'Changement d’actionnaire', 'Prioritaire'], ['KYC-0977', 'Pièce expirée', '18 déc.']]
     },
     geniaml: {
@@ -68,12 +68,12 @@ export default {
     },
     geniocr: {
       title: 'Extraction · identity document', source: 'Source document', fields: 'Extracted fields', confidence: 'Confidence',
-      rows: ['Surname', 'First name', 'الاسم', 'Date of birth', 'Document number', 'Place of birth'], check: 'To check', ok: 'Approved'
+      rows: ['Surname', 'First name', 'الاسم', 'Date of birth', 'Document number', 'Place of birth'], check: 'To check', ok: 'Read'
     },
     genifraud: {
       title: 'Document check', card: 'IDENTITY DOCUMENT', specimen: 'SPECIMEN',
       cardFields: ['Surname', 'First name', 'Born', 'No.'],
-      checks: [['Number format', 'flag'], ['Character font', 'flag'], ['Date consistency across documents', 'flag'], ['Photo area', 'flag'], ['Match with declared data', 'ok'], ['Expiry date', 'ok']],
+      checks: [['Number format', 'flag'], ['Character font', 'flag'], ['Date consistency across documents', 'flag'], ['Photo area', 'flag'], ['Match with declared data', 'ok'], ['Check against an official source', 'ok'], ['Expiry date', 'ok']],
       pending: 'Pending', okLabel: 'Consistent', flagLabel: 'Signal',
       scanning: 'Analysing…', result: '4 signals to review', priority: 'High priority',
       actions: ['Request a document', 'Escalate', 'Record'], replay: 'Replay the analysis',
@@ -84,12 +84,12 @@ export default {
       client: 'Customer', entry: 'List entry', list: 'Sanctions list (example)', similarity: 'Similarity',
       rows: [['Name', 'Close'], ['Date of birth', 'Different'], ['Nationality', 'Same']],
       actions: ['False positive', 'Escalate'], status: 'Awaiting review',
-      sources: 'Lists screened', sourceNames: ['UN', 'National list', 'OFAC SDN', 'EU', 'United Kingdom', 'PEPs']
+      sources: 'Lists screened', sourceNames: ['National list', 'UN', 'OFAC SDN', 'EU', 'United Kingdom', 'PEPs']
     },
     genirisk: {
       title: 'Customer risk assessment', level: 'Moderate risk', scale: ['Low', 'Moderate', 'High'],
       factors: 'Factor contributions', rows: ['Matrix baseline', 'Business activity', 'Countries and regions', 'Products and channels', 'PEP status', 'Screening results', 'Length of relationship'],
-      version: 'Matrix v3 · November 2026'
+      version: 'Matrix v3 · June 2026'
     },
     genirevision: {
       title: 'Review campaign · December', counts: ['To review', 'In progress', 'Overdue', 'Closed'],
@@ -123,12 +123,12 @@ export default {
     },
     geniocr: {
       title: 'الاستخراج · وثيقة هوية', source: 'المستند الأصلي', fields: 'الحقول المستخرجة', confidence: 'درجة الثقة',
-      rows: ['اللقب', 'الاسم', 'Nom', 'تاريخ الميلاد', 'رقم الوثيقة', 'بلدية الميلاد'], check: 'للتحقق', ok: 'معتمد'
+      rows: ['اللقب', 'الاسم', 'Nom', 'تاريخ الميلاد', 'رقم الوثيقة', 'بلدية الميلاد'], check: 'للتحقق', ok: 'مقروء'
     },
     genifraud: {
       title: 'التحقق من المستند', card: 'وثيقة هوية', specimen: 'نموذج',
       cardFields: ['اللقب', 'الاسم', 'تاريخ الميلاد', 'الرقم'],
-      checks: [['صيغة الرقم', 'flag'], ['نوع الخط', 'flag'], ['اتساق التواريخ بين المستندات', 'flag'], ['منطقة الصورة', 'flag'], ['المطابقة مع البيانات المصرّح بها', 'ok'], ['تاريخ انتهاء الصلاحية', 'ok']],
+      checks: [['صيغة الرقم', 'flag'], ['نوع الخط', 'flag'], ['اتساق التواريخ بين المستندات', 'flag'], ['منطقة الصورة', 'flag'], ['المطابقة مع البيانات المصرّح بها', 'ok'], ['التحقق لدى مصدر رسمي', 'ok'], ['تاريخ انتهاء الصلاحية', 'ok']],
       pending: 'في الانتظار', okLabel: 'مطابق', flagLabel: 'مؤشر',
       scanning: 'جارٍ التحليل…', result: '4 مؤشرات للفحص', priority: 'أولوية مرتفعة',
       actions: ['طلب مستند', 'إحالة', 'توثيق'], replay: 'إعادة التحليل',
@@ -139,12 +139,12 @@ export default {
       client: 'العميل', entry: 'قيد في القائمة', list: 'قائمة عقوبات (مثال)', similarity: 'نسبة التشابه',
       rows: [['الاسم', 'متقارب'], ['تاريخ الميلاد', 'مختلف'], ['الجنسية', 'مطابقة']],
       actions: ['تطابق كاذب', 'إحالة'], status: 'في انتظار الدراسة',
-      sources: 'القوائم المعتمدة', sourceNames: ['الأمم المتحدة', 'القائمة الوطنية', 'OFAC SDN', 'الاتحاد الأوروبي', 'المملكة المتحدة', 'الأشخاص المعرّضون سياسيًا']
+      sources: 'القوائم المعتمدة', sourceNames: ['القائمة الوطنية', 'الأمم المتحدة', 'OFAC SDN', 'الاتحاد الأوروبي', 'المملكة المتحدة', 'الأشخاص المعرّضون سياسيًا']
     },
     genirisk: {
       title: 'تقييم مخاطر العميل', level: 'مخاطر متوسطة', scale: ['منخفضة', 'متوسطة', 'مرتفعة'],
       factors: 'مساهمة العوامل', rows: ['أساس المصفوفة', 'النشاط', 'البلدان والمناطق', 'المنتجات والقنوات', 'صفة الشخص المعرّض سياسيًا', 'نتائج الفحص', 'أقدمية العلاقة'],
-      version: 'المصفوفة الإصدار 3 · نوفمبر 2026'
+      version: 'المصفوفة الإصدار 3 · يونيو 2026'
     },
     genirevision: {
       title: 'حملة المراجعة · ديسمبر', counts: ['للمراجعة', 'قيد المعالجة', 'متأخرة', 'منتهية'],
