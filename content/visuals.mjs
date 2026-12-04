@@ -3,6 +3,30 @@
 // Les valeurs chiffrées et la structure de détention sont définies dans scripts/visuals.mjs.
 export default {
   fr: {
+    points: {
+      geniscreen: ['Ce que fait GeniScreen', 'Du choix des listes à la trace de chaque décision.', [
+        ['shield', 'Il interroge les listes', 'Liste nationale et ONU (gel des fonds), OFAC, Union européenne, Royaume-Uni et PPE, selon votre politique.'],
+        ['user', 'Il filtre le client et ses bénéficiaires', 'Chaque personne du dossier est confrontée aux listes, en arabe comme en français.'],
+        ['search', 'Il mesure la ressemblance', 'Mohamed, Mohammed, محمد : les variantes d’écriture sont rapprochées, avec un taux de similarité.'],
+        ['check', 'L’analyste qualifie', 'Faux positif ou escalade : chaque correspondance est tranchée par une personne, avec son motif.'],
+        ['loop', 'Il refiltre à chaque mise à jour', 'Quand une liste change, la clientèle est refiltrée et chaque vérification reste datée.']]],
+      genirisk: ['Comment GeniRisk évalue un client', 'Votre grille, appliquée de la même façon partout, et expliquée.', [
+        ['grid', 'Votre grille de risque', 'Les facteurs, leurs poids et les seuils viennent de la politique de votre établissement.'],
+        ['layers', 'Les facteurs du dossier', 'Activité, pays et zones, produits et canaux, statut PPE, résultats du filtrage, ancienneté de la relation.'],
+        ['chart', 'Un niveau de risque', 'Faible, modéré ou élevé, rattaché à une version datée de la grille.'],
+        ['document', 'Une explication facteur par facteur', 'Chacun voit ce qui a fait monter ou baisser le niveau.'],
+        ['loop', 'Une réévaluation quand le dossier change', 'Nouvelle activité, nouveau pays, alerte de filtrage : le niveau est recalculé, puis validé par l’analyste.']]]
+    },
+    revision3: { cards: [
+        ['Campagne de décembre', 'Les dossiers à revoir ce mois, selon les échéances fixées par niveau de risque.', '42', 'dossiers à revoir', '4 en retard'],
+        ['Dossiers prioritaires', 'Un événement fait passer un dossier en tête de file, sans attendre l’échéance.', '3', 'dossiers prioritaires', 'dont 1 changement d’actionnaire'],
+        ['Avancement par agence', 'Chaque équipe voit où elle en est ; les retards apparaissent avant l’échéance.', '20', 'dossiers clôturés', 'sur 42']],
+      agencies: [['Agence Centre', 9, 16], ['Agence Est', 7, 14], ['Agence Ouest', 4, 12]],
+      kpis: [['Révision déclenchée', 'Pièce expirée'], ['Échéances', 'selon le risque']] },
+    amlImg: { title: 'Surveillance des opérations', desc: 'Les opérations d’un client comparées à son profil d’activité attendu.', client: 'Client PP-2291 · 30 jours',
+      legend: ['Montants reçus par jour', 'Profil attendu'], alert: ['Alerte · écart au profil', 'Montants reçus sur la semaine : × 6 par rapport au profil'],
+      facts: [['Virements sur la semaine', '14 au lieu de 2'], ['Risque client', 'Modéré'], ['Statut', 'À examiner']], roadmap: 'Scénario illustratif · module à venir' },
+    fraudVideo: { label: 'Vidéo : GeniFraud en 45 secondes', note: 'Animation sans son · données fictives' },
     deck: {
       genikyc: ['Dossier client', 'Pièces, bénéficiaires effectifs et validation au même endroit.', 'identity', 'Bénéficiaires effectifs', '2 identifiés'],
       geniocr: ['Lecture des pièces', 'Champs extraits en français et en arabe, chacun avec son niveau de confiance.', 'scan', 'Champs extraits', '6'],
@@ -67,6 +91,30 @@ export default {
     }
   },
   en: {
+    points: {
+      geniscreen: ['What GeniScreen does', 'From choosing lists to a record of every decision.', [
+        ['shield', 'It queries the lists', 'National list and UN (asset freezing), OFAC, European Union, United Kingdom and PEPs, according to your policy.'],
+        ['user', 'It screens the customer and owners', 'Every person in the file is checked against the lists, in Arabic as well as French.'],
+        ['search', 'It measures similarity', 'Mohamed, Mohammed, محمد: spelling variants are matched, with a similarity rate.'],
+        ['check', 'The analyst qualifies', 'False positive or escalation: every match is decided by a person, with a reason.'],
+        ['loop', 'It rescreens at every update', 'When a list changes, the customer base is rescreened and every check stays dated.']]],
+      genirisk: ['How GeniRisk scores a customer', 'Your grid, applied the same way everywhere, and explained.', [
+        ['grid', 'Your risk grid', 'Factors, weights and thresholds come from your institution’s policy.'],
+        ['layers', 'The file’s factors', 'Business activity, countries and areas, products and channels, PEP status, screening results, length of relationship.'],
+        ['chart', 'A risk level', 'Low, medium or high, linked to a dated version of the grid.'],
+        ['document', 'An explanation factor by factor', 'Everyone sees what raised or lowered the level.'],
+        ['loop', 'Re-scoring when the file changes', 'New activity, new country, screening alert: the level is recalculated, then approved by the analyst.']]]
+    },
+    revision3: { cards: [
+        ['December campaign', 'Files to review this month, based on due dates set by risk level.', '42', 'files to review', '4 overdue'],
+        ['Priority files', 'An event moves a file to the top of the queue, without waiting for the due date.', '3', 'priority files', 'including 1 change of shareholder'],
+        ['Progress by branch', 'Each team sees where it stands; delays show up before the due date.', '20', 'files closed', 'out of 42']],
+      agencies: [['Central branch', 9, 16], ['East branch', 7, 14], ['West branch', 4, 12]],
+      kpis: [['Review triggered', 'Expired document'], ['Due dates', 'set by risk']] },
+    amlImg: { title: 'Transaction monitoring', desc: 'A customer’s transactions compared with the expected activity profile.', client: 'Customer PP-2291 · 30 days',
+      legend: ['Amounts received per day', 'Expected profile'], alert: ['Alert · deviation from profile', 'Amounts received this week: × 6 the profile'],
+      facts: [['Transfers this week', '14 instead of 2'], ['Customer risk', 'Medium'], ['Status', 'To review']], roadmap: 'Illustrative scenario · module coming' },
+    fraudVideo: { label: 'Video: GeniFraud in 45 seconds', note: 'Silent animation · fictional data · video in French' },
     deck: {
       genikyc: ['Customer file', 'Documents, beneficial owners and approval in one place.', 'identity', 'Beneficial owners', '2 identified'],
       geniocr: ['Document reading', 'Fields extracted in French and Arabic, each with its confidence level.', 'scan', 'Fields extracted', '6'],
@@ -131,6 +179,30 @@ export default {
     }
   },
   ar: {
+    points: {
+      geniscreen: ['ماذا يفعل GeniScreen', 'من اختيار القوائم إلى توثيق كل قرار.', [
+        ['shield', 'يستعلم القوائم', 'القائمة الوطنية وقائمة الأمم المتحدة (تجميد الأموال)، وOFAC، والاتحاد الأوروبي، والمملكة المتحدة، والأشخاص المعرّضون سياسيًا، حسب سياستكم.'],
+        ['user', 'يفحص العميل والمستفيدين', 'يُقارَن كل شخص في الملف بالقوائم، بالعربية والفرنسية.'],
+        ['search', 'يقيس التشابه', 'Mohamed وMohammed ومحمد: تُقارَب صيغ الكتابة المختلفة مع نسبة تشابه.'],
+        ['check', 'المحلل يكيّف', 'إيجابية خاطئة أو تصعيد: يبتّ شخص في كل حالة تطابق مع ذكر السبب.'],
+        ['loop', 'يعيد الفحص عند كل تحديث', 'عند تغيّر قائمة، يُعاد فحص العملاء ويبقى كل تحقق مؤرَّخًا.']]],
+      genirisk: ['كيف يقيّم GeniRisk العميل', 'شبكتكم، مطبّقة بالطريقة نفسها في كل مكان، ومشروحة.', [
+        ['grid', 'شبكة المخاطر الخاصة بكم', 'العوامل وأوزانها والعتبات مأخوذة من سياسة مؤسستكم.'],
+        ['layers', 'عوامل الملف', 'النشاط، والبلدان والمناطق، والمنتجات والقنوات، وصفة الشخص المعرّض سياسيًا، ونتائج الفحص، وأقدمية العلاقة.'],
+        ['chart', 'مستوى مخاطر', 'منخفض أو متوسط أو مرتفع، مرتبط بنسخة مؤرَّخة من الشبكة.'],
+        ['document', 'شرح عاملًا بعامل', 'يرى الجميع ما رفع المستوى أو خفّضه.'],
+        ['loop', 'إعادة التقييم عند تغيّر الملف', 'نشاط جديد، بلد جديد، تنبيه فحص: يُعاد حساب المستوى ثم يصادق عليه المحلل.']]]
+    },
+    revision3: { cards: [
+        ['حملة ديسمبر', 'الملفات الواجب مراجعتها هذا الشهر، حسب المواعيد المحددة وفق مستوى المخاطر.', '42', 'ملفًا للمراجعة', '4 متأخرة'],
+        ['ملفات ذات أولوية', 'حدث ما يضع الملف في مقدمة القائمة دون انتظار الموعد.', '3', 'ملفات ذات أولوية', 'منها تغيير مساهم'],
+        ['التقدم حسب الوكالة', 'يرى كل فريق أين وصل، وتظهر التأخيرات قبل الموعد.', '20', 'ملفًا مغلقًا', 'من أصل 42']],
+      agencies: [['الوكالة المركزية', 9, 16], ['وكالة الشرق', 7, 14], ['وكالة الغرب', 4, 12]],
+      kpis: [['مراجعة مُطلَقة', 'وثيقة منتهية الصلاحية'], ['المواعيد', 'حسب المخاطر']] },
+    amlImg: { title: 'مراقبة العمليات', desc: 'عمليات العميل مقارنة بملف النشاط المتوقع.', client: 'العميل PP-2291 · 30 يومًا',
+      legend: ['المبالغ المستلمة يوميًا', 'الملف المتوقع'], alert: ['تنبيه · انحراف عن الملف', 'المبالغ المستلمة هذا الأسبوع: × 6 مقارنة بالملف'],
+      facts: [['التحويلات هذا الأسبوع', '14 بدل 2'], ['مخاطر العميل', 'متوسطة'], ['الحالة', 'للفحص']], roadmap: 'سيناريو توضيحي · وحدة قادمة' },
+    fraudVideo: { label: 'فيديو: GeniFraud في 45 ثانية', note: 'رسوم متحركة دون صوت · بيانات افتراضية · الفيديو بالفرنسية' },
     deck: {
       genikyc: ['ملف العميل', 'الوثائق والمستفيدون الفعليون والمصادقة في مكان واحد.', 'identity', 'المستفيدون الفعليون', '2 محدَّدان'],
       geniocr: ['قراءة الوثائق', 'حقول مستخرجة بالعربية والفرنسية، لكل منها مستوى ثقة.', 'scan', 'الحقول المستخرجة', '6'],

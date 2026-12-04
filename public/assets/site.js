@@ -434,3 +434,9 @@ initDemos(document);
   form.querySelector('[data-lina-send]').addEventListener('click', send);
   input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); send(); } });
 })();
+
+// Vidéos en lecture automatique : arrêtées si l'utilisateur préfère réduire les animations.
+(() => {
+  if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const video of document.querySelectorAll('video[autoplay]')) { video.removeAttribute('autoplay'); video.pause(); }
+})();

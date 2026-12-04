@@ -1474,3 +1474,73 @@ button, input, select { font-family: inherit; }
 .fbv-body { border-block-start: 1px solid #eef2f0; }
 .fbv .fbv-group, .fbv .fbv-compare, .fbv .pv-card { background: #fbfcfb; border-color: #e9eeeb; }
 @media (max-width: 44rem) { .fbv-node { inset-inline-end: .5rem; inset-block-start: -1rem; } }
+
+/* Fiches : visuels en points (GeniScreen, GeniRisk) */
+.pv-points { position: relative; padding-inline-end: 1.2rem; }
+.pts-card { position: relative; z-index: 1; border: 1px solid #e6ebe8; border-radius: .9rem; background: white; color: #163a33; box-shadow: 0 1.4rem 3rem rgb(9 30 26 / .3); padding-block-end: .8rem; }
+.pts { list-style: none; margin: 0; padding: .4rem 1.2rem 0; display: grid; gap: .15rem; position: relative; }
+.pts::before { content: ""; position: absolute; inset-block: 1.4rem 1.4rem; inset-inline-start: calc(1.2rem + 1.15rem); border-inline-start: 2.4px dotted #3cc9ad; }
+.pts li { position: relative; display: grid; grid-template-columns: 2.3rem minmax(0, 1fr); gap: .8rem; align-items: start; padding-block: .55rem; }
+.pts-node { position: relative; z-index: 1; display: grid; place-items: center; inline-size: 2.3rem; block-size: 2.3rem; border-radius: 50%; background: white; border: 2px solid #3cc9ad; box-shadow: 0 0 0 .25rem rgb(60 201 173 / .16); }
+.pts-node .icon { inline-size: 1.05rem !important; block-size: 1.05rem !important; color: #0b7563 !important; }
+.pts h4 { margin: .15rem 0 .1rem; font-size: .95rem; font-weight: 500; color: #163a33; }
+.pts p { margin: 0; font-size: .82rem; line-height: 1.45; color: #5b6b66; }
+.pv-points > .pv-node { inset-block-start: -1.2rem; inset-inline-end: 0; }
+/* GeniRevision : trois cartes comme l'accueil */
+.pv-stack3 { color: #163a33; }
+.stk-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+.stk-tiles li { display: grid; padding: .35rem .45rem; border-radius: .45rem; background: #f3f8f6; font-size: .66rem; color: #6a7a74; }
+.stk-tiles b { font-size: 1.05rem; font-weight: 600; color: #163a33; }
+.stk-tiles .is-warn b { color: #a0651a; } .stk-tiles .is-ok b { color: #0b7563; }
+.stk-tasks .stk-sub { color: #6a7a74; font-weight: 400; font-size: .74rem; flex: 1; }
+.stk-tasks li .pv-chip { margin-inline-start: auto; }
+.stk-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; font-size: .76rem; }
+.stk-bars li { display: grid; grid-template-columns: 6.2rem 1fr auto; gap: .5rem; align-items: center; }
+.stk-bars svg { inline-size: 100%; block-size: .5rem; }
+.stk-bars .bg { fill: #e6ece9; } .stk-bars .fg { fill: #3cc9ad; }
+[dir="rtl"] .stk-bars svg { transform: scaleX(-1); }
+.pv-stack3 figcaption { position: absolute; inset-block-end: -1.6rem; inset-inline: 0; display: flex; justify-content: center; }
+.pv-stack3 .stk-kpi-2 { inset-block-start: 82%; }
+/* GeniAML : écran de surveillance */
+.pv-aml { position: relative; padding-inline-end: 1.2rem; }
+.aml-card { position: relative; z-index: 1; border: 1px solid #e6ebe8; border-radius: .9rem; background: white; color: #163a33; box-shadow: 0 1.4rem 3rem rgb(9 30 26 / .3); padding-block-end: 1rem; }
+.aml-screen { margin: .5rem 1.1rem 0; padding: .8rem .9rem .6rem; border-radius: .7rem; background: #0f2f2b; color: #d8e3df; }
+.aml-top { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin: 0 0 .4rem; font-size: .74rem; color: #bfd0cb; }
+.aml-live { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .55rem; border-radius: 999px; background: rgb(240 179 86 / .18); color: #f0c27a; font-weight: 600; }
+.aml-live i { inline-size: .45rem; block-size: .45rem; border-radius: 50%; background: #f0b356; box-shadow: 0 0 0 3px rgb(240 179 86 / .25); }
+.aml-chart { display: block; inline-size: 100%; block-size: 9rem; }
+.aml-chart .grid line { stroke: rgb(255 255 255 / .07); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.aml-chart rect { fill: #3cc9ad; opacity: .85; } .aml-chart rect.spike { fill: #f0b356; opacity: 1; }
+.aml-chart .band { fill: rgb(184 196 106 / .16); opacity: 1; }
+.aml-chart .profile { stroke: #b8c46a; stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.aml-chart .marker { fill: rgb(240 179 86 / .3); } .aml-chart .marker-core { fill: #f0b356; }
+.aml-legend { display: flex; gap: 1rem; margin: .3rem 0 0; font-size: .7rem; color: #bfd0cb; }
+.aml-legend i { display: inline-block; inline-size: .7rem; block-size: .45rem; margin-inline-end: .3rem; border-radius: 2px; background: #3cc9ad; }
+.aml-legend i.l-profile { background: none; border-block-start: 2px dashed #b8c46a; block-size: 0; }
+.aml-alert { display: flex; gap: .6rem; align-items: flex-start; margin: .7rem 1.1rem 0; padding: .6rem .8rem; border-radius: .6rem; background: #fdf3e3; color: #6b4310; font-size: .8rem; }
+.aml-alert .icon { color: #a0651a !important; inline-size: 1rem !important; block-size: 1rem !important; margin-block-start: .1rem; }
+.aml-alert b { display: block; color: #6b4310; }
+.aml-facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin: .6rem 1.1rem 0; padding: 0; }
+.aml-facts li { display: grid; padding: .45rem .6rem; border-radius: .5rem; background: #f3f8f6; }
+.aml-facts small { font-size: .66rem; color: #6a7a74; } .aml-facts b { font-size: .86rem; font-weight: 600; }
+.pv-aml > .pv-node { inset-block-start: -1.2rem; inset-inline-end: 0; }
+.aml-roadmap { inset-inline-end: -.4rem; inset-block-end: 3rem; }
+.aml-roadmap b { font-size: .82rem !important; }
+/* GeniFraud : vidéo en en-tête de fiche */
+.pv-video .video-frame { border-color: rgb(255 255 255 / .2); box-shadow: 0 1.6rem 3.5rem rgb(0 0 0 / .4); }
+.pv-video figcaption { margin-block-start: 1rem; }
+@media (max-width: 62rem) { .pv-stack3 figcaption { position: static; margin-block-start: 1rem; } .aml-facts { grid-template-columns: minmax(0, 1fr); } .aml-roadmap { position: static !important; } }
+.pv-stack3.stack { aspect-ratio: 1000 / 980; }
+.pv-stack3 .stk-card { padding: .8rem .9rem .9rem; }
+.pv-stack3 .stk-1 { inline-size: 50%; }
+.pv-stack3 .stk-2 { inset-inline-start: 22%; inset-block-start: 30%; inline-size: 52%; }
+.pv-stack3 .stk-3 { inset-inline-start: 48%; inset-block-start: 56%; inline-size: 52%; }
+.pv-stack3 .stk-node-1 { inset-inline-start: 50%; inset-block-start: 3%; }
+.pv-stack3 .stk-node-2 { inset-inline-start: 74%; inset-block-start: 30%; }
+.pv-stack3 .stk-node-3 { inset-inline-start: 99%; inset-block-start: 56%; }
+.pv-stack3 .stk-kpi-1 { inset-block-start: 12%; }
+.pv-stack3 .stk-kpi-2 { inset-inline-start: 0; inset-block-start: 76%; }
+.pv-stack3 .stk-tasks li { display: grid; grid-template-columns: auto auto 1fr; row-gap: .1rem; }
+.pv-stack3 .stk-tasks .stk-sub { grid-column: 2 / -1; }
+.pv-stack3 .stk-tasks .pv-chip { grid-column: 3; grid-row: 1; justify-self: end; }
+.pv-stack3 .stk-tiles small { font-size: .6rem; }

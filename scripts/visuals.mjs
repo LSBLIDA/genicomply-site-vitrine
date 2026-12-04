@@ -70,72 +70,64 @@ function idCard(title, fields, flags, specimen = '') {
     ${specimen ? `<span class="idcard-specimen" aria-hidden="true">${esc(specimen)}</span>` : ''}<span class="scan-line" aria-hidden="true"></span></div>`;
 }
 
-function fraud(v) {
-  const f = v.genifraud;
-  // Chaque contrôle signalé allume un repère numéroté sur la pièce.
-  const targets = [[3, 1], [3, 2], [2, 3], ['photo', 4]];
-  let n = 0;
-  const checks = f.checks.map(([label, result], i) => {
-    const number = result === 'flag' ? ++n : '';
-    return `<li class="is-done is-${result}" data-step="${i}"><span class="scan-num">${number || icon('check')}</span><span>${esc(label)}</span>
-      <span class="scan-state">${chip('muted state-pending', f.pending)}${chip('ok state-ok', f.okLabel)}${chip('danger state-flag', f.flagLabel)}</span></li>`;
-  }).join('');
-  return frame(v, 'genifraud', 'FRAUD', `<div class="scan-body"><div class="scan-doc">${idCard(f.card, f.cardFields, targets, f.specimen)}
-      <p class="scan-status" aria-live="polite"><span class="scan-running">${esc(f.scanning)}</span></p></div>
-    <div class="scan-panel"><p class="pv-label">${esc(f.title)}</p><ol class="scan-checks">${checks}</ol>
-      <div class="scan-result"><b>${esc(f.result)}</b>${chip('danger', f.priority)}</div>
-      <div class="pv-actions">${f.actions.map((a, i) => `<span class="pv-btn${i === 1 ? ' primary' : ''}">${esc(a)}</span>`).join('')}</div>
-      <p class="scan-note">${esc(f.note)}</p>
-      <button type="button" class="scan-replay" data-scan-replay hidden>${icon('scan')}${esc(f.replay)}</button></div></div>`, ' data-scan');
+function points(v, id) {
+  const [title, desc, items] = v.points[id];
+  return `<figure class="pv pv-${id} pv-points">
+    <div class="pts-card"><header class="pv-cardhead"><h3>${esc(title)}</h3><p>${esc(desc)}</p></header>
+      <ol class="pts">${items.map(([symbol, name, text]) => `<li><span class="pts-node" aria-hidden="true">${icon(symbol)}</span><div><h4>${esc(name)}</h4><p>${esc(text)}</p></div></li>`).join('')}</ol></div>
+    <span class="pv-node" aria-hidden="true">${icon(v.deck[id][2])}</span>
+    <figcaption><span class="indicator"></span>${esc(v.caption)}</figcaption>
+  </figure>`;
 }
 
-function screen(v, locale) {
-  const s = v.geniscreen;
-  const kinds = ['warn', 'ok', 'warn'];
-  return frame(v, 'geniscreen', 'SCREEN', `<div class="pv-head"><b>${esc(s.title)}</b>${chip('warn', s.status)}</div>
-    <div class="pv-queue">${s.queue.map(([label, count]) => `<div><span>${esc(label)}</span><b>${count}</b></div>`).join('')}</div>
-    <div class="pv-sources"><span class="pv-label">${esc(s.sources)}</span>${s.sourceNames.map(name => chip('ok', name)).join('')}</div>
-    <div class="pv-card"><div class="pv-pair"><div><span class="pv-label">${esc(s.client)}</span><b><bdi>K. B•••••</bdi></b></div>
-      <div class="pv-sim"><span>${esc(s.similarity)}</span><b><bdi>${pct(locale, 87)}</bdi></b></div>
-      <div><span class="pv-label">${esc(s.entry)}</span><b><bdi>K. B•••••i</bdi></b><small>${esc(s.list)}</small></div></div>
-      <table class="pv-table">${s.rows.map(([label, result], i) => `<tr><th scope="row">${esc(label)}</th><td>${chip(kinds[i], result)}</td></tr>`).join('')}</table>
-      <div class="pv-actions">${s.actions.map((a, i) => `<span class="pv-btn${i ? ' primary' : ''}">${esc(a)}</span>`).join('')}</div></div>`);
+function revisionStack(v) {
+  const r = v.revision3, g = v.genirevision;
+  const tiles = `<ul class="stk-tiles">${g.counts.map((label, i) => `<li class="${['', '', 'is-warn', 'is-ok'][i]}"><small>${esc(label)}</small><b>${[6, 12, 4, 20][i]}</b></li>`).join('')}</ul>`;
+  const rows = `<ul class="stk-tasks">${g.rows.map(([file, reason, when]) => `<li><span class="stk-dot" aria-hidden="true"></span><bdi>${esc(file)}</bdi><span class="stk-sub">${esc(reason)}</span><span class="pv-chip ${when.match(/\d/) ? 'muted' : 'warn'}">${esc(when)}</span></li>`).join('')}</ul>`;
+  const bars = `<ul class="stk-bars">${r.agencies.map(([name, done, total]) => `<li><span>${esc(name)}</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="bg" width="100" height="8" rx="4"/><rect class="fg" width="${Math.round(done / total * 100)}" height="8" rx="4"/></svg><b><bdi>${done} / ${total}</bdi></b></li>`).join('')}</ul>`;
+  const extras = [tiles, rows, bars], symbols = ['calendar', 'bell', 'chart'];
+  const cards = r.cards.map(([title, desc, value, unit, note], i) => `<article class="stk-card stk-${i + 1}"><header><h3>${esc(title)}</h3><p>${esc(desc)}</p></header>
+      <p class="stk-figure"><b>${esc(value)}</b> <span>${esc(unit)}</span><small>${esc(note)}</small></p>${extras[i]}</article>
+    <span class="stk-node stk-node-${i + 1}" aria-hidden="true">${icon(symbols[i])}</span>`).join('');
+  return `<figure class="pv pv-genirevision stack pv-stack3" aria-label="${esc(r.cards[0][0])}">
+    <svg class="stk-links" viewBox="0 0 1000 980" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M500 30 C640 10 760 140 740 294"/><path d="M740 294 C800 420 960 400 990 549"/></svg>
+    ${cards}
+    <p class="stk-kpi stk-kpi-1"><small>${esc(r.kpis[0][0])}</small><b>${esc(r.kpis[0][1])}</b></p>
+    <p class="stk-kpi stk-kpi-2"><small>${esc(r.kpis[1][0])}</small><b>${esc(r.kpis[1][1])}</b></p>
+    <figcaption><span class="indicator"></span>${esc(v.caption)}</figcaption>
+  </figure>`;
 }
 
-function risk(v, locale) {
-  const r = v.genirisk;
-  const values = [20, 18, 12, 9, 0, 0, -5];
-  const bars = r.rows.map((label, i) => `<li class="${values[i] < 0 ? 'is-neg' : ''}"><span>${esc(label)}</span>
-    ${meter(Math.abs(values[i]) * 5)}<bdi>${values[i] > 0 ? '+' : ''}${values[i]}</bdi></li>`).join('');
-  return frame(v, 'genirisk', 'RISK', `<div class="pv-head"><b>${esc(r.title)}</b><small>${esc(r.version)}</small></div>
-    <div class="pv-cols"><div class="pv-card pv-score"><p><b class="pv-big"><bdi>54</bdi></b><span>/100</span></p><p class="pv-level">${esc(r.level)}</p>
-      <svg class="pv-gauge" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="low" width="40" height="10"/><rect class="mid" x="40" width="35" height="10"/><rect class="high" x="75" width="25" height="10"/><line class="mark" x1="54" x2="54" y1="-6" y2="16"/></svg><div class="pv-scale">${r.scale.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>
-    <div class="pv-card"><p class="pv-label">${esc(r.factors)}</p><ul class="pv-bars">${bars}</ul></div></div>`);
+function amlImage(v) {
+  const a = v.amlImg;
+  const heights = [22, 30, 18, 26, 34, 20, 28, 24, 31, 19, 27, 35, 23, 29, 21, 33, 25, 30, 18, 26, 32, 22, 28, 24, 30, 27, 96, 132, 118, 150];
+  const bars = heights.map((h, i) => `<rect class="${i >= 26 ? 'spike' : ''}" x="${i * 20 + 4}" y="${200 - h}" width="12" height="${h}" rx="2"/>`).join('');
+  return `<figure class="pv pv-geniaml pv-aml">
+    <div class="aml-card"><header class="pv-cardhead"><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p></header>
+      <div class="aml-screen"><p class="aml-top"><bdi>${esc(a.client)}</bdi><span class="aml-live"><i></i>${esc(a.alert[0])}</span></p>
+        <svg class="aml-chart" viewBox="0 0 600 210" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <g class="grid"><line x1="0" y1="50" x2="600" y2="50"/><line x1="0" y1="100" x2="600" y2="100"/><line x1="0" y1="150" x2="600" y2="150"/><line x1="0" y1="200" x2="600" y2="200"/></g>
+          <rect class="band" x="0" y="160" width="600" height="26"/><line class="profile" x1="0" y1="173" x2="600" y2="173"/>${bars}
+          <circle class="marker" cx="586" cy="44" r="9"/><circle class="marker-core" cx="586" cy="44" r="4"/></svg>
+        <p class="aml-legend"><span><i class="l-bar"></i>${esc(a.legend[0])}</span><span><i class="l-profile"></i>${esc(a.legend[1])}</span></p></div>
+      <p class="aml-alert">${icon('bell')}<span><b>${esc(a.alert[0])}</b>${esc(a.alert[1])}</span></p>
+      <ul class="aml-facts">${a.facts.map(([k, val]) => `<li><small>${esc(k)}</small><b>${esc(val)}</b></li>`).join('')}</ul></div>
+    <span class="pv-node" aria-hidden="true">${icon('pulse')}</span>
+    <p class="stk-kpi pv-kpi aml-roadmap"><small>GeniAML</small><b>${esc(a.roadmap)}</b></p>
+    <figcaption><span class="indicator"></span>${esc(v.caption)}</figcaption>
+  </figure>`;
 }
 
-function revision(v) {
-  const r = v.genirevision;
-  const counts = [6, 12, 4, 20];
-  return frame(v, 'genirevision', 'REVISION', `<div class="pv-head"><b>${esc(r.title)}</b></div>
-    <div class="pv-queue pv-queue-4">${r.counts.map((label, i) => `<div class="${i === 2 ? 'is-late' : ''}"><span>${esc(label)}</span><b>${counts[i]}</b></div>`).join('')}</div>
-    <div class="pv-card"><p class="pv-label">${esc(r.list)}</p><ul class="pv-list">${r.rows.map(([file, reason, due], i) =>
-      `<li>${icon('document')}<span><bdi>${esc(file)}</bdi> · ${esc(reason)}</span>${chip(i === 1 ? 'warn' : 'muted', due)}</li>`).join('')}</ul></div>`);
-}
-
-function aml(v) {
-  const a = v.geniaml;
-  const series = [22, 25, 21, 27, 24, 26, 23, 28, 25, 24, 27, 22, 26, 25, 29, 24, 23, 27, 26, 25, 28, 24, 26, 23, 27, 25, 26, 24, 27, 92];
-  const points = series.map((y, i) => `${(i * 300 / 29).toFixed(1)},${(78 - y * 0.75).toFixed(1)}`).join(' ');
-  return frame(v, 'geniaml', 'AML', `<div class="pv-head"><b>${esc(a.title)}</b>${chip('muted', a.roadmap)}</div>
-    <div class="pv-card"><p class="pv-label">${esc(a.chart)}</p><div class="pv-chart" dir="ltr"><svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
-      <line x1="0" y1="59" x2="300" y2="59" class="avg"/><polyline points="${points}"/><circle cx="300" cy="${(78 - 92 * 0.75).toFixed(1)}" r="4"/></svg></div>
-      <p class="pv-rule">${icon('bell')}${esc(a.rule)}</p></div>
-    <div class="pv-queue">${a.facts.map(([label, value]) => `<div><span>${esc(label)}</span><b>${esc(value)}</b></div>`).join('')}</div>`);
+function fraudVideo(v) {
+  const f = v.fraudVideo;
+  return `<figure class="pv pv-genifraud pv-video"><div class="video-frame"><video autoplay muted loop playsinline controls preload="metadata" poster="/assets/video/genifraud-poster.jpg" aria-label="${esc(f.label)}">
+      <source src="/assets/video/genifraud-fr.mp4" type="video/mp4"></video></div>
+    <figcaption><span class="indicator"></span>${esc(f.note)}</figcaption></figure>`;
 }
 
 export function productVisual(locale, id) {
   const v = labels[locale];
-  return { genikyc: kyc, geniocr: ocr, genifraud: fraud, geniscreen: screen, genirisk: risk, genirevision: revision, geniaml: aml }[id](v, locale);
+  return { genikyc: kyc, geniocr: ocr, genifraud: fraudVideo, geniscreen: v2 => points(v2, 'geniscreen'), genirisk: v2 => points(v2, 'genirisk'), genirevision: revisionStack, geniaml: amlImage }[id](v, locale);
 }
 
 // Structure de détention fictive : la détention effective est calculée ici, pas saisie.

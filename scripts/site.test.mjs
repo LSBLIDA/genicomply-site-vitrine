@@ -223,9 +223,7 @@ test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () =>
     assert.equal(kyc.match(/<li class="ubo-person is-ubo"/g)?.length, 2, 'seuil par défaut : 25 % (GAFI)');
     assert.match(kyc, /data-ubo-control hidden/);
     const fraud = rendered.get(artifact(locale, 'genifraud'));
-    assert.match(fraud, /data-scan/);
-    assert.equal(fraud.match(/class="scan-badge"/g)?.length, 4);
-    assert.match(fraud, /data-scan-replay hidden/);
+    assert.match(fraud, /<video autoplay muted loop playsinline controls[^>]*>\s*<source src="\/assets\/video\/genifraud-fr\.mp4"/);
   }
   // La CSP de production (style-src 'self') bloque les attributs style.
   for (const [file, html] of rendered) if (file.endsWith('.html')) assert.doesNotMatch(html, /\sstyle="/, file);
