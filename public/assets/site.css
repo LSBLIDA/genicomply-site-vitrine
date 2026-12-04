@@ -1560,3 +1560,11 @@ button, input, select { font-family: inherit; }
 .num-note { margin: 1.6rem 0 0; font-size: .85rem; color: #6b7a86; }
 @media (max-width: 62rem) { .num-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 36rem) { .num-grid { grid-template-columns: minmax(0, 1fr); } }
+.num-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.num-grid b { font-size: clamp(1.9rem, 3vw, 2.6rem); white-space: nowrap; }
+.num-grid p { font-size: .95rem; }
+.num-5 { border-block-start-color: #7d9a8f !important; } .num-5 b { color: #4f6f64; }
+.num-4 { border-block-start-color: #1f6f63 !important; }
+@media (max-width: 75rem) { .num-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 48rem) { .num-grid { grid-template-columns: minmax(0, 1fr); } .num-grid b { white-space: normal; } }
+.num-grid b { font-size: clamp(1.6rem, 2.3vw, 2.15rem); white-space: normal; text-wrap: balance; } .num-grid li { min-inline-size: 0; }
