@@ -45,6 +45,7 @@ export function homeDashboard(site, t, locale) {
         <div class="dash-widget dash-audit"><b>${icon('document')}${esc(d.audit)}</b><ol class="audit-log">${audit}</ol></div></div>
       </div>
     </div>
+    <p class="dash-human">${icon('user')}<span><b>${esc(d.human[0])}</b>${esc(d.human[1])}</span></p>
     <figcaption><span class="indicator"></span>${esc(d.caption)}</figcaption>
   </figure>`;
 }

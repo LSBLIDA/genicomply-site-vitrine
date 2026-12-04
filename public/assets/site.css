@@ -1152,3 +1152,94 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .bf-note { margin: 1rem 0 0; color: #6b7a86; font-size: .82rem; }
 @media (max-width: 64rem) { .bf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .bf-grid { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   Thème 2027 : humain et harmonieux
+   Base claire et chaude, vert profond, une touche sable ; un seul bandeau sombre
+   (architecture). Titres latins en Lora (OFL), l'arabe garde sa police.
+   ========================================================================== */
+@font-face { font-family: "Lora"; src: url("fonts/Lora-Variable.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+:root {
+  --navy: #0f2f2b; --deep: #173d38; --ink: #18302c; --muted: #56655f; --teal: #0b7563;
+  --aqua: #3cc9ad; --aqua-light: #8fe3cf; --line: #e7e1d6; --soft: #f8f4ec; --sand: #f1e6d2; --warm: #c98a3b;
+  --radius: 1.1rem; --shadow: 0 1px 2px rgb(24 48 44 / .05), 0 .6rem 1.6rem rgb(24 48 44 / .06);
+}
+body { background: #fffdf9; }
+:lang(fr) :is(h1, h2), :lang(en) :is(h1, h2) { font-family: "Lora", Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.015em; }
+h2 { letter-spacing: -.015em; }
+.eyebrow, .section-eyebrow { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .75rem; border-radius: 999px; background: #e6f3ee; color: var(--teal); letter-spacing: .08em; font-size: .74rem; }
+.site-header { background: rgb(255 253 249 / .92); border-block-end-color: var(--line); }
+.button { border-radius: 999px; padding-inline: 1.35rem; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.button:hover { transform: translateY(-1px); }
+.button-primary, .button-accent { box-shadow: 0 .4rem 1rem rgb(11 117 99 / .18); }
+.button-accent { background: var(--teal); color: white; }
+.button-accent:hover { background: #09604f; }
+.band.soft, .band.soft-band { background: var(--soft); }
+/* Cartes : coins plus doux, ombre légère, léger soulèvement */
+:is(.product-card, .profile-card, .bf-card, .latest-cards li, .partner-card, .sector-card, .resource-card, .principle, .fiche, .panel) { border-color: var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease; }
+:is(.product-card, .profile-card, .bf-card, .latest-cards li, .sector-card, .resource-card):hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgb(24 48 44 / .05), 0 1rem 2.2rem rgb(24 48 44 / .1); }
+.icon-box { border-radius: .8rem; background: #e6f3ee; }
+
+/* Hero d'accueil : clair, chaleureux, le produit et l'analyste au premier plan */
+.hero { color: var(--ink); background-color: #fbf7ef;
+  background-image: radial-gradient(circle at 85% 30%, #dcefe7 0, transparent 34%), radial-gradient(circle at 70% 95%, #f3e3c7 0, transparent 30%), radial-gradient(circle at 5% 0, #eef6f1 0, transparent 28%);
+  background-size: auto; }
+.hero :focus-visible { outline-color: #147d99; }
+.hero h1 { letter-spacing: -.02em; }
+.hero h1 em { color: var(--teal); }
+.hero-intro, .market { color: var(--muted); }
+.market .icon { color: var(--warm); }
+.hero-tag { color: var(--teal); background: white; border-color: #cfe6dc; border-radius: 999px; padding-inline: .85rem; box-shadow: var(--shadow); }
+.hero .button-outline { color: var(--ink); border-color: #cfc6b6; background: white; }
+.hero .button-outline:hover { background: var(--soft); }
+.hero .dashboard { position: relative; }
+.hero .dash-window { border-color: #ddd5c6; border-radius: 1.2rem; box-shadow: 0 2rem 4rem rgb(24 48 44 / .14), 0 0 0 .5rem rgb(255 255 255 / .7); }
+.hero .dash-bar { background: var(--navy); }
+.hero figcaption { color: var(--muted); }
+.dash-human { position: absolute; inset-inline-start: -1.6rem; inset-block-end: 2.2rem; display: flex; align-items: center; gap: .6rem; max-inline-size: 17rem; padding: .6rem .85rem .6rem .6rem; border-radius: 1rem 1rem 1rem .3rem; background: white; border: 1px solid var(--line); box-shadow: 0 1rem 2rem rgb(24 48 44 / .14); color: var(--ink); font-size: .84rem; line-height: 1.35; animation: geni-float 6s ease-in-out infinite; }
+.dash-human > .icon { inline-size: 2.2rem; block-size: 2.2rem; padding: .5rem; border-radius: 50%; background: var(--sand); color: #8a5a1c; }
+.dash-human span { display: grid; color: var(--muted); }
+.dash-human b { color: var(--ink); font-size: .78rem; }
+[dir="rtl"] .dash-human { border-radius: 1rem 1rem .3rem 1rem; }
+@keyframes geni-float { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .dash-human, .button, :is(.product-card, .profile-card, .bf-card, .latest-cards li, .sector-card, .resource-card) { animation: none; transition: none; } }
+@media (max-width: 62rem) { .dash-human { position: static; margin: .8rem auto 0; } }
+
+/* En-têtes de pages : vert profond et lueur sable, au lieu du bleu nuit quadrillé */
+.page-hero { background-color: var(--navy); background-image: radial-gradient(ellipse at 85% 20%, rgb(201 138 59 / .22), transparent 45%), radial-gradient(ellipse at 10% 100%, rgb(60 201 173 / .16), transparent 50%); }
+.hero-symbol { background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .18); border-radius: 30%; }
+
+/* Souveraineté : bandeau clair couleur sable */
+.sovereignty { background: linear-gradient(180deg, #f6efe2, #fbf7ef); color: var(--ink); }
+.sovereignty .section-eyebrow { color: #8a5a1c; background: #f1e1c3; }
+.sovereignty h2 { color: var(--ink); }
+.sovereignty-head > p:last-child, .sovereignty-points p, .sovereignty-links { color: var(--muted) !important; }
+.sovereignty-points li { background: white; border-color: var(--line); box-shadow: var(--shadow); }
+.sovereignty-points .icon-box { background: #f1e1c3; color: #8a5a1c; }
+.sovereignty-points h3 { color: var(--ink); }
+.sovereignty-links a { color: var(--teal); }
+.sovereignty :focus-visible { outline-color: #147d99; }
+
+/* Le seul bandeau sombre : architecture et IA */
+.architecture { background-color: var(--navy); background-image: radial-gradient(ellipse at 80% 60%, rgb(60 201 173 / .16), transparent 60%); }
+.architecture-panel { background: rgb(255 255 255 / .05); border-color: rgb(255 255 255 / .14); border-radius: 1.3rem; }
+
+/* Appel final : une carte arrondie posée sur fond clair */
+.cta { background: #fffdf9; padding-block: clamp(2rem, 5vw, 4rem); }
+.cta-inner { padding: clamp(1.8rem, 4vw, 3rem); border-radius: 1.75rem; background-color: var(--navy); background-image: radial-gradient(circle at 92% 10%, rgb(201 138 59 / .35), transparent 38%), radial-gradient(circle at 0 100%, rgb(60 201 173 / .2), transparent 45%); }
+.cta .cta-steps li::before { background: var(--sand); color: #6b4310; }
+.cta .button-accent { background: white; color: var(--navy); }
+.cta .button-accent:hover { background: var(--sand); }
+
+/* Pied de page et encadrés sombres dans la même teinte */
+.site-footer { background: #0c2623; }
+.latest-more, .partner-plus, .partner-result { background-color: var(--navy); }
+.lc-num, .family-index { background: var(--navy); }
+.hero .dash-human { inset-inline-start: -2.2rem; inset-block-end: -1.4rem; }
+.hero figcaption { margin-block-start: 2.2rem; }
+:is(.architecture, .page-hero, .cta) :is(.eyebrow, .section-eyebrow) { background: rgb(255 255 255 / .1); color: var(--aqua-light); }
+.hero figcaption { justify-content: flex-end; }
+.page-hero .eyebrow { font-size: .74rem !important; }
+.dash-bar, .fbv-bar { background: var(--navy); }
+@media (max-width: 62rem) { .hero figcaption { justify-content: center; margin-block-start: 1rem; } }
+:lang(fr) .product-hero .page-hero-text > p.product-tagline:not(.eyebrow), :lang(en) .product-hero .page-hero-text > p.product-tagline:not(.eyebrow) { font-family: "Lora", Georgia, serif; font-weight: 600; letter-spacing: -.01em; }
