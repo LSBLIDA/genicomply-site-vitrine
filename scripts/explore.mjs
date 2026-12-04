@@ -6,6 +6,7 @@ import { icon } from './icons.mjs';
 import { blockVisual } from './blocks.mjs';
 import aboutText, { fiches, watch, watchSecondary } from '../content/about.mjs';
 import { references } from '../content/references.mjs';
+import glossary, { glossaryTopics } from '../content/glossary.mjs';
 import sectorText, { sectorOrder, sectorModules, sectorExtras } from '../content/sectors.mjs';
 export { sectorOrder, sectorModules };
 
@@ -163,16 +164,25 @@ export function resourcesContent(site, locale, ctx) {
       <span><b>${esc(ctx.label(key))}</b><small>${esc(text)}</small></span>${icon('arrow')}</a>`).join('');
   const fiche = ({ id, symbol, refs, modules }) => {
     const [kicker, title, summary, steps, pitfalls] = r.fiches[id];
-    return `<article class="fiche" id="fiche-${id}"><header><span class="icon-box">${icon(symbol)}</span><div><p class="fiche-kicker">${esc(kicker)}</p><h3>${esc(title)}</h3></div></header>
+    const words = [kicker, title, summary, ...steps, ...pitfalls].join(' ').split(/\s+/).length;
+    const minutes = Math.max(1, Math.round(words / 180));
+    return `<article class="fiche" id="fiche-${id}" data-search-item><header><span class="icon-box">${icon(symbol)}</span><div><p class="fiche-kicker">${esc(kicker)} · <span class="fiche-read">${minutes} ${esc(aboutText[locale].resources.watch.bar.read)}</span></p><h3>${esc(title)}</h3></div></header>
       <p class="fiche-summary">${esc(summary)}</p>
       <div class="fiche-body"><div><h4>${esc(l.steps)}</h4><ol class="fiche-steps">${steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div>
         <div><h4>${esc(l.pitfalls)}</h4><ul class="fiche-pitfalls">${pitfalls.map(item => `<li>${icon('bell')}${esc(item)}</li>`).join('')}</ul></div></div>
       <footer><p class="pill-row"><span>${esc(l.modules)} :</span>${modules.filter(enabled).map(m => ctx.link(locale, m, enabled(m).name, 'pill')).join('')}</p>
         <details class="fiche-refs"><summary>${esc(l.refs)} (${refs.length})${icon('chevron')}</summary>${ctx.refs(refs)}</details></footer></article>`;
   };
-  return `<section class="resources-block" id="parcours">${intro(r.startTitle)}<div class="resource-grid">${cards}</div></section>
+  const bar = aboutText[locale].resources.watch.bar;
+  const jump = aboutText[locale].resources.watch.jump;
+  return `<div class="res-bar" data-res-bar><nav aria-label="${esc(bar.label)}">${jump.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</nav>
+      <div class="res-search" hidden data-res-search data-results="${esc(bar.results)}"><label class="sr-only" for="res-q">${esc(bar.search)}</label>${icon('search')}<input id="res-q" type="search" placeholder="${esc(bar.search)}" autocomplete="off" data-res-input>
+        <output data-res-count aria-live="polite"></output></div></div>
+    <p class="watch-empty" hidden data-res-empty>${esc(bar.none)}</p>
+    <section class="resources-block" id="parcours">${intro(r.startTitle)}<div class="resource-grid">${cards}</div></section>
     <section class="resources-block" id="fiches">${intro(r.fichesTitle)}<div class="fiche-grid">${fiches.map(fiche).join('')}</div>
       <p class="scope">${icon('document')}${esc(l.note)}</p></section>
+    ${glossaryContent(locale)}
     ${watchContent(locale)}
     ${ctx.hasArticles ? `<section class="resources-block">${intro(r.articlesTitle)}${ctx.articles}</section>` : ''}`;
 }
@@ -223,7 +233,7 @@ export function watchContent(locale, today = new Date().toISOString().slice(0, 1
     .filter(([, list]) => list.length);
   const item = ([id, date, theme, scope]) => {
     const [title, use] = references[id][locale];
-    return `<li data-theme="${theme}" data-scope="${scope}"><time datetime="${date}">${esc(watchDate(locale, date))}</time>
+    return `<li data-theme="${theme}" data-scope="${scope}" data-search-item><time datetime="${date}">${esc(watchDate(locale, date))}</time>
       <div><p class="watch-tags"><span class="watch-scope is-${scope}">${esc(w.scopes[scope])}</span><span class="watch-theme is-${theme}">${esc(w.themes[theme])}</span></p><h4>${esc(title)}</h4><p>${esc(use)}</p>
       <a class="text-link" href="${references[id].url}" rel="noopener">${esc(watchSecondary.includes(id) ? w.source : w.official)}${icon('arrow')}</a></div></li>`;
   };
@@ -265,4 +275,20 @@ export function resourcesHero(locale, today = new Date().toISOString().slice(0, 
         <a href="${references[id].url}" rel="noopener">${esc(references[id][locale][0])}</a></li>`).join('')}</ol>
       <a class="hero-latest-all" href="#veille">${esc(w.seeAll)}${icon('arrow')}</a></aside>`
   };
+}
+
+// Glossaire : filtres par thème, index alphabétique (FR, EN), un terme par entrée.
+const letterOf = term => term.normalize('NFD').replace(/[\u0300-\u036f]/g, '').charAt(0).toUpperCase();
+export function glossaryContent(locale) {
+  const g = glossary[locale];
+  const entries = [...g.entries].sort(([a], [b]) => a.localeCompare(b, locale));
+  const latin = locale !== 'ar';
+  const groups = latin ? [...new Set(entries.map(([t]) => letterOf(t)))] : [''];
+  const entry = ([term, topic, def]) => `<div class="gloss-term" data-gloss-topic-of="${topic}" data-search-item><dt>${esc(term)}<span class="gloss-topic">${esc(g.topics[topic])}</span></dt><dd>${esc(def)}</dd></div>`;
+  return `<section class="resources-block glossary" id="glossaire">${intro(g.intro)}
+    <div class="watch-filters" hidden data-gloss-filters><div class="watch-filter-row"><button type="button" aria-pressed="true" data-gloss-topic="">${esc(g.all)} <span>${entries.length}</span></button>${glossaryTopics.map(topic =>
+      `<button type="button" aria-pressed="false" data-gloss-topic="${topic}">${esc(g.topics[topic])} <span>${entries.filter(([, t]) => t === topic).length}</span></button>`).join('')}</div></div>
+    ${latin ? `<p class="gloss-index">${groups.map(letter => `<a href="#gloss-${letter}">${letter}</a>`).join('')}</p>` : ''}
+    <div class="gloss-groups">${groups.map(letter => `<div class="gloss-letter" data-gloss-group${latin ? ` id="gloss-${letter}"` : ''}>${latin ? `<h3>${letter}</h3>` : ''}<dl>${entries.filter(([t]) => !latin || letterOf(t) === letter).map(entry).join('')}</dl></div>`).join('')}</div>
+  </section>`;
 }

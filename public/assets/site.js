@@ -311,3 +311,53 @@ initDemos(document);
     document.querySelector('[data-watch-empty]').hidden = Boolean(document.querySelector('.watch-list > li:not([hidden])'));
   });
 })();
+
+// Ressources : filtre du glossaire et recherche sur toute la page.
+(() => {
+  const gfilters = document.querySelector('[data-gloss-filters]');
+  const search = document.querySelector('[data-res-search]');
+  if (!gfilters && !search) return;
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  const items = Array.from(document.querySelectorAll('[data-search-item]'));
+  const text = new Map(items.map(item => [item, normalize(item.textContent)]));
+  let topic = '';
+  const refresh = () => {
+    const words = search ? normalize(search.querySelector('input').value).split(/\s+/).filter(Boolean) : [];
+    let shown = 0;
+    for (const item of items) {
+      const nomatch = words.length > 0 && !words.every(word => text.get(item).includes(word));
+      const offTopic = topic && item.dataset.glossTopicOf !== undefined && item.dataset.glossTopicOf !== topic;
+      item.classList.toggle('is-nomatch', nomatch || Boolean(offTopic));
+      if (!nomatch && !item.hidden && !offTopic) shown += 1;
+    }
+    const visible = el => !el.hidden && !el.classList.contains('is-nomatch');
+    for (const group of document.querySelectorAll('[data-gloss-group], [data-watch-year]')) {
+      const kids = group.querySelectorAll('[data-search-item]');
+      group.classList.toggle('is-nomatch', kids.length > 0 && !Array.from(kids).some(visible));
+    }
+    for (const block of document.querySelectorAll('#fiches, #glossaire, #veille')) {
+      const kids = block.querySelectorAll('[data-search-item]');
+      block.classList.toggle('is-nomatch', words.length > 0 && !Array.from(kids).some(visible));
+    }
+    document.querySelector('#parcours')?.classList.toggle('is-nomatch', words.length > 0);
+    if (search) {
+      search.querySelector('[data-res-count]').textContent = words.length ? `${shown} ${search.dataset.results ?? ''}`.trim() : '';
+      document.querySelector('[data-res-empty]').hidden = !(words.length && shown === 0);
+    }
+  };
+  if (gfilters) {
+    gfilters.hidden = false;
+    gfilters.addEventListener('click', event => {
+      const button = event.target.closest('[data-gloss-topic]');
+      if (!button) return;
+      topic = button.dataset.glossTopic;
+      for (const b of gfilters.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
+      refresh();
+    });
+  }
+  if (search) {
+    search.hidden = false;
+    search.querySelector('input').addEventListener('input', refresh);
+  }
+  document.addEventListener('click', event => { if (event.target.closest('[data-watch-filters]')) setTimeout(refresh); });
+})();

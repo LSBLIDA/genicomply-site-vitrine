@@ -262,5 +262,7 @@ test('veille réglementaire datée et filtrable', () => {
     assert.match(html, /is-upcoming/);
     assert.match(html, /data-watch-filters/);
     assert.doesNotMatch(html, /class="empty"/);
+    assert.equal((html.match(/class="gloss-term"/g) ?? []).length, 26, `${locale} glossaire`);
+    assert.match(html, /data-res-search/);
   }
 });
