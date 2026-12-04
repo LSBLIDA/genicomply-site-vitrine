@@ -1749,3 +1749,8 @@ button, input, select { font-family: inherit; }
 .clm-reveal > .product-visual { animation: clmIn .35s ease; }
 @keyframes clmIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .clm-reveal > .product-visual { animation: none; } }
+
+/* Schéma dans l'aperçu */
+.clm-teaser { flex-direction: column; align-items: stretch; gap: 1.6rem; padding: 2rem 2.2rem 2.2rem; }
+.clm-teaser-head { display: flex; align-items: center; gap: 1.4rem; }
+.clm-schema { display: block; inline-size: 100%; block-size: auto; font-family: inherit; }

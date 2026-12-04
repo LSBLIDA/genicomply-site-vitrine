@@ -13,6 +13,7 @@ import diagramText from '../content/diagrams.mjs';
 import exploreText from '../content/explore.mjs';
 import clmText from '../content/clm.mjs';
 import visualText from '../content/visuals.mjs';
+import schemaText from '../content/clm-schema.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
 import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
@@ -389,7 +390,7 @@ ${productBottom(site, locale, product, { t, link, faq: (lang, id) => translation
   <section class="band clm-show"><div class="wrap">${(() => {
     const [dTitle, dDesc, dIcon] = visualText[locale].deck[product.id];
     const [show, hide] = { fr: ['Afficher le résultat', 'Masquer le résultat'], en: ['Show the result', 'Hide the result'], ar: ['عرض النتيجة', 'إخفاء النتيجة'] }[locale];
-    return `<details class="clm-reveal"><summary><span class="clm-teaser"><span class="clm-teaser-icon" aria-hidden="true">${icon(dIcon)}</span><span class="clm-teaser-text"><span class="clm-teaser-name"><bdi>${esc(product.name)}</bdi></span><strong>${esc(dTitle)}</strong><span>${esc(dDesc)}</span></span></span><span class="button button-arrow clm-reveal-btn"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span><span class="when-closed">${esc(show)}</span><span class="when-open">${esc(hide)}</span></span></summary>
+    return `<details class="clm-reveal"><summary><span class="clm-teaser"><span class="clm-teaser-head"><span class="clm-teaser-icon" aria-hidden="true">${icon(dIcon)}</span><span class="clm-teaser-text"><span class="clm-teaser-name"><bdi>${esc(product.name)}</bdi></span><strong>${esc(dTitle)}</strong><span>${esc(dDesc)}</span></span></span>${clmSchema(locale, product)}</span><span class="button button-arrow clm-reveal-btn"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span><span class="when-closed">${esc(show)}</span><span class="when-open">${esc(hide)}</span></span></summary>
       <div class="product-visual">${productVisual(locale, product.id)}</div></details>`; })()}</div></section>
   <section class="band clm-acc"><div class="wrap clm-acc-wrap">
     <h2>${esc(clm.deliversTitle)}</h2><p class="clm-acc-sub">${esc(clm.deliversSub)}</p>
@@ -412,6 +413,33 @@ ${productBottom(site, locale, product, { t, link, faq: (lang, id) => translation
 ${rest()}`;
 }
 
+
+// Schéma façon ID&V : étiquettes reliées à l'écran du module, entrée et sortie en pointillés.
+function clmSchema(locale, product) {
+  const [tags, input, output] = schemaText[locale][product.id];
+  const rtl = locale === 'ar';
+  const [inX, outX] = rtl ? [574, 6] : [6, 574];
+  const tx = [242, 360, 478];
+  const node = (x, label, out) => `<g><rect x="${x}" y="120" width="140" height="96" rx="14" fill="${out ? '#3cc9ad' : '#f4f8f5'}" fill-opacity="${out ? '.14' : '.08'}" stroke="${out ? '#3cc9ad' : '#9fd9c9'}" stroke-width="1.5"/>
+    ${out ? `<circle cx="${x + 70}" cy="152" r="15" fill="#3cc9ad"/><path d="M${x + 63} 152l5 5 9-10" fill="none" stroke="#0f2f2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<rect x="${x + 54}" y="136" width="32" height="34" rx="5" fill="none" stroke="#9fd9c9" stroke-width="1.5"/><path d="M${x + 61} 147h18M${x + 61} 154h18M${x + 61} 161h11" stroke="#9fd9c9" stroke-width="1.5" stroke-linecap="round"/>`}
+    <text x="${x + 70}" y="196" text-anchor="middle" font-size="12" fill="#f4f8f5">${esc(label)}</text></g>`;
+  const lines = [1, 2, 3, 4].map(i => `<rect x="${rtl ? 254 : 330}" y="${150 + i * 20}" width="${[110, 90, 120, 70][i - 1]}" height="7" rx="3.5" fill="#d6e2e8"/><circle cx="${rtl ? 382 : 318}" cy="${153.5 + i * 20}" r="5" fill="${i === 4 && product.status === 'upcoming' ? '#e8a857' : '#3cc9ad'}"/>`).join('');
+  return `<svg class="clm-schema" viewBox="0 0 720 280" role="img" aria-label="${esc([input, product.name, output].join(' → '))}">
+    ${tags.map((tag, i) => `<g><rect x="${tx[i] - 56}" y="8" width="112" height="28" rx="14" fill="#3cc9ad"/><text x="${tx[i]}" y="26.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f2f2a">${esc(tag)}</text>
+      <path d="M${tx[i]} 36V82" stroke="#3cc9ad" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/></g>`).join('')}
+    <rect x="195" y="82" width="330" height="190" rx="14" fill="#fffdf9" stroke="#3cc9ad" stroke-width="2" stroke-dasharray="3 5"/>
+    <rect x="203" y="90" width="314" height="174" rx="9" fill="#ffffff"/>
+    <circle cx="217" cy="103" r="3.5" fill="#e88a7d"/><circle cx="228" cy="103" r="3.5" fill="#e8c357"/><circle cx="239" cy="103" r="3.5" fill="#3cc9ad"/>
+    <text x="${rtl ? 505 : 255}" y="107" text-anchor="${rtl ? 'end' : 'start'}" direction="ltr" font-size="11" font-weight="600" fill="#163a33">${esc(product.name)}</text>
+    <rect x="${rtl ? 398 : 215}" y="128" width="104" height="118" rx="8" fill="#e8f2f0"/><rect x="${rtl ? 414 : 231}" y="144" width="40" height="48" rx="5" fill="#c9ddd8"/><rect x="${rtl ? 414 : 231}" y="204" width="72" height="7" rx="3.5" fill="#c9ddd8"/><rect x="${rtl ? 414 : 231}" y="218" width="52" height="7" rx="3.5" fill="#c9ddd8"/>
+    <rect x="${rtl ? 254 : 330}" y="132" width="80" height="9" rx="4.5" fill="#163a33" fill-opacity=".8"/>${lines}
+    <path d="M${rtl ? 574 : 146} 168H${rtl ? 532 : 188}" stroke="#9fd9c9" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="M${rtl ? 188 : 532} 168H${rtl ? 148 : 572}" stroke="#3cc9ad" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="${rtl ? 'M154 162l-7 6 7 6' : 'M566 162l7 6-7 6'}" fill="none" stroke="#3cc9ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${node(inX, input, false)}${node(outX, output, true)}
+  </svg>`;
+}
 
 function contact(site, t, locale, key) {
   const demo = key === 'demo';
