@@ -79,6 +79,19 @@ export default {
         ['Comment se déroule un projet ?', 'Il commence par un cadrage avec vos équipes conformité et informatique : périmètre, procédures, interfaces et droits d’accès.']
       ]
     },
+    solutionsPage: {
+      needs: ['Par besoin', 'Quel module pour quel besoin ?', 'Partez de la situation que vous voulez traiter : voici les modules qui s’enchaînent.'],
+      needList: [
+        ['Ouvrir le compte d’une société', 'Pièces, bénéficiaires effectifs, filtrage et niveau de risque dans un même dossier.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
+        ['Vérifier un client contre les listes', 'Sanctions, liste nationale et PPE, puis une notation du risque qui en tient compte.', ['geniscreen', 'genirisk']],
+        ['Détecter une pièce falsifiée', 'Lire la pièce, comparer les informations et expliquer chaque anomalie à l’analyste.', ['geniocr', 'genifraud']],
+        ['Réviser les dossiers arrivés à échéance', 'Planifier selon le risque, mettre à jour les pièces et refiltrer le client.', ['genirevision', 'genikyc', 'geniscreen']],
+        ['Préparer une inspection', 'Retrouver, dossier par dossier, les pièces, les contrôles et les décisions motivées.', ['genikyc', 'geniscreen', 'genirisk']]
+      ],
+      base: ['Socle commun', 'Ce que partagent tous les modules', 'Chaque module peut être déployé seul ; ensemble, ils s’appuient sur le même socle.'],
+      baseList: [['layers', 'Dossier client unique', 'Tous les modules enrichissent le même dossier : aucune double saisie.'], ['document', 'Journal d’audit', 'Chaque action garde son auteur, sa date et son motif.'], ['user', 'Habilitations par rôle', 'Chacun voit et valide ce que son rôle autorise.'], ['grid', 'Intégration par API', 'Les modules se branchent sur vos outils, un par un ou ensemble.']],
+      upcoming: 'à venir'
+    },
     product: {
       complianceEyebrow: 'Conformité réglementaire', complianceTitle: 'Ce que la réglementation exige, ce que fait {product}',
       obligation: 'Obligation', response: 'Réponse de {product}',
@@ -174,6 +187,19 @@ export default {
         ['How does a project run?', 'It starts with scoping alongside your compliance and IT teams: scope, procedures, interfaces and access rights.']
       ]
     },
+    solutionsPage: {
+      needs: ['By need', 'Which module for which need?', 'Start from the situation you want to handle: here are the modules that work together.'],
+      needList: [
+        ['Open an account for a company', 'Documents, beneficial owners, screening and risk level in a single file.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
+        ['Check a customer against the lists', 'Sanctions, national list and PEPs, then a risk rating that takes them into account.', ['geniscreen', 'genirisk']],
+        ['Detect a forged document', 'Read the document, compare the information and explain each anomaly to the analyst.', ['geniocr', 'genifraud']],
+        ['Review files that are due', 'Schedule by risk, update documents and re-screen the customer.', ['genirevision', 'genikyc', 'geniscreen']],
+        ['Prepare for an inspection', 'Retrieve, file by file, the documents, checks and reasoned decisions.', ['genikyc', 'geniscreen', 'genirisk']]
+      ],
+      base: ['Shared foundation', 'What every module shares', 'Each module can be deployed on its own; together, they rely on the same foundation.'],
+      baseList: [['layers', 'Single customer file', 'Every module enriches the same file: no double entry.'], ['document', 'Audit trail', 'Every action keeps its author, date and reason.'], ['user', 'Role-based access', 'Everyone sees and approves what their role allows.'], ['grid', 'API integration', 'Modules plug into your tools, one by one or together.']],
+      upcoming: 'coming'
+    },
     product: {
       complianceEyebrow: 'Regulatory compliance', complianceTitle: 'What regulation requires, what {product} does',
       obligation: 'Obligation', response: '{product} response',
@@ -268,6 +294,19 @@ export default {
         ['كيف يواكب GENI التطورات التنظيمية؟', 'العتبات والقوائم المفحوصة وشبكات المخاطر والمواعيد قابلة للضبط، وتعرض صفحة الإطار التنظيمي النصوص المتابَعة.'],
         ['كيف يسير المشروع؟', 'يبدأ بتأطير مع فرق الامتثال والإعلام الآلي: النطاق والإجراءات والواجهات وصلاحيات الوصول.']
       ]
+    },
+    solutionsPage: {
+      needs: ['حسب الحاجة', 'أي وحدة لأي حاجة؟', 'انطلق من الحالة التي تريد معالجتها: هذه هي الوحدات التي تعمل معًا.'],
+      needList: [
+        ['فتح حساب لشركة', 'المستندات والمستفيدون الحقيقيون والفحص ومستوى المخاطر في ملف واحد.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
+        ['فحص عميل على القوائم', 'العقوبات والقائمة الوطنية والأشخاص المعرّضون سياسيًا، ثم تقييم مخاطر يأخذها في الحسبان.', ['geniscreen', 'genirisk']],
+        ['كشف مستند مزوّر', 'قراءة المستند ومقارنة المعلومات وشرح كل تباين للمحلل.', ['geniocr', 'genifraud']],
+        ['مراجعة الملفات التي حان أجلها', 'التخطيط حسب المخاطر وتحديث المستندات وإعادة فحص العميل.', ['genirevision', 'genikyc', 'geniscreen']],
+        ['التحضير لتفتيش', 'استرجاع المستندات والضوابط والقرارات المعلّلة، ملفًا بملف.', ['genikyc', 'geniscreen', 'genirisk']]
+      ],
+      base: ['أساس مشترك', 'ما تتقاسمه كل الوحدات', 'يمكن نشر كل وحدة بمفردها؛ ومعًا تستند إلى الأساس نفسه.'],
+      baseList: [['layers', 'ملف عميل موحّد', 'كل الوحدات تُثري الملف نفسه: لا إدخال مزدوج.'], ['document', 'سجل التدقيق', 'يحتفظ كل إجراء بصاحبه وتاريخه وسببه.'], ['user', 'صلاحيات حسب الدور', 'يرى كل شخص ويصادق على ما يسمح به دوره.'], ['grid', 'التكامل عبر API', 'تتصل الوحدات بأدواتكم، واحدة تلو الأخرى أو معًا.']],
+      upcoming: 'قادم'
     },
     product: {
       complianceEyebrow: 'الامتثال التنظيمي', complianceTitle: 'ما يفرضه التنظيم وما يقوم به {product}',

@@ -71,7 +71,7 @@ export default {
     ['Révision KYC', 'Actualiser les pièces, les vérifications et le niveau de risque, puis conserver l’historique.']
   ],
   pages: {
-    solutions: ['Nos solutions', 'Une gamme modulaire pour organiser la connaissance client, les contrôles documentaires, le screening et l’analyse du risque.'],
+    solutions: ['Nos solutions', 'Une gamme modulaire pour organiser la connaissance client, les contrôles documentaires, le filtrage et l’analyse du risque.'],
     sectors: ['Secteurs d’activité', 'Des parcours pensés pour des organisations qui doivent concilier expérience client, maîtrise opérationnelle et traçabilité des décisions.'],
     bank: ['Secteur bancaire', 'Aider les équipes front-office et conformité à partager une vision claire des dossiers clients.', [
       ['Entrée en relation', 'Préparer des listes de pièces distinctes selon le segment, de la personne physique à la société avec bénéficiaires effectifs.'],

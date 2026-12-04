@@ -989,3 +989,22 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 [dir="rtl"] .watch-list .text-link svg { transform: scaleX(-1); }
 .watch-empty { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px dashed #c9d4dc; border-radius: 8px; color: #5b6b78; }
 .watch-empty[hidden] { display: none; }
+
+/* Page Solutions : par besoin, socle commun */
+.need-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .75rem; }
+.need-list > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.5rem; align-items: center; padding: 1.1rem 1.25rem; border: 1px solid #d8e1e8; border-radius: 12px; background: white; }
+.need-list h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.need-list p { margin: 0; color: #44525e; font-size: .93rem; }
+.need-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.need-chain li { display: inline-flex; align-items: center; gap: .3rem; }
+.need-chain li + li::before { content: "→"; color: #8a9aa6; margin-inline-end: .1rem; }
+[dir="rtl"] .need-chain li + li::before { content: "←"; }
+.need-chain .need-chip { padding: .35rem .75rem; border-radius: 999px; background: #e6f6f2; color: #0e5c50; font-weight: 700; font-size: .88rem; text-decoration: none; }
+.need-chain .need-chip:hover, .need-chain .need-chip:focus-visible { background: #0e3b3a; color: white; }
+.need-chain small { color: #5b6b78; font-size: .75rem; }
+.base-grid { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.base-grid li { display: grid; gap: .6rem; padding: 1.1rem; border-block-start: 2px solid #1fbfa4; background: #f4f8fa; border-radius: 0 0 10px 10px; }
+.base-grid h3 { margin: 0 0 .2rem; font-size: 1rem; }
+.base-grid p { margin: 0; color: #44525e; font-size: .92rem; }
+@media (max-width: 60rem) { .base-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .need-list > li { grid-template-columns: 1fr; gap: .75rem; } }
+@media (max-width: 30rem) { .base-grid { grid-template-columns: 1fr; } }

@@ -11,7 +11,7 @@ import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
-import { sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
+import { solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -286,6 +286,8 @@ function productPage(site, t, locale, product) {
       <article class="panel panel-accent"><h2>${esc(t.ui.outcomes)}</h2><p>${esc(benefits)}</p></article>
     </div></section>
     <section class="band soft"><div class="wrap"><h2>${esc(t.ui.features)}</h2>${featureBlocks(locale, product.id, product.name.replace(/^Geni/, '').toUpperCase())}</div></section>
+    <section class="inline-cta"><div class="wrap inline-cta-inner"><p>${esc(t.ui.midCta.replace('{product}', product.name))}</p>
+      ${link(locale, 'demo', t.ui.demo, 'button button-primary')}</div></section>
     <section class="band"><div class="wrap split">
       <div><h2>${esc(t.ui.use)}</h2><p class="lead">${esc(use)}</p>
         <div class="subsection"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div>
@@ -305,8 +307,6 @@ ${hasBlocks(locale, product.id) ? showcase : `
       <div><h2>${esc(t.ui.features)}</h2>${list(features, 'check-list')}</div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
     </div></section>`}${product.id === 'genikyc' ? uboSection(locale) : ''}
-    <section class="inline-cta"><div class="wrap inline-cta-inner"><p>${esc(t.ui.midCta.replace('{product}', product.name))}</p>
-      ${link(locale, 'demo', t.ui.demo, 'button button-primary')}</div></section>
 ${productBottom(site, locale, product, { t, link, faq: (lang, id) => translations[lang][id][8], refs: `<details class="subsection refs"><summary>${esc(t.ui.sources)} <span class="refs-count">(${productReferences[product.id].length})</span>${icon('chevron')}</summary>
           ${referenceList(locale, productReferences[product.id])}
           <p class="note">${esc(t.ui.sourcesNote)} ${link(locale, 'regulation', t.pages.regulation[0], 'text-link')}</p></details>` })}
@@ -334,7 +334,8 @@ function generic(site, t, locale, key, articles) {
   const symbols = { solutions:'grid', sectors:'bank', bank:'bank', finance:'finance', fintech:'payment', insurance:'insurance', post:'post', technology:'layers', security:'shield', resources:'document', about:'globe', diagnostic:'chart', tour:'search', answers:'document', contact:'mail', demo:'mail', legal:'document', privacy:'lock' };
   let content = sections.length ? `<div class="panel-grid">${panels(sections)}</div>` : '';
 
-  if (key === 'solutions') content += familyGroups(site, t, locale, 'h2') + `<p class="scope">${icon('document')}${esc(t.ui.scope)}</p>`;
+  if (key === 'solutions') content += familyGroups(site, t, locale, 'h2') + `<p class="scope">${icon('document')}${esc(t.ui.scope)}</p>`
+    + solutionsContent(site, locale, { link }) + sectorMatrix(site, locale, { link });
   if (key === 'sectors') content += sectors(t, locale);
   if (key === 'sectors') content += sectorMatrix(site, locale, { link });
   if (sectorOrder.includes(key)) content += sectorContent(site, locale, key, { t, link, refs: ids => referenceList(locale, ids) }) +

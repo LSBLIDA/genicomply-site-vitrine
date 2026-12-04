@@ -12,7 +12,7 @@ export default {
       { title: 'Les bonnes pièces pour chaque type de client',
         text: 'Particulier, professionnel, société, association ou client occasionnel : chaque segment a sa liste de pièces. GeniKYC signale ce qui manque ou arrive à expiration.',
         points: ['Liste de pièces paramétrée par segment', 'Alertes sur les pièces manquantes ou expirées', 'Représentants légaux et mandataires'],
-        visual: 'checklist', data: { title: 'Dossier KYB-0288 · SARL', progress: '4 / 5 pièces', items: [
+        visual: 'checklist', data: { title: 'Dossier KYB-0312 · SARL', progress: '4 / 5 pièces', items: [
           ['Statuts', 'ok', 'Vérifiée'], ['Extrait du registre du commerce', 'ok', 'Vérifiée'], ['Attestation d’immatriculation fiscale (NIF)', 'ok', 'Vérifiée'],
           ['Pièce d’identité du gérant', 'warn', 'Expire dans 20 jours'], ['Justificatif du siège', 'danger', 'Manquante']] } },
       { title: 'Un circuit de validation qui laisse une trace',
@@ -162,7 +162,7 @@ export default {
       { title: 'The right documents for every type of customer',
         text: 'Individual, sole trader, company, association or occasional customer: each segment has its own document list. GeniKYC flags what is missing or about to expire.',
         points: ['Document lists configured by segment', 'Alerts for missing or expiring documents', 'Legal representatives and authorised signatories'],
-        visual: 'checklist', data: { title: 'KYB file 0288 · LLC', progress: '4 / 5 documents', items: [
+        visual: 'checklist', data: { title: 'KYB file 0312 · LLC', progress: '4 / 5 documents', items: [
           ['Articles of association', 'ok', 'Verified'], ['Trade register extract', 'ok', 'Verified'], ['Tax registration certificate (NIF)', 'ok', 'Verified'],
           ['Manager’s ID document', 'warn', 'Expires in 20 days'], ['Proof of registered office', 'danger', 'Missing']] } },
       { title: 'An approval workflow that leaves a trail',
@@ -312,7 +312,7 @@ export default {
       { title: 'المستندات المناسبة لكل نوع من العملاء',
         text: 'فرد أو مهني أو شركة أو جمعية أو عميل عرضي: لكل فئة قائمة مستنداتها. وينبّه GeniKYC إلى ما ينقص أو ما يقترب انتهاء صلاحيته.',
         points: ['قائمة مستندات مضبوطة حسب الفئة', 'تنبيهات بشأن المستندات الناقصة أو المنتهية', 'الممثلون القانونيون والوكلاء'],
-        visual: 'checklist', data: { title: 'ملف المؤسسة 0288 · شركة ذات مسؤولية محدودة', progress: '4 / 5 مستندات', items: [
+        visual: 'checklist', data: { title: 'ملف المؤسسة 0312 · شركة ذات مسؤولية محدودة', progress: '4 / 5 مستندات', items: [
           ['القانون الأساسي', 'ok', 'مُتحقَّق منه'], ['مستخرج السجل التجاري', 'ok', 'مُتحقَّق منه'], ['شهادة التعريف الجبائي (NIF)', 'ok', 'مُتحقَّق منها'],
           ['وثيقة هوية المسيّر', 'warn', 'تنتهي بعد 20 يومًا'], ['إثبات المقر', 'danger', 'ناقص']] } },
       { title: 'مسار اعتماد يترك أثرًا',

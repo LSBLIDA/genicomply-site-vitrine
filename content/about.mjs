@@ -42,7 +42,7 @@ export default {
         ['calendar', 'Des durées de conservation maîtrisées', 'Des durées paramétrables, alignées sur vos obligations légales et vos procédures.'],
         ['shield', 'Des obligations envers l’ANPDP mieux tenues', 'Traçabilité et documentation des traitements appuient vos registres et vos contrôles.']
       ],
-      cta: 'Sécurité et données', refs: 'Textes', footer: 'Hébergé en Algérie · conçu dans le respect de la loi n° 18-07 modifiée par la loi n° 25-11'
+      cta: 'Sécurité et données', refs: 'Textes', footer: 'Données en Algérie · conçu dans le respect de la loi n° 18-07 modifiée par la loi n° 25-11'
     },
     about: {
       mission: ['Notre mission', 'Aider les établissements algériens à démontrer la maîtrise de leurs risques de blanchiment et de financement du terrorisme, avec des outils pensés pour leurs textes, leurs documents et leurs langues.'],
@@ -103,7 +103,7 @@ export default {
         ['calendar', 'Controlled retention periods', 'Configurable periods, aligned with your legal obligations and procedures.'],
         ['shield', 'Easier ANPDP obligations', 'Traceability and documented processing support your records and audits.']
       ],
-      cta: 'Security and data', refs: 'Texts', footer: 'Hosted in Algeria · designed in line with Law No. 18-07 as amended by Law No. 25-11'
+      cta: 'Security and data', refs: 'Texts', footer: 'Data in Algeria · designed in line with Law No. 18-07 as amended by Law No. 25-11'
     },
     about: {
       mission: ['Our mission', 'Helping Algerian institutions demonstrate control of their money laundering and terrorist financing risks, with tools designed for their texts, documents and languages.'],
@@ -164,7 +164,7 @@ export default {
         ['calendar', 'مدد حفظ متحكَّم فيها', 'مدد قابلة للضبط وفق التزاماتك القانونية وإجراءاتك.'],
         ['shield', 'التزامات أيسر تجاه السلطة الوطنية لحماية المعطيات', 'التتبّع وتوثيق المعالجات يدعمان سجلاتك ورقابتك.']
       ],
-      cta: 'الأمن والبيانات', refs: 'النصوص', footer: 'مستضاف في الجزائر · مصمَّم وفق القانون رقم 18-07 المعدّل بالقانون رقم 25-11'
+      cta: 'الأمن والبيانات', refs: 'النصوص', footer: 'البيانات في الجزائر · مصمَّم وفق القانون رقم 18-07 المعدّل بالقانون رقم 25-11'
     },
     about: {
       mission: ['مهمتنا', 'مساعدة المؤسسات الجزائرية على إثبات تحكمها في مخاطر تبييض الأموال وتمويل الإرهاب، بأدوات مصمَّمة لنصوصها ومستنداتها ولغاتها.'],

@@ -237,3 +237,18 @@ export function watchContent(locale, today = new Date().toISOString().slice(0, 1
     <p class="watch-empty" hidden data-watch-empty>${esc(w.none)}</p>
   </section>`;
 }
+
+// Page Solutions : entrée par besoin, socle commun (la grille modules × secteurs est ajoutée à part).
+export function solutionsContent(site, locale, ctx) {
+  const sp = text[locale].solutionsPage;
+  const product = id => site.products.find(p => p.id === id && p.enabled);
+  const chip = id => {
+    const p = product(id);
+    return p ? `<li>${ctx.link(locale, id, p.name, 'need-chip')}${p.status === 'upcoming' ? `<small>${esc(sp.upcoming)}</small>` : ''}</li>` : '';
+  };
+  return `<section class="resources-block">${intro(sp.needs)}
+    <ol class="need-list">${sp.needList.map(([title, desc, modules]) => `<li><div><h3>${esc(title)}</h3><p>${esc(desc)}</p></div>
+      <ol class="need-chain">${modules.map(chip).join('')}</ol></li>`).join('')}</ol></section>
+    <section class="resources-block">${intro(sp.base)}
+    <ul class="base-grid">${sp.baseList.map(([symbol, title, desc]) => `<li><span class="icon-box">${icon(symbol)}</span><div><h3>${esc(title)}</h3><p>${esc(desc)}</p></div></li>`).join('')}</ul></section>`;
+}
