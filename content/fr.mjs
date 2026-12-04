@@ -123,7 +123,7 @@ export default {
     genifraud: ['Vérifier l’identité à partir de documents fiables', 'Détecter les pièces incohérentes ou falsifiées lors de la vérification d’identité', 'Documenter les anomalies et, si nécessaire, étayer une déclaration de soupçon à la CTRF', 'Conserver la trace des vérifications'],
     geniscreen: ['Appliquer sans délai les mesures de gel aux personnes et entités inscrites sur les listes de l’ONU et la liste nationale', 'Identifier les personnes politiquement exposées et appliquer une vigilance renforcée', 'Filtrer les listes appliquées par les correspondants étrangers : OFAC, Union européenne, Royaume-Uni', 'Conserver la trace des vérifications'],
     genirisk: ['Classer chaque client selon l’auto-évaluation des risques de l’établissement', 'Renforcer les mesures pour les PPE et les pays à haut risque', 'Documenter l’évaluation et la mettre à jour quand le profil change', 'Conserver la trace des décisions'],
-    genirevision: ['Tenir à jour les informations du client pendant toute la relation', 'Réviser plus souvent les clients à risque élevé et tracer chaque révision'],
+    genirevision: ['Tenir à jour les informations du client pendant toute la relation', 'Réviser plus souvent les clients à risque élevé et tracer chaque révision', 'Conserver la trace des vérifications'],
     geniaml: ['Surveiller les opérations au regard du profil du client', 'Déclarer à la CTRF les opérations suspectes, selon les procédures de l’établissement']
   },
   demoSteps: ['Comment se déroule l’échange', [

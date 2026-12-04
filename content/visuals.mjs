@@ -37,7 +37,7 @@ export default {
       version: 'Grille v3 · juin 2026'
     },
     genirevision: {
-      title: 'Campagne de révision · décembre', counts: ['À revoir', 'En cours', 'En retard', 'Clôturées'],
+      title: 'Campagne de révision · décembre', counts: ['À revoir', 'En cours', 'En retard', 'Clôturés'],
       list: 'Dossiers prioritaires', rows: [['KYC-1042', 'Échéance périodique', '12 déc.'], ['KYB-0288', 'Changement d’actionnaire', 'Prioritaire'], ['KYC-0977', 'Pièce expirée', '18 déc.']]
     },
     geniaml: {

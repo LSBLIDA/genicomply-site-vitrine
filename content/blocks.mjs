@@ -136,8 +136,8 @@ export default {
       { title: 'L’avancement des campagnes en un coup d’œil',
         text: 'Par équipe ou par agence : dossiers à revoir, en cours, en retard et clôturés.',
         points: ['Suivi par équipe ou par agence', 'Retards signalés avant l’échéance', 'Historique des interventions et validations'],
-        visual: 'counts', data: { title: 'Campagne de décembre', tiles: [['À revoir', '42'], ['En cours', '17'], ['En retard', '5', 'warn'], ['Clôturés', '128', 'ok']],
-          rowsTitle: 'Avancement par agence', rows: [['Agence Centre', '14 / 16', 'ok'], ['Agence Est', '9 / 12', 'muted'], ['Agence Ouest', '6 / 11', 'warn']] } }
+        visual: 'counts', data: { title: 'Campagne de décembre', tiles: [['À revoir', '6'], ['En cours', '12'], ['En retard', '4', 'warn'], ['Clôturés', '20', 'ok']],
+          rowsTitle: 'Avancement par agence', rows: [['Agence Centre', '9 / 16', 'ok'], ['Agence Est', '7 / 14', 'muted'], ['Agence Ouest', '4 / 12', 'warn']] } }
     ],
     geniaml: [
       { title: 'Des opérations lues au regard du profil',
@@ -292,8 +292,8 @@ export default {
       { title: 'Campaign progress at a glance',
         text: 'By team or by branch: files to review, in progress, overdue and closed.',
         points: ['Tracking by team or branch', 'Delays flagged before the due date', 'History of actions and approvals'],
-        visual: 'counts', data: { title: 'December campaign', tiles: [['To review', '42'], ['In progress', '17'], ['Overdue', '5', 'warn'], ['Closed', '128', 'ok']],
-          rowsTitle: 'Progress by branch', rows: [['Central branch', '14 / 16', 'ok'], ['East branch', '9 / 12', 'muted'], ['West branch', '6 / 11', 'warn']] } }
+        visual: 'counts', data: { title: 'December campaign', tiles: [['To review', '6'], ['In progress', '12'], ['Overdue', '4', 'warn'], ['Closed', '20', 'ok']],
+          rowsTitle: 'Progress by branch', rows: [['Central branch', '9 / 16', 'ok'], ['East branch', '7 / 14', 'muted'], ['West branch', '4 / 12', 'warn']] } }
     ],
     geniaml: [
       { title: 'Transactions read against the customer profile',
@@ -448,8 +448,8 @@ export default {
       { title: 'تقدّم الحملات في لمحة',
         text: 'حسب الفريق أو الوكالة: ملفات للمراجعة، وقيد المعالجة، ومتأخرة، ومُغلقة.',
         points: ['متابعة حسب الفريق أو الوكالة', 'رصد التأخر قبل حلول الموعد', 'سجل التدخلات والاعتمادات'],
-        visual: 'counts', data: { title: 'حملة ديسمبر', tiles: [['للمراجعة', '42'], ['قيد المعالجة', '17'], ['متأخرة', '5', 'warn'], ['مُغلقة', '128', 'ok']],
-          rowsTitle: 'التقدّم حسب الوكالة', rows: [['الوكالة المركزية', '14 / 16', 'ok'], ['وكالة الشرق', '9 / 12', 'muted'], ['وكالة الغرب', '6 / 11', 'warn']] } }
+        visual: 'counts', data: { title: 'حملة ديسمبر', tiles: [['للمراجعة', '6'], ['قيد المعالجة', '12'], ['متأخرة', '4', 'warn'], ['مُغلقة', '20', 'ok']],
+          rowsTitle: 'التقدّم حسب الوكالة', rows: [['الوكالة المركزية', '9 / 16', 'ok'], ['وكالة الشرق', '7 / 14', 'muted'], ['وكالة الغرب', '4 / 12', 'warn']] } }
     ],
     geniaml: [
       { title: 'عمليات تُقرأ في ضوء ملف العميل',
