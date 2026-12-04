@@ -35,6 +35,11 @@ export default {
     market: 'Designed around the needs of the Algerian market',
     sectors: ['Industries', 'Your sector. Your rules. Your controls.', 'Banks, financial institutions, FinTech, insurance and postal financial services: each with its own obligations, each with its own journey.'],
     portfolio: ['GENI range', 'Seven modules. One customer file.', 'From onboarding to review, each module covers one stage of the customer lifecycle, on its own or with the others.'],
+    benefits: { eyebrow: 'What GENI changes', title: 'Less re-keying. Fewer missed deadlines. More time for analysis.', intro: 'Repetitive tasks go to GENI; your analysts keep the decisions.', note: 'Illustrative charts, without figures: measured results will come from the first deployments.', items: [
+      ['scan', 'Fewer data-entry errors', 'Documents are read by GeniOCR, not re-keyed: analysts check instead of copying.', 'bars', [['Manual entry', 100], ['With GENI: review only', 30]]],
+      ['pulse', 'Files completed faster', 'Checks run in a single journey, without back-and-forth between tools.', 'steps', [['Separate steps', 4], ['One journey', 1]]],
+      ['search', 'Relevant alerts first', 'Every match carries a score: likely cases rise to the top, namesakes are cleared faster.', 'bars', [['Matches', 100], ['To review first', 35]]],
+      ['calendar', 'No missed review', 'Every file has its due date, set by its risk level.', 'cal', 'Done · due soon · scheduled']] },
     context: ['Regulatory context', 'Off the grey list: now comes the evidence', 'The FATF removed Algeria from its grey list on 19 June 2026. Monitoring continues, and the Bank of Algeria has set a common KYC procedure. For institutions, the task now is to show, file by file, that controls are applied.'],
     contextPoints: ['Instruction No. 04-2026: a unified KYC procedure', '2025 guidelines: risk-based approach, PEPs, high-risk countries', 'UN and national list screening (asset freezing), plus OFAC, EU and UK', 'Beneficial owners: FATF 25% reference threshold and CNRC public register'],
     workflow: ['Customer lifecycle', 'One record from onboarding to review', 'Explore each step to see where the GENI modules are designed to support your teams.'],

@@ -241,6 +241,23 @@ function cta(t, locale) {
   </div></section>`;
 }
 
+function benefitChart(type, data) {
+  const svg = inner => `<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">${inner}</svg>`;
+  if (type === 'bars') return data.map(([label, width], i) => `<p class="bf-label">${esc(label)}</p>${svg(`<rect class="${i ? 'is-after' : 'is-before'}" width="${width}" height="8"/>`)}`).join('');
+  if (type === 'steps') return data.map(([label, count], i) => `<p class="bf-label">${esc(label)}</p>${svg(count > 1
+    ? Array.from({ length: count }, (_, k) => `<rect class="is-before" x="${k * (100 / count)}" width="${100 / count - 2}" height="8"/>`).join('')
+    : `<rect class="is-after" width="45" height="8"/>`)}`).join('');
+  return `<svg class="bf-cal" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">${['done', 'done', 'done', 'done', 'soon', 'plan'].map((state, k) =>
+    `<rect class="is-${state}" x="${k * 17}" width="15" height="16"/>`).join('')}</svg><p class="bf-label">${esc(data)}</p>`;
+}
+
+function benefits(b) {
+  return `<section class="band benefits"><div class="wrap">${sectionIntro([b.eyebrow, b.title, b.intro])}
+    <ul class="bf-grid">${b.items.map(([symbol, title, text, type, data]) => `<li class="bf-card">${icon(symbol)}<h3>${esc(title)}</h3><p>${esc(text)}</p>
+      <div class="bf-chart">${benefitChart(type, data)}</div></li>`).join('')}</ul>
+    <p class="bf-note">${esc(b.note)}</p></div></section>`;
+}
+
 function home(site, t, locale, articles) {
   const h = t.home;
   const lc = diagramText[locale].lifecycle;
@@ -254,6 +271,7 @@ function home(site, t, locale, articles) {
   </div></section>
   <section class="band profiles-band"><div class="wrap">${sectionIntro(profileIntro(locale))}${profileCards(locale, link)}</div></section>
   <section class="band"><div class="wrap">${sectionIntro(h.portfolio)}${familyGroups(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
+  ${benefits(h.benefits)}
   <section class="band soft"><div class="wrap">${sectionIntro([h.workflow[0], h.workflow[1], lc.intro])}${lifecycleDiagram(site, t, locale, productHref)}
     <div class="flow-layout flow-detail"><div><h3>${esc(lc.detailTitle)}</h3><p>${esc(h.workflow[2])}</p></div>${workflow(site, t, locale)}</div></div></section>
   <section class="band context"><div class="wrap split">${sectionIntro(h.context)}

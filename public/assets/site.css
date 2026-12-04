@@ -1133,3 +1133,22 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .cta-steps { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; counter-reset: cta; }
 .cta-steps li { counter-increment: cta; display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem .35rem .4rem; padding-inline: .4rem .8rem; border: 1px solid rgb(255 255 255 / .18); border-radius: 999px; color: white; font-size: .88rem; font-weight: 600; }
 .cta-steps li::before { content: counter(cta); display: inline-grid; place-items: center; inline-size: 1.4rem; block-size: 1.4rem; border-radius: 50%; background: #2dd4bf; color: #0b182b; font-size: .78rem; font-weight: 800; }
+
+/* Accueil : bénéfices */
+.benefits { border-block-start: 1px solid #e3e9ee; }
+.bf-grid { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.bf-card { display: flex; flex-direction: column; gap: .5rem; padding: 1.3rem; border: 1px solid #d8e1e8; border-radius: 14px; background: white; }
+.bf-card > svg:first-child { inline-size: 1.6rem; block-size: 1.6rem; color: #0e7c6b; }
+.bf-card h3 { margin: 0; font-size: 1.05rem; }
+.bf-card > p { margin: 0; color: #44525e; font-size: .92rem; }
+.bf-chart { margin-block-start: auto; padding-block-start: .8rem; display: grid; gap: .25rem; }
+.bf-chart svg { inline-size: 100%; block-size: .5rem; }
+.bf-chart svg.bf-cal { block-size: 1.1rem; }
+.bf-label { margin: .3rem 0 0; color: #5b6b78; font-size: .78rem; }
+.bf-chart .is-before, .bf-chart .is-plan { fill: #d3dbe2; }
+.bf-chart .is-after, .bf-chart .is-done { fill: #1d9e85; }
+.bf-chart .is-soon { fill: #f0a830; }
+[dir="rtl"] .bf-chart svg { transform: scaleX(-1); }
+.bf-note { margin: 1rem 0 0; color: #6b7a86; font-size: .82rem; }
+@media (max-width: 64rem) { .bf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .bf-grid { grid-template-columns: 1fr; } }
