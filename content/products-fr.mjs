@@ -56,17 +56,17 @@ export default {
   ],
   genifraud: [
     'Détection des anomalies documentaires',
-    'GeniFraud analyse le scan de chaque pièce, la vérifie sur les sites officiels et repère les incohérences entre les pièces du dossier, puis explique chaque signal pour que l’analyste puisse trancher.',
+    'GeniFraud analyse le scan de chaque pièce, la vérifie auprès de sources officielles et repère les incohérences entre les pièces du dossier, puis explique chaque signal pour que l’analyste puisse trancher.',
     'Une date qui ne concorde pas, un numéro au mauvais format, une zone retouchée : les signes de fraude documentaire sont discrets et se perdent dans le volume. Un signal sans explication ne peut pas être instruit.',
-    ['Analyse du scan des pièces', 'Vérification sur les sites officiels', 'Identification des incohérences', 'Contrôles croisés', 'Gestion des alertes', 'Revue humaine des anomalies'],
+    ['Analyse du scan des pièces', 'Vérification auprès de sources officielles', 'Identification des incohérences', 'Contrôles croisés', 'Gestion des alertes', 'Revue humaine des anomalies'],
     'La date de naissance portée sur la pièce d’identité diffère de celle du formulaire, et la photo présente des traces de retouche. GeniFraud signale les deux points ; l’analyste demande une nouvelle pièce et documente sa conclusion.',
-    ['Recevoir le scan des pièces', 'Analyser l’image et vérifier sur les sites officiels', 'Signaler les écarts', 'Qualifier en revue humaine'],
+    ['Recevoir le scan des pièces', 'Analyser l’image et vérifier auprès de sources officielles', 'Signaler les écarts', 'Qualifier en revue humaine'],
     'Des examens ciblés sur les pièces qui le justifient, des conclusions motivées, et des éléments solides si une déclaration de soupçon doit être étayée.',
     'Les signaux de GeniFraud s’ajoutent au dossier GeniKYC, avec les champs concernés et l’explication du contrôle. Les contrôles actifs et leurs seuils sont paramétrés avec votre établissement.',
     [
-     ['Quel type de fraude est visé ?', 'La fraude documentaire : pièces falsifiées, modifiées ou incohérentes, détectées par l’analyse du scan et la vérification sur les sites officiels. La détection de la fraude aux paiements n’est pas encore mise en place.'],
+     ['Quel type de fraude est visé ?', 'La fraude documentaire : pièces falsifiées, modifiées ou incohérentes, détectées par l’analyse du scan et la vérification auprès de sources officielles. La détection de la fraude aux paiements n’est pas encore mise en place.'],
      ['Une alerte constitue-t-elle une preuve ?', 'Non. C’est un signal expliqué, qu’un analyste examine avant toute conclusion.'],
-     ['Quels contrôles sont prévus ?', 'Analyse du scan (zones retouchées, polices, photo), vérification de la pièce sur les sites officiels, cohérence des informations entre les pièces, vérification des formats, des numéros et des dates, comparaison avec les données déclarées et recherche d’indices visuels de retouche.'],
+     ['Quels contrôles sont prévus ?', 'Analyse du scan (zones retouchées, polices, photo), vérification de la pièce auprès de sources officielles, cohérence des informations entre les pièces, vérification des formats, des numéros et des dates, comparaison avec les données déclarées et recherche d’indices visuels de retouche.'],
      ['Comment limiter les fausses alertes ?', 'Les contrôles actifs et leurs seuils sont paramétrables. L’établissement s’appuie sur les conclusions de ses analystes pour ajuster ses règles.'],
      ['Les images des pièces sont-elles envoyées à l’extérieur ?', 'Non. L’analyse se fait sur la plateforme, hébergée par GENI en Algérie ou installée chez l’établissement.'],
      ['GeniFraud remplace-t-il l’examen des originaux ?', 'Non. Il aide à cibler l’examen sur les pièces et les champs qui le justifient.']

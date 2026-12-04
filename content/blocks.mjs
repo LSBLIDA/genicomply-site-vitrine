@@ -58,11 +58,11 @@ export default {
         visual: 'groups', data: { groups: [
           ['pep', 'Indices détectés', [['Photo', 'Contours retouchés', 'Signal fort', 'danger'], ['Date d’expiration', 'Police différente du reste', 'Signal moyen', 'warn']]],
           ['legal', 'Contrôles sans anomalie', [['Zone de lecture automatique', 'Clé de contrôle valide', 'Conforme', 'ok'], ['Numéro', 'Format attendu', 'Conforme', 'ok']]]] } },
-      { title: 'Une vérification auprès des sites officiels',
-        text: 'Les références d’une pièce sont vérifiées sur les sites officiels des administrations qui la délivrent : la pièce existe-t-elle, et ses informations concordent-elles ?',
-        points: ['Vérification des numéros et références sur les sites officiels', 'Comparaison avec les informations publiées', 'Résultat de la vérification versé au dossier'],
+      { title: 'Une vérification auprès de sources officielles',
+        text: 'Les références d’une pièce sont vérifiées auprès de sources officielles : la pièce existe-t-elle, et ses informations concordent-elles avec celles du dossier ?',
+        points: ['Vérification des numéros et références auprès de sources officielles', 'Comparaison avec les informations publiées', 'Résultat de la vérification versé au dossier'],
         visual: 'compare', data: { title: 'Vérification en ligne · dossier KYB-0312',
-          rows: [['Registre du commerce', 0, 'Numéro trouvé', 'ok'], ['Raison sociale', 0, 'Concordante', 'ok'], ['Gérant déclaré', 0, 'Différent du site officiel', 'danger'], ['Numéro d’identification fiscale', 0, 'Numéro trouvé', 'ok']],
+          rows: [['Existence de la pièce', 0, 'Confirmée', 'ok'], ['Numéro', 0, 'Concordant', 'ok'], ['Raison sociale', 0, 'Concordante', 'ok'], ['Gérant déclaré', 0, 'Différent de la source officielle', 'danger']],
           result: 'Écart à examiner : gérant', resultKind: 'danger' } },
       { title: 'Des contrôles croisés entre les pièces',
         text: 'Les informations de chaque pièce sont comparées entre elles et avec les données déclarées par le client.',
@@ -79,7 +79,7 @@ export default {
           ['16:05', 'Responsable conformité', 'Escalade documentée selon la procédure interne', 'human']] } }
     ],
     geniscreen: [
-      { title: 'Les listes qui comptent pour une banque algérienne',
+      { title: 'Les listes qui comptent pour un établissement algérien',
         text: 'Deux logiques à distinguer : les listes qui fondent l’obligation de gel en Algérie, et celles qu’appliquent vos banques correspondantes à l’étranger.',
         points: ['ONU et liste nationale : gel des fonds sans délai', 'OFAC (SDN), Union européenne et Royaume-Uni : exigences des correspondants', 'PPE, membres de leur famille et proches associés', 'Autres listes selon votre politique'],
         visual: 'groups', data: { groups: [
@@ -214,11 +214,11 @@ export default {
         visual: 'groups', data: { groups: [
           ['pep', 'Signals detected', [['Photo', 'Edited outline', 'Strong signal', 'danger'], ['Expiry date', 'Font differs from the rest', 'Medium signal', 'warn']]],
           ['legal', 'Checks without anomaly', [['Machine-readable zone', 'Valid check digit', 'Compliant', 'ok'], ['Number', 'Expected format', 'Compliant', 'ok']]]] } },
-      { title: 'A check against official websites',
-        text: 'A document’s references are checked on the official websites of the authorities that issue it: does the document exist, and does its information match?',
-        points: ['Numbers and references checked on official websites', 'Comparison with the published information', 'Result of the check added to the file'],
+      { title: 'A check against official sources',
+        text: 'A document’s references are checked against official sources: does the document exist, and does its information match the file?',
+        points: ['Numbers and references checked against official sources', 'Comparison with the published information', 'Result of the check added to the file'],
         visual: 'compare', data: { title: 'Online check · KYB file 0312',
-          rows: [['Trade register', 0, 'Number found', 'ok'], ['Company name', 0, 'Consistent', 'ok'], ['Declared manager', 0, 'Differs from the official website', 'danger'], ['Tax identification number', 0, 'Number found', 'ok']],
+          rows: [['Document exists', 0, 'Confirmed', 'ok'], ['Number', 0, 'Consistent', 'ok'], ['Company name', 0, 'Consistent', 'ok'], ['Declared manager', 0, 'Differs from the official source', 'danger']],
           result: 'Discrepancy to review: manager', resultKind: 'danger' } },
       { title: 'Cross-checks between documents',
         text: 'Information on each document is compared with the other documents and with the data declared by the customer.',
@@ -235,7 +235,7 @@ export default {
           ['16:05', 'Head of compliance', 'Escalation documented under internal procedure', 'human']] } }
     ],
     geniscreen: [
-      { title: 'The lists that matter for an Algerian bank',
+      { title: 'The lists that matter for an Algerian institution',
         text: 'Two logics to keep apart: the lists behind freezing duties in Algeria, and those your foreign correspondent banks apply.',
         points: ['UN and national list: funds frozen without delay', 'OFAC (SDN), European Union and United Kingdom: correspondent bank requirements', 'PEPs, their family members and close associates', 'Other lists according to your policy'],
         visual: 'groups', data: { groups: [
@@ -370,11 +370,11 @@ export default {
         visual: 'groups', data: { groups: [
           ['pep', 'مؤشرات مرصودة', [['الصورة', 'حواف معدّلة', 'مؤشر قوي', 'danger'], ['تاريخ الانتهاء', 'خط مختلف عن الباقي', 'مؤشر متوسط', 'warn']]],
           ['legal', 'تحققات دون ملاحظات', [['منطقة القراءة الآلية', 'رقم تحقق صحيح', 'مطابق', 'ok'], ['الرقم', 'الصيغة المتوقعة', 'مطابق', 'ok']]]] } },
-      { title: 'تحقق عبر المواقع الرسمية',
-        text: 'يُتحقَّق من مراجع المستند على المواقع الرسمية للإدارات التي تُصدره: هل المستند موجود، وهل تتطابق معلوماته؟',
-        points: ['التحقق من الأرقام والمراجع على المواقع الرسمية', 'المقارنة مع المعلومات المنشورة', 'إضافة نتيجة التحقق إلى الملف'],
+      { title: 'تحقق لدى المصادر الرسمية',
+        text: 'يُتحقَّق من مراجع المستند لدى مصادر رسمية: هل المستند موجود، وهل تتطابق معلوماته مع الملف؟',
+        points: ['التحقق من الأرقام والمراجع لدى المصادر الرسمية', 'المقارنة مع المعلومات المنشورة', 'إضافة نتيجة التحقق إلى الملف'],
         visual: 'compare', data: { title: 'تحقق عبر الإنترنت · ملف المؤسسة 0312',
-          rows: [['السجل التجاري', 0, 'الرقم موجود', 'ok'], ['التسمية الاجتماعية', 0, 'متوافقة', 'ok'], ['المسيّر المصرَّح به', 0, 'مختلف عن الموقع الرسمي', 'danger'], ['رقم التعريف الجبائي', 0, 'الرقم موجود', 'ok']],
+          rows: [['وجود المستند', 0, 'مؤكَّد', 'ok'], ['الرقم', 0, 'متوافق', 'ok'], ['التسمية الاجتماعية', 0, 'متوافقة', 'ok'], ['المسيّر المصرَّح به', 0, 'مختلف عن المصدر الرسمي', 'danger']],
           result: 'تباين يجب فحصه: المسيّر', resultKind: 'danger' } },
       { title: 'تحقق متقاطع بين المستندات',
         text: 'تُقارَن معلومات كل مستند بالمستندات الأخرى وبالبيانات التي صرّح بها العميل.',
@@ -391,7 +391,7 @@ export default {
           ['16:05', 'مسؤول الامتثال', 'إحالة موثّقة وفق الإجراء الداخلي', 'human']] } }
     ],
     geniscreen: [
-      { title: 'القوائم المهمة لبنك جزائري',
+      { title: 'القوائم المهمة لمؤسسة جزائرية',
         text: 'منطقان يجب التمييز بينهما: القوائم التي يقوم عليها التزام التجميد في الجزائر، والقوائم التي تطبّقها بنوكك المراسلة في الخارج.',
         points: ['الأمم المتحدة والقائمة الوطنية: تجميد الأموال دون تأخير', 'OFAC (SDN) والاتحاد الأوروبي والمملكة المتحدة: متطلبات البنوك المراسلة', 'الأشخاص المعرّضون سياسيًا وأفراد أسرهم والمقرّبون منهم', 'قوائم أخرى بحسب سياستك'],
         visual: 'groups', data: { groups: [

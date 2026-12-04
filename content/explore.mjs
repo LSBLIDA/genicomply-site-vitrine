@@ -84,7 +84,7 @@ export default {
       needList: [
         ['Ouvrir le compte d’une société', 'Pièces, bénéficiaires effectifs, filtrage et niveau de risque dans un même dossier.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
         ['Vérifier un client contre les listes', 'Sanctions, liste nationale et PPE, puis une notation du risque qui en tient compte.', ['geniscreen', 'genirisk']],
-        ['Détecter une pièce falsifiée', 'Analyser le scan, vérifier la pièce sur les sites officiels et expliquer chaque anomalie à l’analyste.', ['geniocr', 'genifraud']],
+        ['Détecter une pièce falsifiée', 'Analyser le scan, vérifier la pièce auprès de sources officielles et expliquer chaque anomalie à l’analyste.', ['geniocr', 'genifraud']],
         ['Réviser les dossiers arrivés à échéance', 'Planifier selon le risque, mettre à jour les pièces et refiltrer le client.', ['genirevision', 'genikyc', 'geniscreen']],
         ['Préparer une inspection', 'Retrouver, dossier par dossier, les pièces, les contrôles et les décisions motivées.', ['genikyc', 'geniscreen', 'genirisk']]
       ],
@@ -102,8 +102,8 @@ export default {
       responses: {
         genikyc: ['Dossier unique avec représentants, bénéficiaires effectifs et révisions', 'Pièces, contrôles et décisions conservés avec auteur et date', 'Liste de pièces et circuit de validation selon le risque', 'Historique complet, prêt pour le contrôle interne'],
         geniocr: ['Lecture des pièces officielles avec niveau de confiance par champ', 'Préremplissage sans ressaisie, confirmation humaine sous le seuil de confiance', 'Valeur lue et valeur corrigée conservées, avec auteur et date', 'Accès par rôle et traçabilité des consultations'],
-        genifraud: ['Analyse du scan et vérification sur les sites officiels avant la validation du dossier', 'Contrôles croisés et indices de retouche expliqués', 'Conclusions motivées, versées au dossier', 'Signaux, champs concernés et conclusions conservés avec auteur et date'],
-        geniscreen: ['Refiltrage du portefeuille à chaque mise à jour', 'Filtrage PPE, famille et proches associés', 'Listes OFAC, UE et Royaume-Uni'],
+        genifraud: ['Analyse du scan et vérification auprès de sources officielles avant la validation du dossier', 'Contrôles croisés et indices de retouche expliqués', 'Conclusions motivées, versées au dossier', 'Signaux, champs concernés et conclusions conservés avec auteur et date'],
+        geniscreen: ['Refiltrage du portefeuille à chaque mise à jour', 'Filtrage PPE, famille et proches associés', 'Listes OFAC, UE et Royaume-Uni', 'Motif et éléments consultés conservés pour chaque correspondance qualifiée'],
         genirisk: ['Grille de l’établissement, versionnée et datée', 'Facteurs PPE et pays à haut risque pondérés'],
         genirevision: ['Révisions planifiées et événementielles', 'Fréquences selon le risque, chaque révision tracée'],
         geniaml: ['Alertes au regard du profil d’activité', 'Éléments regroupés, décision humaine de déclaration']
@@ -192,7 +192,7 @@ export default {
       needList: [
         ['Open an account for a company', 'Documents, beneficial owners, screening and risk level in a single file.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
         ['Check a customer against the lists', 'Sanctions, national list and PEPs, then a risk rating that takes them into account.', ['geniscreen', 'genirisk']],
-        ['Detect a forged document', 'Analyse the scan, check the document against official websites and explain each anomaly to the analyst.', ['geniocr', 'genifraud']],
+        ['Detect a forged document', 'Analyse the scan, check the document against official sources and explain each anomaly to the analyst.', ['geniocr', 'genifraud']],
         ['Review files that are due', 'Schedule by risk, update documents and re-screen the customer.', ['genirevision', 'genikyc', 'geniscreen']],
         ['Prepare for an inspection', 'Retrieve, file by file, the documents, checks and reasoned decisions.', ['genikyc', 'geniscreen', 'genirisk']]
       ],
@@ -210,8 +210,8 @@ export default {
       responses: {
         genikyc: ['Single file with representatives, beneficial owners and reviews', 'Documents, checks and decisions kept with author and date', 'Document lists and approval workflow based on risk', 'Full history, ready for internal control'],
         geniocr: ['Official documents read with a confidence level per field', 'Prefilled fields with no re-keying, human confirmation below the confidence threshold', 'Read and corrected values kept, with author and date', 'Role-based access and traceable views'],
-        genifraud: ['Scan analysis and check against official websites before the file is approved', 'Cross-checks and explained tampering signals', 'Reasoned conclusions added to the file', 'Signals, fields concerned and conclusions kept with author and date'],
-        geniscreen: ['Portfolio re-screened after every update', 'PEP, family and close associate screening', 'OFAC, EU and UK lists'],
+        genifraud: ['Scan analysis and check against official sources before the file is approved', 'Cross-checks and explained tampering signals', 'Reasoned conclusions added to the file', 'Signals, fields concerned and conclusions kept with author and date'],
+        geniscreen: ['Portfolio re-screened after every update', 'PEP, family and close associate screening', 'OFAC, EU and UK lists', 'Reason and evidence kept for every reviewed match'],
         genirisk: ['The institution’s grid, versioned and dated', 'Weighted PEP and high-risk country factors'],
         genirevision: ['Scheduled and event-driven reviews', 'Frequencies by risk, every review logged'],
         geniaml: ['Alerts against the activity profile', 'Elements gathered, human decision to report']
@@ -300,7 +300,7 @@ export default {
       needList: [
         ['فتح حساب لشركة', 'المستندات والمستفيدون الحقيقيون والفحص ومستوى المخاطر في ملف واحد.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
         ['فحص عميل على القوائم', 'العقوبات والقائمة الوطنية والأشخاص المعرّضون سياسيًا، ثم تقييم مخاطر يأخذها في الحسبان.', ['geniscreen', 'genirisk']],
-        ['كشف مستند مزوّر', 'تحليل المسح الضوئي والتحقق من المستند عبر المواقع الرسمية وشرح كل تباين للمحلل.', ['geniocr', 'genifraud']],
+        ['كشف مستند مزوّر', 'تحليل المسح الضوئي والتحقق من المستند لدى المصادر الرسمية وشرح كل تباين للمحلل.', ['geniocr', 'genifraud']],
         ['مراجعة الملفات التي حان أجلها', 'التخطيط حسب المخاطر وتحديث المستندات وإعادة فحص العميل.', ['genirevision', 'genikyc', 'geniscreen']],
         ['التحضير لتفتيش', 'استرجاع المستندات والضوابط والقرارات المعلّلة، ملفًا بملف.', ['genikyc', 'geniscreen', 'genirisk']]
       ],
@@ -318,8 +318,8 @@ export default {
       responses: {
         genikyc: ['ملف واحد يضم الممثلين والمستفيدين الحقيقيين والمراجعات', 'حفظ المستندات والتحققات والقرارات مع صاحبها وتاريخها', 'قائمة مستندات ومسار اعتماد حسب المخاطر', 'سجل كامل جاهز للرقابة الداخلية'],
         geniocr: ['قراءة الوثائق الرسمية مع درجة ثقة لكل حقل', 'ملء تلقائي دون إعادة إدخال، وتأكيد بشري تحت عتبة الثقة', 'الاحتفاظ بالقيمة المقروءة والقيمة المصحّحة مع صاحبها وتاريخها', 'وصول حسب الدور وتتبّع الاطلاع'],
-        genifraud: ['تحليل المسح الضوئي والتحقق عبر المواقع الرسمية قبل اعتماد الملف', 'تحقق متقاطع ومؤشرات تعديل مشروحة', 'استنتاجات معلَّلة تُضاف إلى الملف', 'الاحتفاظ بالمؤشرات والحقول المعنية والاستنتاجات مع صاحبها وتاريخها'],
-        geniscreen: ['إعادة فحص المحفظة بعد كل تحديث', 'فحص المعرّضين سياسيًا وأسرهم والمقرّبين منهم', 'قوائم OFAC والاتحاد الأوروبي والمملكة المتحدة'],
+        genifraud: ['تحليل المسح الضوئي والتحقق لدى المصادر الرسمية قبل اعتماد الملف', 'تحقق متقاطع ومؤشرات تعديل مشروحة', 'استنتاجات معلَّلة تُضاف إلى الملف', 'الاحتفاظ بالمؤشرات والحقول المعنية والاستنتاجات مع صاحبها وتاريخها'],
+        geniscreen: ['إعادة فحص المحفظة بعد كل تحديث', 'فحص المعرّضين سياسيًا وأسرهم والمقرّبين منهم', 'قوائم OFAC والاتحاد الأوروبي والمملكة المتحدة', 'الاحتفاظ بالسبب والعناصر المطّلع عليها لكل تطابق تمت دراسته'],
         genirisk: ['شبكة المؤسسة مؤرَّخة ومرقّمة النسخ', 'عوامل مرجّحة للمعرّضين سياسيًا والبلدان عالية المخاطر'],
         genirevision: ['مراجعات مخطّطة وأخرى عند وقوع حدث', 'دورية حسب المخاطر وتسجيل كل مراجعة'],
         geniaml: ['تنبيهات في ضوء ملف النشاط', 'تجميع العناصر وقرار بشري بالإخطار']
