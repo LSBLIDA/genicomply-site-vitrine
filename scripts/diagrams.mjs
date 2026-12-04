@@ -29,22 +29,24 @@ function moduleLinks(site, t, family, productHref) {
 
 export function homeDashboard(site, t, locale) {
   const d = labels[locale].dashboard;
-  const tiles = d.families.filter(([family]) => members(site, family).length).map(([family, value, unit, note]) => `
-        <li class="dash-family is-${family}"><p class="dash-family-name"><span aria-hidden="true">${families.indexOf(family) + 1}</span>${esc(t.families[family][0])}</p>
-          <p class="dash-figure"><b>${esc(value)}</b> <span>${esc(unit)}</span></p><p class="dash-note">${esc(note)}</p>
-          <p class="dash-modules">${members(site, family).map(p => `<bdi>${esc(p.name)}</bdi>`).join(' · ')}</p></li>`).join('');
-  const audit = d.entries.map(([time, actor, action, kind]) => `<li><time>${esc(time)}</time>
-          <span><b>${esc(actor)}</b> ${esc(action)}</span><span class="pv-chip ${kind === 'human' ? 'ok' : 'muted'}">${esc(d.kinds[kind])}</span></li>`).join('');
-  return `<figure class="dashboard">
-    <div class="dash-window">
-      <div class="dash-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span dir="auto">GENI / ${esc(d.bar)}</span>${icon('lock')}</div>
-      <div class="dash-main"><div class="dash-title"><span><b>${esc(d.title)}</b><small>${esc(d.subtitle)}</small></span>${icon('grid')}</div>
-        <ul class="dash-families">${tiles}</ul>
-        <div class="dash-widgets"><div class="dash-widget"><b>${esc(d.risk)}</b><div class="risk-bar" aria-hidden="true"></div>
-          <ul>${d.legend.map((item, i) => `<li><i></i>${esc(item)} <bdi>${[62, 27, 11][i]}%</bdi></li>`).join('')}</ul></div>
-        <div class="dash-widget dash-audit"><b>${icon('document')}${esc(d.audit)}</b><ol class="audit-log">${audit}</ol></div></div>
-      </div>
-    </div>
+  const icons = { onboarding: 'identity', screening: 'search', monitoring: 'calendar' };
+  const cards = d.families.filter(([family]) => members(site, family).length).map(([family, value, unit, note], i) => {
+    const extra = family === 'screening'
+      ? `<div class="stk-risk"><div class="risk-bar" aria-hidden="true"></div><ul>${d.legend.map((item, k) => `<li><i></i>${esc(item)} <bdi>${[62, 27, 11][k]}%</bdi></li>`).join('')}</ul></div>`
+      : family === 'monitoring'
+        ? `<ol class="stk-log">${d.entries.map(([time, actor, action, kind]) => `<li><time>${esc(time)}</time><span><b>${esc(actor)}</b> ${esc(action)}</span><span class="pv-chip ${kind === 'human' ? 'ok' : 'muted'}">${esc(d.kinds[kind])}</span></li>`).join('')}</ol>`
+        : `<ul class="stk-tasks">${members(site, family).map(p => `<li><span class="stk-dot" aria-hidden="true"></span><bdi>${esc(p.name)}</bdi></li>`).join('')}</ul>`;
+    return `<article class="stk-card stk-${i + 1} is-${family}">
+        <header><h3>${esc(t.families[family][0])}</h3><p>${esc(t.families[family][1])}</p></header>
+        <p class="stk-figure"><b>${esc(value)}</b> <span>${esc(unit)}</span><small>${esc(note)}</small></p>${extra}
+      </article><span class="stk-node stk-node-${i + 1}" aria-hidden="true">${icon(icons[family])}</span>`;
+  }).join('');
+  return `<figure class="dashboard stack" aria-label="${esc(d.title)}">
+    <svg class="stk-links" viewBox="0 0 1000 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M400 30 C560 0 720 80 710 220"/><path d="M710 220 C760 300 960 260 990 372"/></svg>
+    ${cards}
+    <p class="stk-kpi stk-kpi-1"><small>${esc(d.kpis[0][0])}</small><b>${esc(d.kpis[0][1])}</b></p>
+    <p class="stk-kpi stk-kpi-2"><small>${esc(d.kpis[1][0])}</small><b>${esc(d.kpis[1][1])}</b></p>
     <p class="dash-human">${icon('user')}<span><b>${esc(d.human[0])}</b>${esc(d.human[1])}</span></p>
     <figcaption><span class="indicator"></span>${esc(d.caption)}</figcaption>
   </figure>`;

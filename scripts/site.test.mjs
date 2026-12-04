@@ -146,10 +146,11 @@ test('Tableau de bord de l’accueil et schémas explicatifs', () => {
   const block = (html, name) => html.match(new RegExp(`<figure class="diagram ${name}"[\\s\\S]*?</figure>`))?.[0] ?? '';
   for (const locale of locales) {
     const home = rendered.get(artifact(locale, 'home'));
-    const dashboard = home.match(/<figure class="dashboard">[\s\S]*?<\/figure>/)[0];
-    assert.equal(dashboard.match(/class="dash-family /g)?.length, families.length, `${locale} familles`);
-    assert.equal(dashboard.match(/<time>/g)?.length, 3, `${locale} journal d’audit`);
-    assert.doesNotMatch(dashboard, /dash-side|<a\b/, `${locale} : pas de faux menu ni de lien dans l’illustration`);
+    const hero = home.match(/<section class="hero hero-simple">[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.match(hero, /<img class="hero-logo" src="\/assets\/brand\/logo-hero\.png"/, `${locale} : logo dans le haut de page`);
+    assert.ok(hero.includes(`href="${route(locale, 'demo')}"`), `${locale} : demande de démo dans le haut de page`);
+    assert.match(hero, /<video autoplay muted loop playsinline controls[^>]*>\s*<source src="\/assets\/video\/geni-presentation-fr\.mp4"/, `${locale} : vidéo de présentation`);
+    assert.equal(home.match(/geni-presentation-fr\.mp4/g)?.length, 1, `${locale} : vidéo présente une seule fois`);
     const lifecycle = block(home, 'lifecycle');
     assert.equal(lifecycle.match(/class="lc-stage[ "]/g)?.length, 4, `${locale} cycle de vie`);
     assert.match(lifecycle, /is-decision/);
@@ -190,7 +191,7 @@ test('Parcours : profils, autodiagnostic, visite guidée et Centre de réponses'
     const tour = rendered.get(artifact(locale, 'tour'));
     assert.equal(tour.match(/class="tour-step"/g)?.length, 7, `${locale} 7 étapes`);
     assert.equal(tour.match(/class="fbv"/g)?.length, 7);
-    for (const key of ['bank', 'finance', 'fintech', 'insurance', 'post']) {
+    for (const key of ['bank', 'finance', 'fintech', 'insurance']) {
       const page = rendered.get(artifact(locale, key));
       assert.equal(page.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 4, `${locale} ${key} obligations`);
       assert.match(page, /class="sector-regulator"/);
@@ -216,16 +217,14 @@ test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () =>
   for (const locale of locales) {
     for (const product of site.products.filter(p => p.enabled)) {
       const sheet = rendered.get(artifact(locale, product.id));
-      assert.match(sheet, new RegExp(`<figure class="pv pv-${product.id}"`), `${locale} ${product.id}`);
+      assert.match(sheet, new RegExp(`<figure class="pv pv-${product.id}[ "]`), `${locale} ${product.id}`);
     }
     const kyc = rendered.get(artifact(locale, 'genikyc'));
     assert.equal(kyc.match(/<li class="ubo-person/g)?.length, 4);
     assert.equal(kyc.match(/<li class="ubo-person is-ubo"/g)?.length, 2, 'seuil par défaut : 25 % (GAFI)');
     assert.match(kyc, /data-ubo-control hidden/);
     const fraud = rendered.get(artifact(locale, 'genifraud'));
-    assert.match(fraud, /data-scan/);
-    assert.equal(fraud.match(/class="scan-badge"/g)?.length, 4);
-    assert.match(fraud, /data-scan-replay hidden/);
+    assert.match(fraud, /<video autoplay muted loop playsinline controls[^>]*>\s*<source src="\/assets\/video\/genifraud-fr\.mp4"/);
   }
   // La CSP de production (style-src 'self') bloque les attributs style.
   for (const [file, html] of rendered) if (file.endsWith('.html')) assert.doesNotMatch(html, /\sstyle="/, file);

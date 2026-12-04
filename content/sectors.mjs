@@ -1,7 +1,7 @@
 // Pages « Secteurs » : textes de page (remplacent ceux des fichiers de langue), régulateur,
 // obligations ↔ modules, cas d’usage illustré, textes de référence et tableau croisé.
 // Le rendu est dans scripts/explore.mjs (sectorContent, sectorMatrix).
-export const sectorOrder = ['bank', 'finance', 'fintech', 'insurance', 'post'];
+export const sectorOrder = ['bank', 'finance', 'fintech', 'insurance'];
 
 // Modules utiles par secteur (tableau croisé de la page d’ensemble).
 export const sectorModules = {
@@ -23,6 +23,18 @@ export const sectorExtras = {
 
 export default {
   fr: {
+    segMenu: { filter: 'Filtrer par secteur', segment: 'Segment de clientèle', solutions: 'Solutions', soon: 'à venir',
+      how: { bank: 'Comment GENI aide les banques', finance: 'Comment GENI aide les établissements financiers', fintech: 'Comment GENI aide les FinTech et le paiement', insurance: 'Comment GENI aide les assureurs', post: 'Comment GENI aide les services financiers postaux' },
+      segments: {
+        bank: [['Banque de détail (Retail)', 'Comment GENI aide la banque de détail', [['Lecture des pièces d’identité en arabe et en français', 'geniocr'], ['Contrôle documentaire des pièces', 'genifraud'], ['Filtrage à l’ouverture du compte', 'geniscreen'], ['Révisions en volume, selon le risque', 'genirevision'], ['Opérations atypiques des particuliers', 'geniaml']]],
+          ['Banque des entreprises (Corporate)', 'Comment GENI aide la banque des entreprises', [['Dossier KYB : statuts, registre du commerce, NIF', 'genikyc'], ['Bénéficiaires effectifs et chaîne de détention', 'genikyc'], ['Filtrage des dirigeants, associés et bénéficiaires', 'geniscreen'], ['Validation à plusieurs niveaux et grille de risque entreprise', 'genirisk'], ['Flux importants et pays à risque', 'geniaml']]]],
+        finance: [['Crédit-bail (leasing)', 'Comment GENI aide les sociétés de crédit-bail', [['Dossier de la société cliente et de ses associés', 'genikyc'], ['Pièces du dossier de financement vérifiées', 'genifraud'], ['Fournisseur de l’équipement filtré comme le client', 'geniscreen'], ['Risque du client et du bien financé', 'genirisk']]],
+          ['Crédit spécialisé', 'Comment GENI aide le crédit spécialisé', [['Pièces lues et pré-remplies', 'geniocr'], ['Contrôle documentaire', 'genifraud'], ['Filtrage du client et des garants', 'geniscreen'], ['Une grille de risque commune aux équipes', 'genirisk']]]],
+        fintech: [['Particuliers en ligne', 'Comment GENI aide les parcours en ligne', [['Lecture des pièces pendant le parcours', 'geniocr'], ['Contrôle documentaire à distance', 'genifraud'], ['Filtrage appelé par API', 'geniscreen'], ['Risque du client et du canal à distance', 'genirisk']]],
+          ['Commerçants', 'Comment GENI aide l’affiliation des commerçants', [['Dossier du commerçant et registre du commerce', 'genikyc'], ['Bénéficiaires effectifs du commerce', 'genikyc'], ['Filtrage du commerçant et de ses dirigeants', 'geniscreen'], ['Surveillance des encaissements', 'geniaml']]]],
+        insurance: [['Assurance vie', 'Comment GENI aide l’assurance vie', [['Souscripteur, assuré et bénéficiaire identifiés', 'genikyc'], ['Bénéficiaire filtré avant chaque règlement', 'geniscreen'], ['Rachats anticipés et changements de bénéficiaire', 'genirisk'], ['Pièces lues et vérifiées', 'geniocr']]],
+          ['Assurance dommages', 'Comment GENI aide l’assurance dommages', [['Souscripteurs particuliers et entreprises', 'genikyc'], ['Représentants et bénéficiaires effectifs des sociétés', 'genikyc'], ['Filtrage à la souscription', 'geniscreen'], ['Grille de risque par type de contrat', 'genirisk']]]]
+      } },
     labels: { menuMore: 'Pour aller plus loin', menuMatrix: ['Quel module pour mon secteur ?', 'Le tableau croisé des 7 modules'], menuDiag: ['Autodiagnostic LCB-FT', '10 questions, résultat immédiat'], regulator: 'Autorité de contrôle', mapTitle: 'Ce que demandent les textes, ce que fait GENI', need: 'Obligation', answer: 'Module GENI',
       refs: 'Textes de référence du secteur', diagnostic: 'Situez votre dispositif en 10 questions', diagnosticCta: 'Faire l’autodiagnostic',
       matrixTitle: 'Quels modules pour quel secteur ?', matrixIntro: 'Chaque secteur a ses obligations : voici les modules GENI qui y répondent.', module: 'Module', yes: 'Utile', roadmap: 'Feuille de route' },
@@ -57,7 +69,8 @@ export default {
         case: 'La conformité lance la campagne de révision de décembre sur l’ensemble du réseau. Les dossiers à risque élevé passent en premier, les retards apparaissent par agence, et chaque dossier actualisé garde la trace de ce qui a changé.' },
       finance: { regulator: 'Banque d’Algérie · Commission bancaire',
         rows: [['Identifier le client entreprise, ses représentants et ses bénéficiaires effectifs', 'GeniKYC'], ['Vérifier les pièces du dossier de financement', 'GeniOCR · GeniFraud'], ['Filtrer le client et les tiers (fournisseurs, débiteurs) sur les listes de sanctions', 'GeniScreen'], ['Classer le risque client selon la grille de l’établissement', 'GeniRisk']],
-        case: 'Une SARL demande le leasing d’un engin de chantier. GeniKYC réunit les statuts, le registre du commerce et les associés à 25 % ou plus ; GeniScreen filtre aussi le fournisseur étranger de l’engin avant la signature.' },
+        case: 'Une SARL demande le leasing d’un engin de chantier. GeniKYC réunit les statuts, le registre du commerce et les associés à 25 % ou plus ; GeniScreen filtre aussi le fournisseur étranger de l’engin avant la signature.',
+        legal: ['Services financiers d’Algérie Poste', 'Algérie Poste est un établissement public à caractère industriel et commercial (EPIC), et non une banque. Ses services financiers sont soumis aux obligations de vigilance fixées par la Banque d’Algérie, comme les établissements financiers : GENI s’y applique de la même façon.'] },
       fintech: { regulator: 'Banque d’Algérie',
         rows: [['Vérifier l’identité à distance à partir de documents fiables', 'GeniOCR · GeniFraud'], ['Filtrer chaque client à l’entrée en relation', 'GeniScreen'], ['Adapter la vigilance au risque du client et du canal à distance', 'GeniRisk'], ['Surveiller les opérations, y compris les indices liés aux actifs virtuels', 'GeniAML · feuille de route']],
         case: 'Un commerçant s’inscrit depuis son téléphone. GeniOCR lit sa carte d’identité et son registre du commerce, GeniFraud vérifie leur cohérence et GeniScreen le filtre : le dossier clair passe en validation, l’exception part chez l’analyste.' },
@@ -73,6 +86,18 @@ export default {
     }
   },
   en: {
+    segMenu: { filter: 'Filter by sector', segment: 'Customer segment', solutions: 'Solutions', soon: 'coming',
+      how: { bank: 'How GENI helps banks', finance: 'How GENI helps financial institutions', fintech: 'How GENI helps FinTech and payments', insurance: 'How GENI helps insurers', post: 'How GENI helps postal financial services' },
+      segments: {
+        bank: [['Retail banking', 'How GENI helps retail banking', [['ID documents read in Arabic and French', 'geniocr'], ['Document checks', 'genifraud'], ['Screening at account opening', 'geniscreen'], ['High-volume reviews, by risk', 'genirevision'], ['Unusual activity of individuals', 'geniaml']]],
+          ['Corporate banking', 'How GENI helps corporate banking', [['KYB file: articles, trade register, tax ID', 'genikyc'], ['Beneficial owners and ownership chain', 'genikyc'], ['Screening of officers, partners and owners', 'geniscreen'], ['Multi-level approval and corporate risk grid', 'genirisk'], ['Large flows and high-risk countries', 'geniaml']]]],
+        finance: [['Leasing', 'How GENI helps leasing companies', [['Client company and partners’ file', 'genikyc'], ['Financing file documents checked', 'genifraud'], ['Equipment supplier screened like the customer', 'geniscreen'], ['Risk of the customer and the financed asset', 'genirisk']]],
+          ['Specialised lending', 'How GENI helps specialised lending', [['Documents read and pre-filled', 'geniocr'], ['Document checks', 'genifraud'], ['Screening of the customer and guarantors', 'geniscreen'], ['One risk grid across teams', 'genirisk']]]],
+        fintech: [['Online individuals', 'How GENI helps online journeys', [['Documents read during the journey', 'geniocr'], ['Remote document checks', 'genifraud'], ['Screening called by API', 'geniscreen'], ['Customer and remote-channel risk', 'genirisk']]],
+          ['Merchants', 'How GENI helps merchant onboarding', [['Merchant file and trade register', 'genikyc'], ['Beneficial owners of the business', 'genikyc'], ['Screening of the merchant and officers', 'geniscreen'], ['Monitoring of incoming payments', 'geniaml']]]],
+        insurance: [['Life insurance', 'How GENI helps life insurance', [['Policyholder, insured and beneficiary identified', 'genikyc'], ['Beneficiary screened before each payment', 'geniscreen'], ['Early surrenders and beneficiary changes', 'genirisk'], ['Documents read and checked', 'geniocr']]],
+          ['Non-life insurance', 'How GENI helps non-life insurance', [['Individual and corporate policyholders', 'genikyc'], ['Company representatives and beneficial owners', 'genikyc'], ['Screening at subscription', 'geniscreen'], ['Risk grid by contract type', 'genirisk']]]]
+      } },
     labels: { menuMore: 'Go further', menuMatrix: ['Which module for my sector?', 'The 7-module cross-reference table'], menuDiag: ['AML/CFT self-assessment', '10 questions, instant result'], regulator: 'Supervisor', mapTitle: 'What the texts require, what GENI does', need: 'Obligation', answer: 'GENI module',
       refs: 'Sector reference texts', diagnostic: 'Assess your framework in 10 questions', diagnosticCta: 'Take the self-assessment',
       matrixTitle: 'Which modules for which sector?', matrixIntro: 'Each sector has its own obligations: here are the GENI modules that address them.', module: 'Module', yes: 'Relevant', roadmap: 'Roadmap' },
@@ -107,7 +132,8 @@ export default {
         case: 'Compliance launches the December review campaign across the whole network. High-risk files go first, delays show by branch, and every updated file keeps a record of what changed.' },
       finance: { regulator: 'Bank of Algeria · Banking Commission',
         rows: [['Identify the business customer, its representatives and beneficial owners', 'GeniKYC'], ['Check the documents in the financing file', 'GeniOCR · GeniFraud'], ['Screen the customer and third parties (suppliers, debtors) against sanctions lists', 'GeniScreen'], ['Rate customer risk using the institution’s grid', 'GeniRisk']],
-        case: 'A limited company applies to lease a piece of construction machinery. GeniKYC gathers the articles, trade register extract and shareholders holding 25% or more; GeniScreen also screens the machine’s foreign supplier before signing.' },
+        case: 'A limited company applies to lease a piece of construction machinery. GeniKYC gathers the articles, trade register extract and shareholders holding 25% or more; GeniScreen also screens the machine’s foreign supplier before signing.',
+        legal: ['Algérie Poste financial services', 'Algérie Poste is a public industrial and commercial undertaking (EPIC), not a bank. Its financial services are subject to the due-diligence obligations set by the Bank of Algeria, like financial institutions: GENI applies in the same way.'] },
       fintech: { regulator: 'Bank of Algeria',
         rows: [['Verify identity remotely from reliable documents', 'GeniOCR · GeniFraud'], ['Screen every customer at onboarding', 'GeniScreen'], ['Adapt due diligence to customer and remote-channel risk', 'GeniRisk'], ['Monitor transactions, including signs linked to virtual assets', 'GeniAML · roadmap']],
         case: 'A merchant signs up from a phone. GeniOCR reads the ID card and trade register extract, GeniFraud checks their consistency and GeniScreen screens the merchant: the clear file goes to approval, the exception goes to the analyst.' },
@@ -123,6 +149,18 @@ export default {
     }
   },
   ar: {
+    segMenu: { filter: 'تصفية حسب القطاع', segment: 'شريحة العملاء', solutions: 'الحلول', soon: 'قادم',
+      how: { bank: 'كيف يساعد GENI البنوك', finance: 'كيف يساعد GENI المؤسسات المالية', fintech: 'كيف يساعد GENI التكنولوجيا المالية والدفع', insurance: 'كيف يساعد GENI شركات التأمين', post: 'كيف يساعد GENI الخدمات المالية البريدية' },
+      segments: {
+        bank: [['بنوك التجزئة', 'كيف يساعد GENI بنوك التجزئة', [['قراءة وثائق الهوية بالعربية والفرنسية', 'geniocr'], ['فحص الوثائق', 'genifraud'], ['الفحص عند فتح الحساب', 'geniscreen'], ['مراجعات بأعداد كبيرة حسب المخاطر', 'genirevision'], ['العمليات غير المعتادة للأفراد', 'geniaml']]],
+          ['بنوك المؤسسات', 'كيف يساعد GENI بنوك المؤسسات', [['ملف KYB: القانون الأساسي والسجل التجاري ورقم التعريف الجبائي', 'genikyc'], ['المستفيدون الفعليون وسلسلة الملكية', 'genikyc'], ['فحص المسيّرين والشركاء والمستفيدين', 'geniscreen'], ['مصادقة متعددة المستويات وشبكة مخاطر المؤسسات', 'genirisk'], ['التدفقات الكبيرة والبلدان عالية المخاطر', 'geniaml']]]],
+        finance: [['الاعتماد الإيجاري', 'كيف يساعد GENI شركات الاعتماد الإيجاري', [['ملف الشركة العميلة وشركائها', 'genikyc'], ['التحقق من وثائق ملف التمويل', 'genifraud'], ['فحص مورد المعدات كالعميل', 'geniscreen'], ['مخاطر العميل والأصل الممول', 'genirisk']]],
+          ['القروض المتخصصة', 'كيف يساعد GENI القروض المتخصصة', [['قراءة الوثائق وتعبئتها مسبقًا', 'geniocr'], ['فحص الوثائق', 'genifraud'], ['فحص العميل والضامنين', 'geniscreen'], ['شبكة مخاطر موحدة بين الفرق', 'genirisk']]]],
+        fintech: [['الأفراد عبر الإنترنت', 'كيف يساعد GENI المسارات الإلكترونية', [['قراءة الوثائق أثناء المسار', 'geniocr'], ['فحص الوثائق عن بُعد', 'genifraud'], ['فحص يُستدعى عبر API', 'geniscreen'], ['مخاطر العميل والقناة عن بُعد', 'genirisk']]],
+          ['التجار', 'كيف يساعد GENI انضمام التجار', [['ملف التاجر والسجل التجاري', 'genikyc'], ['المستفيدون الفعليون من النشاط', 'genikyc'], ['فحص التاجر ومسيّريه', 'geniscreen'], ['مراقبة المقبوضات', 'geniaml']]]],
+        insurance: [['التأمين على الحياة', 'كيف يساعد GENI التأمين على الحياة', [['تحديد المكتتب والمؤمَّن له والمستفيد', 'genikyc'], ['فحص المستفيد قبل كل دفع', 'geniscreen'], ['الاسترداد المبكر وتغيير المستفيد', 'genirisk'], ['قراءة الوثائق والتحقق منها', 'geniocr']]],
+          ['تأمين الأضرار', 'كيف يساعد GENI تأمين الأضرار', [['المكتتبون الأفراد والمؤسسات', 'genikyc'], ['ممثلو الشركات ومستفيدوها الفعليون', 'genikyc'], ['الفحص عند الاكتتاب', 'geniscreen'], ['شبكة مخاطر حسب نوع العقد', 'genirisk']]]]
+      } },
     labels: { menuMore: 'للمضيّ أبعد', menuMatrix: ['أي وحدة لقطاعي؟', 'الجدول المتقاطع للوحدات السبع'], menuDiag: ['التشخيص الذاتي لمكافحة غسل الأموال', '10 أسئلة ونتيجة فورية'], regulator: 'سلطة الرقابة', mapTitle: 'ما تفرضه النصوص وما يقوم به GENI', need: 'الالتزام', answer: 'وحدة GENI',
       refs: 'النصوص المرجعية للقطاع', diagnostic: 'قيّم منظومتك في 10 أسئلة', diagnosticCta: 'ابدأ التشخيص الذاتي',
       matrixTitle: 'أي وحدات لأي قطاع؟', matrixIntro: 'لكل قطاع التزاماته: هذه وحدات GENI التي تستجيب لها.', module: 'الوحدة', yes: 'مفيدة', roadmap: 'خارطة الطريق' },
@@ -157,7 +195,8 @@ export default {
         case: 'يطلق الامتثال حملة مراجعة ديسمبر على كامل الشبكة. تمر الملفات عالية المخاطر أولًا، ويظهر التأخر حسب الوكالة، ويحتفظ كل ملف محدَّث بأثر ما تغيّر.' },
       finance: { regulator: 'بنك الجزائر · اللجنة المصرفية',
         rows: [['تحديد العميل المؤسسة وممثليه ومستفيديه الحقيقيين', 'GeniKYC'], ['التحقق من مستندات ملف التمويل', 'GeniOCR · GeniFraud'], ['فحص العميل والأطراف الأخرى (الموردين، المدينين) على قوائم العقوبات', 'GeniScreen'], ['تصنيف مخاطر العميل وفق شبكة المؤسسة', 'GeniRisk']],
-        case: 'تطلب شركة ذات مسؤولية محدودة إيجار آلية أشغال. يجمع GeniKYC القانون الأساسي والسجل التجاري والشركاء الذين يملكون 25% أو أكثر، ويفحص GeniScreen أيضًا المورّد الأجنبي للآلية قبل التوقيع.' },
+        case: 'تطلب شركة ذات مسؤولية محدودة إيجار آلية أشغال. يجمع GeniKYC القانون الأساسي والسجل التجاري والشركاء الذين يملكون 25% أو أكثر، ويفحص GeniScreen أيضًا المورّد الأجنبي للآلية قبل التوقيع.',
+        legal: ['الخدمات المالية لبريد الجزائر', 'بريد الجزائر مؤسسة عمومية ذات طابع صناعي وتجاري، وليس بنكًا. وتخضع خدماته المالية لالتزامات اليقظة التي يحددها بنك الجزائر، شأنها شأن المؤسسات المالية: ويُطبَّق GENI عليها بالطريقة نفسها.'] },
       fintech: { regulator: 'بنك الجزائر',
         rows: [['التحقق من الهوية عن بُعد انطلاقًا من مستندات موثوقة', 'GeniOCR · GeniFraud'], ['فحص كل عميل عند بدء العلاقة', 'GeniScreen'], ['تكييف اليقظة مع مخاطر العميل والقناة عن بُعد', 'GeniRisk'], ['مراقبة العمليات بما فيها المؤشرات المرتبطة بالأصول الافتراضية', 'GeniAML · خارطة الطريق']],
         case: 'يسجّل تاجر من هاتفه. يقرأ GeniOCR بطاقة تعريفه وسجله التجاري، ويتحقق GeniFraud من اتساقهما، ويفحصه GeniScreen: يمر الملف الواضح إلى الاعتماد ويذهب الاستثناء إلى المحلل.' },

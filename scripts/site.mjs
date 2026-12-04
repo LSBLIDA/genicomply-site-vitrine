@@ -7,11 +7,18 @@ import productsAr from '../content/products-ar.mjs';
 import { routes, locales, categories, families } from '../content/routes.mjs';
 import { references, productReferences, referenceGroups } from '../content/references.mjs';
 import { icon } from './icons.mjs';
-import { productVisual, uboSection } from './visuals.mjs';
+import { productVisual, uboSection, screenRadar } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
+import exploreText from '../content/explore.mjs';
+import clmText from '../content/clm.mjs';
+import visualText from '../content/visuals.mjs';
+import schemaText from '../content/clm-schema.mjs';
+import peopleText from '../content/people.mjs';
+import photoText from '../content/clm-photo.mjs';
+import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
-import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
+import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -81,16 +88,25 @@ function header(site, t, locale, key, article) {
     </details>`;
     }
     if (id === 'sectors') {
-      const l = sectorLabels(locale);
-      const sectorLink = sector => `<a href="${route(locale, sector)}"${key === sector ? ' aria-current="page"' : ''}>
-          <span class="icon-box">${icon(sector)}</span><span><b>${esc(t.sectors[sector][0])}</b><small>${esc(t.sectors[sector][1])}</small></span></a>`;
+      const l = sectorLabels(locale), g = segMenuText(locale);
+      const enabled = new Map(site.products.filter(p => p.enabled).map(p => [p.id, p]));
       const aside = ([title, text], href, symbol) => `<a class="popover-feature" href="${href}"><span class="icon-box">${icon(symbol)}</span><span><b>${esc(title)}</b><small>${esc(text)}</small></span></a>`;
+      const sectorsCol = children.map((sector, i) => `<li><a class="seg-sector${i ? '' : ' is-active'}" href="${route(locale, sector)}" data-seg-sector="${sector}"${key === sector ? ' aria-current="page"' : ''}>${esc(t.sectors[sector][0])}</a></li>`).join('');
+      const segCol = children.map((sector, i) => `<ul class="seg-list" data-seg-pane="${sector}"${i ? ' hidden' : ''}>${g.segments[sector].map(([name], k) =>
+        `<li><button type="button" class="seg-item${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`).join('');
+      const _unused = sector => (segModules[sector] || []).filter(id2 => enabled.has(id2)).map(id2 => { const p = enabled.get(id2);
+        return `<li><a href="${route(locale, id2)}"><bdi>${esc(p.name)}</bdi><small>${esc(translations[locale][id2][0])}</small>${p.status === 'upcoming' ? `<span class="seg-soon">${esc(g.soon)}</span>` : ''}</a></li>`; }).join('');
+      const solCol = children.map((sector, i) => g.segments[sector].map(([name, how, items], k) => `<div class="seg-sol" data-seg-sol="${sector}-${k}"${i || k ? ' hidden' : ''}>
+          <a class="seg-how" href="${route(locale, sector)}">${esc(how)}${icon('arrow')}</a>
+          <ul class="seg-elements">${items.map(([text, mod]) => { const p = enabled.get(mod); return `<li><span>${esc(text)}</span>${p ? `<a href="${route(locale, mod)}" class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}</a>` : ''}</li>`; }).join('')}</ul></div>`).join('')).join('');
       return `<details class="nav-item sectors" data-popover>
       <summary>${esc(t.ui.sectors)}${icon('chevron')}</summary>
-      <div class="popover"><div class="popover-items sectors-menu"><div class="popover-group">${children.map(sectorLink).join('')}</div>
-        <div class="popover-group popover-aside"><p class="popover-label">${esc(l.menuMore)}</p>
-          ${aside(l.menuMatrix, `${route(locale, 'sectors')}#matrix`, 'grid')}${aside(l.menuDiag, route(locale, 'diagnostic'), 'chart')}</div></div>
-      ${link(locale, 'sectors', t.pages.sectors[0], 'popover-index')}</div>
+      <div class="popover seg-menu" data-seg-menu>
+        <div class="seg-col"><p class="seg-label">${esc(g.filter)}</p><ul class="seg-sectors">${sectorsCol}</ul>
+          <div class="seg-more">${aside(l.menuMatrix, `${route(locale, 'sectors')}#matrix`, 'grid')}${aside(l.menuDiag, route(locale, 'diagnostic'), 'chart')}</div></div>
+        <div class="seg-col seg-col-2"><p class="seg-label">${esc(g.segment)}</p>${segCol}</div>
+        <div class="seg-col seg-panel"><p class="seg-label">${esc(g.solutions)}</p>${solCol}</div>
+        ${link(locale, 'sectors', t.pages.sectors[0], 'popover-index')}</div>
     </details>`;
     }
     const items = id === 'solutions'
@@ -262,20 +278,21 @@ function home(site, t, locale, articles) {
   const h = t.home;
   const lc = diagramText[locale].lifecycle;
   const productHref = id => route(locale, id);
-  return `<section class="hero"><div class="wrap hero-inner">
-    <div class="hero-copy"><p class="hero-tag"><span class="indicator"></span>${esc(h.eyebrow)}</p>
-      <h1 class="hero-hook">${h.hook.map((line, i) => i === h.hook.length - 1 ? `<em>${esc(line)}</em>` : `<span>${esc(line)}</span>`).join(' ')}</h1><p class="hero-accent">${esc(h.accent)}</p><p class="hero-intro">${esc(h.intro)}</p>
-      <div class="actions">${link(locale, 'demo', t.ui.demo, 'button button-accent')}${link(locale, 'solutions', t.ui.discover, 'button button-outline')}</div>
-      <p class="market">${icon('pin')}${esc(h.market)}</p>
-    </div><div class="hero-visual"><svg class="hero-radar" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-      <g class="radar-rings"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="90"/><circle cx="200" cy="200" r="40"/>
-        <line x1="10" y1="200" x2="390" y2="200"/><line x1="200" y1="10" x2="200" y2="390"/></g>
-      <g class="radar-sweep"><path d="M200 200 L200 10 A190 190 0 0 1 334 66 Z"/></g>
-      <g class="radar-dots"><circle cx="292" cy="118" r="5"/><circle cx="120" cy="150" r="4"/><circle cx="262" cy="292" r="4"/><circle class="is-alert" cx="150" cy="300" r="5"/><circle cx="330" cy="230" r="3.5"/></g>
-    </svg>${homeDashboard(site, t, locale)}</div>
-  </div><svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="wave-back" d="M0 60 C240 10 480 110 720 70 S1200 20 1440 60 V120 H0 Z"/>
-    <path class="wave-front" d="M0 90 C300 40 520 120 760 92 S1180 50 1440 88 V120 H0 Z"/></svg></section>
+  return `<section class="hero hero-simple"><div class="wrap hero-simple-grid">
+    <div class="hero-copy"><img class="hero-logo" src="/assets/brand/logo-hero.png" alt="${esc(site.name)}" width="1272" height="239">
+      <h1 class="hero-hook">${h.hook.map((line, i) => i === h.hook.length - 1 ? `<em>${esc(line)}</em>` : `<span>${esc(line)}</span>`).join(' ')}</h1>
+      <p class="hero-intro">${esc(h.intro)}</p>
+      <div class="actions"><a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div>
+    </div>
+    <figure class="hero-film video-frame"><video autoplay muted loop playsinline controls preload="metadata" poster="/assets/video/geni-presentation-poster.jpg" aria-label="${esc(h.introBlock.label)}">
+      <source src="/assets/video/geni-presentation-fr.mp4" type="video/mp4"></video></figure>
+  </div></section>
+  <section class="band intro-text"><div class="wrap intro-split"><div><p class="eyebrow">${esc(h.introBlock.eyebrow)}</p><h2>${esc(h.introBlock.title)}</h2></div>
+    <div class="intro-paras">${[].concat(h.introBlock.text).map(par => `<p>${esc(par)}</p>`).join('')}</div></div></section>
+  ${(() => { const pp = peopleText[locale]; return `<section class="band people-band"><div class="wrap people-split">
+    <div class="people-head"><p class="eyebrow">${esc(pp.eyebrow)}</p><h2>${esc(pp.title)}</h2><p>${esc(pp.text)}</p></div>
+    <div class="people-grid">${pp.photos.map(([cap, alt], i) => `<figure class="people-photo"><img src="/assets/people/equipe-${i + 1}.jpg" alt="${esc(alt)}" width="960" height="560" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
+  </div></section>`; })()}
   <section class="band profiles-band"><div class="wrap">${sectionIntro(profileIntro(locale))}${profileCards(locale, link)}</div></section>
   <section class="band"><div class="wrap">${sectionIntro(h.portfolio)}${familyGroups(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
   ${benefits(h.benefits)}
@@ -299,7 +316,11 @@ function home(site, t, locale, articles) {
     ${articles.length ? articleCards(t, locale, articles.slice(0, 3)) : `<div class="latest-grid">${latestWatchCards(locale)}
       <aside class="latest-more"><p class="latest-more-title">${esc(h.insightsMore.also)}</p>${h.insightsMore.links.map(([id, label, text]) =>
         `<a href="${route(locale, 'resources')}#${id}"><strong>${esc(label)}</strong><span>${esc(text)}</span></a>`).join('')}</aside></div>`}
-    <a class="text-link" href="${route(locale, 'resources')}#veille">${esc(h.insightsMore.all)}</a></div></section>${cta(t, locale)}`;
+    <a class="text-link" href="${route(locale, 'resources')}#veille">${esc(h.insightsMore.all)}</a></div></section>
+${cta(t, locale)}
+  <section class="band numbers"><div class="wrap">${sectionIntro([h.numbers.eyebrow, h.numbers.title, ''])}
+    <ul class="num-grid">${h.numbers.items.map(([value, text], i) => `<li class="num-${i + 1}"><b><bdi>${esc(value)}</bdi></b><p>${esc(text)}</p></li>`).join('')}</ul>
+    <p class="num-note">${esc(h.numbers.note)}</p></div></section>`;
 }
 
 function pageHero(t, locale, title, intro, eyebrow, extra = '', symbol = 'layers', aside = '') {
@@ -307,6 +328,19 @@ function pageHero(t, locale, title, intro, eyebrow, extra = '', symbol = 'layers
     <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(title)}</h1><p>${esc(intro)}</p>${extra}</div>
     ${aside || `<span class="hero-symbol">${icon(symbol)}</span>`}
   </div></section>`;
+}
+
+function videoLayout(v, file) {
+  return `<div class="video-layout">
+    <div class="video-text"><p class="eyebrow">${esc(v.eyebrow)}</p><h2>${esc(v.title)}</h2>${[].concat(v.text).map(par => `<p>${esc(par)}</p>`).join('')}${v.lang ? `<p class="video-lang">${esc(v.lang)}</p>` : ''}
+      <details class="video-transcript"><summary>${esc(v.transcript)}</summary><ol>${v.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></details></div>
+    <figure class="video-frame"><video controls preload="none" playsinline poster="/assets/video/${file}-poster.jpg" aria-label="${esc(v.label)}">
+      <source src="/assets/video/${file}-fr.mp4" type="video/mp4"></video></figure>
+  </div>`;
+}
+
+function productVideo(t) {
+  return `<section class="band video-band"><div class="wrap">${videoLayout(t.ui.video, 'genikyc')}</div></section>`;
 }
 
 function productPage(site, t, locale, product) {
@@ -330,13 +364,7 @@ function productPage(site, t, locale, product) {
         <div class="subsection"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
     </div></section>` : '';
-  return `<section class="page-hero product-hero"><div class="wrap">
-    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
-      ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="product-hero-sub">${esc(subtitle)}</p><p>${esc(intro)}</p>${listStrip(locale, product.id)}
-      <div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div></div>
-    <div class="product-visual">${productVisual(locale, product.id)}</div>
-  </div></section>
-${hasBlocks(locale, product.id) ? showcase : `
+  const rest = () => `${product.id === 'genikyc' ? productVideo(t) : ''}${product.id === 'geniscreen' ? screenRadar(locale) : ''}${hasBlocks(locale, product.id) ? showcase : `
     <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
     </div></section>
@@ -348,6 +376,93 @@ ${productBottom(site, locale, product, { t, link, faq: (lang, id) => translation
           ${referenceList(locale, productReferences[product.id])}
           <p class="note">${esc(t.ui.sourcesNote)} ${link(locale, 'regulation', t.pages.regulation[0], 'text-link')}</p></details>` })}
     <section class="band soft"><div class="wrap"><h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, related.filter(id => id !== product.id))}</div></section>${cta(t, locale)}`;
+  const clm = clmText[locale][product.id];
+  if (clm) {
+    const pills = [1, 2, 3, 4, 5].map(i => `<span class="clm-pill clm-pill-${i}"><img src="/assets/clm/${product.id}-${i}.jpg" alt="" width="330" height="720" loading="${i < 3 ? 'eager' : 'lazy'}"></span>`).join('');
+    const hero = `<section class="page-hero product-hero clm-hero"><div class="wrap">
+    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
+      ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="clm-lead">${esc(clm.lead)}</p><p>${esc(clm.text)}</p>
+      <div class="actions">${badge(t, product)}<a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div></div>
+    <div class="clm-pills" role="img" aria-label="${esc(clm.alt)}">${pills}</div>
+  </div></section>
+  <section class="band clm-power"><div class="wrap clm-power-grid">
+    <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p></div>
+    <ol class="clm-steps">${clm.points.map(([title, text], i) => `<li><span class="clm-num">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
+  </div></section>
+  ${(() => { const ph = photoText[locale][product.id]; if (!ph) return ''; const [eb, ti, tx, alt] = ph;
+    return `<section class="band clm-photo"><div class="wrap clm-photo-grid">
+    <div class="clm-photo-text"><p class="eyebrow">${esc(eb)}</p><h2>${esc(ti)}</h2><p>${esc(tx)}</p></div>
+    ${['genikyc', 'geniscreen', 'genirevision'].includes(product.id) ? `<div class="clm-wins clm-wins-plain"><img src="/assets/solutions/${product.id}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="clm-plain-tube" aria-hidden="true"></span></div>` : `<div class="clm-wins" role="img" aria-label="${esc(alt)}">${[1, 2, 3, 4].map(i => `<span class="clm-pipe clm-pipe-${i}" aria-hidden="true"><img src="/assets/solutions/${product.id}.jpg" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>`}
+  </div></section>`; })()}
+  <section class="band clm-show"><div class="wrap">${(() => {
+    const [dTitle, dDesc, dIcon] = visualText[locale].deck[product.id];
+    const [show, hide] = { fr: ['Afficher le résultat', 'Masquer le résultat'], en: ['Show the result', 'Hide the result'], ar: ['عرض النتيجة', 'إخفاء النتيجة'] }[locale];
+    return `<details class="clm-reveal"><summary><span class="clm-teaser"><span class="clm-teaser-head"><span class="clm-teaser-icon" aria-hidden="true">${icon(dIcon)}</span><span class="clm-teaser-text"><span class="clm-teaser-name"><bdi>${esc(product.name)}</bdi></span><strong>${esc(dTitle)}</strong><span>${esc(dDesc)}</span></span></span>${clmSchema(locale, product)}</span><span class="button button-arrow clm-reveal-btn"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span><span class="when-closed">${esc(show)}</span><span class="when-open">${esc(hide)}</span></span></summary>
+      <div class="product-visual">${productVisual(locale, product.id)}</div></details>`; })()}</div></section>
+  <section class="band clm-acc"><div class="wrap clm-acc-wrap">
+    <h2>${esc(clm.deliversTitle)}</h2><p class="clm-acc-sub">${esc(clm.deliversSub)}</p>
+    <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
+      <div class="acc-body"><p><b>${esc(strong)}</b></p><p>${esc(text)}</p></div></details>`).join('')}</div>
+    <h2 class="clm-acc-second">${esc(clm.addonsTitle)}</h2><p class="clm-acc-sub">${esc(clm.addonsSub)}</p>
+    <div class="acc is-addons">${site.products.filter(p => p.enabled && p.id !== product.id).map(p => {
+      const [sub, intro2, , feats] = translations[locale][p.id];
+      return `<details class="acc-item"><summary><span class="acc-sign" aria-hidden="true"></span><span><bdi>${esc(p.name)}</bdi> · ${esc(sub)}</span>${p.status === 'upcoming' ? `<span class="acc-soon">${esc(clm.soon)}</span>` : ''}</summary>
+      <div class="acc-body"><p>${esc(intro2)}</p><ul>${feats.slice(0, 5).map(f => `<li>${esc(f)}</li>`).join('')}</ul>${link(locale, p.id, clm.see.replace('{name}', p.name), 'text-link')}</div></details>`; }).join('')}</div>
+  </div></section>`;
+    return hero + rest();
+  }
+  return `<section class="page-hero product-hero"><div class="wrap">
+    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
+      ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="product-hero-sub">${esc(subtitle)}</p><p>${esc(intro)}</p>${listStrip(locale, product.id)}
+      <div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div></div>
+    <div class="product-visual">${productVisual(locale, product.id)}</div>
+  </div></section>
+${rest()}`;
+}
+
+
+// Schéma façon ID&V : étiquettes reliées à l'écran du module, entrée et sortie en pointillés.
+function clmSchema(locale, product) {
+  const [tags, input, output] = schemaText[locale][product.id];
+  const rtl = locale === 'ar';
+  const [inX, outX] = rtl ? [574, 6] : [6, 574];
+  const tx = [242, 360, 478];
+  const node = (x, label, out) => `<g><rect x="${x}" y="120" width="140" height="96" rx="14" fill="${out ? '#3cc9ad' : '#f4f8f5'}" fill-opacity="${out ? '.14' : '.08'}" stroke="${out ? '#3cc9ad' : '#9fd9c9'}" stroke-width="1.5"/>
+    ${out ? `<circle cx="${x + 70}" cy="152" r="15" fill="#3cc9ad"/><path d="M${x + 63} 152l5 5 9-10" fill="none" stroke="#0f2f2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<rect x="${x + 54}" y="136" width="32" height="34" rx="5" fill="none" stroke="#9fd9c9" stroke-width="1.5"/><path d="M${x + 61} 147h18M${x + 61} 154h18M${x + 61} 161h11" stroke="#9fd9c9" stroke-width="1.5" stroke-linecap="round"/>`}
+    <text x="${x + 70}" y="196" text-anchor="middle" font-size="12" fill="#f4f8f5">${esc(label)}</text></g>`;
+  // Écran central : scan d'une pièce d'identité fictive, et les contrôles du module à côté.
+  const X = (x, w = 0) => rtl ? 720 - x - w : x;
+  const idLabel = { fr: 'PIÈCE D’IDENTITÉ', en: 'ID DOCUMENT', ar: 'بطاقة التعريف' }[locale];
+  const card = `<rect x="${X(211, 156)}" y="120" width="156" height="104" rx="8" fill="#f6e4dd" stroke="#e2c3b8"/>
+    <rect x="${X(211, 156)}" y="120" width="156" height="17" rx="8" fill="#e9cbc0"/><rect x="${X(211, 156)}" y="129" width="156" height="8" fill="#e9cbc0"/>
+    <text x="${X(289)}" y="132" text-anchor="middle" font-size="7.5" font-weight="700" letter-spacing=".6" fill="#7a4b3f">${esc(idLabel)}</text>
+    <rect x="${X(220, 40)}" y="144" width="40" height="50" rx="4" fill="#ffffff" stroke="#e2c3b8"/>
+    <circle cx="${X(240)}" cy="162" r="9" fill="#a9bdb7"/><path d="M${X(rtl ? 254 : 226)} 192c2-11 8-14 14-14s12 3 14 14z" fill="#a9bdb7"/>
+    ${[150, 161, 172, 183].map((y, i) => `<rect x="${X(268, [86, 70, 80, 56][i])}" y="${y}" width="${[86, 70, 80, 56][i]}" height="5" rx="2.5" fill="#d9b6aa"/>`).join('')}
+    <text x="${X(289)}" y="207" text-anchor="middle" direction="ltr" font-size="7" font-family="monospace" fill="#8a6a60">IDDZA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text>
+    <text x="${X(289)}" y="217" text-anchor="middle" direction="ltr" font-size="7" font-family="monospace" fill="#8a6a60">&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text>
+    <path d="M${X(203)} 124V112H${X(215)}M${X(375)} 124V112H${X(363)}M${X(203)} 220V232H${X(215)}M${X(375)} 220V232H${X(363)}" fill="none" stroke="#3cc9ad" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="${X(205, 168)}" y="176" width="168" height="2.5" rx="1.25" fill="#3cc9ad" fill-opacity=".75"/>`;
+  const checks = tags.map((tag, i) => {
+    const warn = i === 2 && product.status === 'upcoming';
+    return `<rect x="${X(384, 126)}" y="${128 + i * 32}" width="126" height="24" rx="12" fill="#f1f6f4"/>
+    <circle cx="${X(397)}" cy="${140 + i * 32}" r="7" fill="${warn ? '#e8a857' : '#3cc9ad'}"/><path d="M${X(397) - 3.5} ${140 + i * 32}l2.5 2.5 4.5-5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="${X(410)}" y="${144 + i * 32}" text-anchor="start" font-size="10" fill="#163a33">${esc(tag)}</text>`; }).join('');
+  const lines = card + checks + `<rect x="${X(384, 126)}" y="226" width="126" height="20" rx="10" fill="#163a33"/><text x="${X(447)}" y="239.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff">${esc({ fr: 'Résultat prêt', en: 'Result ready', ar: 'النتيجة جاهزة' }[locale])}</text>`;
+  return `<svg class="clm-schema" viewBox="0 0 720 280" role="img" aria-label="${esc([input, product.name, output].join(' → '))}">
+    ${tags.map((tag, i) => `<g><rect x="${tx[i] - 56}" y="8" width="112" height="28" rx="14" fill="#3cc9ad"/><text x="${tx[i]}" y="26.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f2f2a">${esc(tag)}</text>
+      <path d="M${tx[i]} 36V82" stroke="#3cc9ad" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/></g>`).join('')}
+    <rect x="195" y="82" width="330" height="190" rx="14" fill="#fffdf9" stroke="#3cc9ad" stroke-width="2" stroke-dasharray="3 5"/>
+    <rect x="203" y="90" width="314" height="174" rx="9" fill="#ffffff"/>
+    <circle cx="217" cy="103" r="3.5" fill="#e88a7d"/><circle cx="228" cy="103" r="3.5" fill="#e8c357"/><circle cx="239" cy="103" r="3.5" fill="#3cc9ad"/>
+    <text x="${rtl ? 505 : 255}" y="107" text-anchor="${rtl ? 'end' : 'start'}" direction="ltr" font-size="11" font-weight="600" fill="#163a33">${esc(product.name)}</text>
+    ${lines}
+    <path d="M${rtl ? 574 : 146} 168H${rtl ? 532 : 188}" stroke="#9fd9c9" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="M${rtl ? 188 : 532} 168H${rtl ? 148 : 572}" stroke="#3cc9ad" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="${rtl ? 'M154 162l-7 6 7 6' : 'M566 162l7 6-7 6'}" fill="none" stroke="#3cc9ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${node(inX, input, false)}${node(outX, output, true)}
+  </svg>`;
 }
 
 function contact(site, t, locale, key) {
@@ -378,7 +493,7 @@ function generic(site, t, locale, key, articles) {
   if (sectorOrder.includes(key)) content += sectorContent(site, locale, key, { t, link, refs: ids => referenceList(locale, ids) }) +
     `<h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, sectorModules[key].filter(id => site.products.some(p => p.id === id && p.enabled)).slice(0, 3))}`;
   if (key === 'technology') content = architectureDiagram(site, t, locale, id => route(locale, id)) + content + `<p>${link(locale, 'security', t.ui.security, 'text-link')}</p>`;
-  if (key === 'security') content = sovereigntyBand(locale, { link, refs: lawRefs(locale) }, 'box') + rolesDiagram(locale) + content + `<p class="link-row">${link(locale, 'privacy', t.ui.privacy, 'text-link')} <a class="text-link" href="${route(locale, 'resources')}#veille">${esc(t.ui.aiWatch)}</a></p>`;
+  if (key === 'security') content = sovereigntyBand(locale, { link, refs: lawRefs(locale) }, 'box') + `<div class="video-inline">${videoLayout(t.ui.videoIa, 'geni-ia')}</div>` + rolesDiagram(locale) + content + `<p class="link-row">${link(locale, 'privacy', t.ui.privacy, 'text-link')} <a class="text-link" href="${route(locale, 'resources')}#veille">${esc(t.ui.aiWatch)}</a></p>`;
   const ctx = { t, link, faq: (lang, id) => translations[lang][id][8] };
   if (key === 'diagnostic') content += diagnosticContent(site, locale, ctx);
   if (key === 'tour') content += tourContent(site, locale, ctx);
@@ -424,6 +539,37 @@ function regulationPage(site, t, locale) {
       ${referenceGroups.map(([group, ids]) => `<div class="reference-group"><h3>${esc(r.groups[group])}</h3>${referenceList(locale, ids)}</div>`).join('')}
       <p class="scope">${icon('document')}${esc(r.disclaimer)}</p>
     </div></section>${cta(t, locale)}`;
+}
+
+// Assistante Lina : base de réponses tirée des contenus du site (aucun serveur).
+export function assistantData(site, locale) {
+  const t = copy[locale];
+  const entries = t.ui.lina.extra.map(([q, a, key]) => [q, a, route(locale, key)]);
+  for (const [q, a] of exploreText[locale].answers.generalQs) entries.push([q, a, route(locale, 'answers')]);
+  for (const product of site.products.filter(p => p.enabled)) {
+    const [subtitle, intro, , , , , , , faq] = translations[locale][product.id];
+    entries.push([`${product.name} : ${subtitle}`, intro, route(locale, product.id)]);
+    for (const [q, a] of faq) entries.push([`${product.name} · ${q}`, a, route(locale, product.id)]);
+  }
+  for (const [term, , definition] of glossaryText[locale].entries) entries.push([term, definition, `${route(locale, 'resources')}#glossaire`]);
+  return entries;
+}
+
+function assistant(t, locale) {
+  const l = t.ui.lina;
+  return `<aside class="lina" data-lina data-src="/assets/assistant-${locale}.json" data-not-found="${esc(l.notFound)}" data-more="${esc(l.more)}" data-also="${esc(l.also)}" hidden>
+  <button type="button" class="lina-launch" aria-expanded="false" aria-controls="lina-panel"><img src="/assets/brand/lina.svg" alt="" width="44" height="44"><span>${esc(l.launch)}</span></button>
+  <section class="lina-panel" id="lina-panel" role="dialog" aria-label="${esc(l.title)}" hidden>
+    <header class="lina-head"><img src="/assets/brand/lina.svg" alt="" width="48" height="48"><p><b>${esc(l.name)}</b><small>${esc(l.role)}</small></p>
+      <button type="button" class="lina-close" data-lina-close aria-label="${esc(l.close)}">${icon('chevron')}</button></header>
+    <div class="lina-log" data-lina-log aria-live="polite"><p class="lina-msg">${esc(l.greeting)}</p></div>
+    <div class="lina-chips" data-lina-chips>${l.suggestions.map(q => `<button type="button">${esc(q)}</button>`).join('')}</div>
+    <div class="lina-form" data-lina-form><label class="sr-only" for="lina-q">${esc(l.label)}</label><input id="lina-q" type="text" autocomplete="off" placeholder="${esc(l.placeholder)}">
+      <button type="button" data-lina-send aria-label="${esc(l.send)}">${icon('arrow')}</button></div>
+    <p class="lina-links">${link(locale, 'answers', l.answers, 'text-link')} · ${link(locale, 'demo', l.demo, 'text-link')}</p>
+    <p class="lina-note">${esc(l.note)}</p>
+  </section>
+</aside>`;
 }
 
 export function page(site, locale, key, articles, article) {
@@ -478,6 +624,7 @@ export function page(site, locale, key, articles, article) {
 ${header(site, t, locale, key, article)}
 <main id="main" tabindex="-1">${body}</main>
 ${footer(site, t, locale)}
+${assistant(t, locale)}
 </body>
 </html>
 `;

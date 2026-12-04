@@ -129,6 +129,8 @@ export function sectorMatrix(site, locale, ctx) {
 }
 
 export const sectorLabels = locale => sectorText[locale].labels;
+export const segMenuText = locale => sectorText[locale].segMenu;
+export { sectorModules as segModules };
 export const sectorPages = locale => ({ cards: sectorText[locale].cards, pages: sectorText[locale].pages });
 
 const intro = ([eyebrow, title, lead]) => `<header class="section-intro"><p class="eyebrow">${esc(eyebrow)}</p><h2>${esc(title)}</h2>${lead ? `<p>${esc(lead)}</p>` : ''}</header>`;

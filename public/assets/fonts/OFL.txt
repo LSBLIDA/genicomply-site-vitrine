@@ -1,5 +1,5 @@
-Lora — Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
-Fichier Lora-Variable.ttf distribué sans modification.
+Poppins — Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins).
+Fichiers Poppins-Regular.ttf, Poppins-Medium.ttf et Poppins-Bold.ttf distribués sans modification.
 
 SIL OPEN FONT LICENSE
 

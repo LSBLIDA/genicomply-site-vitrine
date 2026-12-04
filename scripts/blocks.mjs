@@ -1,3 +1,4 @@
+import visualLabels from '../content/visuals.mjs';
 // Blocs « fonctionnalités » illustrés des fiches produits : texte d’un côté, illustration
 // de l’autre, en alternance. Illustrations en HTML/CSS et SVG, sans style en ligne (CSP).
 import blocks from '../content/blocks.mjs';
@@ -51,12 +52,14 @@ export function blockVisual(locale, id, index, label) {
 export const tagline = (locale, id) => blocks[locale]?.taglines?.[id] ?? '';
 export const hasBlocks = (locale, id) => Boolean(blocks[locale]?.[id]);
 
+const symbols = { genikyc: 'identity', geniocr: 'scan', genifraud: 'shield', geniscreen: 'search', genirisk: 'chart', genirevision: 'calendar', geniaml: 'pulse' };
+const names = { genikyc: 'GeniKYC', geniocr: 'GeniOCR', genifraud: 'GeniFraud', geniscreen: 'GeniScreen', genirisk: 'GeniRisk', genirevision: 'GeniRevision', geniaml: 'GeniAML' };
 export function featureBlocks(locale, id, label) {
   const b = blocks[locale];
   return `<div class="feature-blocks">${b[id].map((block, i) => `<article class="feature-block${i % 2 ? ' is-reversed' : ''}">
       <div class="fb-text"><h3>${esc(block.title)}</h3><p>${esc(block.text)}</p>
         <ul class="check-list">${block.points.map(point => `<li>${icon('check')}${esc(point)}</li>`).join('')}</ul></div>
-      <div class="fbv"><div class="dash-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span dir="ltr">GENI / ${esc(label)}</span>${icon('lock')}</div>
+      <div class="fbv"><header class="pv-cardhead fbv-head"><h4>${esc(visualLabels[locale].deck[id]?.[0] ?? label)}</h4><p dir="ltr">${esc(names[id] ?? label)}</p></header><span class="pv-node fbv-node" aria-hidden="true">${icon(symbols[id] ?? 'layers')}</span>
         <div class="fbv-body">${visuals[block.visual](block.data, locale, b.kinds)}</div></div>
     </article>`).join('')}</div>
     <p class="pv-caption"><span class="indicator"></span>${esc(b.caption)}</p>`;
