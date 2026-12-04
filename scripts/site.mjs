@@ -12,6 +12,7 @@ import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hie
 import diagramText from '../content/diagrams.mjs';
 import exploreText from '../content/explore.mjs';
 import clmText from '../content/clm.mjs';
+import visualText from '../content/visuals.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
 import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
@@ -385,7 +386,11 @@ ${productBottom(site, locale, product, { t, link, faq: (lang, id) => translation
     <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p></div>
     <ol class="clm-steps">${clm.points.map(([title, text], i) => `<li><span class="clm-num">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
   </div></section>
-  <section class="band clm-show"><div class="wrap"><div class="product-visual">${productVisual(locale, product.id)}</div></div></section>
+  <section class="band clm-show"><div class="wrap">${(() => {
+    const [dTitle, dDesc, dIcon] = visualText[locale].deck[product.id];
+    const [show, hide] = { fr: ['Afficher le résultat', 'Masquer le résultat'], en: ['Show the result', 'Hide the result'], ar: ['عرض النتيجة', 'إخفاء النتيجة'] }[locale];
+    return `<details class="clm-reveal"><summary><span class="clm-teaser"><span class="clm-teaser-icon" aria-hidden="true">${icon(dIcon)}</span><span class="clm-teaser-text"><span class="clm-teaser-name"><bdi>${esc(product.name)}</bdi></span><strong>${esc(dTitle)}</strong><span>${esc(dDesc)}</span></span></span><span class="button button-arrow clm-reveal-btn"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span><span class="when-closed">${esc(show)}</span><span class="when-open">${esc(hide)}</span></span></summary>
+      <div class="product-visual">${productVisual(locale, product.id)}</div></details>`; })()}</div></section>
   <section class="band clm-acc"><div class="wrap clm-acc-wrap">
     <h2>${esc(clm.deliversTitle)}</h2><p class="clm-acc-sub">${esc(clm.deliversSub)}</p>
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
