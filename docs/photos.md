@@ -5,7 +5,7 @@ Source : Vecteezy, licence gratuite (usage commercial autorisé, **attribution o
 
 | Solution | Fichier | Ce que montre la photo | Où elle apparaît | Affichage |
 |---|---|---|---|---|
-| GeniKYC | `solutions/genikyc.jpg` | Une conseillère remplit un document au guichet face à un client | Fiche GeniKYC **et** accueil (bande « Derrière chaque dossier, une décision humaine ») | Photo entière |
+| GeniKYC | `solutions/genikyc.jpg` | Une conseillère écrit au guichet face à un client (calepin retiré par retouche) | Fiche GeniKYC **et** accueil (bande « Derrière chaque dossier, une décision humaine ») | Photo entière |
 | GeniOCR | `solutions/geniocr.jpg` | Une personne annote des documents à côté de son ordinateur | Fiche GeniOCR | Tubes |
 | GeniFraud | `solutions/genifraud.jpg` | Deux personnes examinent des documents sur une table | Fiche GeniFraud | Tubes |
 | GeniScreen | `solutions/geniscreen.jpg` | Un analyste travaille devant plusieurs écrans | Fiche GeniScreen | Photo entière |
