@@ -18,7 +18,7 @@ export default {
     genifraud: {
       title: 'Contrôle documentaire', card: 'PIÈCE D’IDENTITÉ', specimen: 'SPÉCIMEN',
       cardFields: ['Nom', 'Prénom', 'Né(e) le', 'N°'],
-      checks: [['Format du numéro', 'flag'], ['Police des caractères', 'flag'], ['Cohérence des dates entre les pièces', 'flag'], ['Zone photo', 'flag'], ['Correspondance avec la déclaration', 'ok'], ['Date d’expiration', 'ok']],
+      checks: [['Format du numéro', 'flag'], ['Police des caractères', 'flag'], ['Cohérence des dates entre les pièces', 'flag'], ['Zone photo', 'flag'], ['Correspondance avec la déclaration', 'ok'], ['Vérification sur le site officiel', 'ok'], ['Date d’expiration', 'ok']],
       pending: 'En attente', okLabel: 'Conforme', flagLabel: 'Signal',
       scanning: 'Analyse en cours…', result: '4 signaux à examiner', priority: 'Priorité élevée',
       actions: ['Demander une pièce', 'Escalader', 'Documenter'], replay: 'Rejouer l’analyse',
@@ -73,7 +73,7 @@ export default {
     genifraud: {
       title: 'Document check', card: 'IDENTITY DOCUMENT', specimen: 'SPECIMEN',
       cardFields: ['Surname', 'First name', 'Born', 'No.'],
-      checks: [['Number format', 'flag'], ['Character font', 'flag'], ['Date consistency across documents', 'flag'], ['Photo area', 'flag'], ['Match with declared data', 'ok'], ['Expiry date', 'ok']],
+      checks: [['Number format', 'flag'], ['Character font', 'flag'], ['Date consistency across documents', 'flag'], ['Photo area', 'flag'], ['Match with declared data', 'ok'], ['Check on the official website', 'ok'], ['Expiry date', 'ok']],
       pending: 'Pending', okLabel: 'Consistent', flagLabel: 'Signal',
       scanning: 'Analysing…', result: '4 signals to review', priority: 'High priority',
       actions: ['Request a document', 'Escalate', 'Record'], replay: 'Replay the analysis',
@@ -128,7 +128,7 @@ export default {
     genifraud: {
       title: 'التحقق من المستند', card: 'وثيقة هوية', specimen: 'نموذج',
       cardFields: ['اللقب', 'الاسم', 'تاريخ الميلاد', 'الرقم'],
-      checks: [['صيغة الرقم', 'flag'], ['نوع الخط', 'flag'], ['اتساق التواريخ بين المستندات', 'flag'], ['منطقة الصورة', 'flag'], ['المطابقة مع البيانات المصرّح بها', 'ok'], ['تاريخ انتهاء الصلاحية', 'ok']],
+      checks: [['صيغة الرقم', 'flag'], ['نوع الخط', 'flag'], ['اتساق التواريخ بين المستندات', 'flag'], ['منطقة الصورة', 'flag'], ['المطابقة مع البيانات المصرّح بها', 'ok'], ['التحقق عبر الموقع الرسمي', 'ok'], ['تاريخ انتهاء الصلاحية', 'ok']],
       pending: 'في الانتظار', okLabel: 'مطابق', flagLabel: 'مؤشر',
       scanning: 'جارٍ التحليل…', result: '4 مؤشرات للفحص', priority: 'أولوية مرتفعة',
       actions: ['طلب مستند', 'إحالة', 'توثيق'], replay: 'إعادة التحليل',

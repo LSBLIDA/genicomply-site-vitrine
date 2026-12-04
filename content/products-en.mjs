@@ -55,17 +55,17 @@ export default {
   ],
   genifraud: [
     'Document fraud detection',
-    'GeniFraud spots inconsistencies between the documents in a file and signs of forgery, then explains each signal so the analyst can decide.',
+    'GeniFraud analyses the scan of each document, checks it against official websites and spots inconsistencies between the documents in a file, then explains each signal so the analyst can decide.',
     'A date that doesn’t match, a number in the wrong format, an edited area: signs of document fraud are subtle and get lost in volume. A signal without an explanation cannot be investigated.',
-    ['Document anomaly detection', 'Inconsistency identification', 'Analysis of possible tampering', 'Cross-document checks', 'Alert management', 'Human review of anomalies'],
+    ['Document scan analysis', 'Check against official websites', 'Inconsistency identification', 'Cross-document checks', 'Alert management', 'Human review of anomalies'],
     'The date of birth on the ID card differs from the one on the form, and the photo shows signs of editing. GeniFraud flags both points; the analyst requests a new document and records the conclusion.',
-    ['Receive the documents', 'Cross-check fields and signals', 'Flag discrepancies', 'Resolve through human review'],
+    ['Receive the document scans', 'Analyse the image and check official websites', 'Flag discrepancies', 'Resolve through human review'],
     'Reviews focused on the documents that warrant them, reasoned conclusions, and solid evidence if a suspicious transaction report needs support.',
     'GeniFraud signals are added to the GeniKYC file, with the fields concerned and an explanation of the check. Active checks and thresholds are configured with your institution.',
     [
-     ['What type of fraud is covered?', 'Document fraud: forged, altered or mutually inconsistent documents. Transaction fraud falls under transaction monitoring.'],
+     ['What type of fraud is covered?', 'Document fraud: forged, altered or inconsistent documents, detected by analysing the scan and checking official websites. Payment fraud detection is not yet in place.'],
      ['Is an alert proof?', 'No. It is an explained signal that an analyst reviews before reaching any conclusion.'],
-     ['Which checks are planned?', 'Consistency of information across documents, checks on formats, numbers and dates, comparison with declared data and detection of visual signs of editing.'],
+     ['Which checks are planned?', 'Scan analysis (edited areas, fonts, photo), checks of the document on official websites, consistency of information across documents, checks on formats, numbers and dates, comparison with declared data and detection of visual signs of editing.'],
      ['How are false alerts kept down?', 'Active checks and their thresholds are configurable. The institution relies on its analysts’ conclusions to tune its rules.'],
      ['Are document images sent outside?', 'No. Analysis runs on the platform, hosted by GENI in Algeria or installed at the institution.'],
      ['Does GeniFraud replace examining originals?', 'No. It helps focus the examination on the documents and fields that warrant it.']
