@@ -1788,3 +1788,5 @@ button, input, select { font-family: inherit; }
 .people-split .people-grid { grid-template-rows: repeat(2, clamp(9rem, 13vw, 12rem)); }
 .people-split .people-photo figcaption { font-size: .78rem; padding: .35rem .75rem; inset-inline-start: .7rem; inset-block-end: .7rem; }
 @media (max-width: 62rem) { .people-split { grid-template-columns: minmax(0, 1fr); } .people-split .people-head { margin-block-end: .5rem; } }
+
+.intro-video .video-text > p:not(.eyebrow) + p:not(.video-lang) { margin-block-start: .9rem; }

@@ -335,7 +335,7 @@ function pageHero(t, locale, title, intro, eyebrow, extra = '', symbol = 'layers
 
 function videoLayout(v, file) {
   return `<div class="video-layout">
-    <div class="video-text"><p class="eyebrow">${esc(v.eyebrow)}</p><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p>${v.lang ? `<p class="video-lang">${esc(v.lang)}</p>` : ''}
+    <div class="video-text"><p class="eyebrow">${esc(v.eyebrow)}</p><h2>${esc(v.title)}</h2>${[].concat(v.text).map(par => `<p>${esc(par)}</p>`).join('')}${v.lang ? `<p class="video-lang">${esc(v.lang)}</p>` : ''}
       <details class="video-transcript"><summary>${esc(v.transcript)}</summary><ol>${v.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></details></div>
     <figure class="video-frame"><video controls preload="none" playsinline poster="/assets/video/${file}-poster.jpg" aria-label="${esc(v.label)}">
       <source src="/assets/video/${file}-fr.mp4" type="video/mp4"></video></figure>
