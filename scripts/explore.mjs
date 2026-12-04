@@ -138,7 +138,7 @@ export function sovereigntyBand(locale, ctx, variant = 'band') {
     <p class="sovereignty-links"><span>${esc(v.refs)} :</span>${ctx.refs.map(([label, url]) => `<a href="${url}">${esc(label)}</a>`).join('')}${variant === 'band' ? ctx.link(locale, 'security', v.cta, 'text-link') : ''}</p>`;
   return variant === 'band' ? `<section class="band sovereignty"><div class="wrap">${body}</div></section>` : `<div class="sovereignty sovereignty-box">${body}</div>`;
 }
-export const sovereigntyTag = locale => aboutText[locale].sovereignty.title;
+export const sovereigntyTag = locale => aboutText[locale].sovereignty.footer;
 
 export function aboutContent(site, locale, ctx) {
   const a = aboutText[locale].about;
