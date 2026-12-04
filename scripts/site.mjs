@@ -264,11 +264,18 @@ function home(site, t, locale, articles) {
   const productHref = id => route(locale, id);
   return `<section class="hero"><div class="wrap hero-inner">
     <div class="hero-copy"><p class="hero-tag"><span class="indicator"></span>${esc(h.eyebrow)}</p>
-      <h1>${esc(h.title)} <em>${esc(h.accent)}</em></h1><p class="hero-intro">${esc(h.intro)}</p>
+      <h1 class="hero-hook">${h.hook.map((line, i) => i === h.hook.length - 1 ? `<em>${esc(line)}</em>` : `<span>${esc(line)}</span>`).join(' ')}</h1><p class="hero-accent">${esc(h.accent)}</p><p class="hero-intro">${esc(h.intro)}</p>
       <div class="actions">${link(locale, 'demo', t.ui.demo, 'button button-accent')}${link(locale, 'solutions', t.ui.discover, 'button button-outline')}</div>
       <p class="market">${icon('pin')}${esc(h.market)}</p>
-    </div>${homeDashboard(site, t, locale)}
-  </div></section>
+    </div><div class="hero-visual"><svg class="hero-radar" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <g class="radar-rings"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="90"/><circle cx="200" cy="200" r="40"/>
+        <line x1="10" y1="200" x2="390" y2="200"/><line x1="200" y1="10" x2="200" y2="390"/></g>
+      <g class="radar-sweep"><path d="M200 200 L200 10 A190 190 0 0 1 334 66 Z"/></g>
+      <g class="radar-dots"><circle cx="292" cy="118" r="5"/><circle cx="120" cy="150" r="4"/><circle cx="262" cy="292" r="4"/><circle class="is-alert" cx="150" cy="300" r="5"/><circle cx="330" cy="230" r="3.5"/></g>
+    </svg>${homeDashboard(site, t, locale)}</div>
+  </div><svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="wave-back" d="M0 60 C240 10 480 110 720 70 S1200 20 1440 60 V120 H0 Z"/>
+    <path class="wave-front" d="M0 90 C300 40 520 120 760 92 S1180 50 1440 88 V120 H0 Z"/></svg></section>
   <section class="band profiles-band"><div class="wrap">${sectionIntro(profileIntro(locale))}${profileCards(locale, link)}</div></section>
   <section class="band"><div class="wrap">${sectionIntro(h.portfolio)}${familyGroups(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
   ${benefits(h.benefits)}

@@ -30,7 +30,7 @@ export default {
   status: { development: 'En développement', pilot: 'En phase pilote', demo: 'Disponible en démonstration', commercial: 'Commercialisable', upcoming: 'À venir' },
   categories: { kyc: 'KYC et KYB', aml: 'LCB-FT', banking: 'Conformité bancaire', ai: 'Intelligence artificielle', fraud: 'Fraude documentaire', privacy: 'Protection des données', regulation: 'Réglementation' },
   home: {
-    eyebrow: 'RegTech · Conformité financière', title: 'Démontrez la maîtrise de vos risques.', accent: 'Une RegTech conçue pour la finance algérienne.',
+    eyebrow: 'RegTech · Conformité financière', title: 'Démontrez la maîtrise de vos risques.', hook: ['Dossiers complets.', 'Décisions motivées.', 'Conformité démontrée.'], accent: 'Une RegTech conçue pour la finance algérienne.',
     intro: 'Dossiers KYC, pièces en français et en arabe, filtrage, notation du risque et révisions : GENI COMPLY réunit ces contrôles dans des parcours traçables, où chaque décision reste revue et motivée par vos équipes.',
     market: 'Conçu à partir des besoins du marché algérien',
     sectors: ['Secteurs d’activité', 'Votre secteur. Vos textes. Vos contrôles.', 'Banques, établissements financiers, FinTech, assurances et services financiers postaux : chacun ses obligations, chacun son parcours.'],

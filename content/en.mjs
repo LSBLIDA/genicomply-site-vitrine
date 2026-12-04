@@ -30,7 +30,7 @@ export default {
   status: { development: 'In development', pilot: 'In pilot', demo: 'Available for demo', commercial: 'Commercially available', upcoming: 'Upcoming' },
   categories: { kyc: 'KYC and KYB', aml: 'AML/CFT', banking: 'Banking compliance', ai: 'Artificial intelligence', fraud: 'Document fraud', privacy: 'Data protection', regulation: 'Regulation' },
   home: {
-    eyebrow: 'RegTech · Financial compliance', title: 'Demonstrate control of your risks.', accent: 'RegTech built for Algerian finance.',
+    eyebrow: 'RegTech · Financial compliance', title: 'Demonstrate control of your risks.', hook: ['Complete files.', 'Reasoned decisions.', 'Proven compliance.'], accent: 'RegTech built for Algerian finance.',
     intro: 'KYC files, documents in French and Arabic, screening, risk scoring and reviews: GENI COMPLY brings these checks together in traceable workflows where your teams review and justify every decision.',
     market: 'Designed around the needs of the Algerian market',
     sectors: ['Industries', 'Your sector. Your rules. Your controls.', 'Banks, financial institutions, FinTech, insurance and postal financial services: each with its own obligations, each with its own journey.'],

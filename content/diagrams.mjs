@@ -5,7 +5,7 @@
 export default {
   fr: {
     dashboard: {
-      caption: 'Illustration conceptuelle · Données fictives', bar: 'CONFORMITÉ',
+      human: ['Analyste conformité', 'KYC-1042 : 2 pièces à revoir avant validation'], caption: 'Illustration conceptuelle · Données fictives', bar: 'CONFORMITÉ',
       title: 'Tableau de bord conformité', subtitle: 'Vue consolidée de la gamme GENI',
       families: [
         ['onboarding', '124', 'dossiers en cours', '9 pièces à vérifier'],
@@ -88,7 +88,7 @@ export default {
   },
   en: {
     dashboard: {
-      caption: 'Concept illustration · Fictional data', bar: 'COMPLIANCE',
+      human: ['Compliance analyst', 'KYC-1042: 2 documents to review before approval'], caption: 'Concept illustration · Fictional data', bar: 'COMPLIANCE',
       title: 'Compliance dashboard', subtitle: 'Consolidated view of the GENI range',
       families: [
         ['onboarding', '124', 'files in progress', '9 documents to check'],
@@ -171,7 +171,7 @@ export default {
   },
   ar: {
     dashboard: {
-      caption: 'تصوّر توضيحي · بيانات افتراضية', bar: 'الامتثال',
+      human: ['محلل الامتثال', 'KYC-1042: وثيقتان للمراجعة قبل المصادقة'], caption: 'تصوّر توضيحي · بيانات افتراضية', bar: 'الامتثال',
       title: 'لوحة متابعة الامتثال', subtitle: 'نظرة موحّدة على مجموعة GENI',
       families: [
         ['onboarding', '124', 'ملفًا قيد المعالجة', '9 مستندات للتحقق'],
