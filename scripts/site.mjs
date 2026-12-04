@@ -11,6 +11,7 @@ import { productVisual, uboSection, screenRadar } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import exploreText from '../content/explore.mjs';
+import clmText from '../content/clm.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
 import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
@@ -359,13 +360,7 @@ function productPage(site, t, locale, product) {
         <div class="subsection"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
     </div></section>` : '';
-  return `<section class="page-hero product-hero"><div class="wrap">
-    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
-      ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="product-hero-sub">${esc(subtitle)}</p><p>${esc(intro)}</p>${listStrip(locale, product.id)}
-      <div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div></div>
-    <div class="product-visual">${productVisual(locale, product.id)}</div>
-  </div></section>
-${product.id === 'genikyc' ? productVideo(t) : ''}${product.id === 'geniscreen' ? screenRadar(locale) : ''}${hasBlocks(locale, product.id) ? showcase : `
+  const rest = () => `${product.id === 'genikyc' ? productVideo(t) : ''}${product.id === 'geniscreen' ? screenRadar(locale) : ''}${hasBlocks(locale, product.id) ? showcase : `
     <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
     </div></section>
@@ -377,7 +372,40 @@ ${productBottom(site, locale, product, { t, link, faq: (lang, id) => translation
           ${referenceList(locale, productReferences[product.id])}
           <p class="note">${esc(t.ui.sourcesNote)} ${link(locale, 'regulation', t.pages.regulation[0], 'text-link')}</p></details>` })}
     <section class="band soft"><div class="wrap"><h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, related.filter(id => id !== product.id))}</div></section>${cta(t, locale)}`;
+  const clm = clmText[locale][product.id];
+  if (clm) {
+    const pills = [1, 2, 3, 4, 5].map(i => `<span class="clm-pill clm-pill-${i}"><img src="/assets/clm/${product.id}-${i}.jpg" alt="" width="330" height="720" loading="${i < 3 ? 'eager' : 'lazy'}"></span>`).join('');
+    const hero = `<section class="page-hero product-hero clm-hero"><div class="wrap">
+    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
+      ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="clm-lead">${esc(clm.lead)}</p><p>${esc(clm.text)}</p>
+      <div class="actions">${badge(t, product)}<a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div></div>
+    <div class="clm-pills" role="img" aria-label="${esc(clm.alt)}">${pills}</div>
+  </div></section>
+  <section class="band clm-power"><div class="wrap clm-power-grid">
+    <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p><div class="product-visual">${productVisual(locale, product.id)}</div></div>
+    <ol class="clm-steps">${clm.points.map(([title, text], i) => `<li><span class="clm-num">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
+  </div></section>
+  <section class="band clm-acc"><div class="wrap clm-acc-wrap">
+    <h2>${esc(clm.deliversTitle)}</h2><p class="clm-acc-sub">${esc(clm.deliversSub)}</p>
+    <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
+      <div class="acc-body"><p><b>${esc(strong)}</b></p><p>${esc(text)}</p></div></details>`).join('')}</div>
+    <h2 class="clm-acc-second">${esc(clm.addonsTitle)}</h2><p class="clm-acc-sub">${esc(clm.addonsSub)}</p>
+    <div class="acc is-addons">${['geniocr', 'genifraud', 'geniscreen', 'genirisk', 'genirevision', 'geniaml'].map(id2 => site.products.find(p => p.id === id2)).filter(p => p && p.enabled).map(p => {
+      const [sub, intro2, , feats] = translations[locale][p.id];
+      return `<details class="acc-item"><summary><span class="acc-sign" aria-hidden="true"></span><span><bdi>${esc(p.name)}</bdi> · ${esc(sub)}</span>${p.status === 'upcoming' ? `<span class="acc-soon">${esc(clm.soon)}</span>` : ''}</summary>
+      <div class="acc-body"><p>${esc(intro2)}</p><ul>${feats.slice(0, 5).map(f => `<li>${esc(f)}</li>`).join('')}</ul>${link(locale, p.id, clm.see.replace('{name}', p.name), 'text-link')}</div></details>`; }).join('')}</div>
+  </div></section>`;
+    return hero + rest();
+  }
+  return `<section class="page-hero product-hero"><div class="wrap">
+    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
+      ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="product-hero-sub">${esc(subtitle)}</p><p>${esc(intro)}</p>${listStrip(locale, product.id)}
+      <div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div></div>
+    <div class="product-visual">${productVisual(locale, product.id)}</div>
+  </div></section>
+${rest()}`;
 }
+
 
 function contact(site, t, locale, key) {
   const demo = key === 'demo';
