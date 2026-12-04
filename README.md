@@ -91,6 +91,7 @@ Une fiche qui possède des blocs dans `content/blocks.mjs` suit une mise en page
 - **Autodiagnostic LCB-FT** (`ressources/autodiagnostic-lcb-ft`) : 10 questions sur 5 domaines ; le résultat est calculé dans le navigateur, rien n’est envoyé.
 - **Suivez un dossier** (`ressources/suivez-un-dossier`) : 7 étapes qui réutilisent les illustrations des fiches.
 - **Centre de réponses** (`ressources/centre-de-reponses`) : toutes les FAQ, recherche sans accents ni voyelles arabes, filtres par sujet, lien `?q=` possible.
+- **Secteur Assurances** (`secteurs/assurances`) : obligations CSA ↔ modules, cas d’usage, textes du secteur (groupe `insurance` de `content/references.mjs`).
 - **Bas de fiche :** obligations ↔ réponses du module, feuille de route (étape déduite du statut de `site.json`), FAQ avec sortie vers le contact.
 
 Sans JavaScript, tout reste lisible : questions, étapes et réponses s’affichent en entier.

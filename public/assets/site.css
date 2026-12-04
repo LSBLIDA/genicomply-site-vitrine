@@ -833,3 +833,4 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
   .profile-card { transition: none; }
   .profile-card:hover { transform: none; }
 }
+.reference-group + h2 { margin-block-start: 2.6rem; }
