@@ -390,7 +390,7 @@ ${productBottom(site, locale, product, { t, link, faq: (lang, id) => translation
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
       <div class="acc-body"><p><b>${esc(strong)}</b></p><p>${esc(text)}</p></div></details>`).join('')}</div>
     <h2 class="clm-acc-second">${esc(clm.addonsTitle)}</h2><p class="clm-acc-sub">${esc(clm.addonsSub)}</p>
-    <div class="acc is-addons">${['geniocr', 'genifraud', 'geniscreen', 'genirisk', 'genirevision', 'geniaml'].map(id2 => site.products.find(p => p.id === id2)).filter(p => p && p.enabled).map(p => {
+    <div class="acc is-addons">${site.products.filter(p => p.enabled && p.id !== product.id).map(p => {
       const [sub, intro2, , feats] = translations[locale][p.id];
       return `<details class="acc-item"><summary><span class="acc-sign" aria-hidden="true"></span><span><bdi>${esc(p.name)}</bdi> · ${esc(sub)}</span>${p.status === 'upcoming' ? `<span class="acc-soon">${esc(clm.soon)}</span>` : ''}</summary>
       <div class="acc-body"><p>${esc(intro2)}</p><ul>${feats.slice(0, 5).map(f => `<li>${esc(f)}</li>`).join('')}</ul>${link(locale, p.id, clm.see.replace('{name}', p.name), 'text-link')}</div></details>`; }).join('')}</div>
