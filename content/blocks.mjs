@@ -5,6 +5,7 @@
 export default {
   fr: {
     taglines: { genikyc: 'Un dossier complet, une décision tracée.', geniocr: 'Vos pièces lues en arabe et en français, sans ressaisie.', genifraud: 'Chaque anomalie repérée, chaque signal expliqué.', geniscreen: 'Filtrer sans se perdre dans les homonymes.', genirisk: 'Un niveau de risque que vous pouvez expliquer.', genirevision: 'Aucune révision oubliée, aucun retard invisible.', geniaml: 'Des alertes qui arrivent avec leur contexte.' },
+    lists: { label: 'Listes filtrées', names: ['Liste nationale algérienne', 'ONU', 'OFAC', 'Union européenne', 'Royaume-Uni', 'PPE'] },
     caption: 'Illustrations conceptuelles · Données fictives',
     kinds: { auto: 'Automatique', human: 'Humain' },
     genikyc: [
@@ -154,6 +155,7 @@ export default {
   },
   en: {
     taglines: { genikyc: 'A complete file, a traceable decision.', geniocr: 'Your documents read in Arabic and French, no re-keying.', genifraud: 'Every anomaly spotted, every signal explained.', geniscreen: 'Screening without drowning in namesakes.', genirisk: 'A risk rating you can explain.', genirevision: 'No review forgotten, no delay unseen.', geniaml: 'Alerts that arrive with their context.' },
+    lists: { label: 'Lists screened', names: ['Algerian national list', 'UN', 'OFAC', 'European Union', 'United Kingdom', 'PEPs'] },
     caption: 'Concept illustrations · Fictional data',
     kinds: { auto: 'Automated', human: 'Human' },
     genikyc: [
@@ -303,6 +305,7 @@ export default {
   },
   ar: {
     taglines: { genikyc: 'ملف مكتمل وقرار قابل للتتبّع.', geniocr: 'مستنداتك مقروءة بالعربية والفرنسية دون إعادة إدخال.', genifraud: 'كل تباين مرصود وكل مؤشر مشروح.', geniscreen: 'فحص دون الضياع في تشابه الأسماء.', genirisk: 'مستوى مخاطر يمكنك تفسيره.', genirevision: 'لا مراجعة منسية ولا تأخير خفي.', geniaml: 'تنبيهات تصل مع سياقها.' },
+    lists: { label: 'القوائم المعتمدة في الفحص', names: ['القائمة الوطنية الجزائرية', 'الأمم المتحدة', 'OFAC', 'الاتحاد الأوروبي', 'المملكة المتحدة', 'الأشخاص المعرّضون سياسيًا'] },
     caption: 'تصوّرات توضيحية · بيانات افتراضية',
     kinds: { auto: 'آلي', human: 'بشري' },
     genikyc: [

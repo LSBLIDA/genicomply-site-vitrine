@@ -29,7 +29,7 @@ export default {
       client: 'Client', entry: 'Entrée de liste', list: 'Liste de sanctions (exemple)', similarity: 'Similarité',
       rows: [['Nom', 'Proche'], ['Date de naissance', 'Différente'], ['Nationalité', 'Identique']],
       actions: ['Faux positif', 'Escalader'], status: 'En attente de qualification',
-      sources: 'Listes interrogées', sourceNames: ['ONU', 'Liste nationale', 'OFAC SDN', 'UE', 'Royaume-Uni', 'PPE']
+      sources: 'Listes interrogées', sourceNames: ['Liste nationale', 'ONU', 'OFAC SDN', 'UE', 'Royaume-Uni', 'PPE']
     },
     genirisk: {
       title: 'Évaluation du risque client', level: 'Risque modéré', scale: ['Faible', 'Modéré', 'Élevé'],
@@ -84,7 +84,7 @@ export default {
       client: 'Customer', entry: 'List entry', list: 'Sanctions list (example)', similarity: 'Similarity',
       rows: [['Name', 'Close'], ['Date of birth', 'Different'], ['Nationality', 'Same']],
       actions: ['False positive', 'Escalate'], status: 'Awaiting review',
-      sources: 'Lists screened', sourceNames: ['UN', 'National list', 'OFAC SDN', 'EU', 'United Kingdom', 'PEPs']
+      sources: 'Lists screened', sourceNames: ['National list', 'UN', 'OFAC SDN', 'EU', 'United Kingdom', 'PEPs']
     },
     genirisk: {
       title: 'Customer risk assessment', level: 'Moderate risk', scale: ['Low', 'Moderate', 'High'],
@@ -139,7 +139,7 @@ export default {
       client: 'العميل', entry: 'قيد في القائمة', list: 'قائمة عقوبات (مثال)', similarity: 'نسبة التشابه',
       rows: [['الاسم', 'متقارب'], ['تاريخ الميلاد', 'مختلف'], ['الجنسية', 'مطابقة']],
       actions: ['تطابق كاذب', 'إحالة'], status: 'في انتظار الدراسة',
-      sources: 'القوائم المعتمدة', sourceNames: ['الأمم المتحدة', 'القائمة الوطنية', 'OFAC SDN', 'الاتحاد الأوروبي', 'المملكة المتحدة', 'الأشخاص المعرّضون سياسيًا']
+      sources: 'القوائم المعتمدة', sourceNames: ['القائمة الوطنية', 'الأمم المتحدة', 'OFAC SDN', 'الاتحاد الأوروبي', 'المملكة المتحدة', 'الأشخاص المعرّضون سياسيًا']
     },
     genirisk: {
       title: 'تقييم مخاطر العميل', level: 'مخاطر متوسطة', scale: ['منخفضة', 'متوسطة', 'مرتفعة'],

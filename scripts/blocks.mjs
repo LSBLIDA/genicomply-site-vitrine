@@ -61,3 +61,9 @@ export function featureBlocks(locale, id, label) {
     </article>`).join('')}</div>
     <p class="pv-caption"><span class="indicator"></span>${esc(b.caption)}</p>`;
 }
+
+// Bandeau des listes filtrées, en haut de la fiche GeniScreen.
+export const listStrip = (locale, id) => {
+  const lists = id === 'geniscreen' && blocks[locale].lists;
+  return lists ? `<div class="list-strip"><p>${icon('shield')}${esc(lists.label)}</p><ul>${lists.names.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '';
+};

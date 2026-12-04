@@ -941,3 +941,12 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .footer-sovereignty { display: flex; align-items: center; gap: .45rem; margin-block-start: 1.6rem; padding-block-start: 1rem; border-block-start: 1px solid #ffffff1f; color: var(--aqua-light) !important; font-weight: 700; font-size: .92rem; }
 @media (max-width: 66rem) { .sovereignty-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 44rem) { .sovereignty-points { grid-template-columns: minmax(0, 1fr); } }
+
+/* Bandeau des listes filtrées (GeniScreen) */
+.list-strip { margin-block: 1rem .2rem; }
+.list-strip p { display: flex; align-items: center; gap: .45rem; margin: 0 0 .5rem; color: #8ce9d6; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+[dir="rtl"] .list-strip p { letter-spacing: normal; }
+.list-strip p svg { inline-size: 1rem; block-size: 1rem; }
+.list-strip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.list-strip li { padding: .3rem .7rem; border: 1px solid rgb(140 233 214 / .35); border-radius: 999px; background: rgb(140 233 214 / .08); color: white; font-size: .85rem; font-weight: 600; }
+.list-strip li:first-child { border-color: #8ce9d6; background: rgb(140 233 214 / .18); }
