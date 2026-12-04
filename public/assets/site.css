@@ -1889,3 +1889,33 @@ button, input, select { font-family: inherit; }
 /* Accueil : une seule photo, la conseillère au guichet */
 .people-single { margin: 0; border-radius: 1.6rem; overflow: hidden; box-shadow: 0 30px 60px -38px rgb(15 47 42 / .6); }
 .people-single img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 60% 50%; }
+
+/* Menu Secteurs aux couleurs GENI (fond clair, vert profond, turquoise en accent, panneau beige et olive) */
+.sectors .popover.seg-menu { background: #fffdf9; color: #163a33; border: 1px solid rgb(22 58 51 / .1); box-shadow: 0 1.6rem 3.5rem rgb(15 47 42 / .18); }
+.seg-label { color: #0b9e86; }
+.seg-sectors, .seg-list { border-inline-start: 1px solid rgb(22 58 51 / .12); }
+.seg-menu .seg-sector, .seg-item { color: #163a33; }
+.seg-menu .seg-sector:hover, .seg-item:hover { background: #f1f6f4; color: #163a33; }
+.seg-menu .seg-sector.is-active, .seg-item.is-active, .seg-menu .seg-sector.is-active[aria-current] { background: #e3f4ef; color: #0b6f5f; font-weight: 600; box-shadow: inset 3px 0 0 #0b9e86; }
+[dir="rtl"] .seg-menu .seg-sector.is-active, [dir="rtl"] .seg-item.is-active { box-shadow: inset -3px 0 0 #0b9e86; }
+.seg-menu .seg-sector[aria-current] { background: #eef7f4; color: #163a33; }
+.seg-menu .seg-more .popover-feature { color: #163a33; }
+.seg-menu .seg-more .popover-feature:hover { background: #f1f6f4; color: #0b6f5f; }
+.seg-menu .seg-more small { color: #5d756f; }
+.seg-menu .seg-more .icon-box { background: #e3f4ef; color: #0b9e86; }
+.seg-panel { background: #f3f0ea; color: #163a33; }
+.seg-panel .seg-label { color: #6f7a2a; }
+.seg-menu .seg-how { color: #163a33; border-block-end: 2px solid #94a03e; }
+.seg-menu .seg-how:hover { color: #0b6f5f; }
+.seg-line { color: #3e5a53; }
+.seg-menu .seg-modules a { color: #163a33; font-weight: 500; border-block-end: 1px solid rgb(22 58 51 / .08); }
+.seg-menu .seg-modules a:hover { color: #0b6f5f; }
+.seg-modules small { color: #5d756f !important; }
+.seg-menu .seg-modules .seg-chip, .seg-menu .seg-modules b { background: #fff; color: #0b6f5f; border: 1px solid rgb(11 158 134 / .35); }
+.seg-soon { background: #eef0d9; color: #5d6624; }
+.seg-menu .popover-index { background: #163a33; color: #e3f4ef; }
+.seg-menu .popover-index:hover { background: #0f2f2a; color: #fff; }
+.seg-elements li { color: #163a33; border-block-end-color: rgb(22 58 51 / .1); }
+.seg-menu .seg-tag { background: #fff; color: #0b6f5f; border: 1px solid rgb(11 158 134 / .35); }
+.seg-menu .seg-tag:hover { background: #e3f4ef; color: #0b6f5f; }
+.seg-menu .seg-tag.is-soon { background: #eef0d9; color: #5d6624; border-color: rgb(148 160 62 / .45); }
