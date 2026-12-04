@@ -99,19 +99,36 @@ export function answersContent(site, locale, ctx) {
     </div>`;
 }
 
+const SECTOR_REFS = {
+  fr: { eyebrow: 'Par secteur', title: 'Textes de référence par secteur', intro: 'Pour chaque secteur : l’autorité de contrôle et les textes qui encadrent la connaissance client et la LCB-FT.', link: 'Textes de référence de ce secteur (contexte réglementaire)' },
+  en: { eyebrow: 'By sector', title: 'Reference texts by sector', intro: 'For each sector: the supervisory authority and the texts governing customer due diligence and AML/CFT.', link: 'Reference texts for this sector (regulatory context)' },
+  ar: { eyebrow: 'حسب القطاع', title: 'النصوص المرجعية حسب القطاع', intro: 'لكل قطاع: سلطة الرقابة والنصوص التي تؤطّر معرفة العملاء ومكافحة غسل الأموال وتمويل الإرهاب.', link: 'النصوص المرجعية لهذا القطاع (السياق التنظيمي)' }
+};
+
+// Rubrique juridique : textes de référence et autorité de contrôle de chaque secteur (retirés des pages Secteurs).
+export function sectorReferences(locale, ctx) {
+  const l = sectorText[locale].labels, cards = sectorText[locale].cards, g = SECTOR_REFS[locale];
+  return `<section class="band soft" id="textes-secteurs"><div class="wrap"><div class="section-intro"><p class="eyebrow">${esc(g.eyebrow)}</p><h2>${esc(g.title)}</h2><p>${esc(g.intro)}</p></div>
+    <div class="sector-refs">${sectorOrder.map((key, i) => { const d = sectorText[locale].detail[key];
+      return `<details class="sector-ref" id="textes-${key}"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span><b>${esc(cards[key][0])}</b><small>${esc(d.regulator)}</small></summary>
+        <div class="sector-ref-body"><p class="sector-regulator">${icon('bank')}<span><b>${esc(l.regulator)} :</b> ${esc(d.regulator)}</span></p>
+        ${d.legal ? `<aside class="legal-status"><p class="legal-status-title">${icon('bank')}${esc(d.legal[0])}</p><p>${esc(d.legal[1])}</p></aside>` : ''}
+        <div class="reference-group"><h3>${esc(l.refs)}</h3>${ctx.refs(sectorExtras[key].refs)}</div></div></details>`; }).join('')}</div>
+  </div></section>`;
+}
+
 export function sectorContent(site, locale, key, ctx) {
   const l = sectorText[locale].labels;
   const d = sectorText[locale].detail[key];
   const [id, index] = sectorExtras[key].visual;
   const product = site.products.find(p => p.id === id && p.enabled);
-  return `<p class="sector-regulator">${icon('bank')}<span><b>${esc(l.regulator)} :</b> ${esc(d.regulator)}</span></p>
-    <div class="subsection"><h2>${esc(l.mapTitle)}</h2>
+  return `<div class="subsection"><h2>${esc(l.mapTitle)}</h2>
       <ol class="obligation-map">${d.rows.map(([need, answer]) => `<li><div class="ob-need"><span>${esc(l.need)}</span>${esc(need)}</div>
         <span class="ob-arrow" aria-hidden="true">${icon('arrow')}</span><div class="ob-answer"><span>${esc(l.answer)}</span><bdi>${esc(answer)}</bdi></div></li>`).join('')}</ol></div>
     <div class="subsection sector-case"><div><h2>${esc(ctx.t.ui.use)}</h2><p class="lead">${esc(d.case)}</p>
       ${d.note ? `<p class="scope">${icon('document')}${esc(d.note)}</p>` : ''}</div>
       ${product ? blockVisual(locale, id, index, product.name.replace(/^Geni/, '').toUpperCase()) : ''}</div>
-    <div class="subsection reference-group"><h3>${esc(l.refs)}</h3>${d.legal ? `<aside class="legal-status"><p class="legal-status-title">${icon('bank')}${esc(d.legal[0])}</p><p>${esc(d.legal[1])}</p></aside>` : ''}${ctx.refs(sectorExtras[key].refs)}</div>
+    <p class="sector-texts-link">${icon('document')}<a class="text-link" href="${ctx.regulationHref}#textes-${key}">${esc(SECTOR_REFS[locale].link)}</a></p>
     <div class="roadmap-cta sector-diag"><p>${esc(l.diagnostic)}</p>${ctx.link(locale, 'diagnostic', l.diagnosticCta, 'button button-primary')}</div>`;
 }
 

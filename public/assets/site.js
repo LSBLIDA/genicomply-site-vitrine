@@ -462,3 +462,10 @@ initDemos(document);
     }
   }
 })();
+
+// Contexte réglementaire : le lien d'une page Secteur ouvre directement les textes de ce secteur.
+(() => {
+  const open = () => { const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && target.matches('details.sector-ref')) { for (const d of document.querySelectorAll('details.sector-ref')) d.open = d === target; target.scrollIntoView({ block: 'start' }); } };
+  open(); window.addEventListener('hashchange', open);
+})();

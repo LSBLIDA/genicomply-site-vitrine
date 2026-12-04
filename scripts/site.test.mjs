@@ -194,7 +194,9 @@ test('Parcours : profils, autodiagnostic, visite guidée et Centre de réponses'
     for (const key of ['bank', 'finance', 'fintech', 'insurance']) {
       const page = rendered.get(artifact(locale, key));
       assert.equal(page.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 4, `${locale} ${key} obligations`);
-      assert.match(page, /class="sector-regulator"/);
+      assert.doesNotMatch(page, /class="sector-regulator"|class="subsection reference-group"/, `${locale} ${key} : textes de référence déplacés vers le contexte réglementaire`);
+      assert.ok(page.includes(`href="${route(locale, 'regulation')}#textes-${key}"`), `${locale} ${key} : lien vers ses textes de référence`);
+      assert.ok(rendered.get(artifact(locale, 'regulation')).includes(`id="textes-${key}"`), `${locale} ${key} : textes dans le contexte réglementaire`);
       assert.match(page, /class="fbv"/, `${locale} ${key} illustration`);
       assert.ok(home.includes(`href="${route(locale, key)}"`), `${locale} carte ${key}`);
     }

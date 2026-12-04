@@ -19,7 +19,7 @@ import photoText from '../content/clm-photo.mjs';
 import { credit } from '../content/photo-credits.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
-import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
+import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, sectorReferences, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -491,7 +491,7 @@ function generic(site, t, locale, key, articles) {
     + solutionsContent(site, locale, { link }) + sectorMatrix(site, locale, { link });
   if (key === 'sectors') content += sectors(t, locale);
   if (key === 'sectors') content += sectorMatrix(site, locale, { link });
-  if (sectorOrder.includes(key)) content += sectorContent(site, locale, key, { t, link, refs: ids => referenceList(locale, ids) }) +
+  if (sectorOrder.includes(key)) content += sectorContent(site, locale, key, { t, link, refs: ids => referenceList(locale, ids), regulationHref: route(locale, 'regulation') }) +
     `<h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, sectorModules[key].filter(id => site.products.some(p => p.id === id && p.enabled)).slice(0, 3))}`;
   if (key === 'technology') content = architectureDiagram(site, t, locale, id => route(locale, id)) + content + `<p>${link(locale, 'security', t.ui.security, 'text-link')}</p>`;
   if (key === 'security') content = sovereigntyBand(locale, { link, refs: lawRefs(locale) }, 'box') + `<div class="video-inline">${videoLayout(t.ui.videoIa, 'geni-ia')}</div>` + rolesDiagram(locale) + content + `<p class="link-row">${link(locale, 'privacy', t.ui.privacy, 'text-link')} <a class="text-link" href="${route(locale, 'resources')}#veille">${esc(t.ui.aiWatch)}</a></p>`;
@@ -539,7 +539,7 @@ function regulationPage(site, t, locale) {
     <section class="band"><div class="wrap">${sectionIntro(r.textsIntro)}${hierarchyDiagram(locale)}
       ${referenceGroups.map(([group, ids]) => `<div class="reference-group"><h3>${esc(r.groups[group])}</h3>${referenceList(locale, ids)}</div>`).join('')}
       <p class="scope">${icon('document')}${esc(r.disclaimer)}</p>
-    </div></section>${cta(t, locale)}`;
+    </div></section>${sectorReferences(locale, { refs: ids => referenceList(locale, ids) })}${cta(t, locale)}`;
 }
 
 // Assistante Lina : base de réponses tirée des contenus du site (aucun serveur).

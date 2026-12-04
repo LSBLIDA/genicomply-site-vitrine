@@ -1919,3 +1919,16 @@ button, input, select { font-family: inherit; }
 .seg-menu .seg-tag { background: #fff; color: #0b6f5f; border: 1px solid rgb(11 158 134 / .35); }
 .seg-menu .seg-tag:hover { background: #e3f4ef; color: #0b6f5f; }
 .seg-menu .seg-tag.is-soon { background: #eef0d9; color: #5d6624; border-color: rgb(148 160 62 / .45); }
+
+/* Contexte réglementaire : textes de référence par secteur (déplacés des pages Secteurs) */
+.sector-refs { display: grid; gap: .8rem; margin-block-start: 1.6rem; }
+.sector-ref { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.sector-ref > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .9rem; padding: 1rem 1.2rem; }
+.sector-ref > summary::-webkit-details-marker { display: none; }
+.sector-ref > summary b { font-size: 1.08rem; font-weight: 600; color: #163a33; }
+.sector-ref > summary small { margin-inline-start: auto; color: var(--muted); font-size: .85rem; }
+.sector-ref-body { padding: 0 1.2rem 1.2rem; display: grid; gap: .9rem; }
+.sector-ref-body .reference-group { margin: 0; }
+.sector-texts-link { display: flex; align-items: center; gap: .5rem; margin-block: 1.5rem; }
+@media (max-width: 40rem) { .sector-ref > summary { flex-wrap: wrap; } .sector-ref > summary small { margin-inline-start: 0; inline-size: 100%; } }
+.sector-ref[open] .acc-sign::after { transform: rotate(0); }
