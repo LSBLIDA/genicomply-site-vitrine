@@ -1835,3 +1835,15 @@ button, input, select { font-family: inherit; }
 .clm-pipe-7 { left: 85.53%; top: 53.33%; width: 14.47%; height: 55.00%; }
 .clm-pipe-7 img { width: 690.91%; height: 181.82%; left: -590.91%; top: -96.97%; }
 @media (max-width: 62rem) { .clm-photo-text { padding-block-end: 0; } }
+
+/* Moins de tubes : quatre, plus larges ; liseré olive sur le troisième */
+.clm-pipe-empty { display: none; }
+.clm-pipe-1 { left: 2.63%; top: 15.00%; width: 20.39%; height: 63.33%; }
+.clm-pipe-1 img { width: 490.32%; height: 157.89%; left: -12.90%; top: -23.68%; }
+.clm-pipe-2 { left: 26.97%; top: 26.67%; width: 20.39%; height: 76.67%; }
+.clm-pipe-2 img { width: 490.32%; height: 130.43%; left: -132.26%; top: -34.78%; }
+.clm-pipe-3 { left: 51.32%; top: 5.00%; width: 20.39%; height: 66.67%; }
+.clm-pipe-3 img { width: 490.32%; height: 150.00%; left: -251.61%; top: -7.50%; }
+.clm-pipe-4 { left: 75.66%; top: 35.00%; width: 20.39%; height: 68.33%; }
+.clm-pipe-4 img { width: 490.32%; height: 146.34%; left: -370.97%; top: -51.22%; }
+.clm-pipe-3 { outline: 2px solid #94a03e; outline-offset: 6px; }
