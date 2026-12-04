@@ -23,7 +23,7 @@ export const sectorExtras = {
 
 export default {
   fr: {
-    labels: { regulator: 'Autorité de contrôle', mapTitle: 'Ce que demandent les textes, ce que fait GENI', need: 'Obligation', answer: 'Module GENI',
+    labels: { menuMore: 'Pour aller plus loin', menuMatrix: ['Quel module pour mon secteur ?', 'Le tableau croisé des 7 modules'], menuDiag: ['Autodiagnostic LCB-FT', '10 questions, résultat immédiat'], regulator: 'Autorité de contrôle', mapTitle: 'Ce que demandent les textes, ce que fait GENI', need: 'Obligation', answer: 'Module GENI',
       refs: 'Textes de référence du secteur', diagnostic: 'Situez votre dispositif en 10 questions', diagnosticCta: 'Faire l’autodiagnostic',
       matrixTitle: 'Quels modules pour quel secteur ?', matrixIntro: 'Chaque secteur a ses obligations : voici les modules GENI qui y répondent.', module: 'Module', yes: 'Utile', roadmap: 'Feuille de route' },
     cards: {
@@ -72,7 +72,7 @@ export default {
     }
   },
   en: {
-    labels: { regulator: 'Supervisor', mapTitle: 'What the texts require, what GENI does', need: 'Obligation', answer: 'GENI module',
+    labels: { menuMore: 'Go further', menuMatrix: ['Which module for my sector?', 'The 7-module cross-reference table'], menuDiag: ['AML/CFT self-assessment', '10 questions, instant result'], regulator: 'Supervisor', mapTitle: 'What the texts require, what GENI does', need: 'Obligation', answer: 'GENI module',
       refs: 'Sector reference texts', diagnostic: 'Assess your framework in 10 questions', diagnosticCta: 'Take the self-assessment',
       matrixTitle: 'Which modules for which sector?', matrixIntro: 'Each sector has its own obligations: here are the GENI modules that address them.', module: 'Module', yes: 'Relevant', roadmap: 'Roadmap' },
     cards: {
@@ -121,7 +121,7 @@ export default {
     }
   },
   ar: {
-    labels: { regulator: 'سلطة الرقابة', mapTitle: 'ما تفرضه النصوص وما يقوم به GENI', need: 'الالتزام', answer: 'وحدة GENI',
+    labels: { menuMore: 'للمضيّ أبعد', menuMatrix: ['أي وحدة لقطاعي؟', 'الجدول المتقاطع للوحدات السبع'], menuDiag: ['التشخيص الذاتي لمكافحة غسل الأموال', '10 أسئلة ونتيجة فورية'], regulator: 'سلطة الرقابة', mapTitle: 'ما تفرضه النصوص وما يقوم به GENI', need: 'الالتزام', answer: 'وحدة GENI',
       refs: 'النصوص المرجعية للقطاع', diagnostic: 'قيّم منظومتك في 10 أسئلة', diagnosticCta: 'ابدأ التشخيص الذاتي',
       matrixTitle: 'أي وحدات لأي قطاع؟', matrixIntro: 'لكل قطاع التزاماته: هذه وحدات GENI التي تستجيب لها.', module: 'الوحدة', yes: 'مفيدة', roadmap: 'خارطة الطريق' },
     cards: {

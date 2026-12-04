@@ -51,10 +51,12 @@ test('Les ressources et toutes les destinations internes existent', async () => 
       if (url.startsWith('#')) {
         assert.ok(html.includes(`id="${url.slice(1)}"`), `${file} => ${url}`);
       } else {
-        const path = decodeURIComponent(url.slice(1));
+        const [address, anchor] = url.split('#');
+        const path = decodeURIComponent(address.slice(1));
         const target = path.endsWith('/') ? path + 'index.html' : path;
         const info = await stat(resolve(publicRoot, target));
         assert.ok(info.isFile(), `${file} => ${url}`);
+        if (anchor) assert.ok(rendered.get(target)?.includes(`id="${anchor}"`), `${file} => ${url} : ancre absente`);
       }
       links++;
     }

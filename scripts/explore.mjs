@@ -115,7 +115,7 @@ export function sectorMatrix(site, locale, ctx) {
   const l = sectorText[locale].labels;
   const products = site.products.filter(p => p.enabled);
   const cards = sectorText[locale].cards;
-  return `<div class="subsection"><h2>${esc(l.matrixTitle)}</h2><p>${esc(l.matrixIntro)}</p>
+  return `<div class="subsection" id="matrix"><h2>${esc(l.matrixTitle)}</h2><p>${esc(l.matrixIntro)}</p>
     <div class="matrix-wrap"><table class="sector-matrix"><thead><tr><th scope="col">${esc(l.module)}</th>${sectorOrder.map(key =>
       `<th scope="col">${ctx.link(locale, key, cards[key][0])}</th>`).join('')}</tr></thead>
       <tbody>${products.map(p => `<tr><th scope="row">${ctx.link(locale, p.id, p.name)}</th>${sectorOrder.map(key => sectorModules[key].includes(p.id)
@@ -124,6 +124,7 @@ export function sectorMatrix(site, locale, ctx) {
     <p class="matrix-legend"><span class="matrix-dot" aria-hidden="true">${icon('check')}</span>${esc(l.yes)}<span class="matrix-dot is-upcoming" aria-hidden="true">${icon('calendar')}</span>${esc(l.roadmap)}</p></div>`;
 }
 
+export const sectorLabels = locale => sectorText[locale].labels;
 export const sectorPages = locale => ({ cards: sectorText[locale].cards, pages: sectorText[locale].pages });
 
 export function productBottom(site, locale, product, ctx) {

@@ -54,6 +54,11 @@ summary .icon:last-child { inline-size: .9rem; block-size: .9rem; }
 .popover a { text-decoration: none; display: flex; align-items: center; gap: .7rem; padding: .65rem .75rem; color: var(--ink); border-radius: .45rem; min-block-size: 2.75rem; }
 .popover a:hover, .popover a[aria-current] { background: #eaf8f5; color: var(--teal); }
 .solutions .popover { inline-size: 54rem; inset-inline-start: 8%; }
+.sectors .popover { inline-size: 44rem; }
+.sectors-menu { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .5rem; }
+.popover-aside { padding: .3rem; border-radius: .6rem; background: var(--soft); }
+.popover-feature { align-items: start !important; }
+.popover small { margin-block-start: .1rem; }
 .solutions .popover-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: .2rem .6rem; }
 .popover-group { display: grid; align-content: start; }
 .popover-label { font-size: .76rem; font-weight: 780; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); padding: .35rem .75rem .15rem; }
@@ -783,7 +788,8 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
   .mobile-menu[open] + .main-nav { display: block; }
   .main-nav > a, .main-nav summary { padding-inline: .55rem; }
   .main-nav .popover { position: static; max-inline-size: 100%; box-shadow: none; }
-  .solutions .popover { inline-size: auto; }
+  .solutions .popover, .sectors .popover { inline-size: auto; }
+  .sectors-menu { grid-template-columns: minmax(0, 1fr); }
   .product-hero > .wrap, .ubo-explorer { grid-template-columns: minmax(0, 1fr); }
   .hero-inner { gap: 1.45rem; min-block-size: 31rem; padding-block: 3.5rem; }
   .sector-grid { grid-template-columns: repeat(2,1fr); }

@@ -11,7 +11,7 @@ import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import { hasBlocks, featureBlocks, tagline } from './blocks.mjs';
-import { sectorContent, sectorMatrix, sectorPages, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
+import { sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -67,6 +67,19 @@ function header(site, t, locale, key, article) {
           <span class="icon-box">${icon(product.icon)}</span><span><b><bdi>${esc(product.name)}</bdi></b>
           <small>${esc(translations[locale][product.id][0])}</small></span></a>`;
   const menuLinks = ([id, children]) => {
+    if (id === 'sectors') {
+      const l = sectorLabels(locale);
+      const sectorLink = sector => `<a href="${route(locale, sector)}"${key === sector ? ' aria-current="page"' : ''}>
+          <span class="icon-box">${icon(sector)}</span><span><b>${esc(t.sectors[sector][0])}</b><small>${esc(t.sectors[sector][1])}</small></span></a>`;
+      const aside = ([title, text], href, symbol) => `<a class="popover-feature" href="${href}"><span class="icon-box">${icon(symbol)}</span><span><b>${esc(title)}</b><small>${esc(text)}</small></span></a>`;
+      return `<details class="nav-item sectors" data-popover>
+      <summary>${esc(t.ui.sectors)}${icon('chevron')}</summary>
+      <div class="popover"><div class="popover-items sectors-menu"><div class="popover-group">${children.map(sectorLink).join('')}</div>
+        <div class="popover-group popover-aside"><p class="popover-label">${esc(l.menuMore)}</p>
+          ${aside(l.menuMatrix, `${route(locale, 'sectors')}#matrix`, 'grid')}${aside(l.menuDiag, route(locale, 'diagnostic'), 'chart')}</div></div>
+      ${link(locale, 'sectors', t.pages.sectors[0], 'popover-index')}</div>
+    </details>`;
+    }
     const items = id === 'solutions'
       ? familyMembers(site).map(([family, products]) => `<div class="popover-group">
           <p class="popover-label">${esc(t.families[family][0])}</p>${products.map(productLink).join('')}</div>`)
