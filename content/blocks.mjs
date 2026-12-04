@@ -5,13 +5,14 @@
 export default {
   fr: {
     taglines: { genikyc: 'Un dossier complet, une décision tracée.', geniocr: 'Vos pièces lues en arabe et en français, sans ressaisie.', genifraud: 'Chaque anomalie repérée, chaque signal expliqué.', geniscreen: 'Filtrer sans se perdre dans les homonymes.', genirisk: 'Un niveau de risque que vous pouvez expliquer.', genirevision: 'Aucune révision oubliée, aucun retard invisible.', geniaml: 'Des alertes qui arrivent avec leur contexte.' },
+    lists: { label: 'Listes filtrées', names: ['Liste nationale algérienne', 'ONU', 'OFAC', 'Union européenne', 'Royaume-Uni', 'PPE'] },
     caption: 'Illustrations conceptuelles · Données fictives',
     kinds: { auto: 'Automatique', human: 'Humain' },
     genikyc: [
       { title: 'Les bonnes pièces pour chaque type de client',
         text: 'Particulier, professionnel, société, association ou client occasionnel : chaque segment a sa liste de pièces. GeniKYC signale ce qui manque ou arrive à expiration.',
         points: ['Liste de pièces paramétrée par segment', 'Alertes sur les pièces manquantes ou expirées', 'Représentants légaux et mandataires'],
-        visual: 'checklist', data: { title: 'Dossier KYB-0288 · SARL', progress: '4 / 5 pièces', items: [
+        visual: 'checklist', data: { title: 'Dossier KYB-0312 · SARL', progress: '4 / 5 pièces', items: [
           ['Statuts', 'ok', 'Vérifiée'], ['Extrait du registre du commerce', 'ok', 'Vérifiée'], ['Attestation d’immatriculation fiscale (NIF)', 'ok', 'Vérifiée'],
           ['Pièce d’identité du gérant', 'warn', 'Expire dans 20 jours'], ['Justificatif du siège', 'danger', 'Manquante']] } },
       { title: 'Un circuit de validation qui laisse une trace',
@@ -51,28 +52,34 @@ export default {
           ['09:20', 'Analyste conformité', 'Champ confirmé', 'human']] } }
     ],
     genifraud: [
+      { title: 'L’analyse du scan de chaque pièce',
+        text: 'GeniFraud recherche les traces de manipulation sur l’image de la pièce : zones retouchées, polices incohérentes, photo remplacée.',
+        points: ['Détection des zones modifiées', 'Contrôle des polices et des alignements', 'Indices localisés sur la pièce'],
+        visual: 'groups', data: { groups: [
+          ['pep', 'Indices détectés', [['Photo', 'Contours retouchés', 'Signal fort', 'danger'], ['Date d’expiration', 'Police différente du reste', 'Signal moyen', 'warn']]],
+          ['legal', 'Contrôles sans anomalie', [['Zone de lecture automatique', 'Clé de contrôle valide', 'Conforme', 'ok'], ['Numéro', 'Format attendu', 'Conforme', 'ok']]]] } },
+      { title: 'Une vérification auprès de sources officielles',
+        text: 'Les références d’une pièce sont vérifiées auprès de sources officielles : la pièce existe-t-elle, et ses informations concordent-elles avec celles du dossier ?',
+        points: ['Vérification des numéros et références auprès de sources officielles', 'Comparaison avec les informations publiées', 'Résultat de la vérification versé au dossier'],
+        visual: 'compare', data: { title: 'Vérification en ligne · dossier KYB-0312',
+          rows: [['Existence de la pièce', 0, 'Confirmée', 'ok'], ['Numéro', 0, 'Concordant', 'ok'], ['Raison sociale', 0, 'Concordante', 'ok'], ['Gérant déclaré', 0, 'Différent de la source officielle', 'danger']],
+          result: 'Écart à examiner : gérant', resultKind: 'danger' } },
       { title: 'Des contrôles croisés entre les pièces',
         text: 'Les informations de chaque pièce sont comparées entre elles et avec les données déclarées par le client.',
         points: ['Cohérence des noms, dates et numéros', 'Formats propres aux documents algériens', 'Comparaison avec le formulaire d’entrée en relation'],
         visual: 'compare', data: { title: 'Contrôles croisés · dossier KYC-1042',
           rows: [['Nom', 0, 'Concordant', 'ok'], ['Date de naissance', 0, 'Discordante', 'danger'], ['Numéro de la pièce', 0, 'Format valide', 'ok'], ['Adresse', 0, 'Concordante', 'ok']],
           result: 'Écart à examiner : date de naissance', resultKind: 'danger' } },
-      { title: 'Des indices visuels de retouche',
-        text: 'GeniFraud recherche les traces de manipulation sur l’image de la pièce : zones retouchées, polices incohérentes, photo remplacée.',
-        points: ['Détection des zones modifiées', 'Contrôle des polices et des alignements', 'Indices localisés sur la pièce'],
-        visual: 'groups', data: { groups: [
-          ['pep', 'Indices détectés', [['Photo', 'Contours retouchés', 'Signal fort', 'danger'], ['Date d’expiration', 'Police différente du reste', 'Signal moyen', 'warn']]],
-          ['legal', 'Contrôles sans anomalie', [['Zone de lecture automatique', 'Clé de contrôle valide', 'Conforme', 'ok'], ['Numéro', 'Format attendu', 'Conforme', 'ok']]]] } },
       { title: 'Une alerte expliquée, une conclusion motivée',
         text: 'Chaque alerte indique le contrôle en cause et les champs concernés. L’analyste conclut ; la suite relève de vos procédures : nouvelle pièce, escalade ou déclaration de soupçon.',
-        points: ['Alertes classées par gravité', 'Conclusion motivée de l’analyste', 'Contrôles ajustés selon les conclusions'],
+        points: ['Alertes classées par gravité', 'Conclusion motivée de l’analyste', 'Règles ajustées par l’établissement à partir des conclusions'],
         visual: 'timeline', data: { steps: [
           ['15:10', 'GeniFraud', '2 signaux : date discordante, photo retouchée', 'auto'],
           ['15:32', 'Analyste conformité', 'Nouvelle pièce demandée au client', 'human', 'Conclusion motivée'],
           ['16:05', 'Responsable conformité', 'Escalade documentée selon la procédure interne', 'human']] } }
     ],
     geniscreen: [
-      { title: 'Les listes qui comptent pour une banque algérienne',
+      { title: 'Les listes qui comptent pour un établissement algérien',
         text: 'Deux logiques à distinguer : les listes qui fondent l’obligation de gel en Algérie, et celles qu’appliquent vos banques correspondantes à l’étranger.',
         points: ['ONU et liste nationale : gel des fonds sans délai', 'OFAC (SDN), Union européenne et Royaume-Uni : exigences des correspondants', 'PPE, membres de leur famille et proches associés', 'Autres listes selon votre politique'],
         visual: 'groups', data: { groups: [
@@ -101,7 +108,7 @@ export default {
       { title: 'Un score expliqué, facteur par facteur',
         text: 'Chaque facteur affiche sa contribution au score. L’analyste voit immédiatement pourquoi un client est classé à risque modéré ou élevé.',
         points: ['Contribution de chaque facteur', 'Niveaux faible, modéré et élevé', 'Restitution lisible par l’analyste comme par l’auditeur'],
-        visual: 'bars', data: { title: 'Client P-1187 · score 54 / 100', level: 'Risque modéré', rows: [['Pays partenaire à haut risque', 20], ['Activité d’import', 18], ['Opérations à distance', 12], ['Ancienneté de la relation', -5]] } },
+        visual: 'bars', data: { title: 'Client P-1187 · score 45 / 100', level: 'Risque modéré', rows: [['Pays partenaire à haut risque', 20], ['Activité d’import', 18], ['Opérations à distance', 12], ['Ancienneté de la relation', -5]] } },
       { title: 'Votre grille, vos pondérations',
         text: 'GeniRisk applique la classification issue de l’auto-évaluation des risques de l’établissement. Facteurs et poids sont paramétrables.',
         points: ['Facteurs : client, activité, pays, produits, canaux, PPE', 'Pondérations fixées par l’établissement', 'Règles métier personnalisables'],
@@ -129,15 +136,15 @@ export default {
       { title: 'L’avancement des campagnes en un coup d’œil',
         text: 'Par équipe ou par agence : dossiers à revoir, en cours, en retard et clôturés.',
         points: ['Suivi par équipe ou par agence', 'Retards signalés avant l’échéance', 'Historique des interventions et validations'],
-        visual: 'counts', data: { title: 'Campagne de décembre', tiles: [['À revoir', '42'], ['En cours', '17'], ['En retard', '5', 'warn'], ['Clôturés', '128', 'ok']],
-          rowsTitle: 'Avancement par agence', rows: [['Agence Centre', '14 / 16', 'ok'], ['Agence Est', '9 / 12', 'muted'], ['Agence Ouest', '6 / 11', 'warn']] } }
+        visual: 'counts', data: { title: 'Campagne de décembre', tiles: [['À revoir', '6'], ['En cours', '12'], ['En retard', '4', 'warn'], ['Clôturés', '20', 'ok']],
+          rowsTitle: 'Avancement par agence', rows: [['Agence Centre', '9 / 16', 'ok'], ['Agence Est', '7 / 14', 'muted'], ['Agence Ouest', '4 / 12', 'warn']] } }
     ],
     geniaml: [
       { title: 'Des opérations lues au regard du profil',
         text: 'Chaque opération sera comparée à l’activité attendue du client : montants, fréquence, contreparties et pays.',
         points: ['Profil d’activité attendu par client', 'Écarts de montant et de fréquence', 'Critères géographiques, dont les pays à haut risque'],
         visual: 'compare', data: { title: 'Client PP-2291 · profil et opérations',
-          rows: [['Montants reçus sur le mois', 0, '× 6 par rapport au profil', 'danger'], ['Nombre de virements', 0, '14 au lieu de 2', 'warn'], ['Pays des contreparties', 0, 'Conforme au profil', 'ok']],
+          rows: [['Montants reçus sur la semaine', 0, '× 6 par rapport au profil', 'danger'], ['Nombre de virements sur la semaine', 0, '14 au lieu de 2', 'warn'], ['Pays des contreparties', 0, 'Conforme au profil', 'ok']],
           result: 'Écart significatif · alerte créée', resultKind: 'warn' } },
       { title: 'Une alerte instruite et documentée',
         text: 'L’analyste examinera l’alerte avec le profil, l’historique et les pièces du dossier, puis documentera sa conclusion.',
@@ -154,13 +161,14 @@ export default {
   },
   en: {
     taglines: { genikyc: 'A complete file, a traceable decision.', geniocr: 'Your documents read in Arabic and French, no re-keying.', genifraud: 'Every anomaly spotted, every signal explained.', geniscreen: 'Screening without drowning in namesakes.', genirisk: 'A risk rating you can explain.', genirevision: 'No review forgotten, no delay unseen.', geniaml: 'Alerts that arrive with their context.' },
+    lists: { label: 'Lists screened', names: ['Algerian national list', 'UN', 'OFAC', 'European Union', 'United Kingdom', 'PEPs'] },
     caption: 'Concept illustrations · Fictional data',
     kinds: { auto: 'Automated', human: 'Human' },
     genikyc: [
       { title: 'The right documents for every type of customer',
         text: 'Individual, sole trader, company, association or occasional customer: each segment has its own document list. GeniKYC flags what is missing or about to expire.',
         points: ['Document lists configured by segment', 'Alerts for missing or expiring documents', 'Legal representatives and authorised signatories'],
-        visual: 'checklist', data: { title: 'KYB file 0288 · LLC', progress: '4 / 5 documents', items: [
+        visual: 'checklist', data: { title: 'KYB file 0312 · LLC', progress: '4 / 5 documents', items: [
           ['Articles of association', 'ok', 'Verified'], ['Trade register extract', 'ok', 'Verified'], ['Tax registration certificate (NIF)', 'ok', 'Verified'],
           ['Manager’s ID document', 'warn', 'Expires in 20 days'], ['Proof of registered office', 'danger', 'Missing']] } },
       { title: 'An approval workflow that leaves a trail',
@@ -200,28 +208,34 @@ export default {
           ['09:20', 'Compliance analyst', 'Field confirmed', 'human']] } }
     ],
     genifraud: [
+      { title: 'Analysis of each document scan',
+        text: 'GeniFraud looks for signs of manipulation in the document image: edited areas, inconsistent fonts, a replaced photo.',
+        points: ['Detection of altered areas', 'Font and alignment checks', 'Signals located on the document'],
+        visual: 'groups', data: { groups: [
+          ['pep', 'Signals detected', [['Photo', 'Edited outline', 'Strong signal', 'danger'], ['Expiry date', 'Font differs from the rest', 'Medium signal', 'warn']]],
+          ['legal', 'Checks without anomaly', [['Machine-readable zone', 'Valid check digit', 'Compliant', 'ok'], ['Number', 'Expected format', 'Compliant', 'ok']]]] } },
+      { title: 'A check against official sources',
+        text: 'A document’s references are checked against official sources: does the document exist, and does its information match the file?',
+        points: ['Numbers and references checked against official sources', 'Comparison with the published information', 'Result of the check added to the file'],
+        visual: 'compare', data: { title: 'Online check · KYB file 0312',
+          rows: [['Document exists', 0, 'Confirmed', 'ok'], ['Number', 0, 'Consistent', 'ok'], ['Company name', 0, 'Consistent', 'ok'], ['Declared manager', 0, 'Differs from the official source', 'danger']],
+          result: 'Discrepancy to review: manager', resultKind: 'danger' } },
       { title: 'Cross-checks between documents',
         text: 'Information on each document is compared with the other documents and with the data declared by the customer.',
         points: ['Consistency of names, dates and numbers', 'Formats specific to Algerian documents', 'Comparison with the onboarding form'],
         visual: 'compare', data: { title: 'Cross-checks · KYC file 1042',
           rows: [['Name', 0, 'Consistent', 'ok'], ['Date of birth', 0, 'Inconsistent', 'danger'], ['Document number', 0, 'Valid format', 'ok'], ['Address', 0, 'Consistent', 'ok']],
           result: 'Discrepancy to review: date of birth', resultKind: 'danger' } },
-      { title: 'Visual signs of tampering',
-        text: 'GeniFraud looks for signs of manipulation in the document image: edited areas, inconsistent fonts, a replaced photo.',
-        points: ['Detection of altered areas', 'Font and alignment checks', 'Signals located on the document'],
-        visual: 'groups', data: { groups: [
-          ['pep', 'Signals detected', [['Photo', 'Edited outline', 'Strong signal', 'danger'], ['Expiry date', 'Font differs from the rest', 'Medium signal', 'warn']]],
-          ['legal', 'Checks without anomaly', [['Machine-readable zone', 'Valid check digit', 'Compliant', 'ok'], ['Number', 'Expected format', 'Compliant', 'ok']]]] } },
       { title: 'An explained alert, a reasoned conclusion',
         text: 'Each alert shows the check involved and the fields concerned. The analyst concludes; next steps follow your procedures: new document, escalation or suspicious transaction report.',
-        points: ['Alerts ranked by severity', 'Analyst’s reasoned conclusion', 'Checks adjusted based on conclusions'],
+        points: ['Alerts ranked by severity', 'Analyst’s reasoned conclusion', 'Rules tuned by the institution from the conclusions'],
         visual: 'timeline', data: { steps: [
           ['15:10', 'GeniFraud', '2 signals: inconsistent date, edited photo', 'auto'],
           ['15:32', 'Compliance analyst', 'New document requested from the customer', 'human', 'Reasoned conclusion'],
           ['16:05', 'Head of compliance', 'Escalation documented under internal procedure', 'human']] } }
     ],
     geniscreen: [
-      { title: 'The lists that matter for an Algerian bank',
+      { title: 'The lists that matter for an Algerian institution',
         text: 'Two logics to keep apart: the lists behind freezing duties in Algeria, and those your foreign correspondent banks apply.',
         points: ['UN and national list: funds frozen without delay', 'OFAC (SDN), European Union and United Kingdom: correspondent bank requirements', 'PEPs, their family members and close associates', 'Other lists according to your policy'],
         visual: 'groups', data: { groups: [
@@ -250,7 +264,7 @@ export default {
       { title: 'A score explained factor by factor',
         text: 'Each factor shows its contribution to the score. The analyst sees at once why a customer is rated moderate or high risk.',
         points: ['Contribution of each factor', 'Low, moderate and high levels', 'Readable by analysts and auditors alike'],
-        visual: 'bars', data: { title: 'Customer P-1187 · score 54 / 100', level: 'Moderate risk', rows: [['High-risk partner country', 20], ['Import activity', 18], ['Remote transactions', 12], ['Length of relationship', -5]] } },
+        visual: 'bars', data: { title: 'Customer P-1187 · score 45 / 100', level: 'Moderate risk', rows: [['High-risk partner country', 20], ['Import activity', 18], ['Remote transactions', 12], ['Length of relationship', -5]] } },
       { title: 'Your grid, your weightings',
         text: 'GeniRisk applies the classification from the institution’s own risk assessment. Factors and weights are configurable.',
         points: ['Factors: customer, activity, country, products, channels, PEP', 'Weightings set by the institution', 'Custom business rules'],
@@ -278,15 +292,15 @@ export default {
       { title: 'Campaign progress at a glance',
         text: 'By team or by branch: files to review, in progress, overdue and closed.',
         points: ['Tracking by team or branch', 'Delays flagged before the due date', 'History of actions and approvals'],
-        visual: 'counts', data: { title: 'December campaign', tiles: [['To review', '42'], ['In progress', '17'], ['Overdue', '5', 'warn'], ['Closed', '128', 'ok']],
-          rowsTitle: 'Progress by branch', rows: [['Central branch', '14 / 16', 'ok'], ['East branch', '9 / 12', 'muted'], ['West branch', '6 / 11', 'warn']] } }
+        visual: 'counts', data: { title: 'December campaign', tiles: [['To review', '6'], ['In progress', '12'], ['Overdue', '4', 'warn'], ['Closed', '20', 'ok']],
+          rowsTitle: 'Progress by branch', rows: [['Central branch', '9 / 16', 'ok'], ['East branch', '7 / 14', 'muted'], ['West branch', '4 / 12', 'warn']] } }
     ],
     geniaml: [
       { title: 'Transactions read against the customer profile',
         text: 'Each transaction will be compared with the customer’s expected activity: amounts, frequency, counterparties and countries.',
         points: ['Expected activity profile for each customer', 'Deviations in amount and frequency', 'Geographic criteria, including high-risk countries'],
         visual: 'compare', data: { title: 'Customer PP-2291 · profile and transactions',
-          rows: [['Amounts received this month', 0, '× 6 the profile', 'danger'], ['Number of transfers', 0, '14 instead of 2', 'warn'], ['Counterparty countries', 0, 'In line with profile', 'ok']],
+          rows: [['Amounts received this week', 0, '× 6 the profile', 'danger'], ['Transfers this week', 0, '14 instead of 2', 'warn'], ['Counterparty countries', 0, 'In line with profile', 'ok']],
           result: 'Significant deviation · alert created', resultKind: 'warn' } },
       { title: 'An alert investigated and documented',
         text: 'The analyst will review the alert with the profile, history and documents on file, then record the conclusion.',
@@ -303,13 +317,14 @@ export default {
   },
   ar: {
     taglines: { genikyc: 'ملف مكتمل وقرار قابل للتتبّع.', geniocr: 'مستنداتك مقروءة بالعربية والفرنسية دون إعادة إدخال.', genifraud: 'كل تباين مرصود وكل مؤشر مشروح.', geniscreen: 'فحص دون الضياع في تشابه الأسماء.', genirisk: 'مستوى مخاطر يمكنك تفسيره.', genirevision: 'لا مراجعة منسية ولا تأخير خفي.', geniaml: 'تنبيهات تصل مع سياقها.' },
+    lists: { label: 'القوائم المعتمدة في الفحص', names: ['القائمة الوطنية الجزائرية', 'الأمم المتحدة', 'OFAC', 'الاتحاد الأوروبي', 'المملكة المتحدة', 'الأشخاص المعرّضون سياسيًا'] },
     caption: 'تصوّرات توضيحية · بيانات افتراضية',
     kinds: { auto: 'آلي', human: 'بشري' },
     genikyc: [
       { title: 'المستندات المناسبة لكل نوع من العملاء',
         text: 'فرد أو مهني أو شركة أو جمعية أو عميل عرضي: لكل فئة قائمة مستنداتها. وينبّه GeniKYC إلى ما ينقص أو ما يقترب انتهاء صلاحيته.',
         points: ['قائمة مستندات مضبوطة حسب الفئة', 'تنبيهات بشأن المستندات الناقصة أو المنتهية', 'الممثلون القانونيون والوكلاء'],
-        visual: 'checklist', data: { title: 'ملف المؤسسة 0288 · شركة ذات مسؤولية محدودة', progress: '4 / 5 مستندات', items: [
+        visual: 'checklist', data: { title: 'ملف المؤسسة 0312 · شركة ذات مسؤولية محدودة', progress: '4 / 5 مستندات', items: [
           ['القانون الأساسي', 'ok', 'مُتحقَّق منه'], ['مستخرج السجل التجاري', 'ok', 'مُتحقَّق منه'], ['شهادة التعريف الجبائي (NIF)', 'ok', 'مُتحقَّق منها'],
           ['وثيقة هوية المسيّر', 'warn', 'تنتهي بعد 20 يومًا'], ['إثبات المقر', 'danger', 'ناقص']] } },
       { title: 'مسار اعتماد يترك أثرًا',
@@ -349,28 +364,34 @@ export default {
           ['09:20', 'محلل الامتثال', 'تأكيد الحقل', 'human']] } }
     ],
     genifraud: [
+      { title: 'تحليل المسح الضوئي لكل مستند',
+        text: 'يبحث GeniFraud عن آثار التلاعب في صورة المستند: مناطق معدّلة، خطوط غير متسقة، صورة شخصية مستبدلة.',
+        points: ['رصد المناطق المعدّلة', 'التحقق من الخطوط والمحاذاة', 'تحديد موضع المؤشرات على المستند'],
+        visual: 'groups', data: { groups: [
+          ['pep', 'مؤشرات مرصودة', [['الصورة', 'حواف معدّلة', 'مؤشر قوي', 'danger'], ['تاريخ الانتهاء', 'خط مختلف عن الباقي', 'مؤشر متوسط', 'warn']]],
+          ['legal', 'تحققات دون ملاحظات', [['منطقة القراءة الآلية', 'رقم تحقق صحيح', 'مطابق', 'ok'], ['الرقم', 'الصيغة المتوقعة', 'مطابق', 'ok']]]] } },
+      { title: 'تحقق لدى المصادر الرسمية',
+        text: 'يُتحقَّق من مراجع المستند لدى مصادر رسمية: هل المستند موجود، وهل تتطابق معلوماته مع الملف؟',
+        points: ['التحقق من الأرقام والمراجع لدى المصادر الرسمية', 'المقارنة مع المعلومات المنشورة', 'إضافة نتيجة التحقق إلى الملف'],
+        visual: 'compare', data: { title: 'تحقق عبر الإنترنت · ملف المؤسسة 0312',
+          rows: [['وجود المستند', 0, 'مؤكَّد', 'ok'], ['الرقم', 0, 'متوافق', 'ok'], ['التسمية الاجتماعية', 0, 'متوافقة', 'ok'], ['المسيّر المصرَّح به', 0, 'مختلف عن المصدر الرسمي', 'danger']],
+          result: 'تباين يجب فحصه: المسيّر', resultKind: 'danger' } },
       { title: 'تحقق متقاطع بين المستندات',
         text: 'تُقارَن معلومات كل مستند بالمستندات الأخرى وبالبيانات التي صرّح بها العميل.',
         points: ['اتساق الأسماء والتواريخ والأرقام', 'صيغ خاصة بالمستندات الجزائرية', 'المقارنة مع استمارة بدء العلاقة'],
         visual: 'compare', data: { title: 'تحقق متقاطع · ملف الفرد 1042',
           rows: [['الاسم', 0, 'متوافق', 'ok'], ['تاريخ الميلاد', 0, 'غير متوافق', 'danger'], ['رقم المستند', 0, 'صيغة صحيحة', 'ok'], ['العنوان', 0, 'متوافق', 'ok']],
           result: 'تباين يجب فحصه: تاريخ الميلاد', resultKind: 'danger' } },
-      { title: 'مؤشرات بصرية على التعديل',
-        text: 'يبحث GeniFraud عن آثار التلاعب في صورة المستند: مناطق معدّلة، خطوط غير متسقة، صورة شخصية مستبدلة.',
-        points: ['رصد المناطق المعدّلة', 'التحقق من الخطوط والمحاذاة', 'تحديد موضع المؤشرات على المستند'],
-        visual: 'groups', data: { groups: [
-          ['pep', 'مؤشرات مرصودة', [['الصورة', 'حواف معدّلة', 'مؤشر قوي', 'danger'], ['تاريخ الانتهاء', 'خط مختلف عن الباقي', 'مؤشر متوسط', 'warn']]],
-          ['legal', 'تحققات دون ملاحظات', [['منطقة القراءة الآلية', 'رقم تحقق صحيح', 'مطابق', 'ok'], ['الرقم', 'الصيغة المتوقعة', 'مطابق', 'ok']]]] } },
       { title: 'تنبيه مشروح واستنتاج معلَّل',
         text: 'يبيّن كل تنبيه التحقق المعني والحقول المتأثرة. ويستنتج المحلل، ثم تتبع الخطوات التالية إجراءاتك: مستند جديد أو إحالة أو إخطار بالشبهة.',
-        points: ['تنبيهات مرتّبة حسب الخطورة', 'استنتاج معلَّل من المحلل', 'ضبط التحققات وفق الاستنتاجات'],
+        points: ['تنبيهات مرتّبة حسب الخطورة', 'استنتاج معلَّل من المحلل', 'تضبط المؤسسة القواعد انطلاقًا من الاستنتاجات'],
         visual: 'timeline', data: { steps: [
           ['15:10', 'GeniFraud', 'مؤشران: تاريخ غير متوافق، صورة معدّلة', 'auto'],
           ['15:32', 'محلل الامتثال', 'طلب مستند جديد من العميل', 'human', 'استنتاج معلَّل'],
           ['16:05', 'مسؤول الامتثال', 'إحالة موثّقة وفق الإجراء الداخلي', 'human']] } }
     ],
     geniscreen: [
-      { title: 'القوائم المهمة لبنك جزائري',
+      { title: 'القوائم المهمة لمؤسسة جزائرية',
         text: 'منطقان يجب التمييز بينهما: القوائم التي يقوم عليها التزام التجميد في الجزائر، والقوائم التي تطبّقها بنوكك المراسلة في الخارج.',
         points: ['الأمم المتحدة والقائمة الوطنية: تجميد الأموال دون تأخير', 'OFAC (SDN) والاتحاد الأوروبي والمملكة المتحدة: متطلبات البنوك المراسلة', 'الأشخاص المعرّضون سياسيًا وأفراد أسرهم والمقرّبون منهم', 'قوائم أخرى بحسب سياستك'],
         visual: 'groups', data: { groups: [
@@ -399,7 +420,7 @@ export default {
       { title: 'درجة مخاطر مشروحة عاملًا بعامل',
         text: 'يُظهر كل عامل مساهمته في الدرجة، فيرى المحلل فورًا سبب تصنيف العميل في مستوى مخاطر متوسط أو مرتفع.',
         points: ['مساهمة كل عامل', 'مستويات منخفض ومتوسط ومرتفع', 'عرض واضح للمحلل والمدقق على حد سواء'],
-        visual: 'bars', data: { title: 'العميل P-1187 · الدرجة 54 / 100', level: 'مخاطر متوسطة', rows: [['بلد شريك عالي المخاطر', 20], ['نشاط استيراد', 18], ['عمليات عن بُعد', 12], ['أقدمية العلاقة', -5]] } },
+        visual: 'bars', data: { title: 'العميل P-1187 · الدرجة 45 / 100', level: 'مخاطر متوسطة', rows: [['بلد شريك عالي المخاطر', 20], ['نشاط استيراد', 18], ['عمليات عن بُعد', 12], ['أقدمية العلاقة', -5]] } },
       { title: 'شبكتك وأوزانك',
         text: 'يطبّق GeniRisk التصنيف المنبثق عن التقييم الذاتي لمخاطر المؤسسة، والعوامل وأوزانها قابلة للضبط.',
         points: ['العوامل: العميل، النشاط، البلد، المنتجات، القنوات، الأشخاص المعرّضون سياسيًا', 'أوزان تحددها المؤسسة', 'قواعد عمل قابلة للتخصيص'],
@@ -427,15 +448,15 @@ export default {
       { title: 'تقدّم الحملات في لمحة',
         text: 'حسب الفريق أو الوكالة: ملفات للمراجعة، وقيد المعالجة، ومتأخرة، ومُغلقة.',
         points: ['متابعة حسب الفريق أو الوكالة', 'رصد التأخر قبل حلول الموعد', 'سجل التدخلات والاعتمادات'],
-        visual: 'counts', data: { title: 'حملة ديسمبر', tiles: [['للمراجعة', '42'], ['قيد المعالجة', '17'], ['متأخرة', '5', 'warn'], ['مُغلقة', '128', 'ok']],
-          rowsTitle: 'التقدّم حسب الوكالة', rows: [['الوكالة المركزية', '14 / 16', 'ok'], ['وكالة الشرق', '9 / 12', 'muted'], ['وكالة الغرب', '6 / 11', 'warn']] } }
+        visual: 'counts', data: { title: 'حملة ديسمبر', tiles: [['للمراجعة', '6'], ['قيد المعالجة', '12'], ['متأخرة', '4', 'warn'], ['مُغلقة', '20', 'ok']],
+          rowsTitle: 'التقدّم حسب الوكالة', rows: [['الوكالة المركزية', '9 / 16', 'ok'], ['وكالة الشرق', '7 / 14', 'muted'], ['وكالة الغرب', '4 / 12', 'warn']] } }
     ],
     geniaml: [
       { title: 'عمليات تُقرأ في ضوء ملف العميل',
         text: 'ستُقارَن كل عملية بالنشاط المتوقع للعميل: المبالغ والتواتر والأطراف المقابلة والبلدان.',
         points: ['ملف نشاط متوقع لكل عميل', 'فروق في المبالغ والتواتر', 'معايير جغرافية تشمل البلدان عالية المخاطر'],
         visual: 'compare', data: { title: 'العميل PP-2291 · الملف والعمليات',
-          rows: [['المبالغ المستلمة خلال الشهر', 0, '6 أضعاف الملف', 'danger'], ['عدد التحويلات', 0, '14 بدل 2', 'warn'], ['بلدان الأطراف المقابلة', 0, 'مطابقة للملف', 'ok']],
+          rows: [['المبالغ المستلمة خلال الأسبوع', 0, '6 أضعاف الملف', 'danger'], ['عدد التحويلات خلال الأسبوع', 0, '14 بدل 2', 'warn'], ['بلدان الأطراف المقابلة', 0, 'مطابقة للملف', 'ok']],
           result: 'فرق معتبر · إنشاء تنبيه', resultKind: 'warn' } },
       { title: 'تنبيه مدروس وموثّق',
         text: 'سيدرس المحلل التنبيه في ضوء ملف العميل وسجله ومستنداته، ثم يوثّق استنتاجه.',

@@ -16,6 +16,7 @@ Site institutionnel statique en français, anglais et arabe, avec mise en page R
 | `content/routes.mjs` | Slugs localisés, catégories éditoriales et familles de produits |
 | `content/visuals.mjs` | Libellés des maquettes d’écran des fiches, de la section « Bénéficiaires effectifs » et de la démo de scan |
 | `content/blocks.mjs` | Blocs « fonctionnalités » illustrés des fiches produits (texte, points clés, illustration) |
+| `content/explore.mjs` | Parcours : entrée par profil, autodiagnostic LCB-FT, visite guidée, Centre de réponses, bas de fiche (conformité, feuille de route, FAQ) |
 | `content/diagrams.mjs` | Textes du tableau de bord de l’accueil et des schémas (cycle de vie, architecture, rôles, hiérarchie des textes) |
 | `content/references.mjs` | Textes réglementaires cités sur les fiches produits et la page « Contexte réglementaire » |
 | `content/articles.json` | Articles, brouillons et traductions |
@@ -83,6 +84,18 @@ Les notices sont éditables et marquées comme brouillons. Tant que `legalApprov
 ## Fiches produits illustrées
 
 Une fiche qui possède des blocs dans `content/blocks.mjs` suit une mise en page « vitrine » : enjeux et bénéfices en exergue, puis des blocs de fonctionnalités où le texte alterne avec une illustration (données fictives), puis le cas d’usage, l’intégration et le parcours. Le rendu est dans `scripts/blocks.mjs`. Une fiche sans blocs garde la liste simple des fonctionnalités. Les sept fiches suivent ce modèle ; types d’illustration : `groups`, `compare`, `timeline`, `pipeline`, `checklist`, `bars`, `counts`.
+
+## Parcours « curiosité »
+
+- **Accueil :** quatre portes d’entrée par profil (conformité, direction, DSI, question précise).
+- **Autodiagnostic LCB-FT** (`ressources/autodiagnostic-lcb-ft`) : 10 questions sur 5 domaines ; le résultat est calculé dans le navigateur, rien n’est envoyé.
+- **Suivez un dossier** (`ressources/suivez-un-dossier`) : 7 étapes qui réutilisent les illustrations des fiches.
+- **Centre de réponses** (`ressources/centre-de-reponses`) : toutes les FAQ, recherche sans accents ni voyelles arabes, filtres par sujet, lien `?q=` possible.
+- **Secteurs** (`content/sectors.mjs`) : cinq pages (banques, établissements financiers, FinTech et paiement, assurances, services financiers postaux) avec autorité de contrôle, obligations ↔ modules, cas d’usage illustré, textes de référence et lien vers l’autodiagnostic ; tableau croisé secteurs × modules sur la page d’ensemble.
+- **À propos et Ressources** (`content/about.mjs`) : mission, principes, cadre de référence en 4 blocs, état de la gamme ; parcours, 5 fiches pratiques originales (PPE, gel, KYC et vigilance, bénéficiaires effectifs, trois lignes) et publications à venir.
+- **Bas de fiche :** obligations ↔ réponses du module, feuille de route (étape déduite du statut de `site.json`), FAQ avec sortie vers le contact.
+
+Sans JavaScript, tout reste lisible : questions, étapes et réponses s’affichent en entier.
 
 ## Tableau de bord et schémas
 

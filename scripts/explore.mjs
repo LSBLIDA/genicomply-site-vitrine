@@ -1,0 +1,305 @@
+// Parcours « curiosité » : entrée par profil, autodiagnostic, visite guidée, Centre de réponses
+// et bas de fiche produit. Le HTML fonctionne sans JavaScript (tout est affiché) ; site.js
+// ajoute le calcul du diagnostic, la navigation pas à pas et la recherche.
+import text from '../content/explore.mjs';
+import { icon } from './icons.mjs';
+import { blockVisual } from './blocks.mjs';
+import aboutText, { fiches, watch, watchSecondary } from '../content/about.mjs';
+import { references } from '../content/references.mjs';
+import glossary, { glossaryTopics } from '../content/glossary.mjs';
+import sectorText, { sectorOrder, sectorModules, sectorExtras } from '../content/sectors.mjs';
+export { sectorOrder, sectorModules };
+
+const esc = value => String(value).replace(/[&<>"']/g, char =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
+
+export const explorePages = locale => text[locale].pages;
+export const menuText = locale => text[locale].menus;
+
+export function profileCards(locale, link) {
+  const p = text[locale].profiles;
+  return `<div class="profile-grid">${p.cards.map(([key, symbol, who, pitch, action]) => `<article class="profile-card">
+      <span class="icon-box">${icon(symbol)}</span><h3>${esc(who)}</h3><p>${esc(pitch)}</p>${link(locale, key, `${action}`, 'text-link profile-link')}</article>`).join('')}</div>`;
+}
+export const profileIntro = locale => text[locale].profiles.intro;
+
+export function diagnosticContent(site, locale, ctx) {
+  const d = text[locale].diagnostic;
+  const enabled = id => site.products.some(p => p.id === id && p.enabled);
+  const total = d.domains.reduce((sum, domain) => sum + domain[4].length, 0);
+  let n = 0;
+  const domains = d.domains.map(([key, title, , , questions], i) => `<fieldset class="diag-domain">
+      <legend><span class="lc-num" aria-hidden="true">${i + 1}</span>${esc(title)}</legend>
+      ${questions.map((question, j) => { n += 1; const id = `q-${key}-${j}`; return `<div class="diag-q" role="radiogroup" aria-labelledby="${id}">
+        <p id="${id}"><span class="diag-n">${n}.</span> ${esc(question)}</p><div class="diag-options">${d.answers.map(([label, value]) =>
+          `<label><input type="radio" name="${key}-${j}" value="${value}" data-domain="${key}"><span>${esc(label)}</span></label>`).join('')}</div></div>`; }).join('')}
+    </fieldset>`).join('');
+  const rows = d.domains.map(([key, title, modules, advice]) => `<li data-domain="${key}">
+      <div class="diag-row"><b>${esc(title)}</b><span class="pv-chip muted" data-level>–</span></div>
+      <svg class="pv-meter diag-meter" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="0" height="10" data-meter/></svg>
+      <p>${esc(advice)}</p><p class="diag-mods"><span>${esc(d.modules)} :</span> ${modules.filter(enabled).map(id => ctx.link(locale, id, site.products.find(p => p.id === id).name, 'pill')).join('')}</p></li>`).join('');
+  const levels = JSON.stringify(d.levels);
+  return `<form class="diag" data-diagnostic data-question-label="${esc(d.questionOf)}" data-levels="${esc(levels)}" data-progress-label="${esc(d.progress)}" data-total="${total}" novalidate>
+      <p class="diag-promise">${icon('chart')}${esc(d.promise)}</p>
+      <div class="diag-nav" data-diag-nav hidden><span class="diag-count" data-diag-count aria-live="polite"></span>
+        <svg class="pv-meter diag-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="0" height="10" data-diag-bar/></svg>
+        <button type="button" class="button button-outline-dark" data-diag-prev>${esc(d.previous)}</button></div>
+      <p class="diag-progress" data-progress hidden aria-live="polite"></p>
+      ${domains}
+      <p class="diag-error" data-error hidden role="alert">${esc(d.required)}</p>
+      <div class="actions"><button type="submit" class="button button-primary">${esc(d.submit)}</button></div>
+      <p class="note">${icon('lock')} ${esc(d.privacy)}</p>
+      <noscript><p class="note">${esc(d.noscript)}</p></noscript>
+    </form>
+    <section class="diag-result" data-result hidden tabindex="-1">
+      <h2>${esc(d.resultTitle)}</h2>
+      <div class="diag-overall"><span>${esc(d.overall)}</span><b data-overall>–</b><span class="pv-chip muted" data-overall-level>–</span></div>
+      <ul class="diag-domains">${rows}</ul>
+      <div class="diag-next"><div><h3>${esc(d.next[0])}</h3><p>${esc(d.next[1])}</p></div>
+        <div class="actions">${ctx.link(locale, 'demo', ctx.t.ui.demo, 'button button-primary')}<button type="button" class="button button-outline-dark" data-reset>${esc(d.reset)}</button></div></div>
+      <p class="scope">${icon('document')}${esc(d.disclaimer)}</p>
+    </section>`;
+}
+
+export function tourContent(site, locale, ctx) {
+  const tr = text[locale].tour;
+  const steps = tr.steps.filter(([id]) => site.products.some(p => p.id === id && p.enabled));
+  const name = id => site.products.find(p => p.id === id).name;
+  return `<div class="tour" data-tour>
+      <p class="tour-intro"><span class="indicator"></span>${esc(tr.intro)}</p>
+      <ol class="tour-nav" data-tour-nav hidden>${steps.map(([, , title], i) => `<li><button type="button" data-goto="${i}" aria-label="${esc(`${tr.step} ${i + 1} : ${title}`)}">${i + 1}</button></li>`).join('')}</ol>
+      <ol class="tour-steps">${steps.map(([id, index, title, body], i) => `<li class="tour-step" data-step="${i}">
+        <div class="tour-text"><p class="tour-meta">${esc(tr.step)} ${i + 1} / ${steps.length} · ${ctx.link(locale, id, name(id), 'pill')}</p>
+          <h2>${esc(title)}</h2><p>${esc(body)}</p></div>
+        ${blockVisual(locale, id, index, name(id).replace(/^Geni/, '').toUpperCase())}</li>`).join('')}</ol>
+      <div class="tour-controls" data-tour-controls hidden>
+        <button type="button" class="button button-outline-dark" data-prev>${esc(tr.previous)}</button><span data-tour-count aria-live="polite"></span>
+        <button type="button" class="button button-primary" data-next>${esc(tr.next)}</button></div>
+      <div class="tour-end"><div><h3>${esc(tr.end[0])}</h3><p>${esc(tr.end[1])}</p></div>
+        <div class="actions">${ctx.link(locale, 'demo', ctx.t.ui.demo, 'button button-primary')}<button type="button" class="button button-outline-dark" data-restart hidden>${esc(tr.restart)}</button></div></div>
+    </div>`;
+}
+
+export function answersContent(site, locale, ctx) {
+  const a = text[locale].answers;
+  const products = site.products.filter(p => p.enabled);
+  const groups = [['general', a.general, a.generalQs], ...products.map(p => [p.id, p.name, ctx.faq(locale, p.id)])];
+  const item = (topic, [q, answer]) => `<details class="faq" data-topic="${topic}"><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(answer)}</p></details>`;
+  return `<div class="answers" data-answers data-count-label="${esc(a.count)}">
+      <div class="answers-tools" data-answers-tools hidden>
+        <label class="answers-search">${icon('search')}<span class="sr-only">${esc(a.search)}</span><input type="search" placeholder="${esc(a.placeholder)}" data-answers-input></label>
+        <div class="answers-filters" role="group" aria-label="${esc(a.search)}">
+          <button type="button" class="filter-chip" data-topic-filter="" aria-pressed="true">${esc(a.all)}</button>
+          ${groups.map(([topic, label]) => `<button type="button" class="filter-chip" data-topic-filter="${topic}" aria-pressed="false"><bdi>${esc(label)}</bdi></button>`).join('')}</div>
+        <p class="answers-count" data-answers-count aria-live="polite"></p>
+      </div>
+      ${groups.map(([topic, label, items]) => `<section class="answers-group" data-group="${topic}"><h2><bdi>${esc(label)}</bdi></h2>${items.map(qa => item(topic, qa)).join('')}</section>`).join('')}
+      <div class="answers-empty" data-answers-empty hidden><p><b>${esc(a.empty[0])}</b> ${esc(a.empty[1])}</p>${ctx.link(locale, 'contact', a.ask, 'button button-primary')}</div>
+    </div>`;
+}
+
+export function sectorContent(site, locale, key, ctx) {
+  const l = sectorText[locale].labels;
+  const d = sectorText[locale].detail[key];
+  const [id, index] = sectorExtras[key].visual;
+  const product = site.products.find(p => p.id === id && p.enabled);
+  return `<p class="sector-regulator">${icon('bank')}<span><b>${esc(l.regulator)} :</b> ${esc(d.regulator)}</span></p>
+    <div class="subsection"><h2>${esc(l.mapTitle)}</h2>
+      <ol class="obligation-map">${d.rows.map(([need, answer]) => `<li><div class="ob-need"><span>${esc(l.need)}</span>${esc(need)}</div>
+        <span class="ob-arrow" aria-hidden="true">${icon('arrow')}</span><div class="ob-answer"><span>${esc(l.answer)}</span><bdi>${esc(answer)}</bdi></div></li>`).join('')}</ol></div>
+    <div class="subsection sector-case"><div><h2>${esc(ctx.t.ui.use)}</h2><p class="lead">${esc(d.case)}</p>
+      ${d.note ? `<p class="scope">${icon('document')}${esc(d.note)}</p>` : ''}</div>
+      ${product ? blockVisual(locale, id, index, product.name.replace(/^Geni/, '').toUpperCase()) : ''}</div>
+    <div class="subsection reference-group"><h3>${esc(l.refs)}</h3>${d.legal ? `<aside class="legal-status"><p class="legal-status-title">${icon('bank')}${esc(d.legal[0])}</p><p>${esc(d.legal[1])}</p></aside>` : ''}${ctx.refs(sectorExtras[key].refs)}</div>
+    <div class="roadmap-cta sector-diag"><p>${esc(l.diagnostic)}</p>${ctx.link(locale, 'diagnostic', l.diagnosticCta, 'button button-primary')}</div>`;
+}
+
+export function sectorMatrix(site, locale, ctx) {
+  const l = sectorText[locale].labels;
+  const products = site.products.filter(p => p.enabled);
+  const cards = sectorText[locale].cards;
+  return `<div class="subsection" id="matrix"><h2>${esc(l.matrixTitle)}</h2><p>${esc(l.matrixIntro)}</p>
+    <div class="matrix-wrap"><table class="sector-matrix"><thead><tr><th scope="col">${esc(l.module)}</th>${sectorOrder.map(key =>
+      `<th scope="col">${ctx.link(locale, key, cards[key][0])}</th>`).join('')}</tr></thead>
+      <tbody>${products.map(p => `<tr><th scope="row">${ctx.link(locale, p.id, p.name)}</th>${sectorOrder.map(key => sectorModules[key].includes(p.id)
+        ? `<td>${p.status === 'upcoming' ? `<span class="matrix-dot is-upcoming" title="${esc(l.roadmap)}">${icon('calendar')}<span class="sr-only">${esc(l.roadmap)}</span></span>` : `<span class="matrix-dot" title="${esc(l.yes)}">${icon('check')}<span class="sr-only">${esc(l.yes)}</span></span>`}</td>`
+        : '<td></td>').join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="matrix-legend"><span class="matrix-dot" aria-hidden="true">${icon('check')}</span>${esc(l.yes)}<span class="matrix-dot is-upcoming" aria-hidden="true">${icon('calendar')}</span>${esc(l.roadmap)}</p></div>`;
+}
+
+export const sectorLabels = locale => sectorText[locale].labels;
+export const sectorPages = locale => ({ cards: sectorText[locale].cards, pages: sectorText[locale].pages });
+
+const intro = ([eyebrow, title, lead]) => `<header class="section-intro"><p class="eyebrow">${esc(eyebrow)}</p><h2>${esc(title)}</h2>${lead ? `<p>${esc(lead)}</p>` : ''}</header>`;
+
+export function sovereigntyBand(locale, ctx, variant = 'band') {
+  const v = aboutText[locale].sovereignty;
+  const body = `<div class="sovereignty-head"><p class="section-eyebrow">${icon('lock')}${esc(v.eyebrow)}</p><h2>${esc(v.title)}</h2><p>${esc(v.intro)}</p></div>
+    <ul class="sovereignty-points">${v.points.map(([symbol, title, text]) => `<li><span class="icon-box">${icon(symbol)}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ul>
+    <p class="sovereignty-links"><span>${esc(v.refs)} :</span>${ctx.refs.map(([label, url]) => `<a href="${url}">${esc(label)}</a>`).join('')}${variant === 'band' ? ctx.link(locale, 'security', v.cta, 'text-link') : ''}</p>`;
+  return variant === 'band' ? `<section class="band sovereignty"><div class="wrap">${body}</div></section>` : `<div class="sovereignty sovereignty-box">${body}</div>`;
+}
+export const sovereigntyTag = locale => aboutText[locale].sovereignty.footer;
+
+export function aboutContent(site, locale, ctx) {
+  const a = aboutText[locale].about;
+  const products = site.products.filter(p => p.enabled);
+  return `<div class="mission"><p class="section-eyebrow">${esc(a.mission[0])}</p><p class="mission-text">${esc(a.mission[1])}</p></div>
+    ${sovereigntyBand(locale, ctx, 'box')}
+    <div class="subsection"><h2>${esc(a.principlesTitle)}</h2><div class="principle-grid">${a.principles.map(([symbol, title, text]) =>
+      `<article class="principle"><span class="icon-box">${icon(symbol)}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join('')}</div></div>
+    <div class="subsection"><h2>${esc(a.frameworkTitle)}</h2><p>${esc(a.frameworkIntro)}</p>
+      <ol class="framework-grid">${a.framework.map(([symbol, title, text], i) => `<li><span class="lc-num" aria-hidden="true">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
+      ${ctx.link(locale, 'regulation', a.frameworkCta, 'text-link')}</div>
+    <div class="subsection"><h2>${esc(a.rangeTitle)}</h2><p>${esc(a.rangeIntro)}</p>
+      <ul class="range-list">${products.map(p => `<li><span class="icon-box">${icon(p.icon)}</span><span>${ctx.link(locale, p.id, p.name)}<small>${esc(ctx.subtitle(locale, p.id))}</small></span>${ctx.badge(p)}</li>`).join('')}</ul></div>`;
+}
+
+export function resourcesContent(site, locale, ctx) {
+  const r = aboutText[locale].resources;
+  const l = r.labels;
+  const enabled = id => site.products.find(p => p.id === id && p.enabled);
+  const cards = r.start.map(([key, symbol, text]) => `<a class="resource-card" href="${ctx.route(locale, key)}"><span class="icon-box">${icon(symbol)}</span>
+      <span><b>${esc(ctx.label(key))}</b><small>${esc(text)}</small></span>${icon('arrow')}</a>`).join('');
+  const fiche = ({ id, symbol, refs, modules }) => {
+    const [kicker, title, summary, steps, pitfalls] = r.fiches[id];
+    const words = [kicker, title, summary, ...steps, ...pitfalls].join(' ').split(/\s+/).length;
+    const minutes = Math.max(1, Math.round(words / 180));
+    return `<article class="fiche" id="fiche-${id}" data-search-item><header><span class="icon-box">${icon(symbol)}</span><div><p class="fiche-kicker">${esc(kicker)} · <span class="fiche-read">${minutes} ${esc(aboutText[locale].resources.watch.bar.read)}</span></p><h3>${esc(title)}</h3></div></header>
+      <p class="fiche-summary">${esc(summary)}</p>
+      <div class="fiche-body"><div><h4>${esc(l.steps)}</h4><ol class="fiche-steps">${steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div>
+        <div><h4>${esc(l.pitfalls)}</h4><ul class="fiche-pitfalls">${pitfalls.map(item => `<li>${icon('bell')}${esc(item)}</li>`).join('')}</ul></div></div>
+      <footer><p class="pill-row"><span>${esc(l.modules)} :</span>${modules.filter(enabled).map(m => ctx.link(locale, m, enabled(m).name, 'pill')).join('')}</p>
+        <details class="fiche-refs"><summary>${esc(l.refs)} (${refs.length})${icon('chevron')}</summary>${ctx.refs(refs)}</details></footer></article>`;
+  };
+  const bar = aboutText[locale].resources.watch.bar;
+  const jump = aboutText[locale].resources.watch.jump;
+  return `<div class="res-bar" data-res-bar><nav aria-label="${esc(bar.label)}">${jump.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</nav>
+      <div class="res-search" hidden data-res-search data-results="${esc(bar.results)}"><label class="sr-only" for="res-q">${esc(bar.search)}</label>${icon('search')}<input id="res-q" type="search" placeholder="${esc(bar.search)}" autocomplete="off" data-res-input>
+        <output data-res-count aria-live="polite"></output></div></div>
+    <p class="watch-empty" hidden data-res-empty>${esc(bar.none)}</p>
+    <section class="resources-block" id="parcours">${intro(r.startTitle)}<div class="resource-grid">${cards}</div></section>
+    <section class="resources-block" id="fiches">${intro(r.fichesTitle)}<div class="fiche-grid">${fiches.map(fiche).join('')}</div>
+      <p class="scope">${icon('document')}${esc(l.note)}</p></section>
+    ${glossaryContent(locale)}
+    ${watchContent(locale)}
+    ${ctx.hasArticles ? `<section class="resources-block">${intro(r.articlesTitle)}${ctx.articles}</section>` : ''}`;
+}
+
+export function productBottom(site, locale, product, ctx) {
+  const pr = text[locale].product;
+  const name = { product: product.name };
+  const obligations = ctx.t.aml[product.id];
+  const responses = pr.responses[product.id];
+  const stage = { upcoming: 0, development: 1, pilot: 2, demo: 2, commercial: 3 }[product.status] ?? 1;
+  const state = i => i < stage ? 'done' : i === stage ? 'current' : 'next';
+  return `<section class="band"><div class="wrap">
+      <p class="section-eyebrow">${esc(pr.complianceEyebrow)}</p><h2>${esc(fill(pr.complianceTitle, name))}</h2>
+      <ol class="obligation-map">${obligations.map((ob, i) => `<li><div class="ob-need"><span>${esc(pr.obligation)}</span>${esc(ob)}</div>
+        <span class="ob-arrow" aria-hidden="true">${icon('arrow')}</span><div class="ob-answer"><span>${esc(fill(pr.response, name))}</span>${esc(responses[i])}</div></li>`).join('')}</ol>
+      ${ctx.refs}
+    </div></section>
+    <section class="band soft"><div class="wrap roadmap-wrap">
+      <div><p class="section-eyebrow">${esc(pr.roadmapEyebrow)}</p><h2>${esc(fill(pr.roadmapTitle, name))}</h2></div>
+      <ol class="roadmap">${pr.stages.map((label, i) => `<li class="is-${state(i)}"${state(i) === 'current' ? ' aria-current="step"' : ''}><b>${esc(label)}</b><span>${esc(pr.states[state(i)])}</span></li>`).join('')}</ol>
+      <div class="roadmap-cta"><p>${esc(pr.roadmapCta)}</p>${ctx.link(locale, 'demo', ctx.t.ui.demo, 'button button-primary')}</div>
+    </div></section>
+    <section class="band"><div class="wrap faq-layout">
+      <div class="faq-aside"><h2>${esc(fill(pr.faqTitle, name))}</h2><p>${esc(pr.faqAside)}</p>
+        <div class="actions">${ctx.link(locale, 'contact', text[locale].answers.ask, 'button button-primary')}</div>
+        ${ctx.link(locale, 'answers', pr.faqAll, 'text-link')}</div>
+      <div>${ctx.faq(locale, product.id).map(([q, a], i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+    </div></section>`;
+}
+
+// Veille réglementaire datée, filtrable par thème et par portée (filtres ajoutés par JS ;
+// tout reste visible sans JS). Les échéances futures sont regroupées sous « À venir ».
+const dateTag = { fr: 'fr-FR', en: 'en-GB', ar: 'ar-DZ-u-nu-latn' };
+function watchDate(locale, value) {
+  const [y, m, d] = value.split('-').map(Number);
+  if (!m) return String(y);
+  const options = d ? { day: 'numeric', month: 'long', year: 'numeric' } : { month: 'long', year: 'numeric' };
+  return new Intl.DateTimeFormat(dateTag[locale], { ...options, timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d || 1)));
+}
+export function watchContent(locale, today = new Date().toISOString().slice(0, 10)) {
+  const w = aboutText[locale].resources.watch;
+  const count = (key, value) => watch.filter(entry => entry[key] === value).length;
+  const themes = Object.keys(w.themes).filter(theme => count(2, theme));
+  const scopes = Object.keys(w.scopes).filter(scope => count(3, scope));
+  const isFuture = ([, date]) => (date.length === 4 ? `${date}-12-31` : date.length === 7 ? `${date}-31` : date) > today;
+  const groups = [[w.upcoming, watch.filter(isFuture), true],
+    ...[...new Set(watch.filter(e => !isFuture(e)).map(([, date]) => date.slice(0, 4)))].map(year => [year, watch.filter(e => !isFuture(e) && e[1].startsWith(year)), false])]
+    .filter(([, list]) => list.length);
+  const item = ([id, date, theme, scope]) => {
+    const [title, use] = references[id][locale];
+    return `<li data-theme="${theme}" data-scope="${scope}" data-search-item><time datetime="${date}">${esc(watchDate(locale, date))}</time>
+      <div><p class="watch-tags"><span class="watch-scope is-${scope}">${esc(w.scopes[scope])}</span><span class="watch-theme is-${theme}">${esc(w.themes[theme])}</span></p><h4>${esc(title)}</h4><p>${esc(use)}</p>
+      <a class="text-link" href="${references[id].url}" rel="noopener">${esc(watchSecondary.includes(id) ? w.source : w.official)}${icon('arrow')}</a></div></li>`;
+  };
+  const filterRow = (kind, label, keys, names, index) => `<div class="watch-filter-row" role="group" aria-label="${esc(label)}"><span>${esc(label)}</span>
+      <button type="button" aria-pressed="true" data-${kind}="">${esc(w.all)} <span>${watch.length}</span></button>${keys.map(key =>
+      `<button type="button" aria-pressed="false" data-${kind}="${key}">${esc(names[key])} <span>${count(index, key)}</span></button>`).join('')}</div>`;
+  return `<section class="resources-block watch" id="veille">${intro(w.intro)}
+    <p class="watch-intl">${icon('globe')}${esc(w.intl)}</p>
+    <div class="watch-filters" hidden data-watch-filters>${filterRow('scope', w.scope, scopes, w.scopes, 3)}${filterRow('theme', w.theme, themes, w.themes, 2)}</div>
+    ${groups.map(([label, list, future]) => `<div class="watch-year${future ? ' is-upcoming' : ''}" data-watch-year><h3>${esc(label)}</h3><ol class="watch-list">${list.map(item).join('')}</ol></div>`).join('')}
+    <p class="watch-empty" hidden data-watch-empty>${esc(w.none)}</p>
+  </section>`;
+}
+
+// Page Solutions : entrée par besoin, socle commun (la grille modules × secteurs est ajoutée à part).
+export function solutionsContent(site, locale, ctx) {
+  const sp = text[locale].solutionsPage;
+  const product = id => site.products.find(p => p.id === id && p.enabled);
+  const chip = id => {
+    const p = product(id);
+    return p ? `<li>${ctx.link(locale, id, p.name, 'need-chip')}${p.status === 'upcoming' ? `<small>${esc(sp.upcoming)}</small>` : ''}</li>` : '';
+  };
+  return `<section class="resources-block">${intro(sp.needs)}
+    <ol class="need-list">${sp.needList.map(([title, desc, modules]) => `<li><div><h3>${esc(title)}</h3><p>${esc(desc)}</p></div>
+      <ol class="need-chain">${modules.map(chip).join('')}</ol></li>`).join('')}</ol></section>
+    <section class="resources-block">${intro(sp.base)}
+    <ul class="base-grid">${sp.baseList.map(([symbol, title, desc]) => `<li><span class="icon-box">${icon(symbol)}</span><div><h3>${esc(title)}</h3><p>${esc(desc)}</p></div></li>`).join('')}</ul></section>`;
+}
+
+// Haut de la page Ressources : accès rapides et trois dernières évolutions de la veille.
+export function resourcesHero(locale, today = new Date().toISOString().slice(0, 10)) {
+  const w = aboutText[locale].resources.watch;
+  const past = ([, date]) => (date.length === 4 ? `${date}-12-31` : date.length === 7 ? `${date}-31` : date) <= today;
+  const latest = watch.filter(past).slice(0, 3);
+  return {
+    extra: `<nav class="hero-jump" aria-label="${esc(w.latest)}">${w.jump.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</nav>`,
+    aside: `<aside class="hero-latest"><p class="hero-latest-title">${icon('bell')}${esc(w.latest)}</p>
+      <ol>${latest.map(([id, date, , scope]) => `<li><time datetime="${date}">${esc(watchDate(locale, date))}</time><span class="watch-scope is-${scope}">${esc(w.scopes[scope])}</span>
+        <a href="${references[id].url}" rel="noopener">${esc(references[id][locale][0])}</a></li>`).join('')}</ol>
+      <a class="hero-latest-all" href="#veille">${esc(w.seeAll)}${icon('arrow')}</a></aside>`
+  };
+}
+
+// Glossaire : filtres par thème, index alphabétique (FR, EN), un terme par entrée.
+const letterOf = term => term.normalize('NFD').replace(/[\u0300-\u036f]/g, '').charAt(0).toUpperCase();
+export function glossaryContent(locale) {
+  const g = glossary[locale];
+  const entries = [...g.entries].sort(([a], [b]) => a.localeCompare(b, locale));
+  const latin = locale !== 'ar';
+  const groups = latin ? [...new Set(entries.map(([t]) => letterOf(t)))] : [''];
+  const entry = ([term, topic, def]) => `<div class="gloss-term" data-gloss-topic-of="${topic}" data-search-item><dt>${esc(term)}<span class="gloss-topic">${esc(g.topics[topic])}</span></dt><dd>${esc(def)}</dd></div>`;
+  return `<section class="resources-block glossary" id="glossaire">${intro(g.intro)}
+    <div class="watch-filters" hidden data-gloss-filters><div class="watch-filter-row"><button type="button" aria-pressed="true" data-gloss-topic="">${esc(g.all)} <span>${entries.length}</span></button>${glossaryTopics.map(topic =>
+      `<button type="button" aria-pressed="false" data-gloss-topic="${topic}">${esc(g.topics[topic])} <span>${entries.filter(([, t]) => t === topic).length}</span></button>`).join('')}</div></div>
+    ${latin ? `<p class="gloss-index">${groups.map(letter => `<a href="#gloss-${letter}">${letter}</a>`).join('')}</p>` : ''}
+    <div class="gloss-groups">${groups.map(letter => `<div class="gloss-letter" data-gloss-group${latin ? ` id="gloss-${letter}"` : ''}>${latin ? `<h3>${letter}</h3>` : ''}<dl>${entries.filter(([t]) => !latin || letterOf(t) === letter).map(entry).join('')}</dl></div>`).join('')}</div>
+  </section>`;
+}
+
+// Accueil : dernières évolutions de la veille, quand aucun article n’est publié.
+export function latestWatchCards(locale, count = 3, today = new Date().toISOString().slice(0, 10)) {
+  const w = aboutText[locale].resources.watch;
+  const past = ([, date]) => (date.length === 4 ? `${date}-12-31` : date.length === 7 ? `${date}-31` : date) <= today;
+  return `<ol class="latest-cards">${watch.filter(past).slice(0, count).map(([id, date, theme, scope]) => {
+    const [title, use] = references[id][locale];
+    return `<li><p class="watch-tags"><span class="watch-scope is-${scope}">${esc(w.scopes[scope])}</span><span class="watch-theme is-${theme}">${esc(w.themes[theme])}</span></p>
+      <time datetime="${date}">${esc(watchDate(locale, date))}</time><h3><a href="${references[id].url}" rel="noopener">${esc(title)}</a></h3><p>${esc(use)}</p></li>`;
+  }).join('')}</ol>`;
+}

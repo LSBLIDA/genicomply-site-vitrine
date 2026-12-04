@@ -5,7 +5,7 @@
 export default {
   fr: {
     dashboard: {
-      caption: 'Illustration conceptuelle · Données fictives', bar: 'CONFORMITÉ',
+      human: ['Analyste conformité', 'KYC-1042 : 2 pièces à revoir avant validation'], caption: 'Illustration conceptuelle · Données fictives', bar: 'CONFORMITÉ',
       title: 'Tableau de bord conformité', subtitle: 'Vue consolidée de la gamme GENI',
       families: [
         ['onboarding', '124', 'dossiers en cours', '9 pièces à vérifier'],
@@ -42,9 +42,9 @@ export default {
       title: 'Vue d’ensemble de l’architecture',
       channels: ['Canaux de l’établissement', ['Agences', 'Banque en ligne et mobile', 'Back-office conformité']],
       api: 'API sécurisées',
-      platform: 'Plateforme GENI · déployée sur l’infrastructure de l’établissement',
+      platform: 'Plateforme GENI · hébergée en Algérie',
       services: ['Services communs', ['Moteur de règles paramétrable', 'Circuit de validation', 'Journal d’audit', 'Habilitations par rôle']],
-      external: ['Sources externes', ['Listes de sanctions : ONU, liste nationale, OFAC, UE, Royaume-Uni', 'Listes de PPE retenues par l’établissement']],
+      external: ['Sources externes', ['Listes de sanctions : ONU, liste nationale, OFAC, UE, Royaume-Uni', 'Listes de PPE retenues par l’établissement', 'Seules les listes sont récupérées : le filtrage se fait en Algérie']],
       connectors: 'Connecteurs définis avec l’établissement',
       systems: ['Système d’information de l’établissement', ['Système bancaire central', 'Référentiel clients', 'Gestion électronique des documents']],
       caption: 'Architecture cible, à adapter au système d’information de chaque établissement.'
@@ -73,10 +73,11 @@ export default {
       ]],
       bridge: 'Repris ou pris en compte dans le droit algérien',
       levels: [
-        ['Lois', 'Loi n° 05-01 modifiée (LCB-FT) · Loi n° 23-09 (monétaire et bancaire) · Loi n° 18-07 (données personnelles)'],
+        ['Lois', 'Loi n° 05-01 modifiée (LCB-FT) · Loi n° 23-09 (monétaire et bancaire) · Loi n° 18-07 modifiée par la loi n° 25-11 (données personnelles)'],
         ['Textes d’application', '', [
           ['Décrets exécutifs', '23-429 (bénéficiaires effectifs) · 23-430 (supervision) · 24-242 (contrôle interne) · 25-101 à 25-103 (sanctions financières ciblées)'],
-          ['Règlements de la Banque d’Algérie', '24-03 (LBC/FT/FP) · 11-08 (contrôle interne) · 14-01 à 14-03 (prudentiel)']
+          ['Règlements de la Banque d’Algérie', '24-03 (LBC/FT/FP) · 11-08 (contrôle interne) · 14-01 à 14-03 (prudentiel)'],
+          ['Textes de la Commission de supervision des assurances', 'Règlement n° 01-2024 · instruction n° 1 · lignes directrices 2025 (assurances)']
         ]],
         ['Instructions et lignes directrices', 'Instructions 03-2024 (vigilance) et 04-2026 (procédure KYC) · Lignes directrices 2024–2025 · Instructions de la CTRF'],
         ['Procédures de l’établissement', 'Politique KYC, classification des risques, programme de contrôle interne']
@@ -87,7 +88,7 @@ export default {
   },
   en: {
     dashboard: {
-      caption: 'Concept illustration · Fictional data', bar: 'COMPLIANCE',
+      human: ['Compliance analyst', 'KYC-1042: 2 documents to review before approval'], caption: 'Concept illustration · Fictional data', bar: 'COMPLIANCE',
       title: 'Compliance dashboard', subtitle: 'Consolidated view of the GENI range',
       families: [
         ['onboarding', '124', 'files in progress', '9 documents to check'],
@@ -124,9 +125,9 @@ export default {
       title: 'Architecture overview',
       channels: ['Institution channels', ['Branches', 'Online and mobile banking', 'Compliance back office']],
       api: 'Secure APIs',
-      platform: 'GENI platform · deployed on the institution’s infrastructure',
+      platform: 'GENI platform · hosted in Algeria',
       services: ['Shared services', ['Configurable rules engine', 'Approval workflow', 'Audit trail', 'Role-based access']],
-      external: ['External sources', ['Sanctions lists: UN, national list, OFAC, EU, UK', 'PEP lists chosen by the institution']],
+      external: ['External sources', ['Sanctions lists: UN, national list, OFAC, EU, UK', 'PEP lists chosen by the institution', 'Only the lists are retrieved: screening runs in Algeria']],
       connectors: 'Connectors agreed with the institution',
       systems: ['Institution information system', ['Core banking system', 'Customer master data', 'Document management']],
       caption: 'Target architecture, to be adapted to each institution’s information system.'
@@ -155,10 +156,11 @@ export default {
       ]],
       bridge: 'Reflected or transposed in Algerian law',
       levels: [
-        ['Laws', 'Law No. 05-01 as amended (AML/CFT) · Law No. 23-09 (monetary and banking) · Law No. 18-07 (personal data)'],
+        ['Laws', 'Law No. 05-01 as amended (AML/CFT) · Law No. 23-09 (monetary and banking) · Law No. 18-07 as amended by Law No. 25-11 (personal data)'],
         ['Implementing texts', '', [
           ['Executive decrees', '23-429 (beneficial owners) · 23-430 (supervision) · 24-242 (internal control) · 25-101 to 25-103 (targeted financial sanctions)'],
-          ['Bank of Algeria regulations', '24-03 (AML/CFT/CPF) · 11-08 (internal control) · 14-01 to 14-03 (prudential)']
+          ['Bank of Algeria regulations', '24-03 (AML/CFT/CPF) · 11-08 (internal control) · 14-01 to 14-03 (prudential)'],
+          ['Insurance Supervision Commission texts', 'Regulation No. 01-2024 · Instruction No. 1 · 2025 guidelines (insurance)']
         ]],
         ['Instructions and guidelines', 'Instructions 03-2024 (due diligence) and 04-2026 (KYC procedure) · 2024–2025 guidelines · CTRF instructions'],
         ['Institution procedures', 'KYC policy, risk classification, internal control programme']
@@ -169,7 +171,7 @@ export default {
   },
   ar: {
     dashboard: {
-      caption: 'تصوّر توضيحي · بيانات افتراضية', bar: 'الامتثال',
+      human: ['محلل الامتثال', 'KYC-1042: وثيقتان للمراجعة قبل المصادقة'], caption: 'تصوّر توضيحي · بيانات افتراضية', bar: 'الامتثال',
       title: 'لوحة متابعة الامتثال', subtitle: 'نظرة موحّدة على مجموعة GENI',
       families: [
         ['onboarding', '124', 'ملفًا قيد المعالجة', '9 مستندات للتحقق'],
@@ -206,9 +208,9 @@ export default {
       title: 'نظرة عامة على البنية',
       channels: ['قنوات المؤسسة', ['الوكالات', 'الخدمات المصرفية عبر الإنترنت والهاتف', 'المكتب الخلفي للامتثال']],
       api: 'واجهات برمجية (API) مؤمَّنة',
-      platform: 'منصة GENI · تُنشر على البنية التحتية للمؤسسة',
+      platform: 'منصة GENI · مستضافة في الجزائر',
       services: ['خدمات مشتركة', ['محرك قواعد قابل للضبط', 'مسار الاعتماد', 'سجل التدقيق', 'صلاحيات حسب الدور']],
-      external: ['مصادر خارجية', ['قوائم العقوبات: الأمم المتحدة، القائمة الوطنية، OFAC، الاتحاد الأوروبي، المملكة المتحدة', 'قوائم الأشخاص المعرّضين سياسيًا التي تعتمدها المؤسسة']],
+      external: ['مصادر خارجية', ['قوائم العقوبات: الأمم المتحدة، القائمة الوطنية، OFAC، الاتحاد الأوروبي، المملكة المتحدة', 'قوائم الأشخاص المعرّضين سياسيًا التي تعتمدها المؤسسة', 'تُسترجع القوائم فقط ويتم الفحص في الجزائر']],
       connectors: 'موصلات تُحدَّد مع المؤسسة',
       systems: ['نظام معلومات المؤسسة', ['النظام المصرفي المركزي', 'المرجع الموحّد للعملاء', 'الإدارة الإلكترونية للوثائق']],
       caption: 'بنية مستهدفة تُكيَّف مع نظام معلومات كل مؤسسة.'
@@ -237,10 +239,11 @@ export default {
       ]],
       bridge: 'تُراعى أو تُدرج في التشريع الجزائري',
       levels: [
-        ['القوانين', 'القانون رقم 05-01 المعدّل (مكافحة غسل الأموال وتمويل الإرهاب) · القانون رقم 23-09 (النقدي والمصرفي) · القانون رقم 18-07 (المعطيات الشخصية)'],
+        ['القوانين', 'القانون رقم 05-01 المعدّل (مكافحة غسل الأموال وتمويل الإرهاب) · القانون رقم 23-09 (النقدي والمصرفي) · القانون رقم 18-07 المعدّل بالقانون رقم 25-11 (المعطيات الشخصية)'],
         ['النصوص التطبيقية', '', [
           ['المراسيم التنفيذية', '23-429 (المستفيدون الحقيقيون) · 23-430 (الرقابة) · 24-242 (الرقابة الداخلية) · من 25-101 إلى 25-103 (العقوبات المالية المستهدفة)'],
-          ['أنظمة بنك الجزائر', '24-03 (مكافحة غسل الأموال وتمويل الإرهاب وانتشار التسلح) · 11-08 (الرقابة الداخلية) · من 14-01 إلى 14-03 (القواعد الاحترازية)']
+          ['أنظمة بنك الجزائر', '24-03 (مكافحة غسل الأموال وتمويل الإرهاب وانتشار التسلح) · 11-08 (الرقابة الداخلية) · من 14-01 إلى 14-03 (القواعد الاحترازية)'],
+          ['نصوص لجنة الإشراف على التأمينات', 'النظام رقم 01-2024 · التعليمة رقم 1 · الخطوط التوجيهية 2025 (التأمينات)']
         ]],
         ['التعليمات والخطوط التوجيهية', 'التعليمتان 03-2024 (واجب اليقظة) و04-2026 (إجراء معرفة العميل) · خطوط توجيهية 2024–2025 · تعليمات خلية معالجة الاستعلام المالي'],
         ['إجراءات المؤسسة', 'سياسة معرفة العميل، تصنيف المخاطر، برنامج الرقابة الداخلية']

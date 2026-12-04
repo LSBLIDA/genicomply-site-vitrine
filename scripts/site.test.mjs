@@ -10,6 +10,7 @@ import { locales, routes, families } from '../content/routes.mjs';
 import { references, productReferences } from '../content/references.mjs';
 import { serve } from './preview.mjs';
 import diagrams from '../content/diagrams.mjs';
+import { copy } from './site.mjs';
 import blocks from '../content/blocks.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
@@ -50,10 +51,12 @@ test('Les ressources et toutes les destinations internes existent', async () => 
       if (url.startsWith('#')) {
         assert.ok(html.includes(`id="${url.slice(1)}"`), `${file} => ${url}`);
       } else {
-        const path = decodeURIComponent(url.slice(1));
+        const [address, anchor] = url.split('#');
+        const path = decodeURIComponent(address.slice(1));
         const target = path.endsWith('/') ? path + 'index.html' : path;
         const info = await stat(resolve(publicRoot, target));
         assert.ok(info.isFile(), `${file} => ${url}`);
+        if (anchor) assert.ok(rendered.get(target)?.includes(`id="${anchor}"`), `${file} => ${url} : ancre absente`);
       }
       links++;
     }
@@ -120,10 +123,11 @@ test('Familles de produits, textes de référence et contexte réglementaire', (
     for (const product of site.products.filter(p => p.enabled)) {
       assert.ok(solutions.includes(`href="${route(locale, product.id)}"`), `${locale} ${product.id}`);
       const sheet = rendered.get(artifact(locale, product.id));
-      assert.equal(sheet.match(/<details class="faq">/g)?.length, 6, `${locale} ${product.id} FAQ`);
+      assert.equal(sheet.match(/<details class="faq"( open)?>/g)?.length, 6, `${locale} ${product.id} FAQ`);
       assert.equal(sheet.match(/class="reference-list"[\s\S]*?<\/ul>/)[0].match(/<li>/g).length, productReferences[product.id].length);
       assert.ok(sheet.includes(`href="${route(locale, 'regulation')}"`));
-      assert.match(sheet, /class="subsection aml-box"/, `${locale} ${product.id} volet LCB-FT`);
+      assert.equal(sheet.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, copy[locale].aml[product.id].length, `${locale} ${product.id} volet LCB-FT`);
+      assert.match(sheet, /<ol class="roadmap">[\s\S]*?aria-current="step"/, `${locale} ${product.id} feuille de route`);
     }
     const regulation = rendered.get(artifact(locale, 'regulation'));
     for (const [id, { url }] of Object.entries(references)) assert.ok(regulation.includes(`href="${url.replace(/&/g, '&amp;')}"`), `${locale} ${id}`);
@@ -176,6 +180,38 @@ test('Fiches illustrées : blocs et illustrations dans les trois langues', () =>
   }
 });
 
+test('Parcours : profils, autodiagnostic, visite guidée et Centre de réponses', () => {
+  for (const locale of locales) {
+    const home = rendered.get(artifact(locale, 'home'));
+    for (const key of ['diagnostic', 'tour', 'answers', 'technology']) assert.ok(home.match(/<div class="profile-grid">[\s\S]*?<\/div><\/section>/)[0].includes(`href="${route(locale, key)}"`), `${locale} profil ${key}`);
+    const diagnostic = rendered.get(artifact(locale, 'diagnostic'));
+    assert.equal(diagnostic.match(/type="radio"/g)?.length, 30, `${locale} 10 questions × 3 réponses`);
+    assert.match(diagnostic, /data-result hidden/);
+    const tour = rendered.get(artifact(locale, 'tour'));
+    assert.equal(tour.match(/class="tour-step"/g)?.length, 7, `${locale} 7 étapes`);
+    assert.equal(tour.match(/class="fbv"/g)?.length, 7);
+    for (const key of ['bank', 'finance', 'fintech', 'insurance', 'post']) {
+      const page = rendered.get(artifact(locale, key));
+      assert.equal(page.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 4, `${locale} ${key} obligations`);
+      assert.match(page, /class="sector-regulator"/);
+      assert.match(page, /class="fbv"/, `${locale} ${key} illustration`);
+      assert.ok(home.includes(`href="${route(locale, key)}"`), `${locale} carte ${key}`);
+    }
+    assert.equal(rendered.get(artifact(locale, 'sectors')).match(/<table class="sector-matrix">[\s\S]*?<\/table>/)[0].match(/<tr>/g).length, 1 + site.products.filter(p => p.enabled).length);
+    const resources = rendered.get(artifact(locale, 'resources'));
+    assert.equal(resources.match(/<article class="fiche"/g)?.length, 5, `${locale} fiches pratiques`);
+    assert.equal(resources.match(/class="resource-card"/g)?.length, 4, `${locale} parcours`);
+    const about = rendered.get(artifact(locale, 'about'));
+    assert.equal(about.match(/<ul class="range-list">[\s\S]*?<\/ul>/)[0].match(/<li>/g).length, site.products.filter(p => p.enabled).length, `${locale} gamme`);
+    for (const key of ['home', 'about', 'security']) assert.match(rendered.get(artifact(locale, key)), /class="[^"]*sovereignty/, `${locale} ${key} souveraineté`);
+    assert.match(home, /class="footer-sovereignty"/);
+    assert.match(about, /class="mission"/);
+    const answers = rendered.get(artifact(locale, 'answers'));
+    const expected = 7 + site.products.filter(p => p.enabled).length * 6;
+    assert.equal(answers.match(/<details class="faq" data-topic=/g)?.length, expected, `${locale} questions`);
+  }
+});
+
 test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () => {
   for (const locale of locales) {
     for (const product of site.products.filter(p => p.enabled)) {
@@ -214,5 +250,19 @@ test('HTTP : toutes les pages localisées, assets et réponse 404', async () => 
     await missing.text();
   } finally {
     await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+  }
+});
+
+test('veille réglementaire datée et filtrable', () => {
+  for (const [locale, path] of [['fr', 'fr/ressources/index.html'], ['en', 'en/resources/index.html']]) {
+    const html = rendered.get(artifact(locale, "resources"));
+    assert.ok(html, path);
+    assert.equal((html.match(/<li data-theme="/g) ?? []).length, 41, locale);
+    assert.match(html, /data-scope="gafi"/);
+    assert.match(html, /is-upcoming/);
+    assert.match(html, /data-watch-filters/);
+    assert.doesNotMatch(html, /class="empty"/);
+    assert.equal((html.match(/class="gloss-term"/g) ?? []).length, 26, `${locale} glossaire`);
+    assert.match(html, /data-res-search/);
   }
 });

@@ -111,7 +111,7 @@ function risk(v, locale) {
 
 function revision(v) {
   const r = v.genirevision;
-  const counts = [42, 17, 5, 128];
+  const counts = [6, 12, 4, 20];
   return frame(v, 'genirevision', 'REVISION', `<div class="pv-head"><b>${esc(r.title)}</b></div>
     <div class="pv-queue pv-queue-4">${r.counts.map((label, i) => `<div class="${i === 2 ? 'is-late' : ''}"><span>${esc(label)}</span><b>${counts[i]}</b></div>`).join('')}</div>
     <div class="pv-card"><p class="pv-label">${esc(r.list)}</p><ul class="pv-list">${r.rows.map(([file, reason, due], i) =>

@@ -41,6 +41,13 @@ const visuals = {
     <div class="pv-card"><p class="pv-label">${esc(v.rowsTitle)}</p><ul class="pv-list">${v.rows.map(([label, value, tone]) => `<li>${icon('bank')}<span>${esc(label)}</span>${chip(tone, value)}</li>`).join('')}</ul></div>`
 };
 
+export function blockVisual(locale, id, index, label) {
+  const b = blocks[locale];
+  const block = b[id][index];
+  return `<div class="fbv"><div class="dash-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span dir="ltr">GENI / ${esc(label)}</span>${icon('lock')}</div>
+    <div class="fbv-body">${visuals[block.visual](block.data, locale, b.kinds)}</div></div>`;
+}
+
 export const tagline = (locale, id) => blocks[locale]?.taglines?.[id] ?? '';
 export const hasBlocks = (locale, id) => Boolean(blocks[locale]?.[id]);
 
@@ -54,3 +61,9 @@ export function featureBlocks(locale, id, label) {
     </article>`).join('')}</div>
     <p class="pv-caption"><span class="indicator"></span>${esc(b.caption)}</p>`;
 }
+
+// Bandeau des listes filtrées, en haut de la fiche GeniScreen.
+export const listStrip = (locale, id) => {
+  const lists = id === 'geniscreen' && blocks[locale].lists;
+  return lists ? `<div class="list-strip"><p>${icon('shield')}${esc(lists.label)}</p><ul>${lists.names.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '';
+};

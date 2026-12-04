@@ -20,7 +20,7 @@ export default {
   ],
   geniocr: [
     'Lecture et extraction des pièces, en français et en arabe',
-    'GeniOCR lit les pièces d’un dossier, en français comme en arabe, et en extrait les champs utiles. Chaque valeur incertaine est signalée pour vérification, jamais validée en silence.',
+    'GeniOCR s’appuie sur l’intelligence artificielle pour lire les pièces d’un dossier, en français comme en arabe, et en extraire les champs utiles. Chaque valeur incertaine est signalée pour vérification, jamais validée en silence.',
     'Ressaisir une pièce d’identité ou un extrait du registre du commerce prend du temps et introduit des erreurs. Les documents algériens mêlent l’arabe et le français, et la qualité des numérisations varie d’une agence à l’autre.',
     ['Reconnaissance optique de caractères (OCR)', 'Extraction structurée des champs', 'Analyse et classification des pièces administratives', 'Prise en compte des documents algériens', 'Reconnaissance du français et de l’arabe', 'Vérification de cohérence', 'Intégration par API'],
     'Un chargé de clientèle numérise la carte d’identité et l’extrait du registre du commerce d’un gérant. GeniOCR reconnaît les deux documents, préremplit le dossier et signale un numéro peu lisible, que l’analyste confirme à partir de la pièce.',
@@ -56,19 +56,19 @@ export default {
   ],
   genifraud: [
     'Détection des anomalies documentaires',
-    'GeniFraud repère les incohérences entre les pièces d’un dossier et les indices de falsification, puis explique chaque signal pour que l’analyste puisse trancher.',
+    'GeniFraud analyse le scan de chaque pièce, la vérifie auprès de sources officielles et repère les incohérences entre les pièces du dossier, puis explique chaque signal pour que l’analyste puisse trancher.',
     'Une date qui ne concorde pas, un numéro au mauvais format, une zone retouchée : les signes de fraude documentaire sont discrets et se perdent dans le volume. Un signal sans explication ne peut pas être instruit.',
-    ['Détection d’anomalies documentaires', 'Identification des incohérences', 'Analyse d’indices de falsification', 'Contrôles croisés', 'Gestion des alertes', 'Revue humaine des anomalies'],
+    ['Analyse du scan des pièces', 'Vérification auprès de sources officielles', 'Identification des incohérences', 'Contrôles croisés', 'Gestion des alertes', 'Revue humaine des anomalies'],
     'La date de naissance portée sur la pièce d’identité diffère de celle du formulaire, et la photo présente des traces de retouche. GeniFraud signale les deux points ; l’analyste demande une nouvelle pièce et documente sa conclusion.',
-    ['Recevoir les pièces', 'Croiser champs et indices', 'Signaler les écarts', 'Qualifier en revue humaine'],
+    ['Recevoir le scan des pièces', 'Analyser l’image et vérifier auprès de sources officielles', 'Signaler les écarts', 'Qualifier en revue humaine'],
     'Des examens ciblés sur les pièces qui le justifient, des conclusions motivées, et des éléments solides si une déclaration de soupçon doit être étayée.',
     'Les signaux de GeniFraud s’ajoutent au dossier GeniKYC, avec les champs concernés et l’explication du contrôle. Les contrôles actifs et leurs seuils sont paramétrés avec votre établissement.',
     [
-     ['Quel type de fraude est visé ?', 'La fraude documentaire : pièces falsifiées, modifiées ou incohérentes entre elles. La fraude sur les opérations relève de la surveillance transactionnelle.'],
+     ['Quel type de fraude est visé ?', 'La fraude documentaire : pièces falsifiées, modifiées ou incohérentes, détectées par l’analyse du scan et la vérification auprès de sources officielles. La détection de la fraude aux paiements n’est pas encore mise en place.'],
      ['Une alerte constitue-t-elle une preuve ?', 'Non. C’est un signal expliqué, qu’un analyste examine avant toute conclusion.'],
-     ['Quels contrôles sont prévus ?', 'Cohérence des informations entre les pièces, vérification des formats, des numéros et des dates, comparaison avec les données déclarées et recherche d’indices visuels de retouche.'],
-     ['Comment limiter les fausses alertes ?', 'Les contrôles actifs et leurs seuils sont paramétrables. Les conclusions des analystes servent à ajuster les règles.'],
-     ['Que devient une anomalie confirmée ?', 'L’analyste documente sa conclusion dans le dossier. La suite à donner, de la demande de pièce complémentaire à la déclaration de soupçon, relève des procédures de l’établissement.'],
+     ['Quels contrôles sont prévus ?', 'Analyse du scan (zones retouchées, polices, photo), vérification de la pièce auprès de sources officielles, cohérence des informations entre les pièces, vérification des formats, des numéros et des dates, comparaison avec les données déclarées et recherche d’indices visuels de retouche.'],
+     ['Comment limiter les fausses alertes ?', 'Les contrôles actifs et leurs seuils sont paramétrables. L’établissement s’appuie sur les conclusions de ses analystes pour ajuster ses règles.'],
+     ['Les images des pièces sont-elles envoyées à l’extérieur ?', 'Non. L’analyse se fait sur la plateforme, hébergée par GENI en Algérie ou installée chez l’établissement.'],
      ['GeniFraud remplace-t-il l’examen des originaux ?', 'Non. Il aide à cibler l’examen sur les pièces et les champs qui le justifient.']
     ]
   ],
@@ -84,7 +84,7 @@ export default {
     [
      ['Quelles listes sont filtrées ?', 'La liste récapitulative du Conseil de sécurité de l’ONU et la liste nationale algérienne, qui fondent les obligations de gel, ainsi que les listes OFAC (SDN), de l’Union européenne et du Royaume-Uni. D’autres listes peuvent s’ajouter selon la politique de l’établissement.'],
      ['Comment un homonyme est-il écarté ?', 'L’analyste compare la date de naissance, la nationalité et les identifiants disponibles, puis écarte la correspondance avec un motif obligatoire. Le motif et les éléments consultés restent dans l’historique.'],
-     ['Pourquoi filtrer aussi les listes OFAC, UE et Royaume-Uni ?', 'Ces listes ne relèvent pas toutes du droit algérien, mais les banques correspondantes et les partenaires étrangers les appliquent. Les filtrer réduit le risque de blocage ou de rejet des opérations internationales.'],
+     ['Les noms des clients sont-ils envoyés à l’étranger ?', 'Non. Seules les listes internationales de sanctions sont récupérées ; la comparaison avec vos clients se fait en Algérie, sur la plateforme hébergée par GENI ou installée chez vous.'],
      ['Les personnes politiquement exposées sont-elles couvertes ?', 'Oui, y compris les membres de leur famille et les personnes qui leur sont étroitement associées, selon les sources retenues.'],
      ['Que se passe-t-il quand une liste est mise à jour ?', 'Toute la clientèle est refiltrée, et les nouvelles correspondances arrivent directement dans la file de l’analyste.'],
      ['Le filtrage peut-il être appelé depuis un autre système ?', 'Oui, par API : en temps réel lors de l’entrée en relation, et par lots pour le portefeuille existant.']
@@ -92,7 +92,7 @@ export default {
   ],
   genirevision: [
     'Pilotage des révisions KYC',
-    'GeniRevision organisera les campagnes de révision : échéances fixées selon le risque, révisions déclenchées par un événement, et suivi de l’avancement par équipe.',
+    'GeniRevision organisera les campagnes de révision, avec l’intelligence artificielle pour aider à prioriser les dossiers : échéances fixées selon le risque, révisions déclenchées par un événement, et suivi de l’avancement par équipe.',
     'Les clients à risque élevé doivent être revus plus souvent, et un changement d’actionnaire ou une pièce expirée ne peut pas attendre l’échéance. Sans pilotage, les retards s’accumulent et restent invisibles jusqu’au contrôle.',
     ['Calendriers de révision selon les règles internes', 'Déclenchement événementiel', 'Files de travail et rappels', 'Suivi des pièces à actualiser', 'Historisation des interventions et validations'],
     'L’équipe conformité ouvre la campagne du mois : 42 dossiers à revoir. Un changement d’actionnaire signalé chez un client entreprise ajoute un dossier prioritaire, affecté à l’analyste qui suit déjà ce portefeuille.',

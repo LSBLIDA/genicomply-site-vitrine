@@ -19,7 +19,7 @@ export default {
   ],
   geniocr: [
     'Document reading and extraction, in French and Arabic',
-    'GeniOCR reads the documents in a customer file, in French and in Arabic, and extracts the fields that matter. Every uncertain value is flagged for review, never approved silently.',
+    'GeniOCR uses artificial intelligence to read the documents in a customer file, in French and in Arabic, and extract the fields that matter. Every uncertain value is flagged for review, never approved silently.',
     'Re-keying an ID card or a trade register extract takes time and introduces errors. Algerian documents mix Arabic and French, and scan quality varies from branch to branch.',
     ['Optical character recognition (OCR)', 'Structured field extraction', 'Administrative document analysis and classification', 'Support for Algerian documents', 'French and Arabic recognition', 'Consistency checks', 'API integration'],
     'A relationship manager scans a manager’s ID card and trade register extract. GeniOCR recognises both documents, pre-fills the file and flags a hard-to-read number, which the analyst confirms from the document.',
@@ -55,19 +55,19 @@ export default {
   ],
   genifraud: [
     'Document fraud detection',
-    'GeniFraud spots inconsistencies between the documents in a file and signs of forgery, then explains each signal so the analyst can decide.',
+    'GeniFraud analyses the scan of each document, checks it against official sources and spots inconsistencies between the documents in a file, then explains each signal so the analyst can decide.',
     'A date that doesn’t match, a number in the wrong format, an edited area: signs of document fraud are subtle and get lost in volume. A signal without an explanation cannot be investigated.',
-    ['Document anomaly detection', 'Inconsistency identification', 'Analysis of possible tampering', 'Cross-document checks', 'Alert management', 'Human review of anomalies'],
+    ['Document scan analysis', 'Check against official sources', 'Inconsistency identification', 'Cross-document checks', 'Alert management', 'Human review of anomalies'],
     'The date of birth on the ID card differs from the one on the form, and the photo shows signs of editing. GeniFraud flags both points; the analyst requests a new document and records the conclusion.',
-    ['Receive the documents', 'Cross-check fields and signals', 'Flag discrepancies', 'Resolve through human review'],
+    ['Receive the document scans', 'Analyse the image and check official sources', 'Flag discrepancies', 'Resolve through human review'],
     'Reviews focused on the documents that warrant them, reasoned conclusions, and solid evidence if a suspicious transaction report needs support.',
     'GeniFraud signals are added to the GeniKYC file, with the fields concerned and an explanation of the check. Active checks and thresholds are configured with your institution.',
     [
-     ['What type of fraud is covered?', 'Document fraud: forged, altered or mutually inconsistent documents. Transaction fraud falls under transaction monitoring.'],
+     ['What type of fraud is covered?', 'Document fraud: forged, altered or inconsistent documents, detected by analysing the scan and checking official sources. Payment fraud detection is not yet in place.'],
      ['Is an alert proof?', 'No. It is an explained signal that an analyst reviews before reaching any conclusion.'],
-     ['Which checks are planned?', 'Consistency of information across documents, checks on formats, numbers and dates, comparison with declared data and detection of visual signs of editing.'],
-     ['How are false alerts kept down?', 'Active checks and their thresholds are configurable. Analysts’ conclusions are used to tune the rules.'],
-     ['What happens to a confirmed anomaly?', 'The analyst records the conclusion in the file. Next steps, from requesting an additional document to filing a suspicious transaction report, follow the institution’s procedures.'],
+     ['Which checks are planned?', 'Scan analysis (edited areas, fonts, photo), checks of the document against official sources, consistency of information across documents, checks on formats, numbers and dates, comparison with declared data and detection of visual signs of editing.'],
+     ['How are false alerts kept down?', 'Active checks and their thresholds are configurable. The institution relies on its analysts’ conclusions to tune its rules.'],
+     ['Are document images sent outside?', 'No. Analysis runs on the platform, hosted by GENI in Algeria or installed at the institution.'],
      ['Does GeniFraud replace examining originals?', 'No. It helps focus the examination on the documents and fields that warrant it.']
     ]
   ],
@@ -83,7 +83,7 @@ export default {
     [
      ['Which lists are screened?', 'The UN Security Council Consolidated List and the Algerian national list, which underpin freezing duties, as well as the OFAC (SDN), European Union and United Kingdom lists. Other lists can be added according to the institution’s policy.'],
      ['How is a namesake dismissed?', 'The analyst compares the date of birth, nationality and available identifiers, then dismisses the match with a mandatory reason. The reason and the details reviewed stay in the history.'],
-     ['Why also screen against OFAC, EU and UK lists?', 'Not all of these lists fall under Algerian law, but correspondent banks and foreign partners apply them. Screening against them reduces the risk of international transactions being blocked or rejected.'],
+     ['Are customer names sent abroad?', 'No. Only the international sanctions lists are retrieved; matching against your customers runs in Algeria, on the platform hosted by GENI or installed at your premises.'],
      ['Are politically exposed persons covered?', 'Yes, including family members and close associates, depending on the sources selected.'],
      ['What happens when a list is updated?', 'The whole customer base is re-screened, and new matches go straight to the analyst’s queue.'],
      ['Can screening be called from another system?', 'Yes, by API: in real time at onboarding, and in batches for the existing portfolio.']
@@ -91,7 +91,7 @@ export default {
   ],
   genirevision: [
     'KYC review management',
-    'GeniRevision will organise review campaigns: due dates set by risk, reviews triggered by events, and progress tracked by team.',
+    'GeniRevision will organise review campaigns, with artificial intelligence helping to prioritise files: due dates set by risk, reviews triggered by events, and progress tracked by team.',
     'High-risk customers must be reviewed more often, and a change of shareholder or an expired document cannot wait for the due date. Without oversight, delays pile up and stay invisible until the inspection.',
     ['Review schedules based on internal rules', 'Event-driven reviews', 'Work queues and reminders', 'Tracking documents due for renewal', 'Review and approval history'],
     'The compliance team opens this month’s campaign: 42 files to review. A change of shareholder reported for a business customer adds a priority file, assigned to the analyst already handling that portfolio.',
