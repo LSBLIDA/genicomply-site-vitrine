@@ -89,6 +89,16 @@ export function answersContent(site, locale, ctx) {
     </div>`;
 }
 
+export function insuranceContent(locale, ctx) {
+  const x = text[locale].insurance;
+  return `<div class="subsection"><h2>${esc(x.mapTitle)}</h2>
+      <ol class="obligation-map">${x.rows.map(([need, answer]) => `<li><div class="ob-need"><span>${esc(x.need)}</span>${esc(need)}</div>
+        <span class="ob-arrow" aria-hidden="true">${icon('arrow')}</span><div class="ob-answer"><span>${esc(x.answer)}</span><bdi>${esc(answer)}</bdi></div></li>`).join('')}</ol></div>
+    <article class="panel panel-accent"><h2>${esc(x.case[0])}</h2><p>${esc(x.case[1])}</p></article>
+    <p class="scope">${icon('document')}${esc(x.note)}</p>
+    <div class="subsection reference-group"><h3>${esc(x.refs)}</h3>${ctx.refs}</div>`;
+}
+
 export function productBottom(site, locale, product, ctx) {
   const pr = text[locale].product;
   const name = { product: product.name };

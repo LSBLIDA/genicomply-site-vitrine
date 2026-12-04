@@ -188,8 +188,11 @@ test('Parcours : profils, autodiagnostic, visite guidée et Centre de réponses'
     const tour = rendered.get(artifact(locale, 'tour'));
     assert.equal(tour.match(/class="tour-step"/g)?.length, 7, `${locale} 7 étapes`);
     assert.equal(tour.match(/class="fbv"/g)?.length, 7);
+    const insurance = rendered.get(artifact(locale, 'insurance'));
+    assert.equal(insurance.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 4, `${locale} assurances`);
+    assert.ok(home.includes(`href="${route(locale, 'insurance')}"`), `${locale} carte assurances`);
     const answers = rendered.get(artifact(locale, 'answers'));
-    const expected = 6 + site.products.filter(p => p.enabled).length * 6;
+    const expected = 7 + site.products.filter(p => p.enabled).length * 6;
     assert.equal(answers.match(/<details class="faq" data-topic=/g)?.length, expected, `${locale} questions`);
   }
 });

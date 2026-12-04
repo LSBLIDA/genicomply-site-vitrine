@@ -56,7 +56,8 @@ export default {
   sectors: {
     bank: ['Banques', 'Structurer la connaissance client et les révisions KYC dans les réseaux bancaires.'],
     finance: ['Établissements financiers', 'Harmoniser les contrôles documentaires et l’évaluation du risque client.'],
-    fintech: ['FinTechs', 'Préparer des parcours d’entrée en relation numérique intégrables par API.'],
+    fintech: ['FinTech et paiement', 'Préparer des parcours d’entrée en relation numérique intégrables par API.'],
+    insurance: ['Assurances', 'Appliquer aux souscripteurs et bénéficiaires de contrats les nouvelles exigences de la CSA.'],
     payment: ['Services de paiement', 'Adapter la collecte et les contrôles à chaque type de client ou commerçant.']
   },
   workflow: [
@@ -84,6 +85,10 @@ export default {
       ['Intégration au parcours', 'Étudier des points d’intégration API pour transmettre les pièces et recueillir les résultats utiles à la décision.'],
       ['Gestion des exceptions', 'Orienter vers la revue humaine les pièces de qualité insuffisante ou les correspondances ambiguës.'],
       ['Suivi des dossiers', 'Conserver une piste de contrôle et prévoir la révision des profils, y compris pour les commerçants.']]],
+    insurance: ['Assurances', 'Depuis 2024, les assureurs ont leur propre cadre LCB-FT. GENI les aide à identifier souscripteurs et bénéficiaires, filtrer les listes et classer les risques, avec un paramétrage adapté au secteur.', [
+      ['Souscription', 'Identifier le souscripteur, l’assuré et le bénéficiaire du contrat, ainsi que les bénéficiaires effectifs d’une personne morale.'],
+      ['Points de vigilance', 'Rachat anticipé d’un contrat d’assurance vie, primes payées en espèces, changement de bénéficiaire, contrats souscrits via un courtier ou un agent.'],
+      ['Sinistres et contrôles', 'Vérifier les pièces d’un dossier de sinistre et filtrer le bénéficiaire avant le règlement.']]],
     technology: ['Technologie et architecture', 'Une architecture cible modulaire, conçue pour s’intégrer aux systèmes d’information des établissements.', [
       ['Intelligence documentaire', 'L’OCR et l’extraction structurent les données des pièces locales, en français et en arabe. Les champs incertains sont signalés puis confirmés par un analyste.'],
       ['Intégration et modularité', 'Chaque moteur GENI est conçu pour s’intégrer par API aux outils d’entrée en relation et de gestion des dossiers. Contrats d’interface, volumes et délais sont définis avec chaque établissement.'],
@@ -149,7 +154,7 @@ export default {
       ['Filtrer et geler sans délai', 'Confronter la clientèle aux listes des Nations unies et à la liste nationale, qui fondent le gel des fonds, ainsi qu’aux listes OFAC, UE et Royaume-Uni appliquées par les correspondants étrangers. Documenter le traitement de chaque correspondance.', ['geniscreen']]
     ],
     textsIntro: ['Textes de référence', 'Le cadre de référence de GENI COMPLY', 'Droit bancaire et prudentiel, dispositif anti-blanchiment, standards de contrôle interne et normes internationales, avec des liens vers les publications officielles. Les textes cités sur chaque fiche produit proviennent de cette liste.'],
-    groups: { 'bank-law': 'Droit bancaire et prudentiel national', aml: 'Dispositif national de lutte anti-blanchiment', 'ic-intl': 'Standards internationaux de contrôle interne', intl: 'Normes internationales de conformité financière', lists: 'Listes de sanctions de référence', data: 'Protection des données personnelles' },
+    groups: { 'bank-law': 'Droit bancaire et prudentiel national', aml: 'Dispositif national de lutte anti-blanchiment', 'ic-intl': 'Standards internationaux de contrôle interne', intl: 'Normes internationales de conformité financière', insurance: 'Secteur des assurances', lists: 'Listes de sanctions de référence', data: 'Protection des données personnelles' },
     disclaimer: 'Synthèse informative établie à partir des textes publiés, à jour au 3 décembre 2026. Elle ne constitue pas un avis juridique : référez-vous au Journal officiel et aux publications de la Banque d’Algérie.'
   }
 };

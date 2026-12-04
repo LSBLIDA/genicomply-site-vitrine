@@ -3,6 +3,7 @@
 // route, FAQ). Rendu dans scripts/explore.mjs, interactions dans public/assets/site.js.
 export default {
   fr: {
+    insurance: {"mapTitle": "Ce que demandent les textes du secteur, ce que fait GENI", "need": "Obligation", "answer": "Module GENI", "rows": [["Identifier et vérifier le souscripteur, l’assuré, le bénéficiaire du contrat et les bénéficiaires effectifs", "GeniKYC · GeniOCR"], ["Appliquer les mesures de gel et la vigilance renforcée aux PPE, à la souscription et avant tout règlement", "GeniScreen"], ["Mener l’autoévaluation des risques et classer chaque client", "GeniRisk"], ["Repérer les pièces incohérentes ou falsifiées à la souscription comme au sinistre", "GeniFraud"]], "case": ["Cas d’usage", "Un contrat d’assurance vie est racheté six mois après sa souscription, et le versement est demandé vers un tiers. GeniScreen filtre le nouveau bénéficiaire, GeniRisk relève le niveau de risque, et l’analyste documente sa décision avant le règlement."], "note": "GENI a été conçu d’abord pour la procédure KYC bancaire. Pour un assureur, les pièces, les rôles (souscripteur, assuré, bénéficiaire, intermédiaire) et les règles sont paramétrés avec vos équipes.", "refs": "Textes du secteur des assurances"},
     pages: {
       diagnostic: ['Autodiagnostic LCB-FT', 'Dix questions pour situer votre dispositif de vigilance et repérer vos priorités. Trois minutes, sans inscription.'],
       tour: ['Suivez un dossier', 'De l’agence à la révision : suivez l’ouverture de compte d’une SARL fictive et voyez chaque module GENI entrer en jeu.'],
@@ -62,6 +63,7 @@ export default {
       search: 'Rechercher une question', placeholder: 'Ex. liste nationale, API, arabe…', all: 'Tout', general: 'Questions générales',
       count: '{n} question(s)', empty: ['Aucune réponse pour cette recherche.', 'Posez votre question : un expert GENI vous répond.'], ask: 'Poser ma question',
       generalQs: [
+        ['GENI convient-il aussi aux compagnies d’assurance ?', 'Oui. Depuis le règlement n° 01 de 2024 de la Commission de supervision des assurances, les assureurs ont des obligations de vigilance proches de celles des banques. Les rôles propres au secteur (souscripteur, assuré, bénéficiaire, intermédiaire) sont paramétrés avec vos équipes.'],
         ['Peut-on commencer par un seul module ?', 'Oui. La gamme est modulaire : un établissement peut démarrer par GeniKYC ou GeniScreen, puis ajouter les autres modules sur le même dossier client.'],
         ['GENI remplace-t-il l’analyste conformité ?', 'Non. Les moteurs proposent, contrôlent et expliquent ; les décisions restent prises par des personnes habilitées, et chaque action est journalisée.'],
         ['Où sont hébergées les données ?', 'L’architecture cible prévoit un déploiement sur l’infrastructure de l’établissement. Les modalités sont arrêtées avec vos équipes informatique et sécurité.'],
@@ -89,6 +91,7 @@ export default {
     }
   },
   en: {
+    insurance: {"mapTitle": "What the sector’s texts require, what GENI does", "need": "Obligation", "answer": "GENI module", "rows": [["Identify and verify the policyholder, the insured, the contract beneficiary and beneficial owners", "GeniKYC · GeniOCR"], ["Apply freezing measures and enhanced due diligence on PEPs, at underwriting and before any payment", "GeniScreen"], ["Carry out the risk self-assessment and rate each customer", "GeniRisk"], ["Spot inconsistent or forged documents at underwriting and at claim", "GeniFraud"]], "case": ["Use case", "A life policy is surrendered six months after it was taken out, with payment requested to a third party. GeniScreen screens the new beneficiary, GeniRisk raises the risk rating, and the analyst records the decision before payment."], "note": "GENI was designed first for the banking KYC procedure. For an insurer, documents, roles (policyholder, insured, beneficiary, intermediary) and rules are configured with your teams.", "refs": "Insurance sector texts"},
     pages: {
       diagnostic: ['AML/CFT self-assessment', 'Ten questions to gauge your due diligence framework and spot your priorities. Three minutes, no sign-up.'],
       tour: ['Follow a file', 'From branch to review: follow a fictional limited company opening an account and see each GENI module come into play.'],
@@ -148,6 +151,7 @@ export default {
       search: 'Search a question', placeholder: 'e.g. national list, API, Arabic…', all: 'All', general: 'General questions',
       count: '{n} question(s)', empty: ['No answer matches this search.', 'Ask your question: a GENI expert will reply.'], ask: 'Ask my question',
       generalQs: [
+        ['Is GENI suitable for insurance companies too?', 'Yes. Since Regulation No. 01 of 2024 of the Insurance Supervision Commission, insurers have due diligence obligations close to those of banks. Sector-specific roles (policyholder, insured, beneficiary, intermediary) are configured with your teams.'],
         ['Can we start with a single module?', 'Yes. The range is modular: an institution can start with GeniKYC or GeniScreen, then add other modules on the same customer file.'],
         ['Does GENI replace the compliance analyst?', 'No. The engines suggest, check and explain; decisions remain with authorised people, and every action is logged.'],
         ['Where is the data hosted?', 'The target architecture provides for deployment on the institution’s infrastructure. Arrangements are agreed with your IT and security teams.'],
@@ -175,6 +179,7 @@ export default {
     }
   },
   ar: {
+    insurance: {"mapTitle": "ما تفرضه نصوص القطاع وما يقوم به GENI", "need": "الالتزام", "answer": "وحدة GENI", "rows": [["تحديد هوية المكتتب والمؤمَّن له والمستفيد من العقد والمستفيدين الحقيقيين والتحقق منها", "GeniKYC · GeniOCR"], ["تطبيق تدابير التجميد واليقظة المعزّزة تجاه الأشخاص المعرّضين سياسيًا عند الاكتتاب وقبل أي تسديد", "GeniScreen"], ["إجراء التقييم الذاتي للمخاطر وتصنيف كل عميل", "GeniRisk"], ["رصد المستندات المتناقضة أو المزوّرة عند الاكتتاب وعند الحادث", "GeniFraud"]], "case": ["حالة استخدام", "يُسترد عقد تأمين على الحياة بعد ستة أشهر من اكتتابه مع طلب الدفع لطرف ثالث. يفحص GeniScreen المستفيد الجديد، ويرفع GeniRisk مستوى المخاطر، ويوثّق المحلل قراره قبل التسديد."], "note": "صُمّم GENI أولًا لإجراء معرفة العميل المصرفي. وبالنسبة لشركة التأمين، تُضبط المستندات والأدوار (المكتتب، المؤمَّن له، المستفيد، الوسيط) والقواعد مع فرقك.", "refs": "نصوص قطاع التأمين"},
     pages: {
       diagnostic: ['تشخيص ذاتي لمكافحة غسل الأموال وتمويل الإرهاب', 'عشرة أسئلة لتقييم منظومة اليقظة لديك وتحديد أولوياتك. ثلاث دقائق دون تسجيل.'],
       tour: ['تابع ملفًا', 'من الوكالة إلى المراجعة: تابع فتح حساب لشركة افتراضية وشاهد تدخّل كل وحدة من GENI.'],
@@ -234,6 +239,7 @@ export default {
       search: 'ابحث عن سؤال', placeholder: 'مثلًا: القائمة الوطنية، API، العربية…', all: 'الكل', general: 'أسئلة عامة',
       count: '{n} سؤال', empty: ['لا يوجد جواب لهذا البحث.', 'اطرح سؤالك وسيجيبك خبير من GENI.'], ask: 'اطرح سؤالي',
       generalQs: [
+        ['هل يناسب GENI شركات التأمين أيضًا؟', 'نعم. منذ النظام رقم 01 لسنة 2024 للجنة الإشراف على التأمينات، أصبحت على شركات التأمين التزامات يقظة قريبة من التزامات البنوك. وتُضبط الأدوار الخاصة بالقطاع (المكتتب، المؤمَّن له، المستفيد، الوسيط) مع فرقك.'],
         ['هل يمكن البدء بوحدة واحدة؟', 'نعم. المجموعة معيارية: يمكن للمؤسسة البدء بـGeniKYC أو GeniScreen ثم إضافة الوحدات الأخرى على ملف العميل نفسه.'],
         ['هل يحل GENI محل محلل الامتثال؟', 'لا. تقترح المحركات وتتحقق وتشرح، وتبقى القرارات بيد أشخاص مؤهَّلين، وتُسجَّل كل عملية.'],
         ['أين تُستضاف البيانات؟', 'تنص البنية المستهدفة على النشر في البنية التحتية للمؤسسة، وتُحدَّد الكيفيات مع فرق الإعلام الآلي والأمن لديك.'],

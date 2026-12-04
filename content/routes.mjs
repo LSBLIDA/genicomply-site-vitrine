@@ -15,6 +15,7 @@ export const routes = {
   bank: ['secteurs/banques', 'industries/banking', 'القطاعات/البنوك'],
   finance: ['secteurs/etablissements-financiers', 'industries/financial-institutions', 'القطاعات/المؤسسات-المالية'],
   fintech: ['secteurs/fintech-paiements', 'industries/fintech-payments', 'القطاعات/التقنية-المالية'],
+  insurance: ['secteurs/assurances', 'industries/insurance', 'القطاعات/التأمين'],
   technology: ['technologie', 'technology', 'التكنولوجيا'],
   security: ['securite-et-donnees', 'security-and-data', 'أمن-البيانات'],
   resources: ['ressources', 'resources', 'الموارد'],

@@ -272,6 +272,42 @@ export const references = {
     ar: ['قائمة العقوبات البريطانية (UK Sanctions List)',
       'المصدر الرسمي الوحيد للتصنيفات البريطانية منذ إغلاق القائمة الموحدة لمكتب OFSI في 28 يناير 2026.']
   },
+  'csa-reg-01-2024': {
+    url: 'https://cna.dz/wp-content/uploads/2024/11/Reglement-BAFT-N%C2%B01-Francais-1.pdf',
+    fr: ['Règlement n° 01 du 6 novembre 2024 de la Commission de supervision des assurances',
+      'Obligations LBC/FT/FP des sociétés d’assurance, de réassurance et des courtiers : vigilance, contrôle interne, déclaration de soupçon.'],
+    en: ['Regulation No. 01 of 6 November 2024 of the Insurance Supervision Commission',
+      'AML/CFT/CPF obligations of insurers, reinsurers and brokers: due diligence, internal control, suspicious transaction reporting.'],
+    ar: ['النظام رقم 01 المؤرخ في 6 نوفمبر 2024 للجنة الإشراف على التأمينات',
+      'التزامات شركات التأمين وإعادة التأمين والسماسرة في مكافحة غسل الأموال وتمويل الإرهاب وانتشار التسلح: اليقظة والرقابة الداخلية والإخطار بالشبهة.']
+  },
+  'csa-instr-01-2024': {
+    url: 'https://news.radioalgerie.dz/fr/node/63858',
+    fr: ['Instruction n° 1 du 21 novembre 2024 de la Commission de supervision des assurances',
+      'Mesures renforcées de vigilance à l’égard des clients et politique d’acceptation des clients (présentation par Radio Algérie, source secondaire).'],
+    en: ['Instruction No. 1 of 21 November 2024 of the Insurance Supervision Commission',
+      'Enhanced customer due diligence and customer acceptance policy (as presented by Radio Algérie, secondary source).'],
+    ar: ['التعليمة رقم 1 المؤرخة في 21 نوفمبر 2024 للجنة الإشراف على التأمينات',
+      'تدابير يقظة معزّزة تجاه العملاء وسياسة قبول العملاء (عرض الإذاعة الجزائرية، مصدر ثانوي).']
+  },
+  'csa-ld-2025': {
+    url: 'https://gam.dz/wp-content/uploads/Directive-PCSA-N%C2%B092-CSA-du-03-juin-2025-lignes-directrices-en-matiere-de-lutte-contre-le-blanchiment-dargent.pdf',
+    fr: ['Lignes directrices n° 01 et n° 02 du 1er juin 2025 de la Commission de supervision des assurances',
+      'Autoévaluation des risques (n° 01) et mesures de vigilance à l’égard de la clientèle (n° 02), transmises aux assureurs le 3 juin 2025.'],
+    en: ['Guidelines No. 01 and No. 02 of 1 June 2025 of the Insurance Supervision Commission',
+      'Risk self-assessment (No. 01) and customer due diligence measures (No. 02), sent to insurers on 3 June 2025.'],
+    ar: ['الخطوط التوجيهية رقم 01 ورقم 02 المؤرخة في 1 يونيو 2025 للجنة الإشراف على التأمينات',
+      'التقييم الذاتي للمخاطر (رقم 01) وتدابير اليقظة تجاه العملاء (رقم 02)، أُرسلت إلى شركات التأمين في 3 يونيو 2025.']
+  },
+  'cna-guide-2026': {
+    url: 'https://www.atlas-mag.net/fr/articles/lutte-contre-le-blanchiment-dargent-et-le-financement-du-terrorisme-en-algerie',
+    fr: ['Guide du Conseil national des assurances sur la prévention et la lutte contre le BA-FT (janvier 2026)',
+      'Manuel de mise en œuvre pour identifier les risques et organiser le dispositif de vigilance des assureurs (présentation par Atlas Magazine, source secondaire).'],
+    en: ['National Insurance Council guide on preventing and combating ML/TF (January 2026)',
+      'Implementation manual to identify risks and organise insurers’ due diligence framework (as presented by Atlas Magazine, secondary source).'],
+    ar: ['دليل المجلس الوطني للتأمينات حول الوقاية من تبييض الأموال وتمويل الإرهاب ومكافحتهما (يناير 2026)',
+      'دليل تطبيقي لتحديد المخاطر وتنظيم منظومة اليقظة لدى شركات التأمين (عرض مجلة أطلس، مصدر ثانوي).']
+  },
   'loi-18-07': {
     url: 'https://www.joradp.dz/FTP/jo-francais/2018/F2018034.pdf#page=10',
     fr: ['Loi n° 18-07 du 10 juin 2018 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée et complétée par la loi n° 25-11 du 24 juillet 2025',
@@ -301,5 +337,6 @@ export const referenceGroups = [
   ['ic-intl', ['coso-2013', 'iia-3-lignes', 'bcbs-gouvernance', 'bcbs-conformite']],
   ['intl', ['gafi-recos', 'gafi-bo', 'ocde']],
   ['lists', ['onu-liste', 'ofac-sdn', 'ue-liste', 'uk-liste']],
+  ['insurance', ['csa-reg-01-2024', 'csa-instr-01-2024', 'csa-ld-2025', 'cna-guide-2026']],
   ['data', ['loi-18-07']]
 ];

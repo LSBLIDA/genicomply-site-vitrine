@@ -56,7 +56,8 @@ export default {
   sectors: {
     bank: ['Banks', 'Structure customer due diligence and KYC reviews across banking networks.'],
     finance: ['Financial institutions', 'Standardise document checks and customer risk assessments.'],
-    fintech: ['FinTechs', 'Prepare digital onboarding workflows with API integration in mind.'],
+    fintech: ['FinTech and payments', 'Prepare digital onboarding workflows with API integration in mind.'],
+    insurance: ['Insurance', 'Apply the new CSA requirements to policyholders and contract beneficiaries.'],
     payment: ['Payment services', 'Adapt document collection and checks to each customer or merchant type.']
   },
   workflow: [
@@ -84,6 +85,10 @@ export default {
       ['Workflow integration', 'Explore API touchpoints to submit documents and retrieve information for a decision.'],
       ['Exception handling', 'Refer poor-quality documents and ambiguous matches for human review.'],
       ['File follow-up', 'Keep an audit trail and plan periodic reviews, including for merchants.']]],
+    insurance: ['Insurance', 'Since 2024, insurers have their own AML/CFT framework. GENI helps them identify policyholders and beneficiaries, screen lists and rate risks, configured for the sector.', [
+      ['Underwriting', 'Identify the policyholder, the insured and the contract beneficiary, as well as the beneficial owners of a legal entity.'],
+      ['Points of vigilance', 'Early surrender of a life policy, premiums paid in cash, change of beneficiary, policies sold through a broker or agent.'],
+      ['Claims and checks', 'Check the documents in a claim file and screen the beneficiary before payment.']]],
     technology: ['Technology and architecture', 'A modular architecture designed to work with institutions’ existing systems.', [
       ['Document intelligence', 'OCR and extraction structure data from local documents in French and Arabic. Uncertain fields are flagged and confirmed by an analyst.'],
       ['Integration and modularity', 'Each GENI engine is designed to connect through APIs to onboarding and file management tools. Interface contracts, volumes and timing are agreed with each institution.'],
@@ -149,7 +154,7 @@ export default {
       ['Screen and freeze without delay', 'Check customers against United Nations lists and the national list, which underpin asset freezing, and against OFAC, EU and UK lists applied by foreign correspondent banks. Document how each match is handled.', ['geniscreen']]
     ],
     textsIntro: ['Reference texts', 'The GENI COMPLY reference framework', 'Banking and prudential law, the anti-money laundering framework, internal control standards and international standards, with links to official publications. The texts cited on each product page come from this list.'],
-    groups: { 'bank-law': 'National banking and prudential law', aml: 'National anti-money laundering framework', 'ic-intl': 'International internal control standards', intl: 'International financial compliance standards', lists: 'Reference sanctions lists', data: 'Personal data protection' },
+    groups: { 'bank-law': 'National banking and prudential law', aml: 'National anti-money laundering framework', 'ic-intl': 'International internal control standards', intl: 'International financial compliance standards', insurance: 'Insurance sector', lists: 'Reference sanctions lists', data: 'Personal data protection' },
     disclaimer: 'Informative summary based on published texts, as of 3 December 2026. It is not legal advice: refer to the Official Journal and Bank of Algeria publications.'
   }
 };
