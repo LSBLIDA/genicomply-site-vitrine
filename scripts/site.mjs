@@ -294,7 +294,7 @@ function home(site, t, locale, articles) {
   <section class="band intro-video"><div class="wrap">${videoLayout(h.introBlock, 'geni-presentation')}</div></section>
   ${(() => { const pp = peopleText[locale]; return `<section class="band people-band"><div class="wrap">
     <div class="people-head"><p class="eyebrow">${esc(pp.eyebrow)}</p><h2>${esc(pp.title)}</h2><p>${esc(pp.text)}</p></div>
-    <div class="people-grid">${pp.photos.map(([cap, alt], i) => `<figure class="people-photo"><img src="/assets/people/equipe-${i + 1}.jpg" alt="${esc(alt)}" width="960" height="640" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
+    <div class="people-grid">${pp.photos.map(([cap, alt], i) => `<figure class="people-photo"><img src="/assets/people/equipe-${i + 1}.jpg" alt="${esc(alt)}" width="960" height="560" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
   </div></section>`; })()}
   <section class="band profiles-band"><div class="wrap">${sectionIntro(profileIntro(locale))}${profileCards(locale, link)}</div></section>
   <section class="band"><div class="wrap">${sectionIntro(h.portfolio)}${familyGroups(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
