@@ -1847,3 +1847,8 @@ button, input, select { font-family: inherit; }
 .clm-pipe-4 { left: 75.66%; top: 35.00%; width: 20.39%; height: 68.33%; }
 .clm-pipe-4 img { width: 490.32%; height: 146.34%; left: -370.97%; top: -51.22%; }
 .clm-pipe-3 { outline: 2px solid #94a03e; outline-offset: 6px; }
+
+/* Variante « photo entière » (une fiche sur deux environ) */
+.clm-wins-plain { aspect-ratio: auto; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.clm-wins-plain img { display: block; inline-size: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2rem; box-shadow: 0 30px 60px -36px rgb(0 0 0 / .6); }
+.clm-plain-tube { position: absolute; inset-inline-end: -1.2rem; inset-block-start: 1.2rem; inline-size: 18%; block-size: 46%; border-radius: 999px; border: 2px solid #94a03e; pointer-events: none; }
