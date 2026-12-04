@@ -73,7 +73,7 @@ export default {
         ['GENI convient-il aussi aux compagnies d’assurance ?', 'Oui. Depuis le règlement n° 01 de 2024 de la Commission de supervision des assurances, les assureurs ont des obligations de vigilance proches de celles des banques. Les rôles propres au secteur (souscripteur, assuré, bénéficiaire, intermédiaire) sont paramétrés avec vos équipes.'],
         ['Peut-on commencer par un seul module ?', 'Oui. La gamme est modulaire : un établissement peut démarrer par GeniKYC ou GeniScreen, puis ajouter les autres modules sur le même dossier client.'],
         ['GENI remplace-t-il l’analyste conformité ?', 'Non. Les moteurs proposent, contrôlent et expliquent ; les décisions restent prises par des personnes habilitées, et chaque action est journalisée.'],
-        ['Où sont hébergées les données ?', 'En Algérie. Les seuls échanges avec l’étranger concernent la récupération des listes internationales de sanctions (ONU, OFAC, UE, Royaume-Uni) ; le filtrage des clients se fait en Algérie, dans le respect de la loi n° 18-07 modifiée par la loi n° 25-11.'],
+        ['Où sont hébergées les données ?', 'En Algérie : la plateforme est hébergée par GENI en Algérie ou installée chez l’établissement. Les seuls échanges avec l’étranger concernent la récupération des listes internationales de sanctions (ONU, OFAC, UE, Royaume-Uni) ; le filtrage des clients se fait en Algérie, dans le respect de la loi n° 18-07 modifiée par la loi n° 25-11.'],
         ['Quelles données personnelles sont traitées ?', 'Celles qu’exigent les obligations de vigilance, dans le cadre de la loi n° 18-07 sur la protection des données personnelles.'],
         ['Comment GENI suit-il les évolutions réglementaires ?', 'Seuils, listes filtrées, grilles de risque et échéances sont paramétrables. La page Contexte réglementaire recense les textes suivis.'],
         ['Comment se déroule un projet ?', 'Il commence par un cadrage avec vos équipes conformité et informatique : périmètre, procédures, interfaces et droits d’accès.']
@@ -168,7 +168,7 @@ export default {
         ['Is GENI suitable for insurance companies too?', 'Yes. Since Regulation No. 01 of 2024 of the Insurance Supervision Commission, insurers have due diligence obligations close to those of banks. Sector-specific roles (policyholder, insured, beneficiary, intermediary) are configured with your teams.'],
         ['Can we start with a single module?', 'Yes. The range is modular: an institution can start with GeniKYC or GeniScreen, then add other modules on the same customer file.'],
         ['Does GENI replace the compliance analyst?', 'No. The engines suggest, check and explain; decisions remain with authorised people, and every action is logged.'],
-        ['Where is the data hosted?', 'In Algeria. The only exchanges abroad are retrieving the international sanctions lists (UN, OFAC, EU, United Kingdom); customer screening runs in Algeria, in line with Law No. 18-07 as amended by Law No. 25-11.'],
+        ['Where is the data hosted?', 'In Algeria: the platform is hosted by GENI in Algeria or installed at the institution. The only exchanges abroad are retrieving the international sanctions lists (UN, OFAC, EU, United Kingdom); customer screening runs in Algeria, in line with Law No. 18-07 as amended by Law No. 25-11.'],
         ['What personal data is processed?', 'The data required by due diligence obligations, under Law No. 18-07 on personal data protection.'],
         ['How does GENI keep up with regulatory change?', 'Thresholds, screened lists, risk grids and due dates are configurable. The Regulatory context page lists the texts we follow.'],
         ['How does a project run?', 'It starts with scoping alongside your compliance and IT teams: scope, procedures, interfaces and access rights.']
@@ -263,7 +263,7 @@ export default {
         ['هل يناسب GENI شركات التأمين أيضًا؟', 'نعم. منذ النظام رقم 01 لسنة 2024 للجنة الإشراف على التأمينات، أصبحت على شركات التأمين التزامات يقظة قريبة من التزامات البنوك. وتُضبط الأدوار الخاصة بالقطاع (المكتتب، المؤمَّن له، المستفيد، الوسيط) مع فرقك.'],
         ['هل يمكن البدء بوحدة واحدة؟', 'نعم. المجموعة معيارية: يمكن للمؤسسة البدء بـGeniKYC أو GeniScreen ثم إضافة الوحدات الأخرى على ملف العميل نفسه.'],
         ['هل يحل GENI محل محلل الامتثال؟', 'لا. تقترح المحركات وتتحقق وتشرح، وتبقى القرارات بيد أشخاص مؤهَّلين، وتُسجَّل كل عملية.'],
-        ['أين تُستضاف البيانات؟', 'في الجزائر. ويقتصر التبادل مع الخارج على استرجاع قوائم العقوبات الدولية (الأمم المتحدة، OFAC، الاتحاد الأوروبي، المملكة المتحدة)، ويتم فحص العملاء في الجزائر وفق القانون رقم 18-07 المعدّل بالقانون رقم 25-11.'],
+        ['أين تُستضاف البيانات؟', 'في الجزائر: تستضيف GENI المنصة في الجزائر أو تُثبَّت لدى المؤسسة. ويقتصر التبادل مع الخارج على استرجاع قوائم العقوبات الدولية (الأمم المتحدة، OFAC، الاتحاد الأوروبي، المملكة المتحدة)، ويتم فحص العملاء في الجزائر وفق القانون رقم 18-07 المعدّل بالقانون رقم 25-11.'],
         ['ما المعطيات الشخصية التي تُعالَج؟', 'تلك التي تقتضيها التزامات اليقظة، في إطار القانون رقم 18-07 المتعلق بحماية المعطيات الشخصية.'],
         ['كيف يواكب GENI التطورات التنظيمية؟', 'العتبات والقوائم المفحوصة وشبكات المخاطر والمواعيد قابلة للضبط، وتعرض صفحة الإطار التنظيمي النصوص المتابَعة.'],
         ['كيف يسير المشروع؟', 'يبدأ بتأطير مع فرق الامتثال والإعلام الآلي: النطاق والإجراءات والواجهات وصلاحيات الوصول.']

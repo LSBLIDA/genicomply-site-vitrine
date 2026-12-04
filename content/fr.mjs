@@ -44,7 +44,7 @@ export default {
       ['Contexte algérien', 'Des contrôles alignés sur la réglementation algérienne et les documents administratifs locaux.'],
       ['Français et arabe', 'Des parcours multilingues et une extraction des documents en français et en arabe.'],
       ['Règles configurables', 'Des circuits de validation et des paramètres de risque adaptés aux politiques internes.'],
-      ['Architecture modulaire', 'Des modules intégrables par API, pensés pour un déploiement sur l’infrastructure de l’établissement.'],
+      ['Architecture modulaire', 'Des modules intégrables par API, hébergés par GENI en Algérie ou installés chez l’établissement.'],
       ['Décisions traçables', 'Un historique des contrôles, de la revue humaine et du motif de chaque décision.']
     ],
     tech: ['Architecture et sécurité', 'Des contrôles que vos équipes peuvent expliquer', 'Intelligence documentaire et IA assistent les analystes sans décider à leur place. API, gestion des accès et journalisation documentent chaque décision et facilitent la revue humaine.'],
@@ -92,12 +92,12 @@ export default {
     technology: ['Technologie et architecture', 'Une architecture cible modulaire, conçue pour s’intégrer aux systèmes d’information des établissements.', [
       ['Intelligence documentaire', 'L’OCR et l’extraction structurent les données des pièces locales, en français et en arabe. Les champs incertains sont signalés puis confirmés par un analyste.'],
       ['Intégration et modularité', 'Chaque moteur GENI est conçu pour s’intégrer par API aux outils d’entrée en relation et de gestion des dossiers. Contrats d’interface, volumes et délais sont définis avec chaque établissement.'],
-      ['Modes de déploiement', 'La gamme est pensée pour une installation sur l’infrastructure de l’établissement. Prérequis, responsabilités d’exploitation et plan de reprise sont fixés avec ses équipes.']]],
+      ['Modes de déploiement', 'Deux options : hébergement par GENI en Algérie, ou installation sur l’infrastructure de l’établissement. Prérequis, responsabilités d’exploitation et plan de reprise sont fixés avec ses équipes.']]],
     security: ['Sécurité et protection des données', 'Les principes de sécurité, de protection des données et de gouvernance de l’IA qui guident la conception de la gamme GENI.', [
       ['Accès et séparation des rôles', 'Habilitations par rôle et séparation entre préparation, validation et contrôle du dossier, dans l’esprit du modèle des trois lignes : opérations, conformité, audit interne. Personne ne valide seul ce qu’il a préparé.'],
       ['Traçabilité des opérations', 'Les traitements sont journalisés : qui a consulté ou modifié un dossier, quand et sur quelle base. L’origine de chaque résultat automatique reste identifiable.'],
       ['Gouvernance de l’IA', 'L’IA propose, l’analyste décide. Chaque résultat automatique indique sa source et son niveau de confiance, aucune décision défavorable au client n’est prise sans revue humaine, et les règles et modèles utilisés sont versionnés.'],
-      ['Localisation des données', 'La gamme est conçue pour être déployée sur l’infrastructure de l’établissement, afin que les pièces et données clients restent dans son périmètre et sous son contrôle.'],
+      ['Localisation des données', 'Hébergées par GENI en Algérie ou installées chez l’établissement : dans les deux cas, les pièces et données clients restent en Algérie. Seules les listes internationales de sanctions sont récupérées à l’étranger.'],
       ['Minimisation et conservation', 'Seules les données utiles au dossier sont traitées. Durées de conservation, accès aux journaux et demandes des personnes concernées suivent la politique de l’établissement et la loi n° 18-07.'],
       ['Revue et qualification', 'Les contrôles sensibles restent soumis à la revue des équipes habilitées. Les mesures de sécurité sont qualifiées avec chaque établissement, selon son contexte et ses exigences.']]],
     resources: ['Ressources et actualités', 'Parcours, fiches pratiques et veille réglementaire algérienne : de quoi comprendre vos obligations et voir ce qui a changé.'],

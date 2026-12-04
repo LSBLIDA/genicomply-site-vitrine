@@ -35,7 +35,7 @@ export default {
       eyebrow: 'Protection des données', title: 'La loi n° 18-07 au cœur de GENI. Vos données hébergées en Algérie.',
       intro: 'La loi n° 18-07 relative à la protection des données personnelles, modifiée et complétée par la loi n° 25-11 du 24 juillet 2025, encadre chaque traitement : finalité, sécurité, durées de conservation, délégué à la protection des données, registres et transferts vers l’étranger.',
       points: [
-        ['pin', 'Hébergé en Algérie', 'Les données des clients sont hébergées et traitées en Algérie.'],
+        ['pin', 'Hébergé en Algérie', 'Hébergement par GENI en Algérie ou installation chez vous : les données des clients restent en Algérie.'],
         ['globe', 'Seules les listes viennent de l’étranger', 'Les listes internationales de sanctions (ONU, OFAC, UE, Royaume-Uni) sont récupérées ; le filtrage des clients se fait en Algérie.'],
         ['document', 'Des données utiles, pas plus', 'Seules les informations nécessaires aux obligations de vigilance sont collectées et traitées.'],
         ['lock', 'Des accès limités et tracés', 'Habilitations par rôle et journalisation de chaque consultation et de chaque modification.'],
@@ -51,7 +51,7 @@ export default {
         ['pin', 'Conçu pour le cadre algérien', 'Procédure KYC de la Banque d’Algérie, liste nationale, documents en arabe et en français : le cadre local est le point de départ, pas une adaptation.'],
         ['user', 'L’IA assiste, l’humain décide', 'Les moteurs proposent, contrôlent et expliquent. Chaque décision reste prise par une personne habilitée.'],
         ['document', 'Tout est tracé', 'Chaque pièce, contrôle et décision garde son auteur, sa date et son motif, prêts pour le contrôle interne et l’inspection.'],
-        ['lock', 'Vos données protégées', 'Déploiement sur l’infrastructure de l’établissement, dans le respect de la loi n° 18-07 modifiée par la loi n° 25-11.']
+        ['lock', 'Vos données protégées', 'Hébergement par GENI en Algérie ou installation chez l’établissement, dans le respect de la loi n° 18-07 modifiée par la loi n° 25-11.']
       ],
       frameworkTitle: 'Notre cadre de référence',
       frameworkIntro: 'Quatre blocs de textes guident la conception de la gamme.',
@@ -96,7 +96,7 @@ export default {
       eyebrow: 'Data protection', title: 'Law No. 18-07 at the heart of GENI. Your data hosted in Algeria.',
       intro: 'Law No. 18-07 on personal data protection, amended and supplemented by Law No. 25-11 of 24 July 2025, governs every processing operation: purpose, security, retention periods, data protection officer, records and transfers abroad.',
       points: [
-        ['pin', 'Hosted in Algeria', 'Customer data is hosted and processed in Algeria.'],
+        ['pin', 'Hosted in Algeria', 'Hosted by GENI in Algeria or installed on your premises: customer data stays in Algeria.'],
         ['globe', 'Only the lists come from abroad', 'International sanctions lists (UN, OFAC, EU, United Kingdom) are retrieved; customer screening runs in Algeria.'],
         ['document', 'Only the data you need', 'Only the information required by due diligence obligations is collected and processed.'],
         ['lock', 'Limited, traceable access', 'Role-based permissions and logging of every view and every change.'],
@@ -112,7 +112,7 @@ export default {
         ['pin', 'Built for the Algerian framework', 'Bank of Algeria KYC procedure, national list, documents in Arabic and French: the local framework is the starting point, not an adaptation.'],
         ['user', 'AI assists, people decide', 'The engines suggest, check and explain. Every decision is taken by an authorised person.'],
         ['document', 'Everything is traceable', 'Each document, check and decision keeps its author, date and reason, ready for internal control and inspections.'],
-        ['lock', 'Your data protected', 'Deployment on the institution’s infrastructure, in line with Law No. 18-07 as amended by Law No. 25-11.']
+        ['lock', 'Your data protected', 'Hosting by GENI in Algeria or installation at the institution, in line with Law No. 18-07 as amended by Law No. 25-11.']
       ],
       frameworkTitle: 'Our reference framework',
       frameworkIntro: 'Four groups of texts guide the design of the range.',
@@ -157,7 +157,7 @@ export default {
       eyebrow: 'حماية المعطيات', title: 'القانون رقم 18-07 في صميم GENI. بياناتك مستضافة في الجزائر.',
       intro: 'يؤطّر القانون رقم 18-07 المتعلق بحماية المعطيات الشخصية، المعدّل والمتمّم بالقانون رقم 25-11 المؤرخ في 24 يوليو 2025، كل معالجة: الغاية والأمن ومدد الحفظ ومندوب حماية المعطيات والسجلات والنقل نحو الخارج.',
       points: [
-        ['pin', 'مستضاف في الجزائر', 'تُستضاف بيانات العملاء وتُعالج في الجزائر.'],
+        ['pin', 'مستضاف في الجزائر', 'استضافة لدى GENI في الجزائر أو تثبيت لديكم: تبقى بيانات العملاء في الجزائر.'],
         ['globe', 'القوائم وحدها تأتي من الخارج', 'تُسترجع قوائم العقوبات الدولية (الأمم المتحدة، OFAC، الاتحاد الأوروبي، المملكة المتحدة)، ويتم فحص العملاء في الجزائر.'],
         ['document', 'المعطيات الضرورية فقط', 'لا تُجمع ولا تُعالج إلا المعلومات التي تقتضيها التزامات اليقظة.'],
         ['lock', 'وصول محدود وقابل للتتبّع', 'صلاحيات حسب الدور وتسجيل كل اطلاع وكل تعديل.'],
@@ -173,7 +173,7 @@ export default {
         ['pin', 'مصمَّم للإطار الجزائري', 'إجراء معرفة العميل لبنك الجزائر، والقائمة الوطنية، والمستندات بالعربية والفرنسية: الإطار المحلي نقطة الانطلاق وليس تكييفًا لاحقًا.'],
         ['user', 'الذكاء الاصطناعي يساعد والإنسان يقرّر', 'تقترح المحركات وتتحقق وتشرح، ويبقى كل قرار بيد شخص مؤهَّل.'],
         ['document', 'كل شيء قابل للتتبّع', 'يحتفظ كل مستند وتحقق وقرار بصاحبه وتاريخه وتعليله، جاهزًا للرقابة الداخلية والتفتيش.'],
-        ['lock', 'بياناتك محمية', 'النشر على البنية التحتية للمؤسسة، وفق القانون رقم 18-07 المعدّل بالقانون رقم 25-11.']
+        ['lock', 'بياناتك محمية', 'استضافة لدى GENI في الجزائر أو تثبيت لدى المؤسسة، وفق القانون رقم 18-07 المعدّل بالقانون رقم 25-11.']
       ],
       frameworkTitle: 'إطارنا المرجعي',
       frameworkIntro: 'أربع مجموعات من النصوص توجّه تصميم المجموعة.',

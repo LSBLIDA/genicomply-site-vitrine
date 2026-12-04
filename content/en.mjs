@@ -44,7 +44,7 @@ export default {
       ['Algerian context', 'Controls aligned with Algerian regulations and local administrative documents.'],
       ['French and Arabic', 'Multilingual workflows and data extraction from documents in French and Arabic.'],
       ['Configurable rules', 'Approval workflows and risk settings adapted to internal policies.'],
-      ['Modular architecture', 'Modules that integrate through APIs, designed for deployment on the institution’s own infrastructure.'],
+      ['Modular architecture', 'Modules that integrate through APIs, hosted by GENI in Algeria or installed at the institution.'],
       ['Traceable decisions', 'A history of checks, human reviews and the reason for each decision.']
     ],
     tech: ['Architecture and security', 'Controls your teams can explain', 'Document intelligence and AI support analysts without deciding for them. APIs, access management and logging document every decision and make human review easier.'],
@@ -92,12 +92,12 @@ export default {
     technology: ['Technology and architecture', 'A modular architecture designed to work with institutions’ existing systems.', [
       ['Document intelligence', 'OCR and extraction structure data from local documents in French and Arabic. Uncertain fields are flagged and confirmed by an analyst.'],
       ['Integration and modularity', 'Each GENI engine is designed to connect through APIs to onboarding and file management tools. Interface contracts, volumes and timing are agreed with each institution.'],
-      ['Deployment options', 'The range is designed for installation on the institution’s own infrastructure. Requirements, operating responsibilities and recovery plans are set with its teams.']]],
+      ['Deployment options', 'Two options: hosting by GENI in Algeria, or installation on the institution’s own infrastructure. Requirements, operating responsibilities and recovery plans are set with its teams.']]],
     security: ['Security and data protection', 'The security, data protection and AI governance principles that guide the design of the GENI range.', [
       ['Access and separation of duties', 'Role-based permissions and separate roles for preparing, approving and reviewing files, in the spirit of the three lines model: operations, compliance, internal audit. No one approves alone what they prepared.'],
       ['Traceability', 'Operations are logged: who viewed or changed a file, when and on what basis. The origin of every automated result remains identifiable.'],
       ['AI governance', 'AI suggests, the analyst decides. Every automated result shows its source and confidence level, no decision adverse to a customer is taken without human review, and the rules and models used are versioned.'],
-      ['Data location', 'The range is designed for deployment on the institution’s infrastructure, so that customer documents and data stay within its perimeter and under its control.'],
+      ['Data location', 'Hosted by GENI in Algeria or installed at the institution: either way, customer documents and data stay in Algeria. Only international sanctions lists are retrieved from abroad.'],
       ['Minimisation and retention', 'Only data needed for the file is processed. Retention periods, log access and data subject requests follow the institution’s policy and Law No. 18-07.'],
       ['Review and validation', 'Sensitive checks remain subject to review by authorised teams. Security measures are assessed with each institution according to its context and requirements.']]],
     resources: ['Resources and news', 'Guided paths, practical guides and Algerian regulatory watch: understand your obligations and see what has changed.'],
