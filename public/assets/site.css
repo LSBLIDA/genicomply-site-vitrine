@@ -1646,3 +1646,10 @@ button, input, select { font-family: inherit; }
 .seg-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; margin-block-start: .3rem; }
 .seg-modules small { display: none !important; }
 .seg-menu .seg-modules a { grid-template-columns: auto; padding: .35rem 0; font-size: .95rem; }
+/* Panneau : éléments propres à chaque segment */
+.seg-elements { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; }
+.seg-elements li { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; padding: .55rem 0; border-block-end: 1px solid rgb(11 36 32 / .15); font-size: .92rem; line-height: 1.35; color: #0b2420; }
+.seg-elements li:last-child { border: 0; }
+.seg-menu .seg-tag { flex: none; display: inline-block; min-block-size: 0; padding: .1rem .55rem; border-radius: 999px; background: rgb(11 36 32 / .12); color: #0b2420; font-size: .74rem; font-weight: 700; }
+.seg-menu .seg-tag:hover { background: #0b2420; color: #8fe3cf; }
+.seg-menu .seg-tag.is-soon { background: #0b2420; color: #cdd68a; }

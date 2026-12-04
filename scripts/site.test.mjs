@@ -190,7 +190,7 @@ test('Parcours : profils, autodiagnostic, visite guidée et Centre de réponses'
     const tour = rendered.get(artifact(locale, 'tour'));
     assert.equal(tour.match(/class="tour-step"/g)?.length, 7, `${locale} 7 étapes`);
     assert.equal(tour.match(/class="fbv"/g)?.length, 7);
-    for (const key of ['bank', 'finance', 'fintech', 'insurance', 'post']) {
+    for (const key of ['bank', 'finance', 'fintech', 'insurance']) {
       const page = rendered.get(artifact(locale, key));
       assert.equal(page.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 4, `${locale} ${key} obligations`);
       assert.match(page, /class="sector-regulator"/);

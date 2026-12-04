@@ -52,7 +52,7 @@ export default {
         ['pin', 'Conçu pour le cadre algérien', 'Procédure KYC de la Banque d’Algérie, liste nationale, documents en arabe et en français : le cadre local est le point de départ, pas une adaptation.'],
         ['user', 'L’IA assiste, l’humain décide', 'Les moteurs proposent, contrôlent et expliquent. Chaque décision reste prise par une personne habilitée.'],
         ['document', 'Tout est tracé', 'Chaque pièce, contrôle et décision garde son auteur, sa date et son motif, prêts pour le contrôle interne et l’inspection.'],
-        ['layers', 'Pensé pour cinq secteurs', 'Banques, établissements financiers, FinTech, assurances et services financiers postaux : un même socle, adapté aux obligations de chacun.']
+        ['layers', 'Pensé pour quatre secteurs', 'Banques, établissements financiers, FinTech et assurances : un même socle, adapté aux obligations de chacun.']
       ],
       frameworkTitle: 'Notre cadre de référence',
       frameworkIntro: 'Cinq blocs de textes guident la conception de la gamme.',
@@ -114,7 +114,7 @@ export default {
         ['pin', 'Built for the Algerian framework', 'Bank of Algeria KYC procedure, national list, documents in Arabic and French: the local framework is the starting point, not an adaptation.'],
         ['user', 'AI assists, people decide', 'The engines suggest, check and explain. Every decision is taken by an authorised person.'],
         ['document', 'Everything is traceable', 'Each document, check and decision keeps its author, date and reason, ready for internal control and inspections.'],
-        ['layers', 'Built for five sectors', 'Banks, financial institutions, FinTech, insurance and postal financial services: one foundation, adapted to each one’s obligations.']
+        ['layers', 'Built for four sectors', 'Banks, financial institutions, FinTech and insurance: one foundation, adapted to each one’s obligations.']
       ],
       frameworkTitle: 'Our reference framework',
       frameworkIntro: 'Five groups of texts guide the design of the range.',
@@ -176,7 +176,7 @@ export default {
         ['pin', 'مصمَّم للإطار الجزائري', 'إجراء معرفة العميل لبنك الجزائر، والقائمة الوطنية، والمستندات بالعربية والفرنسية: الإطار المحلي نقطة الانطلاق وليس تكييفًا لاحقًا.'],
         ['user', 'الذكاء الاصطناعي يساعد والإنسان يقرّر', 'تقترح المحركات وتتحقق وتشرح، ويبقى كل قرار بيد شخص مؤهَّل.'],
         ['document', 'كل شيء قابل للتتبّع', 'يحتفظ كل مستند وتحقق وقرار بصاحبه وتاريخه وتعليله، جاهزًا للرقابة الداخلية والتفتيش.'],
-        ['layers', 'مصمَّم لخمسة قطاعات', 'البنوك والمؤسسات المالية والتقنية المالية والتأمينات والخدمات المالية البريدية: أساس واحد يتكيّف مع التزامات كل قطاع.']
+        ['layers', 'مصمَّم لأربعة قطاعات', 'البنوك والمؤسسات المالية والتقنية المالية والتأمينات: أساس واحد يتكيّف مع التزامات كل قطاع.']
       ],
       frameworkTitle: 'إطارنا المرجعي',
       frameworkIntro: 'خمس مجموعات من النصوص توجّه تصميم المجموعة.',
