@@ -278,21 +278,17 @@ function home(site, t, locale, articles) {
   const h = t.home;
   const lc = diagramText[locale].lifecycle;
   const productHref = id => route(locale, id);
-  return `<section class="hero"><div class="wrap hero-inner">
-    <div class="hero-copy"><p class="hero-tag"><span class="indicator"></span>${esc(h.eyebrow)}</p>
-      <h1 class="hero-hook">${h.hook.map((line, i) => i === h.hook.length - 1 ? `<em>${esc(line)}</em>` : `<span>${esc(line)}</span>`).join(' ')}</h1><p class="hero-accent">${esc(h.accent)}</p><p class="hero-intro">${esc(h.intro)}</p>
-      <div class="actions">${link(locale, 'demo', t.ui.demo, 'button button-accent')}${link(locale, 'solutions', t.ui.discover, 'button button-outline')}</div>
-      <p class="market">${icon('pin')}${esc(h.market)}</p>
-    </div><div class="hero-visual"><svg class="hero-radar" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-      <g class="radar-rings"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="90"/><circle cx="200" cy="200" r="40"/>
-        <line x1="10" y1="200" x2="390" y2="200"/><line x1="200" y1="10" x2="200" y2="390"/></g>
-      <g class="radar-sweep"><path d="M200 200 L200 10 A190 190 0 0 1 334 66 Z"/></g>
-      <g class="radar-dots"><circle cx="292" cy="118" r="5"/><circle cx="120" cy="150" r="4"/><circle cx="262" cy="292" r="4"/><circle class="is-alert" cx="150" cy="300" r="5"/><circle cx="330" cy="230" r="3.5"/></g>
-    </svg>${homeDashboard(site, t, locale)}</div>
-  </div><svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="wave-back" d="M0 60 C240 10 480 110 720 70 S1200 20 1440 60 V120 H0 Z"/>
-    <path class="wave-front" d="M0 90 C300 40 520 120 760 92 S1180 50 1440 88 V120 H0 Z"/></svg></section>
-  <section class="band intro-video"><div class="wrap">${videoLayout(h.introBlock, 'geni-presentation')}</div></section>
+  return `<section class="hero hero-simple"><div class="wrap hero-simple-grid">
+    <div class="hero-copy"><img class="hero-logo" src="/assets/brand/logo-hero.png" alt="${esc(site.name)}" width="1272" height="239">
+      <h1 class="hero-hook">${h.hook.map((line, i) => i === h.hook.length - 1 ? `<em>${esc(line)}</em>` : `<span>${esc(line)}</span>`).join(' ')}</h1>
+      <p class="hero-intro">${esc(h.intro)}</p>
+      <div class="actions"><a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div>
+    </div>
+    <figure class="hero-film video-frame"><video autoplay muted loop playsinline controls preload="metadata" poster="/assets/video/geni-presentation-poster.jpg" aria-label="${esc(h.introBlock.label)}">
+      <source src="/assets/video/geni-presentation-fr.mp4" type="video/mp4"></video></figure>
+  </div></section>
+  <section class="band intro-text"><div class="wrap intro-split"><div><p class="eyebrow">${esc(h.introBlock.eyebrow)}</p><h2>${esc(h.introBlock.title)}</h2></div>
+    <div class="intro-paras">${[].concat(h.introBlock.text).map(par => `<p>${esc(par)}</p>`).join('')}</div></div></section>
   ${(() => { const pp = peopleText[locale]; return `<section class="band people-band"><div class="wrap people-split">
     <div class="people-head"><p class="eyebrow">${esc(pp.eyebrow)}</p><h2>${esc(pp.title)}</h2><p>${esc(pp.text)}</p></div>
     <div class="people-grid">${pp.photos.map(([cap, alt], i) => `<figure class="people-photo"><img src="/assets/people/equipe-${i + 1}.jpg" alt="${esc(alt)}" width="960" height="560" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
