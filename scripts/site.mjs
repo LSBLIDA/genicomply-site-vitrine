@@ -493,13 +493,16 @@ function generic(site, t, locale, key, articles) {
   if (key === 'sectors') content += sectorMatrix(site, locale, { link });
   if (hasSectorPower(key)) {
     // Page Secteur refaite façon fiche GeniKYC : cinq points, puis les modules GENI du secteur en accordéon.
-    const acc = { fr: ['Les modules GENI pour la FinTech', 'Activez ceux dont votre parcours a besoin', 'Voir {name}', 'À venir'],
-      en: ['GENI modules for FinTechs', 'Turn on the ones your journey needs', 'See {name}', 'Coming'],
-      ar: ['وحدات GENI للتقنية المالية', 'فعّلوا ما يحتاجه مساركم', 'عرض {name}', 'قادم'] }[locale];
+    const who = { fr: { bank: 'les banques', finance: 'les établissements financiers', fintech: 'la FinTech', insurance: 'les assurances' },
+      en: { bank: 'banks', finance: 'financial institutions', fintech: 'FinTechs', insurance: 'insurers' },
+      ar: { bank: 'البنوك', finance: 'المؤسسات المالية', fintech: 'التقنية المالية', insurance: 'التأمين' } }[locale][key];
+    const acc = { fr: [`Les modules GENI pour ${who}`, 'Activez ceux dont votre parcours a besoin', 'Voir {name}', 'À venir'],
+      en: [`GENI modules for ${who}`, 'Turn on the ones your journey needs', 'See {name}', 'Coming'],
+      ar: [`وحدات GENI لـ${who}`, 'فعّلوا ما يحتاجه مساركم', 'عرض {name}', 'قادم'] }[locale];
     const mods = sectorModules[key].map(id => site.products.find(p => p.id === id && p.enabled)).filter(Boolean);
     content = sectorPower(locale, key) + `<div class="subsection clm-acc sector-acc"><div class="clm-acc-wrap"><h2>${esc(acc[0])}</h2><p class="clm-acc-sub">${esc(acc[1])}</p>
-      <div class="acc">${mods.map((p, i) => { const [sub, intro2, , feats] = translations[locale][p.id];
-        return `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span><span><bdi>${esc(p.name)}</bdi> · ${esc(sub)}</span>${p.status === 'upcoming' ? `<span class="acc-soon">${esc(acc[3])}</span>` : ''}</summary>
+      <div class="acc">${mods.map(p => { const [sub, intro2, , feats] = translations[locale][p.id];
+        return `<details class="acc-item"><summary><span class="acc-sign" aria-hidden="true"></span><span><bdi>${esc(p.name)}</bdi> · ${esc(sub)}</span>${p.status === 'upcoming' ? `<span class="acc-soon">${esc(acc[3])}</span>` : ''}</summary>
         <div class="acc-body"><p>${esc(intro2)}</p><ul>${feats.slice(0, 5).map(f => `<li>${esc(f)}</li>`).join('')}</ul>${link(locale, p.id, acc[2].replace('{name}', p.name), 'text-link')}</div></details>`; }).join('')}</div></div></div>`;
   } else if (sectorOrder.includes(key)) content += sectorContent(site, locale, key, { t, link, refs: ids => referenceList(locale, ids), regulationHref: route(locale, 'regulation') }) +
     `<h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, sectorModules[key].filter(id => site.products.some(p => p.id === id && p.enabled)).slice(0, 3))}`;
