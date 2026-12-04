@@ -1,5 +1,6 @@
 export default {
   ui: {
+    video: { eyebrow: 'En une minute', title: 'GeniKYC en vidéo', text: 'Le parcours d’un dossier d’entreprise, de l’ouverture du compte à la prochaine révision. Animation sans son, données fictives.', label: 'Vidéo de présentation de GeniKYC', lang: '', transcript: 'Ce que montre la vidéo', steps: ['Aujourd’hui, le dossier est souvent éclaté : pièces en agence, validations par e-mail, échéances dans un tableur.', 'GeniKYC ouvre un dossier unique par client, en suivant la procédure KYC de la Banque d’Algérie.', 'Les pièces sont collectées et vérifiées ; la pièce manquante est signalée et les bénéficiaires effectifs sont identifiés.', 'Chaque décision a un auteur, un motif et une date : agence, conformité, puis direction selon le risque.', 'La prochaine révision est planifiée selon le niveau de risque, ou plus tôt si un événement survient.'] },
     skip: 'Aller au contenu', nav: 'Navigation principale', menu: 'Menu', language: 'Langue',
     home: 'Accueil', solutions: 'Solutions', sectors: 'Secteurs', technology: 'Technologie',
     resources: 'Ressources', about: 'À propos', contact: 'Contact', demo: 'Demander une démonstration',

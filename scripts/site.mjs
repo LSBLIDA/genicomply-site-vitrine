@@ -309,6 +309,16 @@ function pageHero(t, locale, title, intro, eyebrow, extra = '', symbol = 'layers
   </div></section>`;
 }
 
+function productVideo(t) {
+  const v = t.ui.video;
+  return `<section class="band video-band"><div class="wrap video-layout">
+    <div class="video-text"><p class="eyebrow">${esc(v.eyebrow)}</p><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p>${v.lang ? `<p class="video-lang">${esc(v.lang)}</p>` : ''}
+      <details class="video-transcript"><summary>${esc(v.transcript)}</summary><ol>${v.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></details></div>
+    <figure class="video-frame"><video controls preload="none" playsinline poster="/assets/video/genikyc-poster.jpg" aria-label="${esc(v.label)}">
+      <source src="/assets/video/genikyc-fr.mp4" type="video/mp4"></video></figure>
+  </div></section>`;
+}
+
 function productPage(site, t, locale, product) {
   const [subtitle, intro, problem, features, use, flow, benefits, integration, faq] = translations[locale][product.id];
   const sections = [[t.ui.problem, problem], [t.ui.use, use], [t.ui.outcomes, benefits], [t.ui.integration, integration]];
@@ -336,7 +346,7 @@ function productPage(site, t, locale, product) {
       <div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div></div>
     <div class="product-visual">${productVisual(locale, product.id)}</div>
   </div></section>
-${hasBlocks(locale, product.id) ? showcase : `
+${product.id === 'genikyc' ? productVideo(t) : ''}${hasBlocks(locale, product.id) ? showcase : `
     <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
     </div></section>

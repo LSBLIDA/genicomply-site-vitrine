@@ -1,5 +1,6 @@
 export default {
   ui: {
+    video: { eyebrow: 'In one minute', title: 'GeniKYC on video', text: 'A business customer file, from account opening to the next review. Silent animation, fictional data.', label: 'GeniKYC presentation video', lang: 'Video in French.', transcript: 'What the video shows', steps: ['Today, customer files are often scattered: documents at the branch, approvals by email, due dates in a spreadsheet.', 'GeniKYC opens a single file per customer, following the Bank of Algeria KYC procedure.', 'Documents are collected and checked; the missing one is flagged and beneficial owners are identified.', 'Every decision has an author, a reason and a date: branch, compliance, then management depending on risk.', 'The next review is scheduled by risk level, or earlier if an event occurs.'] },
     skip: 'Skip to content', nav: 'Main navigation', menu: 'Menu', language: 'Language',
     home: 'Home', solutions: 'Solutions', sectors: 'Industries', technology: 'Technology',
     resources: 'Resources', about: 'About', contact: 'Contact', demo: 'Request a demo',
