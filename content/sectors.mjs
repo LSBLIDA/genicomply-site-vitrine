@@ -28,17 +28,17 @@ export default {
       matrixTitle: 'Quels modules pour quel secteur ?', matrixIntro: 'Chaque secteur a ses obligations : voici les modules GENI qui y répondent.', module: 'Module', yes: 'Utile', roadmap: 'Feuille de route' },
     cards: {
       bank: ['Banques', 'Des dossiers complets dans tout le réseau, et des décisions prouvées lors d’une inspection.'],
-      finance: ['Établissements financiers', 'Leasing, affacturage, crédit : clients entreprises, associés et tiers vérifiés.'],
+      finance: ['Établissements financiers', 'Leasing et crédit spécialisé : clients entreprises, associés et tiers vérifiés.'],
       fintech: ['FinTech et paiement', 'Une entrée en relation en ligne, avec filtrage et contrôles appelés par API.'],
       insurance: ['Assurances', 'Des souscripteurs et bénéficiaires de contrats vérifiés selon les nouvelles exigences de la CSA.'],
       post: ['Services financiers postaux', 'Un réseau de bureaux étendu, des transferts et une clientèle large à tenir à jour.']
     },
     pages: {
-      bank: ['Banques', 'Les banques portent l’essentiel des obligations de vigilance. GENI les aide à tenir des dossiers complets dans tout le réseau, à filtrer sans délai et à prouver chaque décision lors d’une inspection.', [
+      bank: ['Banques', 'Les banques portent l’essentiel des obligations de vigilance, et proposent aussi le leasing et le financement des entreprises, directement ou par leurs filiales. GENI les aide à tenir des dossiers complets dans tout le réseau, à filtrer sans délai et à prouver chaque décision lors d’une inspection.', [
         ['Entrée en relation en agence', 'Des listes de pièces par segment, du particulier à la société avec bénéficiaires effectifs, et un circuit de validation selon le risque.'],
         ['Révisions à l’échelle du réseau', 'Des campagnes pilotées par niveau de risque, avec les retards visibles par agence avant qu’ils ne deviennent des constats.'],
         ['Preuve pour l’inspection', 'Chaque contrôle et chaque décision gardent leur auteur, leur date et leur motif.']]],
-      finance: ['Établissements financiers', 'Sociétés de leasing, d’affacturage ou de crédit à la consommation : vos clients sont souvent des entreprises, avec des représentants, des associés et des tiers à vérifier.', [
+      finance: ['Établissements financiers', 'Sociétés de leasing et de crédit spécialisé, agréées par la Banque d’Algérie : vos clients sont souvent des entreprises, avec des représentants, des associés et des tiers à vérifier.', [
         ['Dossiers d’entreprise', 'Gérants, associés et bénéficiaires effectifs identifiés avec la chaîne de détention, dès la demande de financement.'],
         ['Tiers du financement', 'Le fournisseur d’un équipement en leasing ou le débiteur d’une créance cédée sont filtrés comme le client.'],
         ['Contrôles homogènes', 'Une même grille de risque et les mêmes contrôles de pièces dans toutes les équipes de financement.']]],
@@ -78,17 +78,17 @@ export default {
       matrixTitle: 'Which modules for which sector?', matrixIntro: 'Each sector has its own obligations: here are the GENI modules that address them.', module: 'Module', yes: 'Relevant', roadmap: 'Roadmap' },
     cards: {
       bank: ['Banks', 'Complete files across the network, and decisions you can prove during an inspection.'],
-      finance: ['Financial institutions', 'Leasing, factoring, credit: business customers, shareholders and third parties checked.'],
+      finance: ['Financial institutions', 'Leasing and specialised credit: business customers, shareholders and third parties checked.'],
       fintech: ['FinTech and payments', 'Online onboarding, with screening and checks called by API.'],
       insurance: ['Insurance', 'Policyholders and contract beneficiaries checked against the new CSA requirements.'],
       post: ['Postal financial services', 'A wide branch network, transfers and a large customer base to keep up to date.']
     },
     pages: {
-      bank: ['Banks', 'Banks carry most due diligence obligations. GENI helps them keep complete files across the network, screen without delay and prove every decision during an inspection.', [
+      bank: ['Banks', 'Banks carry most due diligence obligations, and also offer leasing and business financing, directly or through subsidiaries. GENI helps them keep complete files across the network, screen without delay and prove every decision during an inspection.', [
         ['Branch onboarding', 'Document lists by segment, from individuals to companies with beneficial owners, and an approval workflow based on risk.'],
         ['Network-wide reviews', 'Campaigns driven by risk level, with delays visible by branch before they become findings.'],
         ['Proof for inspections', 'Every check and decision keeps its author, date and reason.']]],
-      finance: ['Financial institutions', 'Leasing, factoring or consumer credit companies: your customers are often businesses, with representatives, shareholders and third parties to check.', [
+      finance: ['Financial institutions', 'Leasing and specialised credit companies, licensed by the Bank of Algeria: your customers are often businesses, with representatives, shareholders and third parties to check.', [
         ['Business files', 'Managers, shareholders and beneficial owners identified with the ownership chain, from the financing request onwards.'],
         ['Third parties', 'The supplier of leased equipment or the debtor of an assigned receivable is screened like the customer.'],
         ['Consistent checks', 'One risk grid and the same document checks across all financing teams.']]],
@@ -128,17 +128,17 @@ export default {
       matrixTitle: 'أي وحدات لأي قطاع؟', matrixIntro: 'لكل قطاع التزاماته: هذه وحدات GENI التي تستجيب لها.', module: 'الوحدة', yes: 'مفيدة', roadmap: 'خارطة الطريق' },
     cards: {
       bank: ['البنوك', 'ملفات مكتملة في كل الشبكة وقرارات قابلة للإثبات عند التفتيش.'],
-      finance: ['المؤسسات المالية', 'الإيجار والتحصيل والقروض: التحقق من العملاء المؤسسات والشركاء والأطراف الأخرى.'],
+      finance: ['المؤسسات المالية', 'الإيجار التمويلي والقرض المتخصص: التحقق من العملاء المؤسسات والشركاء والأطراف الأخرى.'],
       fintech: ['التقنية المالية والدفع', 'بدء علاقة عبر الإنترنت مع فحص وتحققات تُستدعى عبر API.'],
       insurance: ['التأمين', 'مكتتبون ومستفيدون من العقود يُتحقَّق منهم وفق المتطلبات الجديدة للجنة الإشراف على التأمينات.'],
       post: ['الخدمات المالية البريدية', 'شبكة مكاتب واسعة وتحويلات وقاعدة عملاء كبيرة يجب تحديثها.']
     },
     pages: {
-      bank: ['البنوك', 'تتحمل البنوك معظم التزامات اليقظة. يساعدها GENI على الاحتفاظ بملفات مكتملة في كامل الشبكة، والفحص دون تأخير، وإثبات كل قرار عند التفتيش.', [
+      bank: ['البنوك', 'تتحمل البنوك معظم التزامات اليقظة، وتقدّم أيضًا الإيجار التمويلي وتمويل المؤسسات، مباشرة أو عبر فروعها. يساعدها GENI على الاحتفاظ بملفات مكتملة في كامل الشبكة، والفحص دون تأخير، وإثبات كل قرار عند التفتيش.', [
         ['بدء العلاقة في الوكالة', 'قوائم مستندات حسب الفئة، من الفرد إلى الشركة ومستفيديها الحقيقيين، ومسار اعتماد حسب المخاطر.'],
         ['مراجعات على مستوى الشبكة', 'حملات تُدار حسب مستوى المخاطر، مع ظهور التأخر حسب الوكالة قبل أن يتحول إلى ملاحظات رقابية.'],
         ['إثبات أمام التفتيش', 'يحتفظ كل تحقق وكل قرار بصاحبه وتاريخه وتعليله.']]],
-      finance: ['المؤسسات المالية', 'شركات الإيجار التمويلي أو تحويل الفواتير أو القرض الاستهلاكي: عملاؤكم غالبًا مؤسسات لها ممثلون وشركاء وأطراف أخرى يجب التحقق منها.', [
+      finance: ['المؤسسات المالية', 'شركات الإيجار التمويلي والقرض المتخصص المعتمدة من بنك الجزائر: عملاؤكم غالبًا مؤسسات لها ممثلون وشركاء وأطراف أخرى يجب التحقق منها.', [
         ['ملفات المؤسسات', 'تحديد المسيّرين والشركاء والمستفيدين الحقيقيين مع سلسلة الملكية منذ طلب التمويل.'],
         ['أطراف التمويل', 'يُفحص مورّد التجهيز المؤجَّر أو مدين الدين المحال كما يُفحص العميل.'],
         ['تحققات متجانسة', 'شبكة مخاطر واحدة والتحققات نفسها من المستندات في كل فرق التمويل.']]],
