@@ -1243,3 +1243,39 @@ h2 { letter-spacing: -.015em; }
 .dash-bar, .fbv-bar { background: var(--navy); }
 @media (max-width: 62rem) { .hero figcaption { justify-content: center; margin-block-start: 1rem; } }
 :lang(fr) .product-hero .page-hero-text > p.product-tagline:not(.eyebrow), :lang(en) .product-hero .page-hero-text > p.product-tagline:not(.eyebrow) { font-family: "Lora", Georgia, serif; font-weight: 600; letter-spacing: -.01em; }
+
+/* Accroche d'accueil, esprit Fenergo : sombre, radar animé, titres en sans empattement */
+.hero { color: white; background-color: #0b2420;
+  background-image: radial-gradient(ellipse at 78% 45%, rgb(60 201 173 / .18), transparent 55%), radial-gradient(ellipse at 0 100%, rgb(201 138 59 / .14), transparent 45%); }
+.hero :focus-visible { outline-color: var(--aqua-light); }
+.hero h1.hero-hook { font-family: inherit; font-weight: 780; letter-spacing: -.045em; line-height: 1.04; font-size: clamp(2.6rem, 4.6vw, 4.6rem); margin-block: 1.2rem .9rem; }
+.hero-hook span, .hero-hook em { display: block; }
+.hero-hook em { color: var(--aqua-light); font-style: normal; }
+.hero-accent { color: white; font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 650; margin-block-end: .6rem; }
+.hero-intro, .market { color: #bfd0cb; }
+.hero-tag { color: var(--aqua-light); background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .16); box-shadow: none; }
+.hero .button-accent { background: var(--aqua); color: #06231f; }
+.hero .button-accent:hover { background: var(--aqua-light); }
+.hero .button-outline { color: white; border-color: rgb(255 255 255 / .35); background: transparent; }
+.hero .button-outline:hover { background: rgb(255 255 255 / .08); }
+.hero figcaption { color: #9fb5af; }
+.hero .dash-window { border-color: rgb(255 255 255 / .2); box-shadow: 0 2rem 4rem rgb(0 0 0 / .45), 0 0 0 .5rem rgb(255 255 255 / .05); }
+.hero .dash-bar { background: #133a34; }
+.hero-visual { position: relative; min-inline-size: 0; }
+.hero-visual .dashboard { position: relative; z-index: 1; }
+.hero-radar { position: absolute; z-index: 0; inset-block-start: 50%; inset-inline-start: 50%; inline-size: 135%; translate: -50% -50%; pointer-events: none; }
+[dir="rtl"] .hero-radar { translate: 50% -50%; }
+.radar-rings { fill: none; stroke: rgb(143 227 207 / .14); stroke-width: 1; }
+.radar-sweep { transform-origin: 200px 200px; animation: geni-sweep 7s linear infinite; }
+.radar-sweep path { fill: rgb(60 201 173 / .12); }
+.radar-dots circle { fill: var(--aqua); opacity: .7; transform-box: fill-box; transform-origin: center; animation: geni-ping 3.5s ease-in-out infinite; }
+.radar-dots circle:nth-child(2) { animation-delay: .8s; } .radar-dots circle:nth-child(3) { animation-delay: 1.6s; } .radar-dots circle:nth-child(5) { animation-delay: 2.4s; }
+.radar-dots .is-alert { fill: #f0b356; }
+@keyframes geni-sweep { to { transform: rotate(360deg); } }
+@keyframes geni-ping { 50% { opacity: .25; transform: scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { .radar-sweep, .radar-dots circle { animation: none; } }
+@media (max-width: 62rem) { .hero-radar { inline-size: 110%; } }
+.hero { overflow: clip; }
+.hero h1.hero-hook { font-size: clamp(2.3rem, 3.7vw, 3.8rem); }
+.hero h1.hero-hook em { color: var(--aqua-light); }
+[dir="rtl"] .hero h1.hero-hook { line-height: 1.3; letter-spacing: normal; }
