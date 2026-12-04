@@ -1331,3 +1331,9 @@ h2 { letter-spacing: -.015em; }
 .hero-wave { z-index: 2; }
 .hero { background-color: #163f37; background-image: radial-gradient(ellipse 60% 45% at 50% 100%, rgb(184 196 106 / .14), transparent 70%), linear-gradient(180deg, #10332d 0%, #17433a 60%, #1c4d42 100%); }
 .hero h1.hero-hook em { background: linear-gradient(90deg, #bfc96f, #94a03e); -webkit-background-clip: text; background-clip: text; }
+/* Accroche : fond plus nuancé, du vert sapin au vert olive */
+.hero { background-color: #133a33; background-image:
+  radial-gradient(ellipse 45% 55% at 12% 18%, rgb(38 104 86 / .55), transparent 70%),
+  radial-gradient(ellipse 40% 50% at 90% 30%, rgb(92 110 48 / .38), transparent 70%),
+  radial-gradient(ellipse 60% 40% at 50% 100%, rgb(150 165 72 / .22), transparent 70%),
+  linear-gradient(180deg, #0d2d28 0%, #143c34 45%, #1a4639 75%, #1f4b37 100%); }
