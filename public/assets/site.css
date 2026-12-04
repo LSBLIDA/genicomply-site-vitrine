@@ -1544,3 +1544,7 @@ button, input, select { font-family: inherit; }
 .pv-stack3 .stk-tasks .stk-sub { grid-column: 2 / -1; }
 .pv-stack3 .stk-tasks .pv-chip { grid-column: 3; grid-row: 1; justify-self: end; }
 .pv-stack3 .stk-tiles small { font-size: .6rem; }
+/* Accueil : texte d'introduction et vidéo IA à droite */
+.intro-video { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.intro-video .video-text h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.intro-video .video-text > p:not(.eyebrow):not(.video-lang) { color: var(--muted); line-height: 1.7; }
