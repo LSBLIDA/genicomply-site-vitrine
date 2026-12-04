@@ -1309,3 +1309,14 @@ h2 { letter-spacing: -.015em; }
 .hero-radar { inset-block-start: 45%; inline-size: 105%; }
 @media (max-width: 62rem) { .hero-radar { display: none; } }
 .radar-dots circle { r: 2.6px; } .radar-dots .is-alert { r: 3.2px; }
+
+/* Accroche : accent vert olive à la place du sable */
+.hero { background-image: radial-gradient(ellipse 60% 45% at 50% 100%, rgb(176 189 98 / .16), transparent 70%), radial-gradient(ellipse 50% 40% at 50% 0, rgb(255 255 255 / .05), transparent 70%); }
+.hero h1.hero-hook em { background: linear-gradient(90deg, #d4dc92, #a9b552); -webkit-background-clip: text; background-clip: text; }
+.hero .button-accent { background: #b8c46a; color: #1d2306; box-shadow: 0 .5rem 1.4rem rgb(184 196 106 / .25); }
+.hero .button-accent:hover { background: #cad48a; }
+.hero-tag { color: #cdd68a; border-color: rgb(184 196 106 / .38); }
+.hero-tag .indicator, .market .icon { background: none; color: #cdd68a; }
+.hero-tag .indicator { background: #b8c46a; }
+.radar-rings { stroke: rgb(184 196 106 / .14); }
+.radar-sweep path { fill: rgb(184 196 106 / .08); }
