@@ -102,7 +102,7 @@ export default {
       responses: {
         genikyc: ['Dossier unique avec représentants, bénéficiaires effectifs et révisions', 'Pièces, contrôles et décisions conservés avec auteur et date', 'Liste de pièces et circuit de validation selon le risque', 'Historique complet, prêt pour le contrôle interne'],
         geniocr: ['Lecture des pièces officielles avec niveau de confiance par champ', 'Préremplissage sans ressaisie, confirmation humaine sous le seuil de confiance', 'Valeur lue et valeur corrigée conservées, avec auteur et date', 'Accès par rôle et traçabilité des consultations'],
-        genifraud: ['Contrôles croisés et indices de retouche expliqués', 'Conclusions motivées, versées au dossier'],
+        genifraud: ['Contrôle de cohérence des pièces avant la validation du dossier', 'Contrôles croisés et indices de retouche expliqués', 'Conclusions motivées, versées au dossier', 'Signaux, champs concernés et conclusions conservés avec auteur et date'],
         geniscreen: ['Refiltrage du portefeuille à chaque mise à jour', 'Filtrage PPE, famille et proches associés', 'Listes OFAC, UE et Royaume-Uni'],
         genirisk: ['Grille de l’établissement, versionnée et datée', 'Facteurs PPE et pays à haut risque pondérés'],
         genirevision: ['Révisions planifiées et événementielles', 'Fréquences selon le risque, chaque révision tracée'],
@@ -210,7 +210,7 @@ export default {
       responses: {
         genikyc: ['Single file with representatives, beneficial owners and reviews', 'Documents, checks and decisions kept with author and date', 'Document lists and approval workflow based on risk', 'Full history, ready for internal control'],
         geniocr: ['Official documents read with a confidence level per field', 'Prefilled fields with no re-keying, human confirmation below the confidence threshold', 'Read and corrected values kept, with author and date', 'Role-based access and traceable views'],
-        genifraud: ['Cross-checks and explained tampering signals', 'Reasoned conclusions added to the file'],
+        genifraud: ['Consistency check of documents before the file is approved', 'Cross-checks and explained tampering signals', 'Reasoned conclusions added to the file', 'Signals, fields concerned and conclusions kept with author and date'],
         geniscreen: ['Portfolio re-screened after every update', 'PEP, family and close associate screening', 'OFAC, EU and UK lists'],
         genirisk: ['The institution’s grid, versioned and dated', 'Weighted PEP and high-risk country factors'],
         genirevision: ['Scheduled and event-driven reviews', 'Frequencies by risk, every review logged'],
@@ -318,7 +318,7 @@ export default {
       responses: {
         genikyc: ['ملف واحد يضم الممثلين والمستفيدين الحقيقيين والمراجعات', 'حفظ المستندات والتحققات والقرارات مع صاحبها وتاريخها', 'قائمة مستندات ومسار اعتماد حسب المخاطر', 'سجل كامل جاهز للرقابة الداخلية'],
         geniocr: ['قراءة الوثائق الرسمية مع درجة ثقة لكل حقل', 'ملء تلقائي دون إعادة إدخال، وتأكيد بشري تحت عتبة الثقة', 'الاحتفاظ بالقيمة المقروءة والقيمة المصحّحة مع صاحبها وتاريخها', 'وصول حسب الدور وتتبّع الاطلاع'],
-        genifraud: ['تحقق متقاطع ومؤشرات تعديل مشروحة', 'استنتاجات معلَّلة تُضاف إلى الملف'],
+        genifraud: ['التحقق من اتساق المستندات قبل اعتماد الملف', 'تحقق متقاطع ومؤشرات تعديل مشروحة', 'استنتاجات معلَّلة تُضاف إلى الملف', 'الاحتفاظ بالمؤشرات والحقول المعنية والاستنتاجات مع صاحبها وتاريخها'],
         geniscreen: ['إعادة فحص المحفظة بعد كل تحديث', 'فحص المعرّضين سياسيًا وأسرهم والمقرّبين منهم', 'قوائم OFAC والاتحاد الأوروبي والمملكة المتحدة'],
         genirisk: ['شبكة المؤسسة مؤرَّخة ومرقّمة النسخ', 'عوامل مرجّحة للمعرّضين سياسيًا والبلدان عالية المخاطر'],
         genirevision: ['مراجعات مخطّطة وأخرى عند وقوع حدث', 'دورية حسب المخاطر وتسجيل كل مراجعة'],

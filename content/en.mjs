@@ -120,7 +120,7 @@ export default {
   aml: {
     genikyc: ['Identify and verify the customer, their representative and beneficial owners before onboarding and throughout the relationship', 'Keep documents and a record of checks', 'Match due diligence to the customer’s risk level', 'Record checks within the internal control framework'],
     geniocr: ['Verify identity using reliable documents', 'Ensure the accuracy of the information in the file', 'Keep a record of the checks', 'Protect the personal data processed in customer files'],
-    genifraud: ['Detect inconsistent or forged documents during identity verification', 'Record anomalies and, where needed, support a suspicious transaction report to the CTRF'],
+    genifraud: ['Verify identity using reliable documents', 'Detect inconsistent or forged documents during identity verification', 'Record anomalies and, where needed, support a suspicious transaction report to the CTRF', 'Keep a record of the checks'],
     geniscreen: ['Apply freezing measures without delay to persons and entities on UN lists and the national list', 'Identify politically exposed persons and apply enhanced due diligence', 'Screen against lists applied by foreign correspondents: OFAC, European Union, United Kingdom'],
     genirisk: ['Classify each customer using the institution’s risk self-assessment', 'Apply enhanced measures to PEPs and high-risk countries'],
     genirevision: ['Keep customer information up to date throughout the relationship', 'Review high-risk customers more often and record each review'],

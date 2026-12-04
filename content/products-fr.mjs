@@ -67,8 +67,8 @@ export default {
      ['Quel type de fraude est visé ?', 'La fraude documentaire : pièces falsifiées, modifiées ou incohérentes entre elles. La fraude sur les opérations relève de la surveillance transactionnelle.'],
      ['Une alerte constitue-t-elle une preuve ?', 'Non. C’est un signal expliqué, qu’un analyste examine avant toute conclusion.'],
      ['Quels contrôles sont prévus ?', 'Cohérence des informations entre les pièces, vérification des formats, des numéros et des dates, comparaison avec les données déclarées et recherche d’indices visuels de retouche.'],
-     ['Comment limiter les fausses alertes ?', 'Les contrôles actifs et leurs seuils sont paramétrables. Les conclusions des analystes servent à ajuster les règles.'],
-     ['Que devient une anomalie confirmée ?', 'L’analyste documente sa conclusion dans le dossier. La suite à donner, de la demande de pièce complémentaire à la déclaration de soupçon, relève des procédures de l’établissement.'],
+     ['Comment limiter les fausses alertes ?', 'Les contrôles actifs et leurs seuils sont paramétrables. L’établissement s’appuie sur les conclusions de ses analystes pour ajuster ses règles.'],
+     ['Les images des pièces sont-elles envoyées à l’extérieur ?', 'Non. L’analyse se fait sur la plateforme, hébergée par GENI en Algérie ou installée chez l’établissement.'],
      ['GeniFraud remplace-t-il l’examen des originaux ?', 'Non. Il aide à cibler l’examen sur les pièces et les champs qui le justifient.']
     ]
   ],

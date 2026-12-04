@@ -120,7 +120,7 @@ export default {
   aml: {
     genikyc: ['Identifier et vérifier le client, son représentant et ses bénéficiaires effectifs avant l’entrée en relation et pendant toute sa durée', 'Conserver les pièces et la trace des vérifications', 'Adapter la vigilance au niveau de risque du client', 'Documenter les contrôles dans le dispositif de contrôle interne'],
     geniocr: ['Vérifier l’identité à partir de documents fiables', 'Garantir l’exactitude des informations du dossier', 'Conserver la trace des vérifications', 'Protéger les données personnelles traitées dans les dossiers'],
-    genifraud: ['Détecter les pièces incohérentes ou falsifiées lors de la vérification d’identité', 'Documenter les anomalies et, si nécessaire, étayer une déclaration de soupçon à la CTRF'],
+    genifraud: ['Vérifier l’identité à partir de documents fiables', 'Détecter les pièces incohérentes ou falsifiées lors de la vérification d’identité', 'Documenter les anomalies et, si nécessaire, étayer une déclaration de soupçon à la CTRF', 'Conserver la trace des vérifications'],
     geniscreen: ['Appliquer sans délai les mesures de gel aux personnes et entités inscrites sur les listes de l’ONU et la liste nationale', 'Identifier les personnes politiquement exposées et appliquer une vigilance renforcée', 'Filtrer les listes appliquées par les correspondants étrangers : OFAC, Union européenne, Royaume-Uni'],
     genirisk: ['Classer chaque client selon l’auto-évaluation des risques de l’établissement', 'Renforcer les mesures pour les PPE et les pays à haut risque'],
     genirevision: ['Tenir à jour les informations du client pendant toute la relation', 'Réviser plus souvent les clients à risque élevé et tracer chaque révision'],

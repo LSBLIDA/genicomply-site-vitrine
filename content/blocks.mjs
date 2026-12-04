@@ -66,7 +66,7 @@ export default {
           ['legal', 'Contrôles sans anomalie', [['Zone de lecture automatique', 'Clé de contrôle valide', 'Conforme', 'ok'], ['Numéro', 'Format attendu', 'Conforme', 'ok']]]] } },
       { title: 'Une alerte expliquée, une conclusion motivée',
         text: 'Chaque alerte indique le contrôle en cause et les champs concernés. L’analyste conclut ; la suite relève de vos procédures : nouvelle pièce, escalade ou déclaration de soupçon.',
-        points: ['Alertes classées par gravité', 'Conclusion motivée de l’analyste', 'Contrôles ajustés selon les conclusions'],
+        points: ['Alertes classées par gravité', 'Conclusion motivée de l’analyste', 'Règles ajustées par l’établissement à partir des conclusions'],
         visual: 'timeline', data: { steps: [
           ['15:10', 'GeniFraud', '2 signaux : date discordante, photo retouchée', 'auto'],
           ['15:32', 'Analyste conformité', 'Nouvelle pièce demandée au client', 'human', 'Conclusion motivée'],
@@ -216,7 +216,7 @@ export default {
           ['legal', 'Checks without anomaly', [['Machine-readable zone', 'Valid check digit', 'Compliant', 'ok'], ['Number', 'Expected format', 'Compliant', 'ok']]]] } },
       { title: 'An explained alert, a reasoned conclusion',
         text: 'Each alert shows the check involved and the fields concerned. The analyst concludes; next steps follow your procedures: new document, escalation or suspicious transaction report.',
-        points: ['Alerts ranked by severity', 'Analyst’s reasoned conclusion', 'Checks adjusted based on conclusions'],
+        points: ['Alerts ranked by severity', 'Analyst’s reasoned conclusion', 'Rules tuned by the institution from the conclusions'],
         visual: 'timeline', data: { steps: [
           ['15:10', 'GeniFraud', '2 signals: inconsistent date, edited photo', 'auto'],
           ['15:32', 'Compliance analyst', 'New document requested from the customer', 'human', 'Reasoned conclusion'],
@@ -366,7 +366,7 @@ export default {
           ['legal', 'تحققات دون ملاحظات', [['منطقة القراءة الآلية', 'رقم تحقق صحيح', 'مطابق', 'ok'], ['الرقم', 'الصيغة المتوقعة', 'مطابق', 'ok']]]] } },
       { title: 'تنبيه مشروح واستنتاج معلَّل',
         text: 'يبيّن كل تنبيه التحقق المعني والحقول المتأثرة. ويستنتج المحلل، ثم تتبع الخطوات التالية إجراءاتك: مستند جديد أو إحالة أو إخطار بالشبهة.',
-        points: ['تنبيهات مرتّبة حسب الخطورة', 'استنتاج معلَّل من المحلل', 'ضبط التحققات وفق الاستنتاجات'],
+        points: ['تنبيهات مرتّبة حسب الخطورة', 'استنتاج معلَّل من المحلل', 'تضبط المؤسسة القواعد انطلاقًا من الاستنتاجات'],
         visual: 'timeline', data: { steps: [
           ['15:10', 'GeniFraud', 'مؤشران: تاريخ غير متوافق، صورة معدّلة', 'auto'],
           ['15:32', 'محلل الامتثال', 'طلب مستند جديد من العميل', 'human', 'استنتاج معلَّل'],

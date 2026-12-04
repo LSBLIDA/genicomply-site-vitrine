@@ -66,8 +66,8 @@ export default {
      ['What type of fraud is covered?', 'Document fraud: forged, altered or mutually inconsistent documents. Transaction fraud falls under transaction monitoring.'],
      ['Is an alert proof?', 'No. It is an explained signal that an analyst reviews before reaching any conclusion.'],
      ['Which checks are planned?', 'Consistency of information across documents, checks on formats, numbers and dates, comparison with declared data and detection of visual signs of editing.'],
-     ['How are false alerts kept down?', 'Active checks and their thresholds are configurable. Analysts’ conclusions are used to tune the rules.'],
-     ['What happens to a confirmed anomaly?', 'The analyst records the conclusion in the file. Next steps, from requesting an additional document to filing a suspicious transaction report, follow the institution’s procedures.'],
+     ['How are false alerts kept down?', 'Active checks and their thresholds are configurable. The institution relies on its analysts’ conclusions to tune its rules.'],
+     ['Are document images sent outside?', 'No. Analysis runs on the platform, hosted by GENI in Algeria or installed at the institution.'],
      ['Does GeniFraud replace examining originals?', 'No. It helps focus the examination on the documents and fields that warrant it.']
     ]
   ],
