@@ -7,7 +7,7 @@ export default {
     allSolutions: 'View all solutions', discover: 'Explore our solutions', details: 'Learn more',
     product: 'GENI solution', flagship: 'Flagship solution', maturity: 'Development status',
     scope: 'The features described are the intended scope of the GENI range, which is under development and being prepared for wider use.',
-    cta: 'Let’s improve your compliance processes together.', ctaText: 'Tell us about your organisation and priorities so we can identify which GENI solutions fit your teams’ needs.',
+    cta: 'Let’s see where to start.', ctaText: 'Tell us your priorities: we show you the GENI journeys that address them, always with fictional data.', ctaSteps: ['You write to us', 'A scoping call', 'A tailored presentation'], ctaDiag: 'Take the self-assessment',
     footer: 'Useful links', rights: 'All rights reserved.', institution: 'GENI COMPLY',
     problem: 'Business challenges', features: 'Capabilities', use: 'Use cases',
     flow: 'Example workflow', outcomes: 'Expected benefits', integration: 'Architecture and integration',
@@ -53,7 +53,8 @@ export default {
     partnership: ['Expertise and partnership', 'Business know-how and technology, together.', 'GENI COMPLY knows how compliance teams work; Tadjeddine & Partners designs and evolves the range.'],
     partnerRoles: [['Business', 'Banking expertise', ['Journeys designed from the real work of compliance and operations teams', 'Reading of Algerian texts and inspection expectations', 'Use cases qualified with business teams']], ['Technology', 'Technology, regulatory and software publishing expertise', ['Architecture and development of the range', 'Security and data protection by design', 'Industrialisation and evolution of the modules']]],
     partnerResult: 'The GENI range: seven modules designed for the Algerian framework',
-    insights: ['Resources', 'Publications and insights', 'Find publications from GENI COMPLY here as they become available.']
+    insights: ['Resources', 'What’s changing, in plain words.', 'The latest regulatory developments, and pointers for action.'],
+    insightsMore: { all: 'Full regulatory watch', also: 'Go further', links: [['glossaire', 'AML/CFT glossary', '26 terms explained in one or two sentences'], ['fiches', 'Practical guides', 'The essentials of an obligation on one page']] }
   },
   sectors: {
     bank: ['Banks', 'Structure customer due diligence and KYC reviews across banking networks.'],

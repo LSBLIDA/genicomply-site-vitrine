@@ -292,3 +292,14 @@ export function glossaryContent(locale) {
     <div class="gloss-groups">${groups.map(letter => `<div class="gloss-letter" data-gloss-group${latin ? ` id="gloss-${letter}"` : ''}>${latin ? `<h3>${letter}</h3>` : ''}<dl>${entries.filter(([t]) => !latin || letterOf(t) === letter).map(entry).join('')}</dl></div>`).join('')}</div>
   </section>`;
 }
+
+// Accueil : dernières évolutions de la veille, quand aucun article n’est publié.
+export function latestWatchCards(locale, count = 3, today = new Date().toISOString().slice(0, 10)) {
+  const w = aboutText[locale].resources.watch;
+  const past = ([, date]) => (date.length === 4 ? `${date}-12-31` : date.length === 7 ? `${date}-31` : date) <= today;
+  return `<ol class="latest-cards">${watch.filter(past).slice(0, count).map(([id, date, theme, scope]) => {
+    const [title, use] = references[id][locale];
+    return `<li><p class="watch-tags"><span class="watch-scope is-${scope}">${esc(w.scopes[scope])}</span><span class="watch-theme is-${theme}">${esc(w.themes[theme])}</span></p>
+      <time datetime="${date}">${esc(watchDate(locale, date))}</time><h3><a href="${references[id].url}" rel="noopener">${esc(title)}</a></h3><p>${esc(use)}</p></li>`;
+  }).join('')}</ol>`;
+}

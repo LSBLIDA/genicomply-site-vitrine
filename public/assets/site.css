@@ -1111,3 +1111,25 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .partner-result { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: 1rem 0 0; padding: .9rem 1.2rem; border-radius: 12px; background: #0e3b3a; color: white; font-weight: 700; text-align: center; }
 .partner-result svg { inline-size: 1.1rem; block-size: 1.1rem; color: #8ce9d6; transform: rotate(90deg); }
 @media (max-width: 52rem) { .partner-duo { grid-template-columns: 1fr; } .partner-plus { justify-self: center; } }
+
+/* Accueil : dernières évolutions */
+.latest-grid { display: grid; grid-template-columns: 3fr 1fr; gap: 1.25rem; margin-block: 1.75rem 1.25rem; }
+.latest-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.latest-cards li { display: flex; flex-direction: column; gap: .45rem; padding: 1.2rem; border: 1px solid #d8e1e8; border-radius: 14px; background: white; }
+.latest-cards time { color: #5b6b78; font-size: .85rem; font-weight: 600; }
+.latest-cards h3 { margin: 0; font-size: 1rem; line-height: 1.4; }
+.latest-cards h3 a { color: #1a2733; text-decoration: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.latest-cards h3 a:hover, .latest-cards h3 a:focus-visible { color: #0e5c50; text-decoration: underline; }
+.latest-cards p:last-child { margin: 0; color: #44525e; font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.latest-more { display: grid; align-content: start; gap: .6rem; padding: 1.2rem; border-radius: 14px; background: #0e3b3a; }
+.latest-more-title { margin: 0; color: #8ce9d6; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+[dir="rtl"] .latest-more-title { letter-spacing: normal; }
+.latest-more a { display: grid; gap: .15rem; padding: .7rem .8rem; border-radius: 10px; background: rgb(255 255 255 / .06); color: white; text-decoration: none; }
+.latest-more a:hover, .latest-more a:focus-visible { background: rgb(255 255 255 / .14); }
+.latest-more span { color: #b6c6d4; font-size: .85rem; }
+@media (max-width: 64rem) { .latest-grid { grid-template-columns: 1fr; } }
+@media (max-width: 48rem) { .latest-cards { grid-template-columns: 1fr; } }
+/* Appel final : étapes */
+.cta-steps { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; counter-reset: cta; }
+.cta-steps li { counter-increment: cta; display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem .35rem .4rem; padding-inline: .4rem .8rem; border: 1px solid rgb(255 255 255 / .18); border-radius: 999px; color: white; font-size: .88rem; font-weight: 600; }
+.cta-steps li::before { content: counter(cta); display: inline-grid; place-items: center; inline-size: 1.4rem; block-size: 1.4rem; border-radius: 50%; background: #2dd4bf; color: #0b182b; font-size: .78rem; font-weight: 800; }

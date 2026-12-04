@@ -11,7 +11,7 @@ import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
-import { resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
+import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -235,8 +235,9 @@ function articleCards(t, locale, articles) {
 }
 
 function cta(t, locale) {
-  return `<section class="cta"><div class="wrap cta-inner"><div><h2>${esc(t.ui.cta)}</h2><p>${esc(t.ui.ctaText)}</p></div>
-    <div class="actions">${link(locale, 'demo', t.ui.demo, 'button button-accent')}${link(locale, 'contact', t.ui.contact, 'button button-outline')}</div>
+  return `<section class="cta"><div class="wrap cta-inner"><div><h2>${esc(t.ui.cta)}</h2><p>${esc(t.ui.ctaText)}</p>
+      <ol class="cta-steps">${t.ui.ctaSteps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div>
+    <div class="actions">${link(locale, 'demo', t.ui.demo, 'button button-accent')}${link(locale, 'diagnostic', t.ui.ctaDiag, 'button button-outline')}</div>
   </div></section>`;
 }
 
@@ -269,9 +270,11 @@ function home(site, t, locale, articles) {
       <figcaption>${esc(h.techDemo.caption)}</figcaption></figure>
     <ul class="ai-points">${h.techPoints.map(point => `<li>${icon('check')}${esc(point)}</li>`).join('')}</ul>
     <div class="actions">${link(locale, 'technology', t.ui.technology, 'button button-accent')}${link(locale, 'security', t.ui.security, 'button button-outline')}</div></div></div></section>
-  ${articles.length ? `<section class="band soft"><div class="wrap">${sectionIntro(h.insights)}
-    ${articleCards(t, locale, articles.slice(0, 3))}
-    ${link(locale, 'resources', t.ui.resources, 'text-link')}</div></section>` : ''}${cta(t, locale)}`;
+  <section class="band soft"><div class="wrap">${sectionIntro(h.insights)}
+    ${articles.length ? articleCards(t, locale, articles.slice(0, 3)) : `<div class="latest-grid">${latestWatchCards(locale)}
+      <aside class="latest-more"><p class="latest-more-title">${esc(h.insightsMore.also)}</p>${h.insightsMore.links.map(([id, label, text]) =>
+        `<a href="${route(locale, 'resources')}#${id}"><strong>${esc(label)}</strong><span>${esc(text)}</span></a>`).join('')}</aside></div>`}
+    <a class="text-link" href="${route(locale, 'resources')}#veille">${esc(h.insightsMore.all)}</a></div></section>${cta(t, locale)}`;
 }
 
 function pageHero(t, locale, title, intro, eyebrow, extra = '', symbol = 'layers', aside = '') {

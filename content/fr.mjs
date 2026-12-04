@@ -7,7 +7,7 @@ export default {
     allSolutions: 'Toute la gamme', discover: 'Découvrir nos solutions', details: 'En savoir plus',
     product: 'Solution GENI', flagship: 'Solution phare', maturity: 'Statut de maturité',
     scope: 'Les fonctionnalités présentées décrivent le périmètre cible de la gamme, en cours de développement et d’industrialisation.',
-    cta: 'Transformons ensemble vos processus de conformité.', ctaText: 'Échangeons sur votre organisation, vos priorités et les solutions GENI pertinentes pour vos équipes.',
+    cta: 'Voyons par où commencer.', ctaText: 'Présentez-nous vos priorités : nous vous montrons les parcours GENI qui y répondent, toujours avec des données fictives.', ctaSteps: ['Vous nous écrivez', 'Un échange de cadrage', 'Une présentation adaptée'], ctaDiag: 'Faire l’autodiagnostic',
     footer: 'Liens utiles', rights: 'Tous droits réservés.', institution: 'GENI COMPLY',
     problem: 'Enjeux métier', features: 'Fonctionnalités', use: 'Cas d’usage',
     flow: 'Parcours illustratif', outcomes: 'Bénéfices attendus', integration: 'Architecture et intégration',
@@ -53,7 +53,8 @@ export default {
     partnership: ['Expertise et partenariat', 'Le métier et la technologie, réunis.', 'GENI COMPLY connaît le travail des équipes conformité ; Tadjeddine & Partners conçoit et fait évoluer la gamme.'],
     partnerRoles: [['Métier', 'Expertise métier bancaire', ['Parcours conçus à partir du travail réel des équipes conformité et opérations', 'Lecture des textes algériens et des attentes des inspections', 'Cas d’usage qualifiés avec les équipes métier']], ['Technologie', 'Expertise technologique, réglementaire et d’édition de logiciels', ['Architecture et développement de la gamme', 'Sécurité et protection des données dès la conception', 'Industrialisation et évolution des modules']]],
     partnerResult: 'La gamme GENI : sept modules conçus pour le cadre algérien',
-    insights: ['Ressources', 'Publications et éclairages', 'Retrouvez ici les publications de GENI COMPLY au fur et à mesure de leur mise en ligne.']
+    insights: ['Ressources', 'Ce qui change, en clair.', 'Les dernières évolutions de la réglementation, et des repères pour agir.'],
+    insightsMore: { all: 'Toute la veille réglementaire', also: 'Pour aller plus loin', links: [['glossaire', 'Glossaire LCB-FT', '26 termes expliqués en une ou deux phrases'], ['fiches', 'Fiches pratiques', 'L’essentiel d’une obligation en une page']] }
   },
   sectors: {
     bank: ['Banques', 'Structurer la connaissance client et les révisions KYC dans les réseaux bancaires.'],
