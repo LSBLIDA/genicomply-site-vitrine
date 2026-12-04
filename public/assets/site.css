@@ -1320,3 +1320,12 @@ h2 { letter-spacing: -.015em; }
 .hero-tag .indicator { background: #b8c46a; }
 .radar-rings { stroke: rgb(184 196 106 / .14); }
 .radar-sweep path { fill: rgb(184 196 106 / .08); }
+
+/* Accroche : fond vert plus clair en dégradé et vague de transition */
+.hero { position: relative; background-color: #1a4a40;
+  background-image: radial-gradient(ellipse 60% 45% at 50% 100%, rgb(184 196 106 / .18), transparent 70%), linear-gradient(180deg, #123a33 0%, #1d5247 60%, #24604f 100%); }
+.hero-inner { padding-block-end: clamp(5rem, 9vw, 8rem); position: relative; z-index: 1; }
+.hero-wave { position: absolute; inset-inline: 0; inset-block-end: -1px; inline-size: 100%; block-size: clamp(3rem, 7vw, 6.5rem); }
+.wave-back { fill: rgb(184 196 106 / .28); }
+.wave-front { fill: #fffdf9; }
+.hero-wave { z-index: 2; }
