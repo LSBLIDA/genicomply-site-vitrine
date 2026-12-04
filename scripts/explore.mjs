@@ -4,6 +4,7 @@
 import text from '../content/explore.mjs';
 import { icon } from './icons.mjs';
 import { blockVisual } from './blocks.mjs';
+import aboutText, { fiches } from '../content/about.mjs';
 import sectorText, { sectorOrder, sectorModules, sectorExtras } from '../content/sectors.mjs';
 export { sectorOrder, sectorModules };
 
@@ -127,6 +128,42 @@ export function sectorMatrix(site, locale, ctx) {
 
 export const sectorLabels = locale => sectorText[locale].labels;
 export const sectorPages = locale => ({ cards: sectorText[locale].cards, pages: sectorText[locale].pages });
+
+const intro = ([eyebrow, title, lead]) => `<header class="section-intro"><p class="eyebrow">${esc(eyebrow)}</p><h2>${esc(title)}</h2>${lead ? `<p>${esc(lead)}</p>` : ''}</header>`;
+
+export function aboutContent(site, locale, ctx) {
+  const a = aboutText[locale].about;
+  const products = site.products.filter(p => p.enabled);
+  return `<div class="mission"><p class="section-eyebrow">${esc(a.mission[0])}</p><p class="mission-text">${esc(a.mission[1])}</p></div>
+    <div class="subsection"><h2>${esc(a.principlesTitle)}</h2><div class="principle-grid">${a.principles.map(([symbol, title, text]) =>
+      `<article class="principle"><span class="icon-box">${icon(symbol)}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join('')}</div></div>
+    <div class="subsection"><h2>${esc(a.frameworkTitle)}</h2><p>${esc(a.frameworkIntro)}</p>
+      <ol class="framework-grid">${a.framework.map(([symbol, title, text], i) => `<li><span class="lc-num" aria-hidden="true">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
+      ${ctx.link(locale, 'regulation', a.frameworkCta, 'text-link')}</div>
+    <div class="subsection"><h2>${esc(a.rangeTitle)}</h2><p>${esc(a.rangeIntro)}</p>
+      <ul class="range-list">${products.map(p => `<li><span class="icon-box">${icon(p.icon)}</span><span>${ctx.link(locale, p.id, p.name)}<small>${esc(ctx.subtitle(locale, p.id))}</small></span>${ctx.badge(p)}</li>`).join('')}</ul></div>`;
+}
+
+export function resourcesContent(site, locale, ctx) {
+  const r = aboutText[locale].resources;
+  const l = r.labels;
+  const enabled = id => site.products.find(p => p.id === id && p.enabled);
+  const cards = r.start.map(([key, symbol, text]) => `<a class="resource-card" href="${ctx.route(locale, key)}"><span class="icon-box">${icon(symbol)}</span>
+      <span><b>${esc(ctx.label(key))}</b><small>${esc(text)}</small></span>${icon('arrow')}</a>`).join('');
+  const fiche = ({ id, symbol, refs, modules }) => {
+    const [kicker, title, summary, steps, pitfalls] = r.fiches[id];
+    return `<article class="fiche" id="fiche-${id}"><header><span class="icon-box">${icon(symbol)}</span><div><p class="fiche-kicker">${esc(kicker)}</p><h3>${esc(title)}</h3></div></header>
+      <p class="fiche-summary">${esc(summary)}</p>
+      <div class="fiche-body"><div><h4>${esc(l.steps)}</h4><ol class="fiche-steps">${steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div>
+        <div><h4>${esc(l.pitfalls)}</h4><ul class="fiche-pitfalls">${pitfalls.map(item => `<li>${icon('bell')}${esc(item)}</li>`).join('')}</ul></div></div>
+      <footer><p class="pill-row"><span>${esc(l.modules)} :</span>${modules.filter(enabled).map(m => ctx.link(locale, m, enabled(m).name, 'pill')).join('')}</p>
+        <details class="fiche-refs"><summary>${esc(l.refs)} (${refs.length})${icon('chevron')}</summary>${ctx.refs(refs)}</details></footer></article>`;
+  };
+  return `<section class="resources-block">${intro(r.startTitle)}<div class="resource-grid">${cards}</div></section>
+    <section class="resources-block">${intro(r.fichesTitle)}<div class="fiche-grid">${fiches.map(fiche).join('')}</div>
+      <p class="scope">${icon('document')}${esc(l.note)}</p></section>
+    <section class="resources-block">${intro(r.articlesTitle)}${ctx.articles}</section>`;
+}
 
 export function productBottom(site, locale, product, ctx) {
   const pr = text[locale].product;

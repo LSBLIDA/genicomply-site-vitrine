@@ -11,7 +11,7 @@ import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import { hasBlocks, featureBlocks, tagline } from './blocks.mjs';
-import { menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
+import { aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -344,6 +344,7 @@ function generic(site, t, locale, key, articles) {
   if (key === 'diagnostic') content += diagnosticContent(site, locale, ctx);
   if (key === 'tour') content += tourContent(site, locale, ctx);
   if (key === 'answers') content += answersContent(site, locale, ctx);
+  if (key === 'about') content = aboutContent(site, locale, { link, badge: product => badge(t, product), subtitle: (lang, id) => translations[lang][id][0] }) + content;
   if (key === 'about') content += `<div class="subsection">${sectionIntro(t.home.partnership)}${partners(site, t)}</div>`;
   if (key === 'demo') content = `<div class="subsection"><h2>${esc(t.demoSteps[0])}</h2><ol class="steps">${t.demoSteps[1].map(([step, text]) =>
     `<li><h3>${esc(step)}</h3><p>${esc(text)}</p></li>`).join('')}</ol></div>` + content;
@@ -351,11 +352,11 @@ function generic(site, t, locale, key, articles) {
   if (key === 'privacy') content += `<div class="subsection"><h2>${esc(t.ui.sources)}</h2>
     <ul class="source-list">${legalSources.map(([name, url]) => `<li><a href="${url}"><bdi>${name}</bdi></a></li>`).join('')}</ul>
     ${site.privacyEmail ? `<a href="mailto:${esc(site.privacyEmail)}"><bdi>${esc(site.privacyEmail)}</bdi></a>` : ''}</div>`;
-  if (key === 'resources') content += articles.length
+  if (key === 'resources') content = resourcesContent(site, locale, { link, route, label: id => label(t, id), refs: ids => referenceList(locale, ids), articles: articles.length
     ? `<div class="filters" hidden data-filters><label for="category">${esc(t.ui.category)}</label>
        <select id="category"><option value="">${esc(t.ui.all)}</option>${categories.map(cat => `<option value="${cat}">${esc(t.categories[cat])}</option>`).join('')}</select></div>
        ${articleCards(t, locale, articles)}<p hidden data-empty-category>${esc(t.ui.noMatches)}</p>`
-    : `<ul class="category-list">${categories.map(cat => `<li>${esc(t.categories[cat])}</li>`).join('')}</ul><p class="empty">${esc(t.ui.empty)}</p>`;
+    : `<ul class="category-list">${categories.map(cat => `<li>${esc(t.categories[cat])}</li>`).join('')}</ul><p class="empty">${esc(t.ui.empty)}</p>` });
   return pageHero(t, locale, title, intro, t.ui.institution, extra, symbols[key]) +
     `<section class="band"><div class="wrap">${content}</div></section>` +
     (legalPages.includes(key) || ['contact', 'demo'].includes(key) ? '' : cta(t, locale));

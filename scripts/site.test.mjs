@@ -198,6 +198,12 @@ test('Parcours : profils, autodiagnostic, visite guidée et Centre de réponses'
       assert.ok(home.includes(`href="${route(locale, key)}"`), `${locale} carte ${key}`);
     }
     assert.equal(rendered.get(artifact(locale, 'sectors')).match(/<table class="sector-matrix">[\s\S]*?<\/table>/)[0].match(/<tr>/g).length, 1 + site.products.filter(p => p.enabled).length);
+    const resources = rendered.get(artifact(locale, 'resources'));
+    assert.equal(resources.match(/<article class="fiche"/g)?.length, 5, `${locale} fiches pratiques`);
+    assert.equal(resources.match(/class="resource-card"/g)?.length, 4, `${locale} parcours`);
+    const about = rendered.get(artifact(locale, 'about'));
+    assert.equal(about.match(/<li><span class="icon-box">[\s\S]*?<\/li>/g)?.length, site.products.filter(p => p.enabled).length, `${locale} gamme`);
+    assert.match(about, /class="mission"/);
     const answers = rendered.get(artifact(locale, 'answers'));
     const expected = 7 + site.products.filter(p => p.enabled).length * 6;
     assert.equal(answers.match(/<details class="faq" data-topic=/g)?.length, expected, `${locale} questions`);

@@ -92,6 +92,7 @@ Une fiche qui possède des blocs dans `content/blocks.mjs` suit une mise en page
 - **Suivez un dossier** (`ressources/suivez-un-dossier`) : 7 étapes qui réutilisent les illustrations des fiches.
 - **Centre de réponses** (`ressources/centre-de-reponses`) : toutes les FAQ, recherche sans accents ni voyelles arabes, filtres par sujet, lien `?q=` possible.
 - **Secteurs** (`content/sectors.mjs`) : cinq pages (banques, établissements financiers, FinTech et paiement, assurances, services financiers postaux) avec autorité de contrôle, obligations ↔ modules, cas d’usage illustré, textes de référence et lien vers l’autodiagnostic ; tableau croisé secteurs × modules sur la page d’ensemble.
+- **À propos et Ressources** (`content/about.mjs`) : mission, principes, cadre de référence en 4 blocs, état de la gamme ; parcours, 5 fiches pratiques originales (PPE, gel, KYC et vigilance, bénéficiaires effectifs, trois lignes) et publications à venir.
 - **Bas de fiche :** obligations ↔ réponses du module, feuille de route (étape déduite du statut de `site.json`), FAQ avec sortie vers le contact.
 
 Sans JavaScript, tout reste lisible : questions, étapes et réponses s’affichent en entier.
