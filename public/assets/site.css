@@ -1329,3 +1329,4 @@ h2 { letter-spacing: -.015em; }
 .wave-back { fill: rgb(184 196 106 / .28); }
 .wave-front { fill: #fffdf9; }
 .hero-wave { z-index: 2; }
+.hero { background-color: #163f37; background-image: radial-gradient(ellipse 60% 45% at 50% 100%, rgb(184 196 106 / .14), transparent 70%), linear-gradient(180deg, #10332d 0%, #17433a 60%, #1c4d42 100%); }
