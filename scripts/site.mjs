@@ -311,14 +311,17 @@ function pageHero(t, locale, title, intro, eyebrow, extra = '', symbol = 'layers
   </div></section>`;
 }
 
-function productVideo(t) {
-  const v = t.ui.video;
-  return `<section class="band video-band"><div class="wrap video-layout">
+function videoLayout(v, file) {
+  return `<div class="video-layout">
     <div class="video-text"><p class="eyebrow">${esc(v.eyebrow)}</p><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p>${v.lang ? `<p class="video-lang">${esc(v.lang)}</p>` : ''}
       <details class="video-transcript"><summary>${esc(v.transcript)}</summary><ol>${v.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></details></div>
-    <figure class="video-frame"><video controls preload="none" playsinline poster="/assets/video/genikyc-poster.jpg" aria-label="${esc(v.label)}">
-      <source src="/assets/video/genikyc-fr.mp4" type="video/mp4"></video></figure>
-  </div></section>`;
+    <figure class="video-frame"><video controls preload="none" playsinline poster="/assets/video/${file}-poster.jpg" aria-label="${esc(v.label)}">
+      <source src="/assets/video/${file}-fr.mp4" type="video/mp4"></video></figure>
+  </div>`;
+}
+
+function productVideo(t) {
+  return `<section class="band video-band"><div class="wrap">${videoLayout(t.ui.video, 'genikyc')}</div></section>`;
 }
 
 function productPage(site, t, locale, product) {
@@ -390,7 +393,7 @@ function generic(site, t, locale, key, articles) {
   if (sectorOrder.includes(key)) content += sectorContent(site, locale, key, { t, link, refs: ids => referenceList(locale, ids) }) +
     `<h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, sectorModules[key].filter(id => site.products.some(p => p.id === id && p.enabled)).slice(0, 3))}`;
   if (key === 'technology') content = architectureDiagram(site, t, locale, id => route(locale, id)) + content + `<p>${link(locale, 'security', t.ui.security, 'text-link')}</p>`;
-  if (key === 'security') content = sovereigntyBand(locale, { link, refs: lawRefs(locale) }, 'box') + rolesDiagram(locale) + content + `<p class="link-row">${link(locale, 'privacy', t.ui.privacy, 'text-link')} <a class="text-link" href="${route(locale, 'resources')}#veille">${esc(t.ui.aiWatch)}</a></p>`;
+  if (key === 'security') content = sovereigntyBand(locale, { link, refs: lawRefs(locale) }, 'box') + `<div class="video-inline">${videoLayout(t.ui.videoIa, 'geni-ia')}</div>` + rolesDiagram(locale) + content + `<p class="link-row">${link(locale, 'privacy', t.ui.privacy, 'text-link')} <a class="text-link" href="${route(locale, 'resources')}#veille">${esc(t.ui.aiWatch)}</a></p>`;
   const ctx = { t, link, faq: (lang, id) => translations[lang][id][8] };
   if (key === 'diagnostic') content += diagnosticContent(site, locale, ctx);
   if (key === 'tour') content += tourContent(site, locale, ctx);

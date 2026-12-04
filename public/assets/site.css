@@ -1382,3 +1382,4 @@ h2 { letter-spacing: -.015em; }
 @media (max-width: 40rem) { .lina { inset-inline-end: .75rem; inset-block-end: .75rem; } .lina-launch span { display: none; } .lina-launch { padding-inline-end: .35rem; } }
 @media print { .lina { display: none; } }
 .lina-panel { order: -1; }
+.video-inline { margin-block: clamp(2rem, 5vw, 3.5rem); padding: clamp(1.2rem, 3vw, 2rem); border-radius: 1.4rem; background: var(--soft); border: 1px solid var(--line); }
