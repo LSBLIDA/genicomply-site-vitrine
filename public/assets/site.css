@@ -1876,3 +1876,10 @@ button, input, select { font-family: inherit; }
 .hero.hero-simple .hero-hook span, .hero.hero-simple .hero-hook em { display: block; white-space: nowrap; }
 .hero.hero-simple .hero-hook em { color: #6f7a2a; -webkit-text-fill-color: #6f7a2a; background: none; }
 @media (max-width: 30rem) { .hero.hero-simple .hero-hook span, .hero.hero-simple .hero-hook em { white-space: normal; } }
+
+/* Crédit photo (licence gratuite Vecteezy : attribution obligatoire) */
+.photo-credit { margin: 1.2rem 0 0; font-size: .78rem; }
+.photo-credit a { color: inherit; opacity: .72; text-decoration: underline; text-underline-offset: 2px; }
+.photo-credit a:hover, .photo-credit a:focus-visible { opacity: 1; }
+.clm-photo-text .photo-credit { color: #c9dbd5; }
+.clm-photo-text > p:not(.eyebrow):not(.photo-credit) { color: #c9dbd5; line-height: 1.7; }

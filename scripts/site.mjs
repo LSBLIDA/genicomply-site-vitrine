@@ -16,6 +16,7 @@ import visualText from '../content/visuals.mjs';
 import schemaText from '../content/clm-schema.mjs';
 import peopleText from '../content/people.mjs';
 import photoText from '../content/clm-photo.mjs';
+import { credit } from '../content/photo-credits.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
 import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
@@ -391,7 +392,7 @@ ${productBottom(site, locale, product, { t, link, faq: (lang, id) => translation
   </div></section>
   ${(() => { const ph = photoText[locale][product.id]; if (!ph) return ''; const [eb, ti, tx, alt] = ph;
     return `<section class="band clm-photo"><div class="wrap clm-photo-grid">
-    <div class="clm-photo-text"><p class="eyebrow">${esc(eb)}</p><h2>${esc(ti)}</h2><p>${esc(tx)}</p></div>
+    <div class="clm-photo-text"><p class="eyebrow">${esc(eb)}</p><h2>${esc(ti)}</h2><p>${esc(tx)}</p>${credit(locale, `solutions/${product.id}.jpg`)}</div>
     ${['genikyc', 'geniscreen', 'genirevision'].includes(product.id) ? `<div class="clm-wins clm-wins-plain"><img src="/assets/solutions/${product.id}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="clm-plain-tube" aria-hidden="true"></span></div>` : `<div class="clm-wins" role="img" aria-label="${esc(alt)}">${[1, 2, 3, 4].map(i => `<span class="clm-pipe clm-pipe-${i}" aria-hidden="true"><img src="/assets/solutions/${product.id}.jpg" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>`}
   </div></section>`; })()}
   <section class="band clm-show"><div class="wrap">${(() => {
