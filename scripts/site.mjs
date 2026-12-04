@@ -11,8 +11,10 @@ import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import { hasBlocks, featureBlocks, tagline } from './blocks.mjs';
+import { explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
+for (const [locale, t] of Object.entries(copy)) Object.assign(t.pages, explorePages(locale));
 const translations = { fr: productsFr, en: productsEn, ar: productsAr };
 const legalPages = ['legal', 'privacy'];
 const languages = { fr: 'Français', en: 'English', ar: 'العربية' };
@@ -21,7 +23,7 @@ const menus = [
   ['solutions', []],
   ['sectors', ['bank', 'finance', 'fintech']],
   ['technology', ['security']],
-  ['resources', ['regulation']]
+  ['resources', ['regulation', 'diagnostic', 'tour', 'answers']]
 ];
 const modules = ['genikyc', 'geniocr', 'genifraud', 'geniscreen', 'genirisk', 'genikyc', 'genirevision', 'genirevision'];
 const flowIcons = ['document', 'scan', 'shield', 'search', 'chart', 'check', 'calendar', 'identity'];
@@ -108,7 +110,7 @@ function footer(site, t, locale) {
       <div><a class="brand${site.logoUsesSourceCanvas ? ' brand-plaque' : ''}" href="${route(locale, 'home')}">${brandImage(site, site.logoDark)}</a>
         ${site.logoUsesSourceCanvas ? '' : `<p lang="en" dir="ltr">${esc(site.baseline)}</p>`}</div>
       <div><h2>${esc(t.ui.solutions)}</h2><div class="footer-products">${products.map(p => link(locale, p.id, p.name)).join('')}</div></div>
-      <div><h2>${esc(t.ui.footer)}</h2>${['sectors', 'technology', 'security', 'regulation', 'resources', 'about'].map(id => link(locale, id, label(t, id))).join('')}</div>
+      <div><h2>${esc(t.ui.footer)}</h2>${['sectors', 'technology', 'security', 'regulation', 'diagnostic', 'answers', 'resources', 'about'].map(id => link(locale, id, label(t, id))).join('')}</div>
       <div><h2>${esc(t.ui.contact)}</h2>${link(locale, 'contact', t.ui.contact)}${link(locale, 'demo', t.ui.demo)}${contacts.join('')}</div>
     </div>
     <div class="footer-bottom"><div>© <span data-year>${new Date().getUTCFullYear()}</span> <bdi>${esc(site.name)}</bdi>. ${esc(t.ui.rights)} ${esc(site.editorCredit)}</div>
@@ -216,6 +218,7 @@ function home(site, t, locale, articles) {
       <p class="market">${icon('pin')}${esc(h.market)}</p>
     </div>${homeDashboard(site, t, locale)}
   </div></section>
+  <section class="band profiles-band"><div class="wrap">${sectionIntro(profileIntro(locale))}${profileCards(locale, link)}</div></section>
   <section class="band sector-band"><div class="wrap">${sectionIntro(h.sectors)}${sectors(t, locale)}</div></section>
   <section class="band soft"><div class="wrap">${sectionIntro(h.portfolio)}${familyGroups(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
   <section class="band context"><div class="wrap split">${sectionIntro(h.context)}
@@ -275,14 +278,9 @@ ${hasBlocks(locale, product.id) ? showcase : `
     </div></section>`}${product.id === 'genikyc' ? uboSection(locale) : ''}
     <section class="inline-cta"><div class="wrap inline-cta-inner"><p>${esc(t.ui.midCta.replace('{product}', product.name))}</p>
       ${link(locale, 'demo', t.ui.demo, 'button button-primary')}</div></section>
-    <section class="band"><div class="wrap split"><div><h2>${esc(t.ui.faq)}</h2>
-      ${faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-      <div><h2>${esc(t.ui.maturity)}</h2>${badge(t, product)}<p class="scope">${esc(t.ui.scope)}</p>
-        <div class="subsection aml-box"><h2>${esc(t.ui.amlTitle)}</h2><p>${esc(t.ui.amlIntro)}</p>${list(t.aml[product.id], 'check-list')}</div>
-        <details class="subsection refs"><summary>${esc(t.ui.sources)} <span class="refs-count">(${productReferences[product.id].length})</span>${icon('chevron')}</summary>
+${productBottom(site, locale, product, { t, link, faq: (lang, id) => translations[lang][id][8], refs: `<details class="subsection refs"><summary>${esc(t.ui.sources)} <span class="refs-count">(${productReferences[product.id].length})</span>${icon('chevron')}</summary>
           ${referenceList(locale, productReferences[product.id])}
-          <p class="note">${esc(t.ui.sourcesNote)} ${link(locale, 'regulation', t.pages.regulation[0], 'text-link')}</p></details></div>
-    </div></section>
+          <p class="note">${esc(t.ui.sourcesNote)} ${link(locale, 'regulation', t.pages.regulation[0], 'text-link')}</p></details>` })}
     <section class="band soft"><div class="wrap"><h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, related.filter(id => id !== product.id))}</div></section>${cta(t, locale)}`;
 }
 
@@ -304,7 +302,7 @@ function contact(site, t, locale, key) {
 function generic(site, t, locale, key, articles) {
   const [title, intro, sections = []] = t.pages[key];
   const extra = legalPages.includes(key) && !site.legalApproved ? `<p class="draft">${esc(t.ui.draft)}</p>` : '';
-  const symbols = { solutions:'grid', sectors:'bank', bank:'bank', finance:'finance', fintech:'payment', technology:'layers', security:'shield', resources:'document', about:'globe', contact:'mail', demo:'mail', legal:'document', privacy:'lock' };
+  const symbols = { solutions:'grid', sectors:'bank', bank:'bank', finance:'finance', fintech:'payment', technology:'layers', security:'shield', resources:'document', about:'globe', diagnostic:'chart', tour:'search', answers:'document', contact:'mail', demo:'mail', legal:'document', privacy:'lock' };
   let content = sections.length ? `<div class="panel-grid">${panels(sections)}</div>` : '';
 
   if (key === 'solutions') content += familyGroups(site, t, locale, 'h2') + `<p class="scope">${icon('document')}${esc(t.ui.scope)}</p>`;
@@ -312,6 +310,10 @@ function generic(site, t, locale, key, articles) {
   if (['bank', 'finance', 'fintech'].includes(key)) content += `<h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, key === 'fintech' ? ['geniocr','genifraud','geniscreen'] : ['genikyc','genirisk','genirevision'])}`;
   if (key === 'technology') content = architectureDiagram(site, t, locale, id => route(locale, id)) + content + `<p>${link(locale, 'security', t.ui.security, 'text-link')}</p>`;
   if (key === 'security') content = rolesDiagram(locale) + content + `<p>${link(locale, 'privacy', t.ui.privacy, 'text-link')}</p>`;
+  const ctx = { t, link, faq: (lang, id) => translations[lang][id][8] };
+  if (key === 'diagnostic') content += diagnosticContent(site, locale, ctx);
+  if (key === 'tour') content += tourContent(site, locale, ctx);
+  if (key === 'answers') content += answersContent(site, locale, ctx);
   if (key === 'about') content += `<div class="subsection">${sectionIntro(t.home.partnership)}${partners(site, t)}</div>`;
   if (key === 'demo') content = `<div class="subsection"><h2>${esc(t.demoSteps[0])}</h2><ol class="steps">${t.demoSteps[1].map(([step, text]) =>
     `<li><h3>${esc(step)}</h3><p>${esc(text)}</p></li>`).join('')}</ol></div>` + content;

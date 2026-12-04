@@ -138,9 +138,132 @@ function initUbo(explorer) {
   update();
 }
 
+// Autodiagnostic LCB-FT : calcul local, rien n’est envoyé.
+function initDiagnostic(form) {
+  const result = form.nextElementSibling;
+  const levels = JSON.parse(form.dataset.levels);
+  const total = Number(form.dataset.total);
+  const progress = form.querySelector('[data-progress]');
+  const error = form.querySelector('[data-error]');
+  const names = [...new Set(Array.from(form.querySelectorAll('input[type=radio]'), input => input.name))];
+  const answered = () => names.filter(name => form.querySelector(`input[name="${name}"]:checked`)).length;
+  const level = ratio => ratio >= .8 ? ['good', 'ok'] : ratio >= .45 ? ['mid', 'warn'] : ['low', 'danger'];
+  const update = () => { progress.textContent = form.dataset.progressLabel.replace('{n}', answered()).replace('{total}', total); };
+  progress.hidden = false;
+  update();
+  form.addEventListener('change', () => { update(); if (answered() === total) error.hidden = true; });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (answered() < total) { error.hidden = false; error.focus?.(); return; }
+    const scores = {};
+    for (const input of form.querySelectorAll('input:checked')) {
+      const [sum, max] = scores[input.dataset.domain] ?? [0, 0];
+      scores[input.dataset.domain] = [sum + Number(input.value), max + 2];
+    }
+    let all = 0;
+    for (const row of result.querySelectorAll('[data-domain]')) {
+      const [sum, max] = scores[row.dataset.domain];
+      all += sum;
+      const [key, tone] = level(sum / max);
+      const chip = row.querySelector('[data-level]');
+      chip.textContent = levels[key];
+      chip.className = `pv-chip ${tone}`;
+      row.querySelector('[data-meter]').setAttribute('width', String(Math.round(sum / max * 100)));
+    }
+    const ratio = all / (total * 2);
+    const [key, tone] = level(ratio);
+    result.querySelector('[data-overall]').textContent = `${Math.round(ratio * 100)}${document.documentElement.lang === 'fr' ? ' %' : '%'}`;
+    const chip = result.querySelector('[data-overall-level]');
+    chip.textContent = levels[key];
+    chip.className = `pv-chip ${tone}`;
+    result.hidden = false;
+    result.focus();
+    result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  result.querySelector('[data-reset]').addEventListener('click', () => {
+    form.reset();
+    result.hidden = true;
+    update();
+    form.scrollIntoView({ block: 'start' });
+  });
+}
+
+// Visite guidée : une étape à la fois ; sans JavaScript, toutes les étapes restent visibles.
+function initTour(tour) {
+  const steps = Array.from(tour.querySelectorAll('.tour-step'));
+  const nav = tour.querySelector('[data-tour-nav]');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const controls = tour.querySelector('[data-tour-controls]');
+  const prev = controls.querySelector('[data-prev]');
+  const next = controls.querySelector('[data-next]');
+  const count = controls.querySelector('[data-tour-count]');
+  const restart = tour.querySelector('[data-restart]');
+  let current = 0;
+  const show = index => {
+    current = Math.max(0, Math.min(index, steps.length - 1));
+    steps.forEach((step, i) => { step.hidden = i !== current; });
+    buttons.forEach((button, i) => {
+      button.toggleAttribute('aria-current', i === current);
+      if (i === current) button.setAttribute('aria-current', 'step');
+      button.classList.toggle('is-done', i < current);
+    });
+    prev.disabled = current === 0;
+    next.hidden = current === steps.length - 1;
+    restart.hidden = current !== steps.length - 1;
+    count.textContent = `${current + 1} / ${steps.length}`;
+  };
+  nav.hidden = false;
+  controls.hidden = false;
+  buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  restart.addEventListener('click', () => { show(0); buttons[0].focus(); });
+  show(0);
+}
+
+// Centre de réponses : recherche plein texte (accents et voyelles arabes ignorés) et filtres.
+function initAnswers(root) {
+  const tools = root.querySelector('[data-answers-tools]');
+  const input = tools.querySelector('[data-answers-input]');
+  const chips = Array.from(tools.querySelectorAll('[data-topic-filter]'));
+  const count = tools.querySelector('[data-answers-count]');
+  const empty = root.querySelector('[data-answers-empty]');
+  const groups = Array.from(root.querySelectorAll('[data-group]'));
+  const items = Array.from(root.querySelectorAll('details[data-topic]'));
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  const haystack = new Map(items.map(item => [item, normalize(item.textContent)]));
+  let topic = '';
+  const filter = () => {
+    const words = normalize(input.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const item of items) {
+      const visible = (!topic || item.dataset.topic === topic) && words.every(word => haystack.get(item).includes(word));
+      item.hidden = !visible;
+      if (visible) shown += 1;
+      if (words.length && visible) item.open = true;
+    }
+    for (const group of groups) group.hidden = !group.querySelector('details:not([hidden])');
+    count.textContent = root.dataset.countLabel.replace('{n}', shown);
+    empty.hidden = shown > 0;
+  };
+  tools.hidden = false;
+  input.addEventListener('input', filter);
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    topic = chip.dataset.topicFilter;
+    chips.forEach(other => other.setAttribute('aria-pressed', String(other === chip)));
+    filter();
+  }));
+  const query = new URLSearchParams(location.search).get('q');
+  if (query) input.value = query;
+  filter();
+}
+
 function initDemos(root) {
   for (const figure of root.querySelectorAll('[data-scan]')) initScan(figure);
   for (const explorer of root.querySelectorAll('[data-ubo]')) initUbo(explorer);
+  for (const form of root.querySelectorAll('[data-diagnostic]')) initDiagnostic(form);
+  for (const tour of root.querySelectorAll('[data-tour]')) initTour(tour);
+  for (const answers of root.querySelectorAll('[data-answers]')) initAnswers(answers);
 }
 
 window.GENI = { initDemos };

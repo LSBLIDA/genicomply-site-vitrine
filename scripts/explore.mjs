@@ -1,0 +1,116 @@
+// Parcours « curiosité » : entrée par profil, autodiagnostic, visite guidée, Centre de réponses
+// et bas de fiche produit. Le HTML fonctionne sans JavaScript (tout est affiché) ; site.js
+// ajoute le calcul du diagnostic, la navigation pas à pas et la recherche.
+import text from '../content/explore.mjs';
+import { icon } from './icons.mjs';
+import { blockVisual } from './blocks.mjs';
+
+const esc = value => String(value).replace(/[&<>"']/g, char =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
+
+export const explorePages = locale => text[locale].pages;
+
+export function profileCards(locale, link) {
+  const p = text[locale].profiles;
+  return `<div class="profile-grid">${p.cards.map(([key, symbol, who, pitch, action]) => `<article class="profile-card">
+      <span class="icon-box">${icon(symbol)}</span><h3>${esc(who)}</h3><p>${esc(pitch)}</p>${link(locale, key, `${action}`, 'text-link profile-link')}</article>`).join('')}</div>`;
+}
+export const profileIntro = locale => text[locale].profiles.intro;
+
+export function diagnosticContent(site, locale, ctx) {
+  const d = text[locale].diagnostic;
+  const enabled = id => site.products.some(p => p.id === id && p.enabled);
+  const total = d.domains.reduce((sum, domain) => sum + domain[4].length, 0);
+  let n = 0;
+  const domains = d.domains.map(([key, title, , , questions], i) => `<fieldset class="diag-domain">
+      <legend><span class="lc-num" aria-hidden="true">${i + 1}</span>${esc(title)}</legend>
+      ${questions.map((question, j) => { n += 1; const id = `q-${key}-${j}`; return `<div class="diag-q" role="radiogroup" aria-labelledby="${id}">
+        <p id="${id}"><span class="diag-n">${n}.</span> ${esc(question)}</p><div class="diag-options">${d.answers.map(([label, value]) =>
+          `<label><input type="radio" name="${key}-${j}" value="${value}" data-domain="${key}"><span>${esc(label)}</span></label>`).join('')}</div></div>`; }).join('')}
+    </fieldset>`).join('');
+  const rows = d.domains.map(([key, title, modules, advice]) => `<li data-domain="${key}">
+      <div class="diag-row"><b>${esc(title)}</b><span class="pv-chip muted" data-level>–</span></div>
+      <svg class="pv-meter diag-meter" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="0" height="10" data-meter/></svg>
+      <p>${esc(advice)}</p><p class="diag-mods"><span>${esc(d.modules)} :</span> ${modules.filter(enabled).map(id => ctx.link(locale, id, site.products.find(p => p.id === id).name, 'pill')).join('')}</p></li>`).join('');
+  const levels = JSON.stringify(d.levels);
+  return `<form class="diag" data-diagnostic data-levels="${esc(levels)}" data-progress-label="${esc(d.progress)}" data-total="${total}" novalidate>
+      <p class="diag-progress" data-progress hidden aria-live="polite"></p>
+      ${domains}
+      <p class="diag-error" data-error hidden role="alert">${esc(d.required)}</p>
+      <div class="actions"><button type="submit" class="button button-primary">${esc(d.submit)}</button></div>
+      <p class="note">${icon('lock')} ${esc(d.privacy)}</p>
+      <noscript><p class="note">${esc(d.noscript)}</p></noscript>
+    </form>
+    <section class="diag-result" data-result hidden tabindex="-1">
+      <h2>${esc(d.resultTitle)}</h2>
+      <div class="diag-overall"><span>${esc(d.overall)}</span><b data-overall>–</b><span class="pv-chip muted" data-overall-level>–</span></div>
+      <ul class="diag-domains">${rows}</ul>
+      <div class="diag-next"><div><h3>${esc(d.next[0])}</h3><p>${esc(d.next[1])}</p></div>
+        <div class="actions">${ctx.link(locale, 'demo', ctx.t.ui.demo, 'button button-primary')}<button type="button" class="button button-outline-dark" data-reset>${esc(d.reset)}</button></div></div>
+      <p class="scope">${icon('document')}${esc(d.disclaimer)}</p>
+    </section>`;
+}
+
+export function tourContent(site, locale, ctx) {
+  const tr = text[locale].tour;
+  const steps = tr.steps.filter(([id]) => site.products.some(p => p.id === id && p.enabled));
+  const name = id => site.products.find(p => p.id === id).name;
+  return `<div class="tour" data-tour>
+      <p class="tour-intro"><span class="indicator"></span>${esc(tr.intro)}</p>
+      <ol class="tour-nav" data-tour-nav hidden>${steps.map(([, , title], i) => `<li><button type="button" data-goto="${i}" aria-label="${esc(`${tr.step} ${i + 1} : ${title}`)}">${i + 1}</button></li>`).join('')}</ol>
+      <ol class="tour-steps">${steps.map(([id, index, title, body], i) => `<li class="tour-step" data-step="${i}">
+        <div class="tour-text"><p class="tour-meta">${esc(tr.step)} ${i + 1} / ${steps.length} · ${ctx.link(locale, id, name(id), 'pill')}</p>
+          <h2>${esc(title)}</h2><p>${esc(body)}</p></div>
+        ${blockVisual(locale, id, index, name(id).replace(/^Geni/, '').toUpperCase())}</li>`).join('')}</ol>
+      <div class="tour-controls" data-tour-controls hidden>
+        <button type="button" class="button button-outline-dark" data-prev>${esc(tr.previous)}</button><span data-tour-count aria-live="polite"></span>
+        <button type="button" class="button button-primary" data-next>${esc(tr.next)}</button></div>
+      <div class="tour-end"><div><h3>${esc(tr.end[0])}</h3><p>${esc(tr.end[1])}</p></div>
+        <div class="actions">${ctx.link(locale, 'demo', ctx.t.ui.demo, 'button button-primary')}<button type="button" class="button button-outline-dark" data-restart hidden>${esc(tr.restart)}</button></div></div>
+    </div>`;
+}
+
+export function answersContent(site, locale, ctx) {
+  const a = text[locale].answers;
+  const products = site.products.filter(p => p.enabled);
+  const groups = [['general', a.general, a.generalQs], ...products.map(p => [p.id, p.name, ctx.faq(locale, p.id)])];
+  const item = (topic, [q, answer]) => `<details class="faq" data-topic="${topic}"><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(answer)}</p></details>`;
+  return `<div class="answers" data-answers data-count-label="${esc(a.count)}">
+      <div class="answers-tools" data-answers-tools hidden>
+        <label class="answers-search">${icon('search')}<span class="sr-only">${esc(a.search)}</span><input type="search" placeholder="${esc(a.placeholder)}" data-answers-input></label>
+        <div class="answers-filters" role="group" aria-label="${esc(a.search)}">
+          <button type="button" class="filter-chip" data-topic-filter="" aria-pressed="true">${esc(a.all)}</button>
+          ${groups.map(([topic, label]) => `<button type="button" class="filter-chip" data-topic-filter="${topic}" aria-pressed="false"><bdi>${esc(label)}</bdi></button>`).join('')}</div>
+        <p class="answers-count" data-answers-count aria-live="polite"></p>
+      </div>
+      ${groups.map(([topic, label, items]) => `<section class="answers-group" data-group="${topic}"><h2><bdi>${esc(label)}</bdi></h2>${items.map(qa => item(topic, qa)).join('')}</section>`).join('')}
+      <div class="answers-empty" data-answers-empty hidden><p><b>${esc(a.empty[0])}</b> ${esc(a.empty[1])}</p>${ctx.link(locale, 'contact', a.ask, 'button button-primary')}</div>
+    </div>`;
+}
+
+export function productBottom(site, locale, product, ctx) {
+  const pr = text[locale].product;
+  const name = { product: product.name };
+  const obligations = ctx.t.aml[product.id];
+  const responses = pr.responses[product.id];
+  const stage = { upcoming: 0, development: 1, pilot: 2, demo: 2, commercial: 3 }[product.status] ?? 1;
+  const state = i => i < stage ? 'done' : i === stage ? 'current' : 'next';
+  return `<section class="band"><div class="wrap">
+      <p class="section-eyebrow">${esc(pr.complianceEyebrow)}</p><h2>${esc(fill(pr.complianceTitle, name))}</h2>
+      <ol class="obligation-map">${obligations.map((ob, i) => `<li><div class="ob-need"><span>${esc(pr.obligation)}</span>${esc(ob)}</div>
+        <span class="ob-arrow" aria-hidden="true">${icon('arrow')}</span><div class="ob-answer"><span>${esc(fill(pr.response, name))}</span>${esc(responses[i])}</div></li>`).join('')}</ol>
+      ${ctx.refs}
+    </div></section>
+    <section class="band soft"><div class="wrap roadmap-wrap">
+      <div><p class="section-eyebrow">${esc(pr.roadmapEyebrow)}</p><h2>${esc(fill(pr.roadmapTitle, name))}</h2></div>
+      <ol class="roadmap">${pr.stages.map((label, i) => `<li class="is-${state(i)}"${state(i) === 'current' ? ' aria-current="step"' : ''}><b>${esc(label)}</b><span>${esc(pr.states[state(i)])}</span></li>`).join('')}</ol>
+      <div class="roadmap-cta"><p>${esc(pr.roadmapCta)}</p>${ctx.link(locale, 'demo', ctx.t.ui.demo, 'button button-primary')}</div>
+    </div></section>
+    <section class="band"><div class="wrap faq-layout">
+      <div class="faq-aside"><h2>${esc(fill(pr.faqTitle, name))}</h2><p>${esc(pr.faqAside)}</p>
+        <div class="actions">${ctx.link(locale, 'contact', text[locale].answers.ask, 'button button-primary')}</div>
+        ${ctx.link(locale, 'answers', pr.faqAll, 'text-link')}</div>
+      <div>${ctx.faq(locale, product.id).map(([q, a], i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+    </div></section>`;
+}

@@ -41,6 +41,13 @@ const visuals = {
     <div class="pv-card"><p class="pv-label">${esc(v.rowsTitle)}</p><ul class="pv-list">${v.rows.map(([label, value, tone]) => `<li>${icon('bank')}<span>${esc(label)}</span>${chip(tone, value)}</li>`).join('')}</ul></div>`
 };
 
+export function blockVisual(locale, id, index, label) {
+  const b = blocks[locale];
+  const block = b[id][index];
+  return `<div class="fbv"><div class="dash-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span dir="ltr">GENI / ${esc(label)}</span>${icon('lock')}</div>
+    <div class="fbv-body">${visuals[block.visual](block.data, locale, b.kinds)}</div></div>`;
+}
+
 export const tagline = (locale, id) => blocks[locale]?.taglines?.[id] ?? '';
 export const hasBlocks = (locale, id) => Boolean(blocks[locale]?.[id]);
 
