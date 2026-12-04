@@ -1932,3 +1932,8 @@ button, input, select { font-family: inherit; }
 .sector-texts-link { display: flex; align-items: center; gap: .5rem; margin-block: 1.5rem; }
 @media (max-width: 40rem) { .sector-ref > summary { flex-wrap: wrap; } .sector-ref > summary small { margin-inline-start: 0; inline-size: 100%; } }
 .sector-ref[open] .acc-sign::after { transform: rotate(0); }
+
+/* Page Secteur FinTech : section des cinq points comme la fiche GeniKYC */
+.sector-power { background: none; padding-block: 1rem 2.5rem; }
+.sector-acc { background: none; padding-block: 0 2rem; }
+.sector-acc .clm-acc-wrap { max-inline-size: none; }

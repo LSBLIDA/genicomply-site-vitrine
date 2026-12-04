@@ -117,6 +117,40 @@ export function sectorReferences(locale, ctx) {
   </div></section>`;
 }
 
+// Section « Ce que GENI change » façon fiche GeniKYC (titre à gauche, cinq points sur une piste) : FinTech.
+const SECTOR_POWER = {
+  fintech: {
+    fr: ['Ce que GENI change pour les FinTech', 'Une conformité qui suit le rythme du numérique : fluide pour vos clients, solide face au régulateur.', [
+      ['Une entrée en relation en ligne', 'Les pièces sont lues et vérifiées à distance, en français comme en arabe, sans passage en agence.'],
+      ['Des contrôles appelés par API', 'Lecture des pièces, filtrage et notation du risque s’intègrent à votre parcours, au moment voulu.'],
+      ['Moins de friction pour le client', 'Les dossiers simples avancent sans attente ; seuls les cas à risque partent en revue humaine.'],
+      ['Une conformité qui suit votre croissance', 'Grille de risque, filtrage et révisions tiennent le rythme quand le nombre de clients et de commerçants augmente.'],
+      ['La preuve pour le régulateur', 'Chaque contrôle et chaque décision gardent leur auteur, leur date et leur motif, prêts pour une inspection.']]],
+    en: ['What GENI changes for FinTechs', 'Compliance that keeps pace with digital: smooth for your customers, solid for the regulator.', [
+      ['Online onboarding', 'Documents are read and checked remotely, in French and Arabic, with no branch visit.'],
+      ['Checks called by API', 'Document reading, screening and risk scoring fit into your journey, exactly when you need them.'],
+      ['Less friction for the customer', 'Simple files move ahead without waiting; only risky cases go to human review.'],
+      ['Compliance that scales with you', 'Risk grid, screening and reviews keep pace as customers and merchants grow in number.'],
+      ['Evidence for the regulator', 'Every check and every decision keeps its author, date and reason, ready for an inspection.']]],
+    ar: ['ما الذي يغيّره GENI للتقنية المالية', 'امتثال يواكب إيقاع الرقمنة: سلس لعملائكم، ومتين أمام الجهة الرقابية.', [
+      ['الدخول في العلاقة عبر الإنترنت', 'تُقرأ الوثائق ويُتحقَّق منها عن بُعد، بالعربية والفرنسية، دون التنقل إلى الوكالة.'],
+      ['ضوابط تُستدعى عبر واجهة برمجية', 'قراءة الوثائق وفحص القوائم وتقييم المخاطر تندمج في مساركم، في الوقت المطلوب.'],
+      ['احتكاك أقل مع العميل', 'تتقدم الملفات البسيطة دون انتظار، ولا تُحال إلى المراجعة البشرية إلا الحالات الخطرة.'],
+      ['امتثال يواكب نموّكم', 'شبكة المخاطر والفحص والمراجعات تواكب ارتفاع عدد العملاء والتجار.'],
+      ['الدليل أمام الجهة الرقابية', 'يحتفظ كل فحص وكل قرار بصاحبه وتاريخه وسببه، جاهزًا للتفتيش.']]]
+  }
+};
+
+export const hasSectorPower = key => Boolean(SECTOR_POWER[key]);
+export function sectorPower(locale, key) {
+  const power = SECTOR_POWER[key]?.[locale];
+  const powerBlock = power ? `<div class="subsection clm-power sector-power"><div class="clm-power-grid">
+      <div class="clm-power-text"><h2>${esc(power[0])}</h2><p>${esc(power[1])}</p></div>
+      <ol class="clm-steps">${power[2].map(([title, text], i) => `<li><span class="clm-num">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
+    </div></div>` : '';
+  return powerBlock;
+}
+
 export function sectorContent(site, locale, key, ctx) {
   const l = sectorText[locale].labels;
   const d = sectorText[locale].detail[key];

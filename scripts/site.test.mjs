@@ -193,6 +193,13 @@ test('Parcours : profils, autodiagnostic, visite guidée et Centre de réponses'
     assert.equal(tour.match(/class="fbv"/g)?.length, 7);
     for (const key of ['bank', 'finance', 'fintech', 'insurance']) {
       const page = rendered.get(artifact(locale, key));
+      if (key === 'fintech') {
+        assert.equal(page.match(/<ol class="clm-steps">[\s\S]*?<\/ol>/)?.[0].match(/<li>/g).length, 5, `${locale} fintech : cinq points`);
+        assert.match(page, /class="subsection clm-acc sector-acc"/, `${locale} fintech : modules en accordéon`);
+        assert.doesNotMatch(page, /class="obligation-map"/, `${locale} fintech : ancienne page retirée`);
+        assert.ok(home.includes(`href="${route(locale, key)}"`), `${locale} carte ${key}`);
+        continue;
+      }
       assert.equal(page.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 4, `${locale} ${key} obligations`);
       assert.doesNotMatch(page, /class="sector-regulator"|class="subsection reference-group"/, `${locale} ${key} : textes de référence déplacés vers le contexte réglementaire`);
       assert.ok(page.includes(`href="${route(locale, 'regulation')}#textes-${key}"`), `${locale} ${key} : lien vers ses textes de référence`);
