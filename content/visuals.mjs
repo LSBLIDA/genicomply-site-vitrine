@@ -34,7 +34,7 @@ export default {
     genirisk: {
       title: 'Évaluation du risque client', level: 'Risque modéré', scale: ['Faible', 'Modéré', 'Élevé'],
       factors: 'Contribution des facteurs', rows: ['Base de la grille', 'Activité', 'Pays et zones', 'Produits et canaux', 'Statut PPE', 'Résultats du filtrage', 'Ancienneté de la relation'],
-      version: 'Grille v3 · novembre 2026'
+      version: 'Grille v3 · juin 2026'
     },
     genirevision: {
       title: 'Campagne de révision · décembre', counts: ['À revoir', 'En cours', 'En retard', 'Clôturées'],
@@ -89,7 +89,7 @@ export default {
     genirisk: {
       title: 'Customer risk assessment', level: 'Moderate risk', scale: ['Low', 'Moderate', 'High'],
       factors: 'Factor contributions', rows: ['Matrix baseline', 'Business activity', 'Countries and regions', 'Products and channels', 'PEP status', 'Screening results', 'Length of relationship'],
-      version: 'Matrix v3 · November 2026'
+      version: 'Matrix v3 · June 2026'
     },
     genirevision: {
       title: 'Review campaign · December', counts: ['To review', 'In progress', 'Overdue', 'Closed'],
@@ -144,7 +144,7 @@ export default {
     genirisk: {
       title: 'تقييم مخاطر العميل', level: 'مخاطر متوسطة', scale: ['منخفضة', 'متوسطة', 'مرتفعة'],
       factors: 'مساهمة العوامل', rows: ['أساس المصفوفة', 'النشاط', 'البلدان والمناطق', 'المنتجات والقنوات', 'صفة الشخص المعرّض سياسيًا', 'نتائج الفحص', 'أقدمية العلاقة'],
-      version: 'المصفوفة الإصدار 3 · نوفمبر 2026'
+      version: 'المصفوفة الإصدار 3 · يونيو 2026'
     },
     genirevision: {
       title: 'حملة المراجعة · ديسمبر', counts: ['للمراجعة', 'قيد المعالجة', 'متأخرة', 'منتهية'],

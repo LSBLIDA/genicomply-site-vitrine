@@ -122,7 +122,7 @@ export default {
     geniocr: ['Verify identity using reliable documents', 'Ensure the accuracy of the information in the file', 'Keep a record of the checks', 'Protect the personal data processed in customer files'],
     genifraud: ['Verify identity using reliable documents', 'Detect inconsistent or forged documents during identity verification', 'Record anomalies and, where needed, support a suspicious transaction report to the CTRF', 'Keep a record of the checks'],
     geniscreen: ['Apply freezing measures without delay to persons and entities on UN lists and the national list', 'Identify politically exposed persons and apply enhanced due diligence', 'Screen against lists applied by foreign correspondents: OFAC, European Union, United Kingdom', 'Keep a record of the checks'],
-    genirisk: ['Classify each customer using the institution’s risk self-assessment', 'Apply enhanced measures to PEPs and high-risk countries'],
+    genirisk: ['Classify each customer using the institution’s risk self-assessment', 'Apply enhanced measures to PEPs and high-risk countries', 'Document the assessment and update it when the profile changes', 'Keep a record of decisions'],
     genirevision: ['Keep customer information up to date throughout the relationship', 'Review high-risk customers more often and record each review'],
     geniaml: ['Monitor transactions against the customer’s profile', 'Report suspicious transactions to the CTRF, following the institution’s procedures']
   },
