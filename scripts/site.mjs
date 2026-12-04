@@ -10,6 +10,8 @@ import { icon } from './icons.mjs';
 import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
+import exploreText from '../content/explore.mjs';
+import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
 import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
@@ -436,6 +438,37 @@ function regulationPage(site, t, locale) {
     </div></section>${cta(t, locale)}`;
 }
 
+// Assistante Lina : base de réponses tirée des contenus du site (aucun serveur).
+export function assistantData(site, locale) {
+  const t = copy[locale];
+  const entries = t.ui.lina.extra.map(([q, a, key]) => [q, a, route(locale, key)]);
+  for (const [q, a] of exploreText[locale].answers.generalQs) entries.push([q, a, route(locale, 'answers')]);
+  for (const product of site.products.filter(p => p.enabled)) {
+    const [subtitle, intro, , , , , , , faq] = translations[locale][product.id];
+    entries.push([`${product.name} : ${subtitle}`, intro, route(locale, product.id)]);
+    for (const [q, a] of faq) entries.push([`${product.name} · ${q}`, a, route(locale, product.id)]);
+  }
+  for (const [term, , definition] of glossaryText[locale].entries) entries.push([term, definition, `${route(locale, 'resources')}#glossaire`]);
+  return entries;
+}
+
+function assistant(t, locale) {
+  const l = t.ui.lina;
+  return `<aside class="lina" data-lina data-src="/assets/assistant-${locale}.json" data-not-found="${esc(l.notFound)}" data-more="${esc(l.more)}" data-also="${esc(l.also)}" hidden>
+  <button type="button" class="lina-launch" aria-expanded="false" aria-controls="lina-panel"><img src="/assets/brand/lina.svg" alt="" width="44" height="44"><span>${esc(l.launch)}</span></button>
+  <section class="lina-panel" id="lina-panel" role="dialog" aria-label="${esc(l.title)}" hidden>
+    <header class="lina-head"><img src="/assets/brand/lina.svg" alt="" width="48" height="48"><p><b>${esc(l.name)}</b><small>${esc(l.role)}</small></p>
+      <button type="button" class="lina-close" data-lina-close aria-label="${esc(l.close)}">${icon('chevron')}</button></header>
+    <div class="lina-log" data-lina-log aria-live="polite"><p class="lina-msg">${esc(l.greeting)}</p></div>
+    <div class="lina-chips" data-lina-chips>${l.suggestions.map(q => `<button type="button">${esc(q)}</button>`).join('')}</div>
+    <div class="lina-form" data-lina-form><label class="sr-only" for="lina-q">${esc(l.label)}</label><input id="lina-q" type="text" autocomplete="off" placeholder="${esc(l.placeholder)}">
+      <button type="button" data-lina-send aria-label="${esc(l.send)}">${icon('arrow')}</button></div>
+    <p class="lina-links">${link(locale, 'answers', l.answers, 'text-link')} · ${link(locale, 'demo', l.demo, 'text-link')}</p>
+    <p class="lina-note">${esc(l.note)}</p>
+  </section>
+</aside>`;
+}
+
 export function page(site, locale, key, articles, article) {
   const t = copy[locale];
   const product = site.products.find(p => p.id === key);
@@ -488,6 +521,7 @@ export function page(site, locale, key, articles, article) {
 ${header(site, t, locale, key, article)}
 <main id="main" tabindex="-1">${body}</main>
 ${footer(site, t, locale)}
+${assistant(t, locale)}
 </body>
 </html>
 `;

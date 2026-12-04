@@ -1,7 +1,7 @@
 import { readFile, mkdir, writeFile, readdir, unlink } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, join, dirname } from 'node:path';
-import { page, copy, esc, route } from './site.mjs';
+import { page, copy, esc, route, assistantData } from './site.mjs';
 import { routes, locales, categories, families } from '../content/routes.mjs';
 import { references, productReferences, referenceGroups } from '../content/references.mjs';
 
@@ -105,6 +105,7 @@ export function render(site, allArticles) {
     for (const key of keys) add(locale, key);
     for (const article of articles) add(locale, 'resources', article);
   }
+  for (const locale of locales) files.set(`assets/assistant-${locale}.json`, JSON.stringify(assistantData(site, locale)) + '\n');
   files.set('index.html', landing(site));
   files.set('404.html', landing(site, true));
   files.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.origin}/sitemap.xml\n`);

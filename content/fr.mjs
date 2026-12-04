@@ -1,5 +1,12 @@
 export default {
   ui: {
+    lina: { launch: 'Une question ? Lina vous guide', name: 'Lina', role: 'Assistante GENI', title: 'Lina, assistante GENI', close: 'Fermer', send: 'Envoyer', placeholder: 'Posez votre question…', label: 'Votre question',
+      greeting: 'Bonjour, je suis Lina, l’assistante GENI. Je vous présente la gamme et je réponds à vos questions à partir des contenus du site. Que voulez-vous savoir ?',
+      suggestions: ['Que fait GeniKYC ?', 'Où sont hébergées les données ?', 'Comment l’IA est-elle utilisée ?', 'Qu’est-ce qu’un bénéficiaire effectif ?'],
+      notFound: 'Je n’ai pas trouvé de réponse précise dans le site. Le centre de réponses regroupe toutes les questions, et l’équipe peut vous répondre lors d’une démonstration.',
+      more: 'Voir la page', also: 'Questions proches', answers: 'Centre de réponses', demo: 'Demander une démonstration',
+      note: 'Assistante guidée : ses réponses viennent des pages du site. Elle ne donne pas de conseil juridique.',
+      extra: [['Comment l’IA est-elle utilisée dans GENI ?', 'L’IA propose, vos équipes décident. GeniOCR lit les pièces en français et en arabe, GeniFraud repère les incohérences et explique chaque signal. Chaque résultat automatique montre sa source et son niveau de confiance ; chaque décision garde son auteur, son motif et sa date.', 'security'], ['Comment demander une démonstration ?', 'Présentez-nous vos priorités : nous vous montrons les parcours GENI qui y répondent, toujours avec des données fictives.', 'demo']] },
     video: { eyebrow: 'En une minute', title: 'GeniKYC en vidéo', text: 'Le parcours d’un dossier d’entreprise, de l’ouverture du compte à la prochaine révision. Animation sans son, données fictives.', label: 'Vidéo de présentation de GeniKYC', lang: '', transcript: 'Ce que montre la vidéo', steps: ['Aujourd’hui, le dossier est souvent éclaté : pièces en agence, validations par e-mail, échéances dans un tableur.', 'GeniKYC ouvre un dossier unique par client, en suivant la procédure KYC de la Banque d’Algérie.', 'Les pièces sont collectées et vérifiées ; la pièce manquante est signalée et les bénéficiaires effectifs sont identifiés.', 'Chaque décision a un auteur, un motif et une date : agence, conformité, puis direction selon le risque.', 'La prochaine révision est planifiée selon le niveau de risque, ou plus tôt si un événement survient.'] },
     skip: 'Aller au contenu', nav: 'Navigation principale', menu: 'Menu', language: 'Langue',
     home: 'Accueil', solutions: 'Solutions', sectors: 'Secteurs', technology: 'Technologie',

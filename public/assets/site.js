@@ -361,3 +361,76 @@ initDemos(document);
   }
   document.addEventListener('click', event => { if (event.target.closest('[data-watch-filters]')) setTimeout(refresh); });
 })();
+
+// Assistante Lina : questions suggérées et recherche dans les contenus du site, sans serveur.
+(() => {
+  const root = document.querySelector('[data-lina]');
+  if (!root || !window.fetch) return;
+  root.hidden = false;
+  const launch = root.querySelector('.lina-launch');
+  const panel = root.querySelector('.lina-panel');
+  const log = root.querySelector('[data-lina-log]');
+  const chips = root.querySelector('[data-lina-chips]');
+  const form = root.querySelector('[data-lina-form]');
+  const input = form.querySelector('input');
+  let data = null;
+  const stop = new Set('les des une est que qui pour dans avec sur par aux ses son sont the and for with what how are does who where quel quelle quels quelles comment est-ce cest elle ils une un le la de du et ou en au a is of to in do can on what\'s qu\'est-ce faire fait geni ماذا كيف هل من في على عن ما أين'.split(' '));
+  const norm = value => value.toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ْـ]/g, '')
+    .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[’'?!.,;:«»()\/·-]/g, ' ');
+  const words = value => norm(value).split(/\s+/).filter(word => word.length > 2 && !stop.has(word));
+  const load = async () => {
+    if (data) return data;
+    const rows = await (await fetch(root.dataset.src)).json();
+    data = rows.map(([q, a, url]) => ({ q, a, url, qw: words(q), aw: words(a) }));
+    return data;
+  };
+  const score = (query, entry) => query.reduce((sum, word) => {
+    const stem = word.slice(0, 5);
+    if (entry.qw.some(w => w === word)) return sum + 4;
+    if (entry.qw.some(w => w.startsWith(stem))) return sum + 3;
+    if (entry.aw.some(w => w.startsWith(stem))) return sum + 1;
+    return sum;
+  }, 0);
+  const bubble = (text, who) => {
+    const p = document.createElement('p');
+    p.className = `lina-msg${who === 'user' ? ' is-user' : ''}`;
+    p.textContent = text;
+    log.append(p);
+    return p;
+  };
+  const answer = async question => {
+    bubble(question, 'user');
+    const rows = await load();
+    const query = words(question);
+    const ranked = rows.map(entry => [score(query, entry), entry]).filter(([s]) => s >= 3).sort((a, b) => b[0] - a[0]);
+    if (!ranked.length) { bubble(root.dataset.notFound); }
+    else {
+      const best = ranked[0][1];
+      const reply = bubble(best.a);
+      const more = document.createElement('a');
+      more.href = best.url; more.className = 'lina-more'; more.textContent = root.dataset.more;
+      reply.append(document.createElement('br'), more);
+      const related = ranked.slice(1, 3).map(([, entry]) => entry.q);
+      chips.replaceChildren(...related.map(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; return b; }));
+    }
+    log.scrollTop = log.scrollHeight;
+  };
+  const toggle = open => {
+    panel.hidden = !open;
+    launch.setAttribute('aria-expanded', String(open));
+    root.classList.toggle('is-open', open);
+    if (open) { load().catch(() => {}); input.focus(); } else launch.focus();
+  };
+  launch.addEventListener('click', () => toggle(panel.hidden));
+  root.querySelector('[data-lina-close]').addEventListener('click', () => toggle(false));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) toggle(false); });
+  chips.addEventListener('click', event => { const b = event.target.closest('button'); if (b) answer(b.textContent); });
+  const send = () => {
+    const q = input.value.trim();
+    if (!q) return;
+    input.value = '';
+    answer(q);
+  };
+  form.querySelector('[data-lina-send]').addEventListener('click', send);
+  input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); send(); } });
+})();
