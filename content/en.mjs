@@ -34,7 +34,7 @@ export default {
     intro: 'KYC files, documents in French and Arabic, screening, risk scoring and reviews: GENI COMPLY brings these checks together in traceable workflows where your teams review and justify every decision.',
     market: 'Designed around the needs of the Algerian market',
     sectors: ['Industries', 'Your sector. Your rules. Your controls.', 'Banks, financial institutions, FinTech, insurance and postal financial services: each with its own obligations, each with its own journey.'],
-    portfolio: ['GENI range', 'From customer due diligence to risk management', 'Explore the modules that fit your needs, from collecting documents to reviewing customer files.'],
+    portfolio: ['GENI range', 'Seven modules. One customer file.', 'From onboarding to review, each module covers one stage of the customer lifecycle, on its own or with the others.'],
     context: ['Regulatory context', 'Off the grey list: now comes the evidence', 'The FATF removed Algeria from its grey list on 19 June 2026. Monitoring continues, and the Bank of Algeria has set a common KYC procedure. For institutions, the task now is to show, file by file, that controls are applied.'],
     contextPoints: ['Instruction No. 04-2026: a unified KYC procedure', '2025 guidelines: risk-based approach, PEPs, high-risk countries', 'UN and national list screening (asset freezing), plus OFAC, EU and UK', 'Beneficial owners: FATF 25% reference threshold and CNRC public register'],
     workflow: ['Customer lifecycle', 'One record from onboarding to review', 'Explore each step to see where the GENI modules are designed to support your teams.'],
