@@ -146,8 +146,8 @@ test('Tableau de bord de l’accueil et schémas explicatifs', () => {
   const block = (html, name) => html.match(new RegExp(`<figure class="diagram ${name}"[\\s\\S]*?</figure>`))?.[0] ?? '';
   for (const locale of locales) {
     const home = rendered.get(artifact(locale, 'home'));
-    const dashboard = home.match(/<figure class="dashboard">[\s\S]*?<\/figure>/)[0];
-    assert.equal(dashboard.match(/class="dash-family /g)?.length, families.length, `${locale} familles`);
+    const dashboard = home.match(/<figure class="dashboard stack"[\s\S]*?<\/figure>/)[0];
+    assert.equal(dashboard.match(/class="stk-card /g)?.length, families.length, `${locale} familles`);
     assert.equal(dashboard.match(/<time>/g)?.length, 3, `${locale} journal d’audit`);
     assert.doesNotMatch(dashboard, /dash-side|<a\b/, `${locale} : pas de faux menu ni de lien dans l’illustration`);
     const lifecycle = block(home, 'lifecycle');

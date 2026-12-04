@@ -1156,16 +1156,14 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 /* ==========================================================================
    Thème 2027 : humain et harmonieux
    Base claire et chaude, vert profond, une touche sable ; un seul bandeau sombre
-   (architecture). Titres latins en Lora (OFL), l'arabe garde sa police.
+   (architecture).
    ========================================================================== */
-@font-face { font-family: "Lora"; src: url("fonts/Lora-Variable.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
 :root {
   --navy: #0f2f2b; --deep: #173d38; --ink: #18302c; --muted: #56655f; --teal: #0b7563;
   --aqua: #3cc9ad; --aqua-light: #8fe3cf; --line: #e7e1d6; --soft: #f8f4ec; --sand: #f1e6d2; --warm: #c98a3b;
   --radius: 1.1rem; --shadow: 0 1px 2px rgb(24 48 44 / .05), 0 .6rem 1.6rem rgb(24 48 44 / .06);
 }
 body { background: #fffdf9; }
-:lang(fr) :is(h1, h2), :lang(en) :is(h1, h2) { font-family: "Lora", Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.015em; }
 h2 { letter-spacing: -.015em; }
 .eyebrow, .section-eyebrow { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .75rem; border-radius: 999px; background: #e6f3ee; color: var(--teal); letter-spacing: .08em; font-size: .74rem; }
 .site-header { background: rgb(255 253 249 / .92); border-block-end-color: var(--line); }
@@ -1242,7 +1240,6 @@ h2 { letter-spacing: -.015em; }
 .page-hero .eyebrow { font-size: .74rem !important; }
 .dash-bar, .fbv-bar { background: var(--navy); }
 @media (max-width: 62rem) { .hero figcaption { justify-content: center; margin-block-start: 1rem; } }
-:lang(fr) .product-hero .page-hero-text > p.product-tagline:not(.eyebrow), :lang(en) .product-hero .page-hero-text > p.product-tagline:not(.eyebrow) { font-family: "Lora", Georgia, serif; font-weight: 600; letter-spacing: -.01em; }
 
 /* Accroche d'accueil, esprit Fenergo : sombre, radar animé, titres en sans empattement */
 .hero { color: white; background-color: #0b2420;
@@ -1383,3 +1380,69 @@ h2 { letter-spacing: -.015em; }
 @media print { .lina { display: none; } }
 .lina-panel { order: -1; }
 .video-inline { margin-block: clamp(2rem, 5vw, 3.5rem); padding: clamp(1.2rem, 3vw, 2rem); border-radius: 1.4rem; background: var(--soft); border: 1px solid var(--line); }
+
+/* ==========================================================================
+   Police unique : Poppins (OFL) pour le français et l'anglais ; l'arabe garde la sienne
+   ========================================================================== */
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Medium.ttf") format("truetype"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Bold.ttf") format("truetype"); font-weight: 700 900; font-display: swap; }
+:root:lang(fr), :root:lang(en) { font-family: "Poppins", "Segoe UI", system-ui, sans-serif; }
+:lang(fr) :is(h1, h2, h3), :lang(en) :is(h1, h2, h3) { font-family: "Poppins", "Segoe UI", system-ui, sans-serif; font-weight: 500; letter-spacing: -.02em; }
+:lang(fr) .product-hero .page-hero-text > p.product-tagline:not(.eyebrow), :lang(en) .product-hero .page-hero-text > p.product-tagline:not(.eyebrow) { font-family: inherit; font-weight: 500; }
+.hero h1.hero-hook { font-weight: 700; letter-spacing: -.035em; }
+button, input, select { font-family: inherit; }
+
+/* Tableaux en cartes superposées, reliées par des pointillés */
+.stack { position: relative; aspect-ratio: 1000 / 640; inline-size: 100%; margin: 0; }
+.stk-links { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; fill: none; stroke: #3cc9ad; stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round; z-index: 0; }
+.stk-card { position: absolute; z-index: 1; display: grid; gap: .55rem; padding: 1rem 1.1rem 1.1rem; border-radius: .8rem; background: white; color: #163a33; border: 1px solid #e6ebe8; box-shadow: 0 1.2rem 2.6rem rgb(9 30 26 / .22); text-align: start; }
+.stk-card header h3 { margin: 0; font-size: 1.05rem; font-weight: 500; color: #163a33; letter-spacing: -.01em; }
+.stk-card header p { margin: .15rem 0 0; font-size: .78rem; line-height: 1.45; color: #6a7a74; }
+.stk-figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; margin: 0; padding: .55rem .7rem; border-radius: .55rem; background: #f3f8f6; color: #4a5a54; font-size: .8rem; }
+.stk-figure b { font-size: 1.55rem; font-weight: 600; color: #0b7563; line-height: 1; }
+.stk-figure small { flex-basis: 100%; color: #a0651a; font-weight: 600; font-size: .74rem; }
+.stk-tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.stk-tasks li { display: flex; align-items: center; gap: .5rem; padding: .4rem .55rem; border-radius: .45rem; border: 1px solid #edf1ef; font-size: .8rem; font-weight: 500; }
+.stk-dot { inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: #3cc9ad; box-shadow: 0 0 0 3px #dff5ef; }
+.stk-risk ul { list-style: none; margin: .35rem 0 0; padding: 0; display: flex; gap: .8rem; font-size: .74rem; color: #4a5a54; }
+.stk-risk li i { display: inline-block; inline-size: .45rem; block-size: .45rem; border-radius: 50%; margin-inline-end: .3rem; background: #078d7d; }
+.stk-risk li:nth-child(2) i { background: #b9892e; } .stk-risk li:nth-child(3) i { background: #c76965; }
+.stk-log { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.stk-log li { display: grid; grid-template-columns: auto 1fr auto; gap: .45rem; align-items: start; padding-block: .35rem; border-block-end: 1px solid #edf1ef; font-size: .72rem; line-height: 1.35; color: #4a5a54; }
+.stk-log li:last-child { border: 0; }
+.stk-log time { font-weight: 600; color: #6a7a74; }
+.stk-log b { color: #163a33; font-weight: 600; }
+.stk-1 { inset-inline-start: 0; inset-block-start: 0; inline-size: 40%; }
+.stk-2 { inset-inline-start: 31%; inset-block-start: 31%; inline-size: 38%; z-index: 2; }
+.stk-3 { inset-inline-start: 57%; inset-block-start: 56%; inline-size: 43%; z-index: 3; }
+.stk-node { position: absolute; z-index: 4; display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border-radius: 50%; background: white; color: #0b7563; border: 2px solid #3cc9ad; box-shadow: 0 0 0 .35rem rgb(60 201 173 / .18), 0 .6rem 1.2rem rgb(9 30 26 / .2); translate: -50% -50%; }
+.stk-node .icon { inline-size: 1.35rem; block-size: 1.35rem; }
+.stk-node-1 { inset-inline-start: 40%; inset-block-start: 4%; }
+.stk-node-2 { inset-inline-start: 69%; inset-block-start: 31%; }
+.stk-node-3 { inset-inline-start: 99%; inset-block-start: 56%; }
+.stk-kpi { position: absolute; z-index: 5; display: grid; gap: .1rem; margin: 0; padding: .65rem 1rem; border-radius: .7rem; background: white; border-inline-start: 4px solid #3cc9ad; box-shadow: 0 .9rem 2rem rgb(9 30 26 / .22); color: #163a33; text-align: start; }
+.stk-kpi small { font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6a7a74; }
+.stk-kpi b { font-size: 1.15rem; font-weight: 600; }
+.stk-kpi-1 { inset-inline-end: 0; inset-block-start: 6%; }
+.stk-kpi-2 { inset-inline-start: 3%; inset-block-start: 84%; border-inline-start-color: #b8c46a; }
+.hero .stack .dash-human { position: absolute; z-index: 5; inset-inline-start: 0; inset-inline-end: auto; inset-block-start: 58%; inset-block-end: auto; max-inline-size: 16rem; }
+.hero .stack figcaption { position: absolute; inset-block-end: -2.4rem; inset-inline: 0; }
+.hero-visual .stack ~ * { display: none; }
+[dir="rtl"] .stk-links { transform: scaleX(-1); }
+@media (max-width: 62rem) {
+  .stack { aspect-ratio: auto; display: grid; gap: .9rem; }
+  .stk-card, .stk-kpi, .hero .stack .dash-human, .hero .stack figcaption { position: static; inline-size: auto; max-inline-size: none; translate: none; }
+  .stk-node, .stk-links { display: none; }
+  .stk-kpi { justify-self: start; }
+}
+.stack { aspect-ratio: 1000 / 760; }
+.stk-2 { inline-size: 40%; inset-block-start: 29%; }
+.stk-3 { inset-block-start: 49%; }
+.stk-node-2 { inset-inline-start: 71%; inset-block-start: 29%; }
+.stk-node-3 { inset-block-start: 49%; }
+.stk-risk ul { flex-wrap: wrap; gap: .2rem .8rem; }
+.stk-kpi-2 { inset-block-start: 80%; }
+.hero .stack .dash-human { inset-block-start: 60%; }
+.hero .stack figcaption { inset-block-end: -1.6rem; }
+.stk-risk ul { display: grid; gap: .15rem; } .stk-risk ul li { inline-size: max-content; }
