@@ -11,7 +11,7 @@ import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import { hasBlocks, featureBlocks, tagline } from './blocks.mjs';
-import { sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
+import { menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -67,6 +67,18 @@ function header(site, t, locale, key, article) {
           <span class="icon-box">${icon(product.icon)}</span><span><b><bdi>${esc(product.name)}</bdi></b>
           <small>${esc(translations[locale][product.id][0])}</small></span></a>`;
   const menuLinks = ([id, children]) => {
+    if (id === 'technology' || id === 'resources') {
+      const m = menuText(locale)[id];
+      const entry = ([page, symbol, text]) => `<a href="${route(locale, page)}"${key === page ? ' aria-current="page"' : ''}>
+          <span class="icon-box">${icon(symbol)}</span><span><b>${esc(label(t, page))}</b><small>${esc(text)}</small></span></a>`;
+      const feature = ([page, anchor, symbol, title, text]) => `<a class="popover-feature" href="${route(locale, page)}${anchor ? '#' + anchor : ''}"><span class="icon-box">${icon(symbol)}</span><span><b>${esc(title)}</b><small>${esc(text)}</small></span></a>`;
+      return `<details class="nav-item ${id}" data-popover>
+      <summary>${esc(t.ui[id])}${icon('chevron')}</summary>
+      <div class="popover"><div class="popover-items sectors-menu"><div class="popover-group">${m.items.map(entry).join('')}</div>
+        <div class="popover-group popover-aside${id === 'resources' ? ' is-highlight' : ''}"><p class="popover-label">${esc(m.aside)}</p>${m.features.map(feature).join('')}</div></div>
+      ${link(locale, id, t.pages[id][0], 'popover-index')}</div>
+    </details>`;
+    }
     if (id === 'sectors') {
       const l = sectorLabels(locale);
       const sectorLink = sector => `<a href="${route(locale, sector)}"${key === sector ? ' aria-current="page"' : ''}>

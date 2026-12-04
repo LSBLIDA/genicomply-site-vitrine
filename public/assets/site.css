@@ -54,7 +54,9 @@ summary .icon:last-child { inline-size: .9rem; block-size: .9rem; }
 .popover a { text-decoration: none; display: flex; align-items: center; gap: .7rem; padding: .65rem .75rem; color: var(--ink); border-radius: .45rem; min-block-size: 2.75rem; }
 .popover a:hover, .popover a[aria-current] { background: #eaf8f5; color: var(--teal); }
 .solutions .popover { inline-size: 54rem; inset-inline-start: 8%; }
-.sectors .popover { inline-size: 44rem; }
+.sectors .popover, .technology .popover, .resources .popover { inline-size: 44rem; }
+.technology .popover, .resources .popover { inset-inline-end: 0; }
+.popover-aside.is-highlight { background: #e8f8f3; border: 1px solid #b9dcd4; }
 .sectors-menu { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .5rem; }
 .popover-aside { padding: .3rem; border-radius: .6rem; background: var(--soft); }
 .popover-feature { align-items: start !important; }
@@ -788,7 +790,7 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
   .mobile-menu[open] + .main-nav { display: block; }
   .main-nav > a, .main-nav summary { padding-inline: .55rem; }
   .main-nav .popover { position: static; max-inline-size: 100%; box-shadow: none; }
-  .solutions .popover, .sectors .popover { inline-size: auto; }
+  .solutions .popover, .sectors .popover, .technology .popover, .resources .popover { inline-size: auto; }
   .sectors-menu { grid-template-columns: minmax(0, 1fr); }
   .product-hero > .wrap, .ubo-explorer { grid-template-columns: minmax(0, 1fr); }
   .hero-inner { gap: 1.45rem; min-block-size: 31rem; padding-block: 3.5rem; }
@@ -869,3 +871,6 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .matrix-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block-start: .7rem; font-size: .88rem; }
 .matrix-legend .matrix-dot + * { margin-inline-end: 1rem; }
 .matrix-legend .matrix-dot { inline-size: 1.5rem; block-size: 1.5rem; }
+@media (max-width: 75rem) and (min-width: 66.01rem) {
+  .sectors .popover, .technology .popover, .resources .popover { inline-size: 38rem; }
+}

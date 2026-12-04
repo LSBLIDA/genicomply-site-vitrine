@@ -12,6 +12,7 @@ const esc = value => String(value).replace(/[&<>"']/g, char =>
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
 
 export const explorePages = locale => text[locale].pages;
+export const menuText = locale => text[locale].menus;
 
 export function profileCards(locale, link) {
   const p = text[locale].profiles;

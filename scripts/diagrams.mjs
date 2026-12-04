@@ -87,7 +87,7 @@ export function architectureDiagram(site, t, locale, productHref) {
       ${layer(a.systems, 'arch-systems')}
     </div>
     <div class="arch-external">${arrow('arch-in')}<p class="dg-label">${icon('globe')}${esc(a.external[0])}</p>${items(a.external[1])}</div></div>`;
-  return `<div class="diagram-block"><h2>${esc(a.title)}</h2>${figure('arch-diagram', a.label, body, a.caption)}</div>`;
+  return `<div class="diagram-block" id="architecture"><h2>${esc(a.title)}</h2>${figure('arch-diagram', a.label, body, a.caption)}</div>`;
 }
 
 export function rolesDiagram(locale) {
@@ -99,7 +99,7 @@ export function rolesDiagram(locale) {
   const body = `<div class="roles-gov"><span class="icon-box">${icon('bank')}</span><p><b>${esc(r.governance[0])}</b> ${esc(r.governance[1])}</p></div>
     <ol class="roles-lines">${lines}</ol>
     <ul class="roles-rules">${r.rules.map(rule => `<li>${icon('check')}${esc(rule)}</li>`).join('')}</ul>`;
-  return `<div class="diagram-block"><h2>${esc(r.title)}</h2>${figure('roles', r.label, body, r.caption)}</div>`;
+  return `<div class="diagram-block" id="roles"><h2>${esc(r.title)}</h2>${figure('roles', r.label, body, r.caption)}</div>`;
 }
 
 export function hierarchyDiagram(locale) {

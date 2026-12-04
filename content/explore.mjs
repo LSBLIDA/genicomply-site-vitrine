@@ -3,6 +3,12 @@
 // route, FAQ). Rendu dans scripts/explore.mjs, interactions dans public/assets/site.js.
 export default {
   fr: {
+    menus: {
+      technology: { aside: 'Les schémas', items: [['technology', 'layers', 'Architecture cible, intégration par API et déploiement sur votre infrastructure.'], ['security', 'shield', 'Habilitations, journalisation, gouvernance de l’IA et localisation des données.'], ['privacy', 'lock', 'Traitement des données personnelles selon la loi n° 18-07.']],
+        features: [['technology', 'architecture', 'grid', 'Vue d’ensemble de l’architecture', 'Canaux, plateforme GENI, sources externes'], ['security', 'roles', 'user', 'Qui fait quoi dans un dossier', 'Les trois lignes, de l’agence à l’audit']] },
+      resources: { aside: 'À essayer', items: [['regulation', 'bank', 'Textes en vigueur, calendrier et cadre de référence de GENI COMPLY.'], ['answers', 'document', 'Toutes les questions sur la gamme, avec recherche au fil de la frappe.'], ['tour', 'search', 'Une SARL fictive traverse la gamme GENI en 7 étapes.']],
+        features: [['diagnostic', '', 'chart', 'Autodiagnostic LCB-FT', '10 questions, résultat immédiat et modules utiles']] }
+    },
     insurance: {"mapTitle": "Ce que demandent les textes du secteur, ce que fait GENI", "need": "Obligation", "answer": "Module GENI", "rows": [["Identifier et vérifier le souscripteur, l’assuré, le bénéficiaire du contrat et les bénéficiaires effectifs", "GeniKYC · GeniOCR"], ["Appliquer les mesures de gel et la vigilance renforcée aux PPE, à la souscription et avant tout règlement", "GeniScreen"], ["Mener l’autoévaluation des risques et classer chaque client", "GeniRisk"], ["Repérer les pièces incohérentes ou falsifiées à la souscription comme au sinistre", "GeniFraud"]], "case": ["Cas d’usage", "Un contrat d’assurance vie est racheté six mois après sa souscription, et le versement est demandé vers un tiers. GeniScreen filtre le nouveau bénéficiaire, GeniRisk relève le niveau de risque, et l’analyste documente sa décision avant le règlement."], "note": "GENI a été conçu d’abord pour la procédure KYC bancaire. Pour un assureur, les pièces, les rôles (souscripteur, assuré, bénéficiaire, intermédiaire) et les règles sont paramétrés avec vos équipes.", "refs": "Textes du secteur des assurances"},
     pages: {
       diagnostic: ['Autodiagnostic LCB-FT', 'Dix questions pour situer votre dispositif de vigilance et repérer vos priorités. Trois minutes, sans inscription.'],
@@ -92,6 +98,12 @@ export default {
     }
   },
   en: {
+    menus: {
+      technology: { aside: 'Diagrams', items: [['technology', 'layers', 'Target architecture, API integration and deployment on your infrastructure.'], ['security', 'shield', 'Access rights, logging, AI governance and data location.'], ['privacy', 'lock', 'Personal data processing under Law No. 18-07.']],
+        features: [['technology', 'architecture', 'grid', 'Architecture overview', 'Channels, GENI platform, external sources'], ['security', 'roles', 'user', 'Who does what on a file', 'The three lines, from branch to audit']] },
+      resources: { aside: 'Try it', items: [['regulation', 'bank', 'Texts in force, timeline and the GENI COMPLY reference framework.'], ['answers', 'document', 'Every question about the range, with search as you type.'], ['tour', 'search', 'A fictional company moves through the GENI range in 7 steps.']],
+        features: [['diagnostic', '', 'chart', 'AML/CFT self-assessment', '10 questions, instant result and relevant modules']] }
+    },
     insurance: {"mapTitle": "What the sector’s texts require, what GENI does", "need": "Obligation", "answer": "GENI module", "rows": [["Identify and verify the policyholder, the insured, the contract beneficiary and beneficial owners", "GeniKYC · GeniOCR"], ["Apply freezing measures and enhanced due diligence on PEPs, at underwriting and before any payment", "GeniScreen"], ["Carry out the risk self-assessment and rate each customer", "GeniRisk"], ["Spot inconsistent or forged documents at underwriting and at claim", "GeniFraud"]], "case": ["Use case", "A life policy is surrendered six months after it was taken out, with payment requested to a third party. GeniScreen screens the new beneficiary, GeniRisk raises the risk rating, and the analyst records the decision before payment."], "note": "GENI was designed first for the banking KYC procedure. For an insurer, documents, roles (policyholder, insured, beneficiary, intermediary) and rules are configured with your teams.", "refs": "Insurance sector texts"},
     pages: {
       diagnostic: ['AML/CFT self-assessment', 'Ten questions to gauge your due diligence framework and spot your priorities. Three minutes, no sign-up.'],
@@ -181,6 +193,12 @@ export default {
     }
   },
   ar: {
+    menus: {
+      technology: { aside: 'المخططات', items: [['technology', 'layers', 'البنية المستهدفة والتكامل عبر API والنشر على بنيتك التحتية.'], ['security', 'shield', 'الصلاحيات والتسجيل وحوكمة الذكاء الاصطناعي وتوطين البيانات.'], ['privacy', 'lock', 'معالجة المعطيات الشخصية وفق القانون رقم 18-07.']],
+        features: [['technology', 'architecture', 'grid', 'نظرة عامة على البنية', 'القنوات ومنصة GENI والمصادر الخارجية'], ['security', 'roles', 'user', 'من يفعل ماذا في الملف', 'الخطوط الثلاثة من الوكالة إلى التدقيق']] },
+      resources: { aside: 'جرّب', items: [['regulation', 'bank', 'النصوص السارية والجدول الزمني والإطار المرجعي لـGENI COMPLY.'], ['answers', 'document', 'كل الأسئلة حول المجموعة مع بحث فوري.'], ['tour', 'search', 'شركة افتراضية تعبر مجموعة GENI في 7 مراحل.']],
+        features: [['diagnostic', '', 'chart', 'التشخيص الذاتي لمكافحة غسل الأموال', '10 أسئلة ونتيجة فورية ووحدات مفيدة']] }
+    },
     insurance: {"mapTitle": "ما تفرضه نصوص القطاع وما يقوم به GENI", "need": "الالتزام", "answer": "وحدة GENI", "rows": [["تحديد هوية المكتتب والمؤمَّن له والمستفيد من العقد والمستفيدين الحقيقيين والتحقق منها", "GeniKYC · GeniOCR"], ["تطبيق تدابير التجميد واليقظة المعزّزة تجاه الأشخاص المعرّضين سياسيًا عند الاكتتاب وقبل أي تسديد", "GeniScreen"], ["إجراء التقييم الذاتي للمخاطر وتصنيف كل عميل", "GeniRisk"], ["رصد المستندات المتناقضة أو المزوّرة عند الاكتتاب وعند الحادث", "GeniFraud"]], "case": ["حالة استخدام", "يُسترد عقد تأمين على الحياة بعد ستة أشهر من اكتتابه مع طلب الدفع لطرف ثالث. يفحص GeniScreen المستفيد الجديد، ويرفع GeniRisk مستوى المخاطر، ويوثّق المحلل قراره قبل التسديد."], "note": "صُمّم GENI أولًا لإجراء معرفة العميل المصرفي. وبالنسبة لشركة التأمين، تُضبط المستندات والأدوار (المكتتب، المؤمَّن له، المستفيد، الوسيط) والقواعد مع فرقك.", "refs": "نصوص قطاع التأمين"},
     pages: {
       diagnostic: ['تشخيص ذاتي لمكافحة غسل الأموال وتمويل الإرهاب', 'عشرة أسئلة لتقييم منظومة اليقظة لديك وتحديد أولوياتك. ثلاث دقائق دون تسجيل.'],
