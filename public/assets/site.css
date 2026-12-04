@@ -1072,3 +1072,26 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .country-brief dt { color: #0e5c50; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-block-end: .25rem; }
 [dir="rtl"] .country-brief dt { letter-spacing: normal; }
 .country-brief dd { margin: 0; color: #24323e; font-size: .95rem; line-height: 1.5; }
+
+/* Accueil : bloc Architecture et sécurité, décision expliquée */
+.ai-demo { margin: 0 0 1.1rem; padding: 1rem 1.1rem; border: 1px solid rgb(255 255 255 / .12); border-radius: 12px; background: rgb(5 14 28 / .45); }
+.ai-demo-title { display: flex; align-items: center; gap: .45rem; margin: 0 0 .6rem; color: #8ce9d6; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+[dir="rtl"] .ai-demo-title { letter-spacing: normal; }
+.ai-demo-title svg { inline-size: 1rem; block-size: 1rem; }
+.ai-demo dl { margin: 0; display: grid; }
+.ai-demo-row { display: grid; grid-template-columns: 7.5rem 1fr; gap: .75rem; align-items: center; padding: .55rem 0; border-block-start: 1px solid rgb(255 255 255 / .08); }
+.ai-demo-row dt { color: #9fb2c4; font-size: .82rem; font-weight: 600; }
+.ai-demo-row dd { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; color: white; font-size: .93rem; }
+.ai-demo-tag { padding: .1rem .5rem; border-radius: 999px; background: rgb(140 233 214 / .15); color: #8ce9d6; font-size: .75rem; font-weight: 700; }
+.ai-demo-bar { inline-size: 8rem; block-size: .4rem; }
+.ai-demo-bar rect { fill: rgb(255 255 255 / .15); }
+.ai-demo-bar rect.fill { fill: #2dd4bf; }
+.ai-demo-row.is-human { margin-inline: -.5rem; padding-inline: .5rem; border-radius: 8px; background: rgb(45 212 191 / .12); }
+.ai-demo-row.is-human dd { font-weight: 700; }
+.ai-demo-row.is-human svg { inline-size: 1rem; block-size: 1rem; color: #8ce9d6; }
+.ai-demo figcaption { margin-block-start: .6rem; color: #8193a5; font-size: .75rem; }
+.ai-points { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.ai-points li { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .7rem; border: 1px solid rgb(255 255 255 / .16); border-radius: 999px; color: white; font-size: .85rem; font-weight: 600; }
+.ai-points svg { inline-size: .9rem; block-size: .9rem; color: #2dd4bf; }
+@media (max-width: 30rem) { .ai-demo-row { grid-template-columns: 1fr; gap: .2rem; } }
+[dir="rtl"] .ai-demo-bar { transform: scaleX(-1); }

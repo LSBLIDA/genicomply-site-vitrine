@@ -47,8 +47,9 @@ export default {
       ['Architecture modulaire', 'Des modules intégrables par API, hébergés par GENI en Algérie ou installés chez l’établissement.'],
       ['Décisions traçables', 'Un historique des contrôles, de la revue humaine et du motif de chaque décision.']
     ],
-    tech: ['Architecture et sécurité', 'Des contrôles que vos équipes peuvent expliquer', 'Intelligence documentaire et IA assistent les analystes sans décider à leur place. API, gestion des accès et journalisation documentent chaque décision et facilitent la revue humaine.'],
-    techPoints: ['Contrôle des accès', 'Intégration par API', 'Journalisation et auditabilité', 'Revue humaine'],
+    tech: ['Architecture et sécurité', 'L’IA propose. Vos équipes décident.', 'Chaque résultat automatique montre sa source et son niveau de confiance ; chaque décision garde son auteur, son motif et sa date.'],
+    techPoints: ['Accès par rôle', 'Intégration par API', 'Journal d’audit', 'Données en Algérie'],
+    techDemo: { title: 'Exemple · dossier KYC-1042', caption: 'Illustration · données fictives', rows: [['Signal', 'Date de naissance différente entre deux pièces', 'GeniFraud'], ['Confiance', '82 %', 82], ['Proposition', 'Demander une pièce complémentaire', ''], ['Décision', 'Analyste conformité · motif saisi', 'human'], ['Journal', 'Horodaté · 09:42', '']] },
     partnership: ['Expertise et partenariat', 'Deux expertises au service des équipes conformité', 'GENI COMPLY apporte l’expertise métier bancaire. Tadjeddine & Partners apporte une expertise technologique, réglementaire et d’édition de logiciels.'],
     partnerRoles: ['Expertise métier bancaire : des parcours conçus à partir du travail réel des équipes conformité et opérations, et des textes algériens.', 'Expertise technologique, réglementaire et d’édition de logiciels : architecture, développement et évolution de la gamme.'],
     insights: ['Ressources', 'Publications et éclairages', 'Retrouvez ici les publications de GENI COMPLY au fur et à mesure de leur mise en ligne.']

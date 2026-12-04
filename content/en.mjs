@@ -47,8 +47,9 @@ export default {
       ['Modular architecture', 'Modules that integrate through APIs, hosted by GENI in Algeria or installed at the institution.'],
       ['Traceable decisions', 'A history of checks, human reviews and the reason for each decision.']
     ],
-    tech: ['Architecture and security', 'Controls your teams can explain', 'Document intelligence and AI support analysts without deciding for them. APIs, access management and logging document every decision and make human review easier.'],
-    techPoints: ['Access control', 'API integration', 'Logging and auditability', 'Human review'],
+    tech: ['Architecture and security', 'AI suggests. Your teams decide.', 'Every automated result shows its source and confidence level; every decision keeps its author, reason and date.'],
+    techPoints: ['Role-based access', 'API integration', 'Audit trail', 'Data in Algeria'],
+    techDemo: { title: 'Example · file KYC-1042', caption: 'Illustration · fictional data', rows: [['Signal', 'Date of birth differs between two documents', 'GeniFraud'], ['Confidence', '82%', 82], ['Suggestion', 'Request an additional document', ''], ['Decision', 'Compliance analyst · reason recorded', 'human'], ['Log', 'Time-stamped · 09:42', '']] },
     partnership: ['Expertise and partnership', 'Two areas of expertise for compliance teams', 'GENI COMPLY contributes banking expertise. Tadjeddine & Partners contributes technology, regulatory and software publishing expertise.'],
     partnerRoles: ['Banking expertise: journeys designed from the real work of compliance and operations teams, and from Algerian texts.', 'Technology, regulatory and software publishing expertise: architecture, development and evolution of the range.'],
     insights: ['Resources', 'Publications and insights', 'Find publications from GENI COMPLY here as they become available.']

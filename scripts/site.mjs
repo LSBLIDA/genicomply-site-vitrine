@@ -259,7 +259,12 @@ function home(site, t, locale, articles) {
   ${sovereigntyBand(locale, { link, refs: lawRefs(locale) })}
   <section class="band"><div class="wrap">${sectionIntro(h.partnership)}${partners(site, t)}</div></section>
   <section class="band architecture"><div class="wrap split">${sectionIntro(h.tech)}
-    <div class="architecture-panel">${list(h.techPoints, 'check-list')}
+    <div class="architecture-panel"><figure class="ai-demo" aria-label="${esc(h.techDemo.title)}"><p class="ai-demo-title">${icon('document')}${esc(h.techDemo.title)}</p>
+      <dl>${h.techDemo.rows.map(([label, value, extra]) => `<div class="ai-demo-row${extra === 'human' ? ' is-human' : ''}"><dt>${esc(label)}</dt><dd>${esc(value)}${typeof extra === 'number'
+        ? `<svg class="ai-demo-bar" viewBox="0 0 100 6" aria-hidden="true" focusable="false"><rect width="100" height="6" rx="3"></rect><rect class="fill" width="${extra}" height="6" rx="3"></rect></svg>`
+        : extra && extra !== 'human' ? `<span class="ai-demo-tag">${esc(extra)}</span>` : extra === 'human' ? icon('user') : ''}</dd></div>`).join('')}</dl>
+      <figcaption>${esc(h.techDemo.caption)}</figcaption></figure>
+    <ul class="ai-points">${h.techPoints.map(point => `<li>${icon('check')}${esc(point)}</li>`).join('')}</ul>
     <div class="actions">${link(locale, 'technology', t.ui.technology, 'button button-accent')}${link(locale, 'security', t.ui.security, 'button button-outline')}</div></div></div></section>
   ${articles.length ? `<section class="band soft"><div class="wrap">${sectionIntro(h.insights)}
     ${articleCards(t, locale, articles.slice(0, 3))}
