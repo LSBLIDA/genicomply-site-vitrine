@@ -11,17 +11,20 @@ import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import { hasBlocks, featureBlocks, tagline } from './blocks.mjs';
-import { insuranceContent, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
+import { sectorContent, sectorMatrix, sectorPages, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
-for (const [locale, t] of Object.entries(copy)) Object.assign(t.pages, explorePages(locale));
+for (const [locale, t] of Object.entries(copy)) {
+  Object.assign(t.pages, explorePages(locale), sectorPages(locale).pages);
+  Object.assign(t.sectors, sectorPages(locale).cards);
+}
 const translations = { fr: productsFr, en: productsEn, ar: productsAr };
 const legalPages = ['legal', 'privacy'];
 const languages = { fr: 'Français', en: 'English', ar: 'العربية' };
-const sectorIds = ['bank', 'finance', 'fintech', 'insurance'];
+const sectorIds = sectorOrder;
 const menus = [
   ['solutions', []],
-  ['sectors', ['bank', 'finance', 'fintech', 'insurance']],
+  ['sectors', sectorOrder],
   ['technology', ['security']],
   ['resources', ['regulation', 'diagnostic', 'tour', 'answers']]
 ];
@@ -302,13 +305,14 @@ function contact(site, t, locale, key) {
 function generic(site, t, locale, key, articles) {
   const [title, intro, sections = []] = t.pages[key];
   const extra = legalPages.includes(key) && !site.legalApproved ? `<p class="draft">${esc(t.ui.draft)}</p>` : '';
-  const symbols = { solutions:'grid', sectors:'bank', bank:'bank', finance:'finance', fintech:'payment', insurance:'insurance', technology:'layers', security:'shield', resources:'document', about:'globe', diagnostic:'chart', tour:'search', answers:'document', contact:'mail', demo:'mail', legal:'document', privacy:'lock' };
+  const symbols = { solutions:'grid', sectors:'bank', bank:'bank', finance:'finance', fintech:'payment', insurance:'insurance', post:'post', technology:'layers', security:'shield', resources:'document', about:'globe', diagnostic:'chart', tour:'search', answers:'document', contact:'mail', demo:'mail', legal:'document', privacy:'lock' };
   let content = sections.length ? `<div class="panel-grid">${panels(sections)}</div>` : '';
 
   if (key === 'solutions') content += familyGroups(site, t, locale, 'h2') + `<p class="scope">${icon('document')}${esc(t.ui.scope)}</p>`;
   if (key === 'sectors') content += sectors(t, locale);
-  if (key === 'insurance') content += insuranceContent(locale, { refs: referenceList(locale, referenceGroups.find(([group]) => group === 'insurance')[1]) });
-  if (['bank', 'finance', 'fintech', 'insurance'].includes(key)) content += `<h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, key === 'fintech' ? ['geniocr','genifraud','geniscreen'] : key === 'insurance' ? ['genikyc','geniscreen','genirisk'] : ['genikyc','genirisk','genirevision'])}`;
+  if (key === 'sectors') content += sectorMatrix(site, locale, { link });
+  if (sectorOrder.includes(key)) content += sectorContent(site, locale, key, { t, link, refs: ids => referenceList(locale, ids) }) +
+    `<h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, sectorModules[key].filter(id => site.products.some(p => p.id === id && p.enabled)).slice(0, 3))}`;
   if (key === 'technology') content = architectureDiagram(site, t, locale, id => route(locale, id)) + content + `<p>${link(locale, 'security', t.ui.security, 'text-link')}</p>`;
   if (key === 'security') content = rolesDiagram(locale) + content + `<p>${link(locale, 'privacy', t.ui.privacy, 'text-link')}</p>`;
   const ctx = { t, link, faq: (lang, id) => translations[lang][id][8] };

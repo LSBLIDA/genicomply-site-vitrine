@@ -188,9 +188,14 @@ test('Parcours : profils, autodiagnostic, visite guidée et Centre de réponses'
     const tour = rendered.get(artifact(locale, 'tour'));
     assert.equal(tour.match(/class="tour-step"/g)?.length, 7, `${locale} 7 étapes`);
     assert.equal(tour.match(/class="fbv"/g)?.length, 7);
-    const insurance = rendered.get(artifact(locale, 'insurance'));
-    assert.equal(insurance.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 4, `${locale} assurances`);
-    assert.ok(home.includes(`href="${route(locale, 'insurance')}"`), `${locale} carte assurances`);
+    for (const key of ['bank', 'finance', 'fintech', 'insurance', 'post']) {
+      const page = rendered.get(artifact(locale, key));
+      assert.equal(page.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 4, `${locale} ${key} obligations`);
+      assert.match(page, /class="sector-regulator"/);
+      assert.match(page, /class="fbv"/, `${locale} ${key} illustration`);
+      assert.ok(home.includes(`href="${route(locale, key)}"`), `${locale} carte ${key}`);
+    }
+    assert.equal(rendered.get(artifact(locale, 'sectors')).match(/<table class="sector-matrix">[\s\S]*?<\/table>/)[0].match(/<tr>/g).length, 1 + site.products.filter(p => p.enabled).length);
     const answers = rendered.get(artifact(locale, 'answers'));
     const expected = 7 + site.products.filter(p => p.enabled).length * 6;
     assert.equal(answers.match(/<details class="faq" data-topic=/g)?.length, expected, `${locale} questions`);

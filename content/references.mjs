@@ -272,6 +272,24 @@ export const references = {
     ar: ['قائمة العقوبات البريطانية (UK Sanctions List)',
       'المصدر الرسمي الوحيد للتصنيفات البريطانية منذ إغلاق القائمة الموحدة لمكتب OFSI في 28 يناير 2026.']
   },
+  'ld-06-2025': {
+    url: 'https://www.bank-of-algeria.dz/les-lignes-directrice/',
+    fr: ['Lignes directrices n° 06/2025 du 12 novembre 2025 de la Banque d’Algérie',
+      'Identification, blocage et interdiction des opérations liées aux actifs virtuels.'],
+    en: ['Bank of Algeria Guidelines No. 06/2025 of 12 November 2025',
+      'Identifying, blocking and prohibiting transactions linked to virtual assets.'],
+    ar: ['الخطوط التوجيهية لبنك الجزائر رقم 06/2025 المؤرخة في 12 نوفمبر 2025',
+      'تحديد العمليات المرتبطة بالأصول الافتراضية وتجميدها ومنعها.']
+  },
+  'ba-esr-2025': {
+    url: 'https://www.bank-of-algeria.dz/les-lignes-directrice/',
+    fr: ['Synthèse de l’évaluation sectorielle des risques BA/FT du secteur bancaire et d’Algérie Poste',
+      'Publiée par la Banque d’Algérie : risques propres au secteur bancaire et aux services financiers postaux.'],
+    en: ['Summary of the ML/TF sectoral risk assessment of the banking sector and Algérie Poste',
+      'Published by the Bank of Algeria: risks specific to the banking sector and postal financial services.'],
+    ar: ['ملخص تقرير التقييم القطاعي لمخاطر تبييض الأموال وتمويل الإرهاب للقطاع المصرفي وبريد الجزائر',
+      'نشره بنك الجزائر: المخاطر الخاصة بالقطاع المصرفي والخدمات المالية البريدية.']
+  },
   'csa-reg-01-2024': {
     url: 'https://cna.dz/wp-content/uploads/2024/11/Reglement-BAFT-N%C2%B01-Francais-1.pdf',
     fr: ['Règlement n° 01 du 6 novembre 2024 de la Commission de supervision des assurances',
@@ -333,7 +351,7 @@ export const productReferences = {
 // Regroupement sur la page « Contexte réglementaire », dans l’ordre du cadre de référence GENI COMPLY.
 export const referenceGroups = [
   ['bank-law', ['loi-23-09', 'reg-11-08', 'reg-14-prudentiel', 'instr-01-25']],
-  ['aml', ['loi-05-01', 'reg-24-03', 'dec-24-242', 'be-registre', 'dec-23-430', 'dec-25-sanctions', 'instr-03-2024', 'instr-04-2026', 'ld-02-2025', 'ld-02-2024', 'ld-01-2025', 'ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'ctrf']],
+  ['aml', ['loi-05-01', 'reg-24-03', 'dec-24-242', 'be-registre', 'dec-23-430', 'dec-25-sanctions', 'instr-03-2024', 'instr-04-2026', 'ld-02-2025', 'ld-02-2024', 'ld-01-2025', 'ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'ld-06-2025', 'ba-esr-2025', 'ctrf']],
   ['ic-intl', ['coso-2013', 'iia-3-lignes', 'bcbs-gouvernance', 'bcbs-conformite']],
   ['intl', ['gafi-recos', 'gafi-bo', 'ocde']],
   ['lists', ['onu-liste', 'ofac-sdn', 'ue-liste', 'uk-liste']],

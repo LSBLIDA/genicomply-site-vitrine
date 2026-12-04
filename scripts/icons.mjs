@@ -9,6 +9,7 @@ const paths = {
   bank: '<path d="m3 9 9-6 9 6H3zm2 12h14M7 11v7m5-7v7m5-7v7"/>',
   finance: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/>',
   fintech: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18h4m-1-12-3 5h4l-2 4"/>',
+  post: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   insurance: '<path d="M12 3c-5 0-9 3.6-9 8h18c0-4.4-4-8-9-8z"/><path d="M12 11v7a2 2 0 0 1-4 0"/>',
   payment: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
   globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',

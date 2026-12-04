@@ -4,6 +4,8 @@
 import text from '../content/explore.mjs';
 import { icon } from './icons.mjs';
 import { blockVisual } from './blocks.mjs';
+import sectorText, { sectorOrder, sectorModules, sectorExtras } from '../content/sectors.mjs';
+export { sectorOrder, sectorModules };
 
 const esc = value => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -93,15 +95,36 @@ export function answersContent(site, locale, ctx) {
     </div>`;
 }
 
-export function insuranceContent(locale, ctx) {
-  const x = text[locale].insurance;
-  return `<div class="subsection"><h2>${esc(x.mapTitle)}</h2>
-      <ol class="obligation-map">${x.rows.map(([need, answer]) => `<li><div class="ob-need"><span>${esc(x.need)}</span>${esc(need)}</div>
-        <span class="ob-arrow" aria-hidden="true">${icon('arrow')}</span><div class="ob-answer"><span>${esc(x.answer)}</span><bdi>${esc(answer)}</bdi></div></li>`).join('')}</ol></div>
-    <article class="panel panel-accent"><h2>${esc(x.case[0])}</h2><p>${esc(x.case[1])}</p></article>
-    <p class="scope">${icon('document')}${esc(x.note)}</p>
-    <div class="subsection reference-group"><h3>${esc(x.refs)}</h3>${ctx.refs}</div>`;
+export function sectorContent(site, locale, key, ctx) {
+  const l = sectorText[locale].labels;
+  const d = sectorText[locale].detail[key];
+  const [id, index] = sectorExtras[key].visual;
+  const product = site.products.find(p => p.id === id && p.enabled);
+  return `<p class="sector-regulator">${icon('bank')}<span><b>${esc(l.regulator)} :</b> ${esc(d.regulator)}</span></p>
+    <div class="subsection"><h2>${esc(l.mapTitle)}</h2>
+      <ol class="obligation-map">${d.rows.map(([need, answer]) => `<li><div class="ob-need"><span>${esc(l.need)}</span>${esc(need)}</div>
+        <span class="ob-arrow" aria-hidden="true">${icon('arrow')}</span><div class="ob-answer"><span>${esc(l.answer)}</span><bdi>${esc(answer)}</bdi></div></li>`).join('')}</ol></div>
+    <div class="subsection sector-case"><div><h2>${esc(ctx.t.ui.use)}</h2><p class="lead">${esc(d.case)}</p>
+      ${d.note ? `<p class="scope">${icon('document')}${esc(d.note)}</p>` : ''}</div>
+      ${product ? blockVisual(locale, id, index, product.name.replace(/^Geni/, '').toUpperCase()) : ''}</div>
+    <div class="subsection reference-group"><h3>${esc(l.refs)}</h3>${ctx.refs(sectorExtras[key].refs)}</div>
+    <div class="roadmap-cta sector-diag"><p>${esc(l.diagnostic)}</p>${ctx.link(locale, 'diagnostic', l.diagnosticCta, 'button button-primary')}</div>`;
 }
+
+export function sectorMatrix(site, locale, ctx) {
+  const l = sectorText[locale].labels;
+  const products = site.products.filter(p => p.enabled);
+  const cards = sectorText[locale].cards;
+  return `<div class="subsection"><h2>${esc(l.matrixTitle)}</h2><p>${esc(l.matrixIntro)}</p>
+    <div class="matrix-wrap"><table class="sector-matrix"><thead><tr><th scope="col">${esc(l.module)}</th>${sectorOrder.map(key =>
+      `<th scope="col">${ctx.link(locale, key, cards[key][0])}</th>`).join('')}</tr></thead>
+      <tbody>${products.map(p => `<tr><th scope="row">${ctx.link(locale, p.id, p.name)}</th>${sectorOrder.map(key => sectorModules[key].includes(p.id)
+        ? `<td>${p.status === 'upcoming' ? `<span class="matrix-dot is-upcoming" title="${esc(l.roadmap)}">${icon('calendar')}<span class="sr-only">${esc(l.roadmap)}</span></span>` : `<span class="matrix-dot" title="${esc(l.yes)}">${icon('check')}<span class="sr-only">${esc(l.yes)}</span></span>`}</td>`
+        : '<td></td>').join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="matrix-legend"><span class="matrix-dot" aria-hidden="true">${icon('check')}</span>${esc(l.yes)}<span class="matrix-dot is-upcoming" aria-hidden="true">${icon('calendar')}</span>${esc(l.roadmap)}</p></div>`;
+}
+
+export const sectorPages = locale => ({ cards: sectorText[locale].cards, pages: sectorText[locale].pages });
 
 export function productBottom(site, locale, product, ctx) {
   const pr = text[locale].product;
