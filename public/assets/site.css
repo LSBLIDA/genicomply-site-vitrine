@@ -1548,3 +1548,15 @@ button, input, select { font-family: inherit; }
 .intro-video { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .intro-video .video-text h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 .intro-video .video-text > p:not(.eyebrow):not(.video-lang) { color: var(--muted); line-height: 1.7; }
+/* Accueil : GENI en chiffres */
+.numbers { background: #fffdf9; }
+.num-grid { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2.5rem); }
+.num-grid li { padding-block-start: 1.4rem; border-block-start: 5px solid #3cc9ad; border-radius: 0; }
+.num-grid b { display: block; text-align: center; font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 500; line-height: 1.1; color: #0b9e86; letter-spacing: -.02em; }
+.num-grid p { margin: .9rem 0 0; font-size: 1.02rem; line-height: 1.55; color: var(--ink); }
+.num-2 { border-block-start-color: #b8c46a !important; } .num-2 b { color: #7f8c2c; }
+.num-3 { border-block-start-color: #e8a857 !important; } .num-3 b { color: #c47f22; }
+.num-4 { border-block-start-color: #1f6f63 !important; } .num-4 b { color: #1f6f63; }
+.num-note { margin: 1.6rem 0 0; font-size: .85rem; color: #6b7a86; }
+@media (max-width: 62rem) { .num-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .num-grid { grid-template-columns: minmax(0, 1fr); } }

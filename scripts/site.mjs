@@ -302,7 +302,10 @@ function home(site, t, locale, articles) {
     ${articles.length ? articleCards(t, locale, articles.slice(0, 3)) : `<div class="latest-grid">${latestWatchCards(locale)}
       <aside class="latest-more"><p class="latest-more-title">${esc(h.insightsMore.also)}</p>${h.insightsMore.links.map(([id, label, text]) =>
         `<a href="${route(locale, 'resources')}#${id}"><strong>${esc(label)}</strong><span>${esc(text)}</span></a>`).join('')}</aside></div>`}
-    <a class="text-link" href="${route(locale, 'resources')}#veille">${esc(h.insightsMore.all)}</a></div></section>${cta(t, locale)}`;
+    <a class="text-link" href="${route(locale, 'resources')}#veille">${esc(h.insightsMore.all)}</a></div></section>
+  <section class="band numbers"><div class="wrap">${sectionIntro([h.numbers.eyebrow, h.numbers.title, ''])}
+    <ul class="num-grid">${h.numbers.items.map(([value, text], i) => `<li class="num-${i + 1}"><b><bdi>${esc(value)}</bdi></b><p>${esc(text)}</p></li>`).join('')}</ul>
+    <p class="num-note">${esc(h.numbers.note)}</p></div></section>${cta(t, locale)}`;
 }
 
 function pageHero(t, locale, title, intro, eyebrow, extra = '', symbol = 'layers', aside = '') {
