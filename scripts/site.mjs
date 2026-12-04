@@ -249,20 +249,18 @@ function home(site, t, locale, articles) {
     </div>${homeDashboard(site, t, locale)}
   </div></section>
   <section class="band profiles-band"><div class="wrap">${sectionIntro(profileIntro(locale))}${profileCards(locale, link)}</div></section>
-  ${sovereigntyBand(locale, { link, refs: lawRefs(locale) })}
-  <section class="band sector-band"><div class="wrap">${sectionIntro(h.sectors)}${sectors(t, locale)}</div></section>
-  <section class="band soft"><div class="wrap">${sectionIntro(h.portfolio)}${familyGroups(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
+  <section class="band"><div class="wrap">${sectionIntro(h.portfolio)}${familyGroups(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
+  <section class="band soft"><div class="wrap">${sectionIntro([h.workflow[0], h.workflow[1], lc.intro])}${lifecycleDiagram(site, t, locale, productHref)}
+    <div class="flow-layout flow-detail"><div><h3>${esc(lc.detailTitle)}</h3><p>${esc(h.workflow[2])}</p></div>${workflow(site, t, locale)}</div></div></section>
   <section class="band context"><div class="wrap split">${sectionIntro(h.context)}
     <div class="context-panel">${list(h.contextPoints, 'check-list')}
     <div class="actions">${link(locale, 'regulation', t.ui.regulationCta, 'button button-primary')}</div></div></div></section>
-  <section class="band"><div class="wrap">${sectionIntro([h.workflow[0], h.workflow[1], lc.intro])}${lifecycleDiagram(site, t, locale, productHref)}
-    <div class="flow-layout flow-detail"><div><h3>${esc(lc.detailTitle)}</h3><p>${esc(h.workflow[2])}</p></div>${workflow(site, t, locale)}</div></div></section>
-  <section class="band soft"><div class="wrap">${sectionIntro(h.why)}<div class="strength-grid">${h.strengths.map(([title, desc], i) =>
-    `<article><span class="icon-box">${icon(['bank','pin','globe','grid','layers','shield'][i])}</span><h3>${esc(title)}</h3><p>${esc(desc)}</p></article>`).join('')}</div></div></section>
+  <section class="band sector-band"><div class="wrap">${sectionIntro(h.sectors)}${sectors(t, locale)}</div></section>
+  ${sovereigntyBand(locale, { link, refs: lawRefs(locale) })}
+  <section class="band"><div class="wrap">${sectionIntro(h.partnership)}${partners(site, t)}</div></section>
   <section class="band architecture"><div class="wrap split">${sectionIntro(h.tech)}
     <div class="architecture-panel">${list(h.techPoints, 'check-list')}
     <div class="actions">${link(locale, 'technology', t.ui.technology, 'button button-accent')}${link(locale, 'security', t.ui.security, 'button button-outline')}</div></div></div></section>
-  <section class="band"><div class="wrap">${sectionIntro(h.partnership)}${partners(site, t)}</div></section>
   ${articles.length ? `<section class="band soft"><div class="wrap">${sectionIntro(h.insights)}
     ${articleCards(t, locale, articles.slice(0, 3))}
     ${link(locale, 'resources', t.ui.resources, 'text-link')}</div></section>` : ''}${cta(t, locale)}`;

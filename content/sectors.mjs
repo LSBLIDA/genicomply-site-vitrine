@@ -30,7 +30,7 @@ export default {
       bank: ['Banques', 'Des dossiers complets dans tout le réseau, et des décisions prouvées lors d’une inspection.'],
       finance: ['Établissements financiers', 'Leasing, affacturage, crédit : clients entreprises, associés et tiers vérifiés.'],
       fintech: ['FinTech et paiement', 'Une entrée en relation en ligne, avec filtrage et contrôles appelés par API.'],
-      insurance: ['Assurances', 'Appliquer aux souscripteurs et bénéficiaires de contrats les nouvelles exigences de la CSA.'],
+      insurance: ['Assurances', 'Des souscripteurs et bénéficiaires de contrats vérifiés selon les nouvelles exigences de la CSA.'],
       post: ['Services financiers postaux', 'Un réseau de bureaux étendu, des transferts et une clientèle large à tenir à jour.']
     },
     pages: {
@@ -79,7 +79,7 @@ export default {
       bank: ['Banks', 'Complete files across the network, and decisions you can prove during an inspection.'],
       finance: ['Financial institutions', 'Leasing, factoring, credit: business customers, shareholders and third parties checked.'],
       fintech: ['FinTech and payments', 'Online onboarding, with screening and checks called by API.'],
-      insurance: ['Insurance', 'Apply the new CSA requirements to policyholders and contract beneficiaries.'],
+      insurance: ['Insurance', 'Policyholders and contract beneficiaries checked against the new CSA requirements.'],
       post: ['Postal financial services', 'A wide branch network, transfers and a large customer base to keep up to date.']
     },
     pages: {
@@ -128,7 +128,7 @@ export default {
       bank: ['البنوك', 'ملفات مكتملة في كل الشبكة وقرارات قابلة للإثبات عند التفتيش.'],
       finance: ['المؤسسات المالية', 'الإيجار والتحصيل والقروض: التحقق من العملاء المؤسسات والشركاء والأطراف الأخرى.'],
       fintech: ['التقنية المالية والدفع', 'بدء علاقة عبر الإنترنت مع فحص وتحققات تُستدعى عبر API.'],
-      insurance: ['التأمين', 'تطبيق متطلبات لجنة الإشراف على التأمينات الجديدة على المكتتبين والمستفيدين من العقود.'],
+      insurance: ['التأمين', 'مكتتبون ومستفيدون من العقود يُتحقَّق منهم وفق المتطلبات الجديدة للجنة الإشراف على التأمينات.'],
       post: ['الخدمات المالية البريدية', 'شبكة مكاتب واسعة وتحويلات وقاعدة عملاء كبيرة يجب تحديثها.']
     },
     pages: {

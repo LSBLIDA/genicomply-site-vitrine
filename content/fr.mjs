@@ -30,7 +30,7 @@ export default {
   status: { development: 'En développement', pilot: 'En phase pilote', demo: 'Disponible en démonstration', commercial: 'Commercialisable', upcoming: 'À venir' },
   categories: { kyc: 'KYC et KYB', aml: 'LCB-FT', banking: 'Conformité bancaire', ai: 'Intelligence artificielle', fraud: 'Fraude documentaire', privacy: 'Protection des données', regulation: 'Réglementation' },
   home: {
-    eyebrow: 'RegTech · Conformité bancaire', title: 'Démontrez la maîtrise de vos risques.', accent: 'Une RegTech conçue pour les banques algériennes.',
+    eyebrow: 'RegTech · Conformité financière', title: 'Démontrez la maîtrise de vos risques.', accent: 'Une RegTech conçue pour la finance algérienne.',
     intro: 'Dossiers KYC, pièces en français et en arabe, filtrage, notation du risque et révisions : GENI COMPLY réunit ces contrôles dans des parcours traçables, où chaque décision reste revue et motivée par vos équipes.',
     market: 'Conçu à partir des besoins du marché algérien',
     sectors: ['Secteurs d’activité', 'Pensé pour les acteurs de la finance'],
@@ -50,7 +50,7 @@ export default {
     tech: ['Architecture et sécurité', 'Des contrôles que vos équipes peuvent expliquer', 'Intelligence documentaire et IA assistent les analystes sans décider à leur place. API, gestion des accès et journalisation documentent chaque décision et facilitent la revue humaine.'],
     techPoints: ['Contrôle des accès', 'Intégration par API', 'Journalisation et auditabilité', 'Revue humaine'],
     partnership: ['Expertise et partenariat', 'Deux expertises au service des équipes conformité', 'GENI COMPLY apporte l’expertise métier bancaire. Tadjeddine & Partners apporte une expertise technologique, réglementaire et d’édition de logiciels.'],
-    partnerRoles: ['Expertise métier bancaire', 'Expertise technologique et réglementaire'],
+    partnerRoles: ['Expertise métier bancaire : des parcours conçus à partir du travail réel des équipes conformité et opérations, et des textes algériens.', 'Expertise technologique, réglementaire et d’édition de logiciels : architecture, développement et évolution de la gamme.'],
     insights: ['Ressources', 'Publications et éclairages', 'Retrouvez ici les publications de GENI COMPLY au fur et à mesure de leur mise en ligne.']
   },
   sectors: {
@@ -64,8 +64,8 @@ export default {
     ['Collecte des documents', 'Rassembler les pièces attendues, identifier les éléments manquants et tenir un dossier par relation.'],
     ['Extraction des informations', 'Préremplir les champs à partir des pièces et soumettre les valeurs incertaines à vérification.'],
     ['Contrôle documentaire', 'Comparer les informations entre pièces et transmettre les anomalies à un analyste.'],
-    ['Screening', 'Interroger les listes retenues par l’établissement et qualifier les correspondances potentielles.'],
-    ['Scoring du risque', 'Appliquer une grille paramétrée et présenter les facteurs ayant contribué au résultat.'],
+    ['Filtrage', 'Interroger les listes retenues par l’établissement et qualifier les correspondances potentielles.'],
+    ['Notation du risque', 'Appliquer une grille paramétrée et présenter les facteurs ayant contribué au résultat.'],
     ['Validation du dossier', 'Acheminer le dossier vers le niveau de validation approprié et conserver les motifs de décision.'],
     ['Surveillance des échéances', 'Prioriser les dossiers à revoir selon leur échéance et les événements signalés.'],
     ['Révision KYC', 'Actualiser les pièces, les vérifications et le niveau de risque, puis conserver l’historique.']

@@ -30,7 +30,7 @@ export default {
   status: { development: 'In development', pilot: 'In pilot', demo: 'Available for demo', commercial: 'Commercially available', upcoming: 'Upcoming' },
   categories: { kyc: 'KYC and KYB', aml: 'AML/CFT', banking: 'Banking compliance', ai: 'Artificial intelligence', fraud: 'Document fraud', privacy: 'Data protection', regulation: 'Regulation' },
   home: {
-    eyebrow: 'RegTech · Banking compliance', title: 'Demonstrate control of your risks.', accent: 'RegTech built for Algerian banks.',
+    eyebrow: 'RegTech · Financial compliance', title: 'Demonstrate control of your risks.', accent: 'RegTech built for Algerian finance.',
     intro: 'KYC files, documents in French and Arabic, screening, risk scoring and reviews: GENI COMPLY brings these checks together in traceable workflows where your teams review and justify every decision.',
     market: 'Designed around the needs of the Algerian market',
     sectors: ['Industries', 'Designed for financial organisations'],
@@ -50,7 +50,7 @@ export default {
     tech: ['Architecture and security', 'Controls your teams can explain', 'Document intelligence and AI support analysts without deciding for them. APIs, access management and logging document every decision and make human review easier.'],
     techPoints: ['Access control', 'API integration', 'Logging and auditability', 'Human review'],
     partnership: ['Expertise and partnership', 'Two areas of expertise for compliance teams', 'GENI COMPLY contributes banking expertise. Tadjeddine & Partners contributes technology, regulatory and software publishing expertise.'],
-    partnerRoles: ['Banking expertise', 'Technology and regulatory expertise'],
+    partnerRoles: ['Banking expertise: journeys designed from the real work of compliance and operations teams, and from Algerian texts.', 'Technology, regulatory and software publishing expertise: architecture, development and evolution of the range.'],
     insights: ['Resources', 'Publications and insights', 'Find publications from GENI COMPLY here as they become available.']
   },
   sectors: {
