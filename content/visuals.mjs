@@ -3,6 +3,9 @@
 // Les valeurs chiffrées et la structure de détention sont définies dans scripts/visuals.mjs.
 export default {
   fr: {
+    screenRadar: { eyebrow: 'Sources du filtrage', title: 'Tout ce que GeniScreen confronte au dossier client.', intro: 'Au centre, le dossier : le client et ses bénéficiaires effectifs. Autour, les listes et les informations utilisées pour le filtrer, en arabe comme en français.', center: ['Dossier', 'client', 'Client et bénéficiaires'],
+      nodes: [['Sanctions · gel des fonds', 'Listes officielles applicables'], ['Listes des correspondants', 'Exigées par vos banques partenaires'], ['PPE', 'Famille et proches associés'], ['Bénéficiaires effectifs', 'Détention de 25 % et plus'], ['Données internes', 'Dossier KYC · Entrée en relation'], ['Risque client', 'Niveau calculé par GeniRisk'], ['Cadre réglementaire', 'Textes algériens et internationaux'], ['Opérations', 'GeniAML · à venir']],
+      note: 'Les listes interrogées dépendent de la politique de chaque établissement.' },
     points: {
       geniscreen: ['Ce que fait GeniScreen', 'Du choix des listes à la trace de chaque décision.', [
         ['shield', 'Il interroge les listes', 'Liste nationale et ONU (gel des fonds), OFAC, Union européenne, Royaume-Uni et PPE, selon votre politique.'],
@@ -91,6 +94,9 @@ export default {
     }
   },
   en: {
+    screenRadar: { eyebrow: 'Screening sources', title: 'Everything GeniScreen checks against the customer file.', intro: 'At the centre, the file: the customer and their beneficial owners. Around it, the lists and information used to screen it, in Arabic as well as French.', center: ['Customer', 'file', 'Customer and owners'],
+      nodes: [['Sanctions · asset freezing', 'Applicable official lists'], ['Correspondent lists', 'Required by your partner banks'], ['PEPs', 'Family and close associates'], ['Beneficial owners', 'Ownership of 25 % or more'], ['Internal data', 'KYC file · Onboarding'], ['Customer risk', 'Level computed by GeniRisk'], ['Regulatory framework', 'Algerian and international texts'], ['Transactions', 'GeniAML · coming']],
+      note: 'The lists queried depend on each institution’s policy.' },
     points: {
       geniscreen: ['What GeniScreen does', 'From choosing lists to a record of every decision.', [
         ['shield', 'It queries the lists', 'National list and UN (asset freezing), OFAC, European Union, United Kingdom and PEPs, according to your policy.'],
@@ -179,6 +185,9 @@ export default {
     }
   },
   ar: {
+    screenRadar: { eyebrow: 'مصادر الفحص', title: 'كل ما يقارنه GeniScreen بملف العميل.', intro: 'في المركز الملف: العميل ومستفيدوه الفعليون. وحوله القوائم والمعلومات المستعملة لفحصه، بالعربية والفرنسية.', center: ['ملف', 'العميل', 'العميل والمستفيدون'],
+      nodes: [['العقوبات · تجميد الأموال', 'القوائم الرسمية المعمول بها'], ['قوائم المراسلين', 'تشترطها بنوككم الشريكة'], ['الأشخاص المعرّضون سياسيًا', 'العائلة والمقرّبون'], ['المستفيدون الفعليون', 'ملكية 25 % فأكثر'], ['البيانات الداخلية', 'ملف KYC · الدخول في العلاقة'], ['مخاطر العميل', 'مستوى يحسبه GeniRisk'], ['الإطار التنظيمي', 'النصوص الجزائرية والدولية'], ['العمليات', 'GeniAML · قادم']],
+      note: 'تتوقف القوائم المستعلَمة على سياسة كل مؤسسة.' },
     points: {
       geniscreen: ['ماذا يفعل GeniScreen', 'من اختيار القوائم إلى توثيق كل قرار.', [
         ['shield', 'يستعلم القوائم', 'القائمة الوطنية وقائمة الأمم المتحدة (تجميد الأموال)، وOFAC، والاتحاد الأوروبي، والمملكة المتحدة، والأشخاص المعرّضون سياسيًا، حسب سياستكم.'],

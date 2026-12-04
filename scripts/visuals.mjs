@@ -125,6 +125,32 @@ function fraudVideo(v) {
     <figcaption><span class="indicator"></span>${esc(f.note)}</figcaption></figure>`;
 }
 
+// GeniScreen : radar des sources confrontées au dossier client.
+export function screenRadar(locale) {
+  const r = labels[locale].screenRadar;
+  const cx = 450, cy = 330, R = [80, 150, 215, 280];
+  const spots = [[0, 215], [45, 215], [90, 215], [135, 215], [180, 215], [225, 215], [270, 215], [315, 215]];
+  const node = ([deg, rad], [title, sub], i) => {
+    const a = (deg - 90) * Math.PI / 180, x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a);
+    const side = Math.abs(x - cx) < 5 ? 'middle' : x > cx ? 'start' : 'end';
+    const anchor = locale === 'ar' && side !== 'middle' ? (side === 'start' ? 'end' : 'start') : side;
+    const tx = side === 'middle' ? x : x + (side === 'start' ? 16 : -16);
+    const ty = side === 'middle' ? (y < cy ? y - 56 : y + 40) : (y < cy - 5 ? y - 16 : y > cy + 5 ? y - 16 : y - 10);
+    return `<g class="rd-node${i === 7 ? ' is-soon' : ''}"><circle class="rd-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.5"/>
+      <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" class="rd-title">${esc(title)}</text><text x="${tx.toFixed(1)}" y="${(ty + 31).toFixed(1)}" text-anchor="${anchor}" class="rd-sub">${esc(sub)}</text></g>`;
+  };
+  return `<section class="band screen-radar"><div class="wrap rd-layout">
+    <div class="rd-text"><p class="eyebrow">${esc(r.eyebrow)}</p><h2>${esc(r.title)}</h2><p>${esc(r.intro)}</p><p class="rd-note">${esc(r.note)}</p></div>
+    <figure class="rd-figure"><svg viewBox="-240 0 1380 660" role="img" aria-label="${esc(r.title)}" direction="${locale === 'ar' ? 'rtl' : 'ltr'}">
+      <defs><linearGradient id="rd-sweep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc9ad" stop-opacity="0"/><stop offset="1" stop-color="#3cc9ad" stop-opacity=".35"/></linearGradient></defs>
+      <g class="rd-sweep"><path d="M${cx} ${cy} L${cx} ${cy - R[3]} A${R[3]} ${R[3]} 0 0 1 ${(cx + R[3] * Math.sin(Math.PI / 4)).toFixed(1)} ${(cy - R[3] * Math.cos(Math.PI / 4)).toFixed(1)} Z" fill="url(#rd-sweep)"/></g>
+      <g class="rd-rings">${R.map(rad => `<circle cx="${cx}" cy="${cy}" r="${rad}"/>`).join('')}<line x1="${cx - R[3]}" y1="${cy}" x2="${cx + R[3]}" y2="${cy}"/><line x1="${cx}" y1="${cy - R[3]}" x2="${cx}" y2="${cy + R[3]}"/></g>
+      ${spots.map((spot, i) => node(spot, r.nodes[i], i)).join('')}
+      <circle class="rd-core" cx="${cx}" cy="${cy}" r="78"/><text class="rd-core-t" x="${cx}" y="${cy - 6}" text-anchor="middle">${esc(r.center[0])}</text><text class="rd-core-t" x="${cx}" y="${cy + 18}" text-anchor="middle">${esc(r.center[1])}</text>
+      <text class="rd-core-s" x="${cx}" y="${cy + 40}" text-anchor="middle">${esc(r.center[2])}</text>
+    </svg><ul class="rd-list">${r.nodes.map(([title, sub], i) => `<li class="${i === 7 ? 'is-soon' : ''}"><b>${esc(title)}</b><span>${esc(sub)}</span></li>`).join('')}</ul></figure></div></section>`;
+}
+
 export function productVisual(locale, id) {
   const v = labels[locale];
   return { genikyc: kyc, geniocr: ocr, genifraud: fraudVideo, geniscreen: v2 => points(v2, 'geniscreen'), genirisk: v2 => points(v2, 'genirisk'), genirevision: revisionStack, geniaml: amlImage }[id](v, locale);

@@ -7,7 +7,7 @@ import productsAr from '../content/products-ar.mjs';
 import { routes, locales, categories, families } from '../content/routes.mjs';
 import { references, productReferences, referenceGroups } from '../content/references.mjs';
 import { icon } from './icons.mjs';
-import { productVisual, uboSection } from './visuals.mjs';
+import { productVisual, uboSection, screenRadar } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import exploreText from '../content/explore.mjs';
@@ -356,7 +356,7 @@ function productPage(site, t, locale, product) {
       <div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div></div>
     <div class="product-visual">${productVisual(locale, product.id)}</div>
   </div></section>
-${product.id === 'genikyc' ? productVideo(t) : ''}${hasBlocks(locale, product.id) ? showcase : `
+${product.id === 'genikyc' ? productVideo(t) : ''}${product.id === 'geniscreen' ? screenRadar(locale) : ''}${hasBlocks(locale, product.id) ? showcase : `
     <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
     </div></section>
