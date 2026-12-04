@@ -11,7 +11,7 @@ import { productVisual, uboSection } from './visuals.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import { hasBlocks, featureBlocks, tagline } from './blocks.mjs';
-import { aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
+import { sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -30,6 +30,7 @@ const menus = [
 ];
 const modules = ['genikyc', 'geniocr', 'genifraud', 'geniscreen', 'genirisk', 'genikyc', 'genirevision', 'genirevision'];
 const flowIcons = ['document', 'scan', 'shield', 'search', 'chart', 'check', 'calendar', 'identity'];
+const lawRefs = locale => [['Loi n° 18-07', 'https://www.joradp.dz/FTP/jo-francais/2018/F2018034.pdf#page=10'], ['Loi n° 25-11', 'https://www.joradp.dz/FTP/JO-FRANCAIS/2025/F2025048.pdf#page=14']].map(([label, url]) => [locale === 'en' ? label.replace('Loi n°', 'Law No.') : locale === 'ar' ? label.replace('Loi n°', 'القانون رقم') : label, url]);
 const legalSources = [
   ['18-07', 'https://www.joradp.dz/FTP/jo-francais/2018/F2018034.pdf#page=10'],
   ['25-11', 'https://www.joradp.dz/FTP/JO-FRANCAIS/2025/F2025048.pdf#page=14'],
@@ -141,6 +142,7 @@ function footer(site, t, locale) {
       <div><h2>${esc(t.ui.footer)}</h2>${['sectors', 'technology', 'security', 'regulation', 'diagnostic', 'answers', 'resources', 'about'].map(id => link(locale, id, label(t, id))).join('')}</div>
       <div><h2>${esc(t.ui.contact)}</h2>${link(locale, 'contact', t.ui.contact)}${link(locale, 'demo', t.ui.demo)}${contacts.join('')}</div>
     </div>
+    <p class="footer-sovereignty">${icon('lock')}${esc(sovereigntyTag(locale))}</p>
     <div class="footer-bottom"><div>© <span data-year>${new Date().getUTCFullYear()}</span> <bdi>${esc(site.name)}</bdi>. ${esc(t.ui.rights)} ${esc(site.editorCredit)}</div>
       <div>${link(locale, 'legal', t.ui.legal)}${link(locale, 'privacy', t.ui.privacy)}</div>
     </div>
@@ -247,6 +249,7 @@ function home(site, t, locale, articles) {
     </div>${homeDashboard(site, t, locale)}
   </div></section>
   <section class="band profiles-band"><div class="wrap">${sectionIntro(profileIntro(locale))}${profileCards(locale, link)}</div></section>
+  ${sovereigntyBand(locale, { link, refs: lawRefs(locale) })}
   <section class="band sector-band"><div class="wrap">${sectionIntro(h.sectors)}${sectors(t, locale)}</div></section>
   <section class="band soft"><div class="wrap">${sectionIntro(h.portfolio)}${familyGroups(site, t, locale)}<p class="scope">${icon('document')}${esc(t.ui.scope)}</p></div></section>
   <section class="band context"><div class="wrap split">${sectionIntro(h.context)}
@@ -339,12 +342,12 @@ function generic(site, t, locale, key, articles) {
   if (sectorOrder.includes(key)) content += sectorContent(site, locale, key, { t, link, refs: ids => referenceList(locale, ids) }) +
     `<h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, sectorModules[key].filter(id => site.products.some(p => p.id === id && p.enabled)).slice(0, 3))}`;
   if (key === 'technology') content = architectureDiagram(site, t, locale, id => route(locale, id)) + content + `<p>${link(locale, 'security', t.ui.security, 'text-link')}</p>`;
-  if (key === 'security') content = rolesDiagram(locale) + content + `<p>${link(locale, 'privacy', t.ui.privacy, 'text-link')}</p>`;
+  if (key === 'security') content = sovereigntyBand(locale, { link, refs: lawRefs(locale) }, 'box') + rolesDiagram(locale) + content + `<p>${link(locale, 'privacy', t.ui.privacy, 'text-link')}</p>`;
   const ctx = { t, link, faq: (lang, id) => translations[lang][id][8] };
   if (key === 'diagnostic') content += diagnosticContent(site, locale, ctx);
   if (key === 'tour') content += tourContent(site, locale, ctx);
   if (key === 'answers') content += answersContent(site, locale, ctx);
-  if (key === 'about') content = aboutContent(site, locale, { link, badge: product => badge(t, product), subtitle: (lang, id) => translations[lang][id][0] }) + content;
+  if (key === 'about') content = aboutContent(site, locale, { link, refs: lawRefs(locale), badge: product => badge(t, product), subtitle: (lang, id) => translations[lang][id][0] }) + content;
   if (key === 'about') content += `<div class="subsection">${sectionIntro(t.home.partnership)}${partners(site, t)}</div>`;
   if (key === 'demo') content = `<div class="subsection"><h2>${esc(t.demoSteps[0])}</h2><ol class="steps">${t.demoSteps[1].map(([step, text]) =>
     `<li><h3>${esc(step)}</h3><p>${esc(text)}</p></li>`).join('')}</ol></div>` + content;

@@ -10,6 +10,17 @@ export const fiches = [
 
 export default {
   fr: {
+    sovereignty: {
+      eyebrow: 'Souveraineté des données', title: 'Une solution algérienne. Vos données restent en Algérie.',
+      intro: 'GENI est conçu pour respecter la loi n° 18-07 sur la protection des données personnelles, modifiée par la loi n° 25-11 du 24 juillet 2025, qui encadre strictement les transferts de données vers l’étranger.',
+      points: [
+        ['pin', 'Conçu et développé en Algérie', 'Par une équipe algérienne, pour les textes, les documents et les langues du pays.'],
+        ['lock', 'Hébergé chez vous, en Algérie', 'Déploiement sur l’infrastructure de l’établissement : aucun cloud étranger.'],
+        ['shield', 'Aucun transfert à l’étranger', 'Les données des clients ne quittent pas votre système. Seules les mises à jour des listes de sanctions entrent.'],
+        ['document', 'Des obligations envers l’ANPDP mieux tenues', 'Accès par rôle, journalisation et durées de conservation paramétrables appuient vos registres et vos contrôles.']
+      ],
+      cta: 'Sécurité et données', refs: 'Textes'
+    },
     about: {
       mission: ['Notre mission', 'Aider les établissements algériens à démontrer la maîtrise de leurs risques de blanchiment et de financement du terrorisme, avec des outils pensés pour leurs textes, leurs documents et leurs langues.'],
       principlesTitle: 'Nos principes',
@@ -17,7 +28,7 @@ export default {
         ['pin', 'Conçu pour le cadre algérien', 'Procédure KYC de la Banque d’Algérie, liste nationale, documents en arabe et en français : le cadre local est le point de départ, pas une adaptation.'],
         ['user', 'L’IA assiste, l’humain décide', 'Les moteurs proposent, contrôlent et expliquent. Chaque décision reste prise par une personne habilitée.'],
         ['document', 'Tout est tracé', 'Chaque pièce, contrôle et décision garde son auteur, sa date et son motif, prêts pour le contrôle interne et l’inspection.'],
-        ['lock', 'Vos données restent chez vous', 'L’architecture cible prévoit un déploiement sur l’infrastructure de l’établissement.']
+        ['lock', 'Vos données restent en Algérie', 'Déploiement sur l’infrastructure de l’établissement et aucun transfert à l’étranger, dans le respect de la loi n° 18-07 modifiée.']
       ],
       frameworkTitle: 'Notre cadre de référence',
       frameworkIntro: 'Quatre blocs de textes guident la conception de la gamme.',
@@ -57,6 +68,17 @@ export default {
     }
   },
   en: {
+    sovereignty: {
+      eyebrow: 'Data sovereignty', title: 'An Algerian solution. Your data stays in Algeria.',
+      intro: 'GENI is designed to comply with Law No. 18-07 on personal data protection, amended by Law No. 25-11 of 24 July 2025, which strictly regulates data transfers abroad.',
+      points: [
+        ['pin', 'Designed and built in Algeria', 'By an Algerian team, for the country’s texts, documents and languages.'],
+        ['lock', 'Hosted with you, in Algeria', 'Deployed on the institution’s infrastructure: no foreign cloud.'],
+        ['shield', 'No transfer abroad', 'Customer data never leaves your system. Only sanctions list updates come in.'],
+        ['document', 'Easier ANPDP obligations', 'Role-based access, logging and configurable retention periods support your records and audits.']
+      ],
+      cta: 'Security and data', refs: 'Texts'
+    },
     about: {
       mission: ['Our mission', 'Helping Algerian institutions demonstrate control of their money laundering and terrorist financing risks, with tools designed for their texts, documents and languages.'],
       principlesTitle: 'Our principles',
@@ -64,7 +86,7 @@ export default {
         ['pin', 'Built for the Algerian framework', 'Bank of Algeria KYC procedure, national list, documents in Arabic and French: the local framework is the starting point, not an adaptation.'],
         ['user', 'AI assists, people decide', 'The engines suggest, check and explain. Every decision is taken by an authorised person.'],
         ['document', 'Everything is traceable', 'Each document, check and decision keeps its author, date and reason, ready for internal control and inspections.'],
-        ['lock', 'Your data stays with you', 'The target architecture provides for deployment on the institution’s infrastructure.']
+        ['lock', 'Your data stays in Algeria', 'Deployment on the institution’s infrastructure and no transfer abroad, in line with Law No. 18-07 as amended.']
       ],
       frameworkTitle: 'Our reference framework',
       frameworkIntro: 'Four groups of texts guide the design of the range.',
@@ -104,6 +126,17 @@ export default {
     }
   },
   ar: {
+    sovereignty: {
+      eyebrow: 'سيادة البيانات', title: 'حل جزائري. بياناتك تبقى في الجزائر.',
+      intro: 'صُمّم GENI لاحترام القانون رقم 18-07 المتعلق بحماية المعطيات الشخصية، المعدّل بالقانون رقم 25-11 المؤرخ في 24 يوليو 2025، الذي يؤطّر بصرامة نقل المعطيات نحو الخارج.',
+      points: [
+        ['pin', 'مصمَّم ومطوَّر في الجزائر', 'من قبل فريق جزائري، لنصوص البلاد ومستنداتها ولغاتها.'],
+        ['lock', 'مستضاف لديك، في الجزائر', 'النشر على البنية التحتية للمؤسسة: لا سحابة أجنبية.'],
+        ['shield', 'لا نقل نحو الخارج', 'لا تغادر بيانات العملاء نظامك، وتدخل فقط تحديثات قوائم العقوبات.'],
+        ['document', 'التزامات أيسر تجاه السلطة الوطنية لحماية المعطيات', 'الوصول حسب الدور والتسجيل ومدد الحفظ القابلة للضبط تدعم سجلاتك ورقابتك.']
+      ],
+      cta: 'الأمن والبيانات', refs: 'النصوص'
+    },
     about: {
       mission: ['مهمتنا', 'مساعدة المؤسسات الجزائرية على إثبات تحكمها في مخاطر تبييض الأموال وتمويل الإرهاب، بأدوات مصمَّمة لنصوصها ومستنداتها ولغاتها.'],
       principlesTitle: 'مبادئنا',
@@ -111,7 +144,7 @@ export default {
         ['pin', 'مصمَّم للإطار الجزائري', 'إجراء معرفة العميل لبنك الجزائر، والقائمة الوطنية، والمستندات بالعربية والفرنسية: الإطار المحلي نقطة الانطلاق وليس تكييفًا لاحقًا.'],
         ['user', 'الذكاء الاصطناعي يساعد والإنسان يقرّر', 'تقترح المحركات وتتحقق وتشرح، ويبقى كل قرار بيد شخص مؤهَّل.'],
         ['document', 'كل شيء قابل للتتبّع', 'يحتفظ كل مستند وتحقق وقرار بصاحبه وتاريخه وتعليله، جاهزًا للرقابة الداخلية والتفتيش.'],
-        ['lock', 'بياناتك تبقى لديك', 'تنص البنية المستهدفة على النشر في البنية التحتية للمؤسسة.']
+        ['lock', 'بياناتك تبقى في الجزائر', 'النشر على البنية التحتية للمؤسسة ودون أي نقل نحو الخارج، وفق القانون رقم 18-07 المعدّل.']
       ],
       frameworkTitle: 'إطارنا المرجعي',
       frameworkIntro: 'أربع مجموعات من النصوص توجّه تصميم المجموعة.',

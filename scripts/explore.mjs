@@ -131,10 +131,20 @@ export const sectorPages = locale => ({ cards: sectorText[locale].cards, pages: 
 
 const intro = ([eyebrow, title, lead]) => `<header class="section-intro"><p class="eyebrow">${esc(eyebrow)}</p><h2>${esc(title)}</h2>${lead ? `<p>${esc(lead)}</p>` : ''}</header>`;
 
+export function sovereigntyBand(locale, ctx, variant = 'band') {
+  const v = aboutText[locale].sovereignty;
+  const body = `<div class="sovereignty-head"><p class="section-eyebrow">${icon('lock')}${esc(v.eyebrow)}</p><h2>${esc(v.title)}</h2><p>${esc(v.intro)}</p></div>
+    <ul class="sovereignty-points">${v.points.map(([symbol, title, text]) => `<li><span class="icon-box">${icon(symbol)}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ul>
+    <p class="sovereignty-links"><span>${esc(v.refs)} :</span>${ctx.refs.map(([label, url]) => `<a href="${url}">${esc(label)}</a>`).join('')}${variant === 'band' ? ctx.link(locale, 'security', v.cta, 'text-link') : ''}</p>`;
+  return variant === 'band' ? `<section class="band sovereignty"><div class="wrap">${body}</div></section>` : `<div class="sovereignty sovereignty-box">${body}</div>`;
+}
+export const sovereigntyTag = locale => aboutText[locale].sovereignty.title;
+
 export function aboutContent(site, locale, ctx) {
   const a = aboutText[locale].about;
   const products = site.products.filter(p => p.enabled);
   return `<div class="mission"><p class="section-eyebrow">${esc(a.mission[0])}</p><p class="mission-text">${esc(a.mission[1])}</p></div>
+    ${sovereigntyBand(locale, ctx, 'box')}
     <div class="subsection"><h2>${esc(a.principlesTitle)}</h2><div class="principle-grid">${a.principles.map(([symbol, title, text]) =>
       `<article class="principle"><span class="icon-box">${icon(symbol)}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join('')}</div></div>
     <div class="subsection"><h2>${esc(a.frameworkTitle)}</h2><p>${esc(a.frameworkIntro)}</p>

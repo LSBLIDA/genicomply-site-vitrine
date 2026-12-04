@@ -923,3 +923,21 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .fiche-refs .reference-list { font-size: .88rem; }
 @media (max-width: 66rem) { .principle-grid, .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fiche-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 44rem) { .principle-grid, .resource-grid, .framework-grid, .fiche-body { grid-template-columns: minmax(0, 1fr); } .range-list li { grid-template-columns: auto minmax(0, 1fr); } .range-list li > .badge { grid-column: 2; justify-self: start; } }
+
+/* Souveraineté des données */
+.sovereignty { background: linear-gradient(135deg, #0b2a2e, var(--navy)); color: white; }
+.sovereignty-box { padding: clamp(1.2rem, 3vw, 2rem); border-radius: 1.1rem; margin-block: 2rem; }
+.sovereignty .section-eyebrow { display: inline-flex; align-items: center; gap: .4rem; color: var(--aqua-light); }
+.sovereignty h2 { color: white; font-size: clamp(1.5rem, 3vw, 2.2rem); max-inline-size: 40rem; }
+.sovereignty-head > p:last-child { margin-block-start: .7rem; color: #c6d5e2 !important; max-inline-size: 52rem; font-size: 1.04rem; }
+.sovereignty-points { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.sovereignty-points li { display: grid; gap: .6rem; align-content: start; padding: 1rem; border-radius: var(--radius); background: #ffffff0d; border: 1px solid #ffffff1f; }
+.sovereignty-points .icon-box { background: #264854; color: var(--aqua-light); }
+.sovereignty-points h3 { color: white; font-size: 1.02rem; }
+.sovereignty-points p { color: #c6d5e2 !important; font-size: .92rem; }
+.sovereignty-links { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin-block-start: 1.2rem; color: #c6d5e2 !important; font-size: .92rem; }
+.sovereignty-links a { color: var(--aqua-light); font-weight: 700; }
+.sovereignty :focus-visible { outline-color: var(--aqua); }
+.footer-sovereignty { display: flex; align-items: center; gap: .45rem; margin-block-start: 1.6rem; padding-block-start: 1rem; border-block-start: 1px solid #ffffff1f; color: var(--aqua-light) !important; font-weight: 700; font-size: .92rem; }
+@media (max-width: 66rem) { .sovereignty-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 44rem) { .sovereignty-points { grid-template-columns: minmax(0, 1fr); } }

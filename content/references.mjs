@@ -326,6 +326,15 @@ export const references = {
     ar: ['دليل المجلس الوطني للتأمينات حول الوقاية من تبييض الأموال وتمويل الإرهاب ومكافحتهما (يناير 2026)',
       'دليل تطبيقي لتحديد المخاطر وتنظيم منظومة اليقظة لدى شركات التأمين (عرض مجلة أطلس، مصدر ثانوي).']
   },
+  'loi-25-11': {
+    url: 'https://www.joradp.dz/FTP/JO-FRANCAIS/2025/F2025048.pdf#page=14',
+    fr: ['Loi n° 25-11 du 24 juillet 2025 modifiant et complétant la loi n° 18-07',
+      'Renforce la protection des données personnelles : délégué à la protection des données, registres, encadrement des transferts vers l’étranger.'],
+    en: ['Law No. 25-11 of 24 July 2025 amending and supplementing Law No. 18-07',
+      'Strengthens personal data protection: data protection officer, records, rules on transfers abroad.'],
+    ar: ['القانون رقم 25-11 المؤرخ في 24 يوليو 2025 المعدّل والمتمّم للقانون رقم 18-07',
+      'يعزّز حماية المعطيات الشخصية: مندوب حماية المعطيات، السجلات، تأطير النقل نحو الخارج.']
+  },
   'loi-18-07': {
     url: 'https://www.joradp.dz/FTP/jo-francais/2018/F2018034.pdf#page=10',
     fr: ['Loi n° 18-07 du 10 juin 2018 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée et complétée par la loi n° 25-11 du 24 juillet 2025',
@@ -340,7 +349,7 @@ export const references = {
 // Textes affichés sur chaque fiche produit, du plus spécifique au plus général.
 export const productReferences = {
   genikyc: ['instr-04-2026', 'instr-03-2024', 'ld-02-2025', 'ld-02-2024', 'be-registre', 'gafi-bo', 'dec-24-242', 'reg-24-03', 'reg-11-08', 'loi-05-01'],
-  geniocr: ['instr-04-2026', 'loi-18-07'],
+  geniocr: ['instr-04-2026', 'loi-18-07', 'loi-25-11'],
   genifraud: ['instr-04-2026', 'instr-03-2024', 'ld-02-2025', 'ctrf'],
   geniscreen: ['onu-liste', 'dec-25-sanctions', 'ld-01-2025', 'ofac-sdn', 'ue-liste', 'uk-liste', 'ld-04-2025', 'ld-05-2025', 'gafi-recos'],
   genirisk: ['ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'gafi-recos', 'reg-24-03'],
@@ -356,5 +365,5 @@ export const referenceGroups = [
   ['intl', ['gafi-recos', 'gafi-bo', 'ocde']],
   ['lists', ['onu-liste', 'ofac-sdn', 'ue-liste', 'uk-liste']],
   ['insurance', ['csa-reg-01-2024', 'csa-instr-01-2024', 'csa-ld-2025', 'cna-guide-2026']],
-  ['data', ['loi-18-07']]
+  ['data', ['loi-18-07', 'loi-25-11']]
 ];
