@@ -100,7 +100,7 @@ export default {
       ['Localisation des données', 'La gamme est conçue pour être déployée sur l’infrastructure de l’établissement, afin que les pièces et données clients restent dans son périmètre et sous son contrôle.'],
       ['Minimisation et conservation', 'Seules les données utiles au dossier sont traitées. Durées de conservation, accès aux journaux et demandes des personnes concernées suivent la politique de l’établissement et la loi n° 18-07.'],
       ['Revue et qualification', 'Les contrôles sensibles restent soumis à la revue des équipes habilitées. Les mesures de sécurité sont qualifiées avec chaque établissement, selon son contexte et ses exigences.']]],
-    resources: ['Ressources et actualités', 'Publications sur la connaissance client, la conformité et la conception de solutions RegTech.'],
+    resources: ['Ressources et actualités', 'Parcours, fiches pratiques et veille réglementaire algérienne : de quoi comprendre vos obligations et voir ce qui a changé.'],
     regulation: ['Contexte réglementaire', 'Les textes algériens qui structurent la connaissance client et la LCB-FT, et ce qu’ils impliquent pour les équipes conformité.'],
     about: ['À propos de GENI COMPLY', 'GENI COMPLY conçoit des solutions technologiques pour la conformité bancaire et financière. GENI est la marque principale de sa gamme.', [
       ['Notre point de départ', 'Le marché algérien guide la conception des parcours, le choix des documents d’étude et l’approche multilingue. Notre ambition est d’adapter progressivement la gamme à d’autres marchés africains et internationaux.'],

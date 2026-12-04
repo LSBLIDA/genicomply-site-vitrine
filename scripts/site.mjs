@@ -355,7 +355,7 @@ function generic(site, t, locale, key, articles) {
   if (key === 'privacy') content += `<div class="subsection"><h2>${esc(t.ui.sources)}</h2>
     <ul class="source-list">${legalSources.map(([name, url]) => `<li><a href="${url}"><bdi>${name}</bdi></a></li>`).join('')}</ul>
     ${site.privacyEmail ? `<a href="mailto:${esc(site.privacyEmail)}"><bdi>${esc(site.privacyEmail)}</bdi></a>` : ''}</div>`;
-  if (key === 'resources') content = resourcesContent(site, locale, { link, route, label: id => label(t, id), refs: ids => referenceList(locale, ids), articles: articles.length
+  if (key === 'resources') content = resourcesContent(site, locale, { link, route, label: id => label(t, id), refs: ids => referenceList(locale, ids), hasArticles: articles.length > 0, articles: articles.length
     ? `<div class="filters" hidden data-filters><label for="category">${esc(t.ui.category)}</label>
        <select id="category"><option value="">${esc(t.ui.all)}</option>${categories.map(cat => `<option value="${cat}">${esc(t.categories[cat])}</option>`).join('')}</select></div>
        ${articleCards(t, locale, articles)}<p hidden data-empty-category>${esc(t.ui.noMatches)}</p>`

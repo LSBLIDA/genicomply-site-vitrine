@@ -4,7 +4,8 @@
 import text from '../content/explore.mjs';
 import { icon } from './icons.mjs';
 import { blockVisual } from './blocks.mjs';
-import aboutText, { fiches } from '../content/about.mjs';
+import aboutText, { fiches, watch, watchSecondary } from '../content/about.mjs';
+import { references } from '../content/references.mjs';
 import sectorText, { sectorOrder, sectorModules, sectorExtras } from '../content/sectors.mjs';
 export { sectorOrder, sectorModules };
 
@@ -172,7 +173,8 @@ export function resourcesContent(site, locale, ctx) {
   return `<section class="resources-block">${intro(r.startTitle)}<div class="resource-grid">${cards}</div></section>
     <section class="resources-block">${intro(r.fichesTitle)}<div class="fiche-grid">${fiches.map(fiche).join('')}</div>
       <p class="scope">${icon('document')}${esc(l.note)}</p></section>
-    <section class="resources-block">${intro(r.articlesTitle)}${ctx.articles}</section>`;
+    ${watchContent(locale)}
+    ${ctx.hasArticles ? `<section class="resources-block">${intro(r.articlesTitle)}${ctx.articles}</section>` : ''}`;
 }
 
 export function productBottom(site, locale, product, ctx) {
@@ -199,4 +201,28 @@ export function productBottom(site, locale, product, ctx) {
         ${ctx.link(locale, 'answers', pr.faqAll, 'text-link')}</div>
       <div>${ctx.faq(locale, product.id).map(([q, a], i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
     </div></section>`;
+}
+
+// Veille réglementaire datée, filtrable par thème (filtres ajoutés par JS ; tout reste visible sans JS).
+const dateTag = { fr: 'fr-FR', en: 'en-GB', ar: 'ar-DZ-u-nu-latn' };
+function watchDate(locale, value) {
+  const [y, m, d] = value.split('-').map(Number);
+  const options = d ? { day: 'numeric', month: 'long', year: 'numeric' } : { month: 'long', year: 'numeric' };
+  return new Intl.DateTimeFormat(dateTag[locale], { ...options, timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d || 1)));
+}
+export function watchContent(locale) {
+  const w = aboutText[locale].resources.watch;
+  const themes = Object.keys(w.themes).filter(theme => watch.some(([, , t]) => t === theme));
+  const years = [...new Set(watch.map(([, date]) => date.slice(0, 4)))];
+  const item = ([id, date, theme]) => {
+    const [title, use] = references[id][locale];
+    return `<li data-theme="${theme}"><time datetime="${date}">${esc(watchDate(locale, date))}</time>
+      <div><span class="watch-theme is-${theme}">${esc(w.themes[theme])}</span><h4>${esc(title)}</h4><p>${esc(use)}</p>
+      <a class="text-link" href="${references[id].url}" rel="noopener">${esc(watchSecondary.includes(id) ? w.source : w.official)}${icon('arrow')}</a></div></li>`;
+  };
+  return `<section class="resources-block watch" id="veille">${intro(w.intro)}
+    <div class="watch-filters" hidden data-watch-filters><button type="button" aria-pressed="true" data-watch="">${esc(w.all)} <span>${watch.length}</span></button>${themes.map(theme =>
+      `<button type="button" aria-pressed="false" data-watch="${theme}">${esc(w.themes[theme])} <span>${watch.filter(([, , t]) => t === theme).length}</span></button>`).join('')}</div>
+    ${years.map(year => `<div class="watch-year" data-watch-year><h3>${year}</h3><ol class="watch-list">${watch.filter(([, date]) => date.startsWith(year)).map(item).join('')}</ol></div>`).join('')}
+  </section>`;
 }

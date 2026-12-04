@@ -1,5 +1,19 @@
 // Page « À propos » enrichie et page « Ressources » (parcours, fiches pratiques).
 // Les fiches sont des contenus originaux, fondés sur les textes algériens et le GAFI.
+// Veille réglementaire : textes algériens récents, tirés de references.mjs (date, thème).
+// Textes dont seule une présentation secondaire est en ligne : lien libellé « Source ».
+export const watchSecondary = ['cna-guide-2026', 'csa-instr-01-2024'];
+export const watch = [
+  ['instr-04-2026', '2026-04-30', 'kyc'], ['cna-guide-2026', '2026-01', 'insurance'],
+  ['ld-06-2025', '2025-11-12', 'aml'], ['ld-04-2025', '2025-10-26', 'aml'], ['ld-05-2025', '2025-10-26', 'aml'],
+  ['loi-25-11', '2025-07-24', 'privacy'], ['ld-03-2025', '2025-07-08', 'aml'], ['csa-ld-2025', '2025-06-01', 'insurance'],
+  ['ld-02-2025', '2025-05-26', 'kyc'], ['ld-01-2025', '2025-04-06', 'aml'], ['dec-25-sanctions', '2025-03-12', 'aml'],
+  ['instr-01-25', '2025-03-02', 'banking'], ['ld-02-2024', '2024-11-28', 'kyc'], ['instr-03-2024', '2024-11-24', 'kyc'],
+  ['csa-instr-01-2024', '2024-11-21', 'insurance'], ['csa-reg-01-2024', '2024-11-06', 'insurance'],
+  ['reg-24-03', '2024-07-24', 'aml'], ['dec-24-242', '2024-07-23', 'aml'],
+  ['be-registre', '2023-11-29', 'kyc'], ['dec-23-430', '2023-11-29', 'regulation'], ['loi-23-09', '2023-06-21', 'banking']
+];
+
 export const fiches = [
   { id: 'ppe', symbol: 'identity', refs: ['ld-04-2025', 'gafi-recos'], modules: ['geniscreen', 'genirisk'] },
   { id: 'gel', symbol: 'shield', refs: ['dec-25-sanctions', 'ld-01-2025', 'onu-liste'], modules: ['geniscreen'] },
@@ -66,6 +80,7 @@ export default {
           ['1re ligne : les opérations appliquent les procédures et préparent les dossiers', '2e ligne : conformité et risques qualifient, valident et suivent', '3e ligne : l’audit interne évalue de façon indépendante', 'L’organe de surveillance fixe le cadre et reçoit les rapports'],
           ['Laisser valider un dossier par la personne qui l’a préparé', 'Confier à l’audit des tâches de contrôle quotidien']]
       },
+      watch: { intro: ['Veille réglementaire', 'Ce qui a changé depuis 2023', 'Les textes algériens qui ont fait évoluer vos obligations, du plus récent au plus ancien. Chaque entrée renvoie au texte officiel.'], all: 'Tout', official: 'Texte officiel', source: 'Source (présentation)', count: 'textes', themes: { kyc: 'KYC et bénéficiaires effectifs', aml: 'LCB-FT et sanctions', banking: 'Cadre bancaire', insurance: 'Assurances', privacy: 'Protection des données', regulation: 'Autorités de contrôle' } },
       articlesTitle: ['Articles', 'Publications à venir', 'Nos analyses sur la connaissance client, la LCB-FT et la conception de solutions RegTech.']
     }
   },
@@ -126,6 +141,7 @@ export default {
           ['First line: operations apply procedures and prepare files', 'Second line: compliance and risk review, approve and monitor', 'Third line: internal audit provides independent assurance', 'The governing body sets the framework and receives reports'],
           ['Letting the person who prepared a file approve it', 'Giving internal audit day-to-day control tasks']]
       },
+      watch: { intro: ['Regulatory watch', 'What has changed since 2023', 'The Algerian texts that changed your obligations, newest first. Each entry links to the official text.'], all: 'All', official: 'Official text', source: 'Source (summary)', count: 'texts', themes: { kyc: 'KYC and beneficial owners', aml: 'AML/CFT and sanctions', banking: 'Banking framework', insurance: 'Insurance', privacy: 'Data protection', regulation: 'Supervisory authorities' } },
       articlesTitle: ['Articles', 'Coming soon', 'Our analysis of customer due diligence, AML/CFT and RegTech design.']
     }
   },
@@ -186,6 +202,7 @@ export default {
           ['الخط الأول: تطبّق العمليات الإجراءات وتُعدّ الملفات', 'الخط الثاني: يدرس الامتثال والمخاطر ويعتمدان ويتابعان', 'الخط الثالث: يقيّم التدقيق الداخلي باستقلالية', 'تحدّد هيئة الإشراف الإطار وتتلقى التقارير'],
           ['ترك الشخص الذي أعدّ الملف يعتمده', 'تكليف التدقيق بمهام رقابة يومية']]
       },
+      watch: { intro: ['اليقظة التنظيمية', 'ما الذي تغيّر منذ 2023', 'النصوص الجزائرية التي غيّرت التزاماتك، من الأحدث إلى الأقدم. كل مدخل يحيل إلى النص الرسمي.'], all: 'الكل', official: 'النص الرسمي', source: 'المصدر (عرض)', count: 'نصوص', themes: { kyc: 'معرفة العميل والمستفيدون الحقيقيون', aml: 'مكافحة غسل الأموال والعقوبات', banking: 'الإطار المصرفي', insurance: 'التأمينات', privacy: 'حماية البيانات', regulation: 'سلطات الرقابة' } },
       articlesTitle: ['مقالات', 'منشورات قادمة', 'تحليلاتنا حول معرفة العميل ومكافحة غسل الأموال وتصميم حلول التكنولوجيا التنظيمية.']
     }
   }

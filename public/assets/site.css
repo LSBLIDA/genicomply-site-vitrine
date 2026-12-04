@@ -950,3 +950,28 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .list-strip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .list-strip li { padding: .3rem .7rem; border: 1px solid rgb(140 233 214 / .35); border-radius: 999px; background: rgb(140 233 214 / .08); color: white; font-size: .85rem; font-weight: 600; }
 .list-strip li:first-child { border-color: #8ce9d6; background: rgb(140 233 214 / .18); }
+
+/* Veille réglementaire */
+.watch-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1.25rem 1.5rem; }
+.watch-filters[hidden] { display: none; }
+.watch-filters button { font: inherit; font-size: .9rem; font-weight: 600; padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--line, #d8e1e8); background: white; color: inherit; cursor: pointer; }
+.watch-filters button span { margin-inline-start: .25rem; color: #5b6b78; font-weight: 500; }
+.watch-filters button[aria-pressed="true"] { background: #0e3b3a; border-color: #0e3b3a; color: white; }
+.watch-filters button[aria-pressed="true"] span { color: #8ce9d6; }
+.watch-filters button:focus-visible { outline: 3px solid #1fbfa4; outline-offset: 2px; }
+.watch-year[hidden] { display: none; }
+.watch-year h3 { margin: 1.5rem 0 .5rem; font-size: 1.5rem; }
+.watch-list { list-style: none; margin: 0; padding: 0; border-inline-start: 2px solid #d8e1e8; }
+.watch-list > li { position: relative; display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.25rem; padding: 1rem 0 1rem 1.25rem; padding-inline: 1.25rem 0; border-block-end: 1px solid #edf1f4; }
+.watch-list > li[hidden] { display: none; }
+.watch-list > li::before { content: ""; position: absolute; inset-inline-start: -.4rem; inset-block-start: 1.35rem; inline-size: .7rem; block-size: .7rem; border-radius: 50%; background: #1fbfa4; box-shadow: 0 0 0 3px white; }
+.watch-list time { color: #5b6b78; font-size: .9rem; font-weight: 600; padding-block-start: .1rem; }
+.watch-list h4 { margin: .4rem 0 .3rem; font-size: 1rem; line-height: 1.4; }
+.watch-list p { margin: 0 0 .4rem; color: #44525e; font-size: .93rem; }
+.watch-theme { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 700; background: #e6f6f2; color: #0e5c50; }
+.watch-theme.is-aml { background: #fdeee6; color: #8a3b12; }
+.watch-theme.is-insurance { background: #eceafd; color: #3d3290; }
+.watch-theme.is-privacy { background: #e7f0fb; color: #1c4f86; }
+.watch-theme.is-banking, .watch-theme.is-regulation { background: #f1f3f5; color: #36434e; }
+@media (max-width: 40rem) { .watch-list > li { grid-template-columns: 1fr; gap: .2rem; } }
+[dir="rtl"] .watch-list .text-link svg { transform: scaleX(-1); }
