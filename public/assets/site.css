@@ -930,7 +930,7 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .sovereignty .section-eyebrow { display: inline-flex; align-items: center; gap: .4rem; color: var(--aqua-light); }
 .sovereignty h2 { color: white; font-size: clamp(1.5rem, 3vw, 2.2rem); max-inline-size: 40rem; }
 .sovereignty-head > p:last-child { margin-block-start: .7rem; color: #c6d5e2 !important; max-inline-size: 52rem; font-size: 1.04rem; }
-.sovereignty-points { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.sovereignty-points { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .sovereignty-points li { display: grid; gap: .6rem; align-content: start; padding: 1rem; border-radius: var(--radius); background: #ffffff0d; border: 1px solid #ffffff1f; }
 .sovereignty-points .icon-box { background: #264854; color: var(--aqua-light); }
 .sovereignty-points h3 { color: white; font-size: 1.02rem; }

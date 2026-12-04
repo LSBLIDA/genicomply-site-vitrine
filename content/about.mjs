@@ -11,15 +11,17 @@ export const fiches = [
 export default {
   fr: {
     sovereignty: {
-      eyebrow: 'Protection des données', title: 'La loi n° 18-07 au cœur de la conception de GENI',
+      eyebrow: 'Protection des données', title: 'La loi n° 18-07 au cœur de GENI. Vos données hébergées en Algérie.',
       intro: 'La loi n° 18-07 relative à la protection des données personnelles, modifiée et complétée par la loi n° 25-11 du 24 juillet 2025, encadre chaque traitement : finalité, sécurité, durées de conservation, délégué à la protection des données, registres et transferts vers l’étranger.',
       points: [
+        ['pin', 'Hébergé en Algérie', 'Les données des clients sont hébergées et traitées en Algérie.'],
+        ['globe', 'Seules les listes viennent de l’étranger', 'Les listes officielles de sanctions de l’ONU, de l’OFAC et de l’UE sont récupérées ; le filtrage des clients se fait en Algérie.'],
         ['document', 'Des données utiles, pas plus', 'Seules les informations nécessaires aux obligations de vigilance sont collectées et traitées.'],
         ['lock', 'Des accès limités et tracés', 'Habilitations par rôle et journalisation de chaque consultation et de chaque modification.'],
         ['calendar', 'Des durées de conservation maîtrisées', 'Des durées paramétrables, alignées sur vos obligations légales et vos procédures.'],
         ['shield', 'Des obligations envers l’ANPDP mieux tenues', 'Traçabilité et documentation des traitements appuient vos registres et vos contrôles.']
       ],
-      cta: 'Sécurité et données', refs: 'Textes', footer: 'Conçu dans le respect de la loi n° 18-07 modifiée par la loi n° 25-11'
+      cta: 'Sécurité et données', refs: 'Textes', footer: 'Hébergé en Algérie · conçu dans le respect de la loi n° 18-07 modifiée par la loi n° 25-11'
     },
     about: {
       mission: ['Notre mission', 'Aider les établissements algériens à démontrer la maîtrise de leurs risques de blanchiment et de financement du terrorisme, avec des outils pensés pour leurs textes, leurs documents et leurs langues.'],
@@ -69,15 +71,17 @@ export default {
   },
   en: {
     sovereignty: {
-      eyebrow: 'Data protection', title: 'Law No. 18-07 at the heart of GENI’s design',
+      eyebrow: 'Data protection', title: 'Law No. 18-07 at the heart of GENI. Your data hosted in Algeria.',
       intro: 'Law No. 18-07 on personal data protection, amended and supplemented by Law No. 25-11 of 24 July 2025, governs every processing operation: purpose, security, retention periods, data protection officer, records and transfers abroad.',
       points: [
+        ['pin', 'Hosted in Algeria', 'Customer data is hosted and processed in Algeria.'],
+        ['globe', 'Only the lists come from abroad', 'Official UN, OFAC and EU sanctions lists are retrieved; customer screening runs in Algeria.'],
         ['document', 'Only the data you need', 'Only the information required by due diligence obligations is collected and processed.'],
         ['lock', 'Limited, traceable access', 'Role-based permissions and logging of every view and every change.'],
         ['calendar', 'Controlled retention periods', 'Configurable periods, aligned with your legal obligations and procedures.'],
         ['shield', 'Easier ANPDP obligations', 'Traceability and documented processing support your records and audits.']
       ],
-      cta: 'Security and data', refs: 'Texts', footer: 'Designed in line with Law No. 18-07 as amended by Law No. 25-11'
+      cta: 'Security and data', refs: 'Texts', footer: 'Hosted in Algeria · designed in line with Law No. 18-07 as amended by Law No. 25-11'
     },
     about: {
       mission: ['Our mission', 'Helping Algerian institutions demonstrate control of their money laundering and terrorist financing risks, with tools designed for their texts, documents and languages.'],
@@ -127,15 +131,17 @@ export default {
   },
   ar: {
     sovereignty: {
-      eyebrow: 'حماية المعطيات', title: 'القانون رقم 18-07 في صميم تصميم GENI',
+      eyebrow: 'حماية المعطيات', title: 'القانون رقم 18-07 في صميم GENI. بياناتك مستضافة في الجزائر.',
       intro: 'يؤطّر القانون رقم 18-07 المتعلق بحماية المعطيات الشخصية، المعدّل والمتمّم بالقانون رقم 25-11 المؤرخ في 24 يوليو 2025، كل معالجة: الغاية والأمن ومدد الحفظ ومندوب حماية المعطيات والسجلات والنقل نحو الخارج.',
       points: [
+        ['pin', 'مستضاف في الجزائر', 'تُستضاف بيانات العملاء وتُعالج في الجزائر.'],
+        ['globe', 'القوائم وحدها تأتي من الخارج', 'تُسترجع قوائم العقوبات الرسمية للأمم المتحدة وOFAC والاتحاد الأوروبي، ويتم فحص العملاء في الجزائر.'],
         ['document', 'المعطيات الضرورية فقط', 'لا تُجمع ولا تُعالج إلا المعلومات التي تقتضيها التزامات اليقظة.'],
         ['lock', 'وصول محدود وقابل للتتبّع', 'صلاحيات حسب الدور وتسجيل كل اطلاع وكل تعديل.'],
         ['calendar', 'مدد حفظ متحكَّم فيها', 'مدد قابلة للضبط وفق التزاماتك القانونية وإجراءاتك.'],
         ['shield', 'التزامات أيسر تجاه السلطة الوطنية لحماية المعطيات', 'التتبّع وتوثيق المعالجات يدعمان سجلاتك ورقابتك.']
       ],
-      cta: 'الأمن والبيانات', refs: 'النصوص', footer: 'مصمَّم وفق القانون رقم 18-07 المعدّل بالقانون رقم 25-11'
+      cta: 'الأمن والبيانات', refs: 'النصوص', footer: 'مستضاف في الجزائر · مصمَّم وفق القانون رقم 18-07 المعدّل بالقانون رقم 25-11'
     },
     about: {
       mission: ['مهمتنا', 'مساعدة المؤسسات الجزائرية على إثبات تحكمها في مخاطر تبييض الأموال وتمويل الإرهاب، بأدوات مصمَّمة لنصوصها ومستنداتها ولغاتها.'],
