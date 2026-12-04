@@ -68,7 +68,8 @@ export default {
       post: { regulator: 'Banque d’Algérie',
         rows: [['Identifier et vérifier chaque titulaire de compte', 'GeniKYC · GeniOCR'], ['Filtrer les clients et les bénéficiaires de transferts', 'GeniScreen'], ['Mettre à jour les dossiers anciens selon le risque', 'GeniRevision'], ['Surveiller les opérations au regard du profil', 'GeniAML · feuille de route']],
         case: 'La liste de l’ONU est mise à jour un matin. GeniScreen refiltre les titulaires de comptes et les bénéficiaires de transferts en attente ; les correspondances trouvées arrivent dans la file de l’analyste avant l’ouverture des bureaux.',
-        note: 'Page d’illustration : GENI COMPLY n’annonce aucun partenariat avec Algérie Poste.' }
+        note: 'Page d’illustration : GENI COMPLY n’annonce aucun partenariat avec Algérie Poste.',
+        legal: ['Statut juridique', 'Algérie Poste est un établissement public à caractère industriel et commercial (EPIC), et non une banque. Ses services financiers forment une catégorie à part dans les textes LCB-FT de la Banque d’Algérie, distincte des banques et des établissements financiers, et soumise aux mêmes obligations de vigilance.'] }
     }
   },
   en: {
@@ -117,7 +118,8 @@ export default {
       post: { regulator: 'Bank of Algeria',
         rows: [['Identify and verify every account holder', 'GeniKYC · GeniOCR'], ['Screen customers and transfer beneficiaries', 'GeniScreen'], ['Update long-standing files by risk', 'GeniRevision'], ['Monitor transactions against the profile', 'GeniAML · roadmap']],
         case: 'The UN list is updated one morning. GeniScreen re-screens account holders and pending transfer beneficiaries; any matches reach the analyst’s queue before offices open.',
-        note: 'Illustrative page: GENI COMPLY announces no partnership with Algérie Poste.' }
+        note: 'Illustrative page: GENI COMPLY announces no partnership with Algérie Poste.',
+        legal: ['Legal status', 'Algérie Poste is a public industrial and commercial establishment (EPIC), not a bank. In the Bank of Algeria’s AML/CFT texts, its financial services form a separate category, distinct from banks and financial institutions, and subject to the same due diligence obligations.'] }
     }
   },
   ar: {
@@ -166,7 +168,8 @@ export default {
       post: { regulator: 'بنك الجزائر',
         rows: [['تحديد هوية كل صاحب حساب والتحقق منها', 'GeniKYC · GeniOCR'], ['فحص العملاء والمستفيدين من التحويلات', 'GeniScreen'], ['تحديث الملفات القديمة حسب المخاطر', 'GeniRevision'], ['مراقبة العمليات في ضوء الملف', 'GeniAML · خارطة الطريق']],
         case: 'تُحدَّث قائمة الأمم المتحدة ذات صباح. يعيد GeniScreen فحص أصحاب الحسابات والمستفيدين من التحويلات قيد الانتظار، وتصل التطابقات إلى قائمة عمل المحلل قبل فتح المكاتب.',
-        note: 'صفحة توضيحية: لا تعلن GENI COMPLY عن أي شراكة مع بريد الجزائر.' }
+        note: 'صفحة توضيحية: لا تعلن GENI COMPLY عن أي شراكة مع بريد الجزائر.',
+        legal: ['الوضع القانوني', 'بريد الجزائر مؤسسة عمومية ذات طابع صناعي وتجاري، وليس بنكًا. وتشكّل خدماته المالية فئة قائمة بذاتها في نصوص بنك الجزائر المتعلقة بمكافحة غسل الأموال وتمويل الإرهاب، متميزة عن البنوك والمؤسسات المالية، وتخضع لالتزامات اليقظة نفسها.'] }
     }
   }
 };

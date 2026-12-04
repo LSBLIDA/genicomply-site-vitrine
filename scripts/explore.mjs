@@ -111,7 +111,7 @@ export function sectorContent(site, locale, key, ctx) {
     <div class="subsection sector-case"><div><h2>${esc(ctx.t.ui.use)}</h2><p class="lead">${esc(d.case)}</p>
       ${d.note ? `<p class="scope">${icon('document')}${esc(d.note)}</p>` : ''}</div>
       ${product ? blockVisual(locale, id, index, product.name.replace(/^Geni/, '').toUpperCase()) : ''}</div>
-    <div class="subsection reference-group"><h3>${esc(l.refs)}</h3>${ctx.refs(sectorExtras[key].refs)}</div>
+    <div class="subsection reference-group"><h3>${esc(l.refs)}</h3>${d.legal ? `<aside class="legal-status"><p class="legal-status-title">${icon('bank')}${esc(d.legal[0])}</p><p>${esc(d.legal[1])}</p></aside>` : ''}${ctx.refs(sectorExtras[key].refs)}</div>
     <div class="roadmap-cta sector-diag"><p>${esc(l.diagnostic)}</p>${ctx.link(locale, 'diagnostic', l.diagnosticCta, 'button button-primary')}</div>`;
 }
 

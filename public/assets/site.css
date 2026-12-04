@@ -1056,3 +1056,9 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 .gloss-topic { padding: .1rem .5rem; border-radius: 999px; background: #e6f6f2; color: #0e5c50; font-size: .72rem; font-weight: 700; }
 .gloss-term dd { margin: .25rem 0 0; color: #44525e; font-size: .94rem; line-height: 1.55; }
 @media (max-width: 40rem) { .res-bar { inset-block-start: .5rem; padding: .6rem; } .res-bar nav a { padding: .35rem .5rem; font-size: .85rem; } }
+
+.legal-status { margin: .75rem 0 1.25rem; padding: 1rem 1.2rem; border-inline-start: 4px solid #1fbfa4; border-radius: 0 10px 10px 0; background: #f1f8f6; }
+[dir="rtl"] .legal-status { border-radius: 10px 0 0 10px; }
+.legal-status-title { display: flex; align-items: center; gap: .45rem; margin: 0 0 .35rem !important; color: #0e5c50; font-weight: 700; }
+.legal-status-title svg { inline-size: 1.1rem; block-size: 1.1rem; }
+.legal-status p:last-child { margin: 0; color: #2f3d49; line-height: 1.6; }
