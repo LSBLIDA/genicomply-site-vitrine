@@ -292,18 +292,22 @@ function initDemos(root) {
 window.GENI = { initDemos };
 initDemos(document);
 
-// Veille réglementaire : filtres par thème.
+// Veille réglementaire : filtres par portée et par thème, combinables.
 (() => {
   const bar = document.querySelector('[data-watch-filters]');
   if (!bar) return;
   bar.hidden = false;
-  const buttons = Array.from(bar.querySelectorAll('[data-watch]'));
+  const state = { scope: '', theme: '' };
   bar.addEventListener('click', event => {
-    const button = event.target.closest('[data-watch]');
+    const button = event.target.closest('button');
     if (!button) return;
-    const theme = button.dataset.watch;
-    for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
-    for (const item of document.querySelectorAll('.watch-list > li')) item.hidden = Boolean(theme) && item.dataset.theme !== theme;
+    const kind = 'scope' in button.dataset ? 'scope' : 'theme';
+    state[kind] = button.dataset[kind];
+    for (const b of button.parentElement.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
+    for (const item of document.querySelectorAll('.watch-list > li')) {
+      item.hidden = (state.scope && item.dataset.scope !== state.scope) || (state.theme && item.dataset.theme !== state.theme);
+    }
     for (const year of document.querySelectorAll('[data-watch-year]')) year.hidden = !year.querySelector('li:not([hidden])');
+    document.querySelector('[data-watch-empty]').hidden = Boolean(document.querySelector('.watch-list > li:not([hidden])'));
   });
 })();

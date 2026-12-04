@@ -3,15 +3,22 @@
 // Veille réglementaire : textes algériens récents, tirés de references.mjs (date, thème).
 // Textes dont seule une présentation secondaire est en ligne : lien libellé « Source ».
 export const watchSecondary = ['cna-guide-2026', 'csa-instr-01-2024'];
+// [référence, date (AAAA, AAAA-MM ou AAAA-MM-JJ), thème, portée : dz (Algérie), gafi, ue]
 export const watch = [
-  ['instr-04-2026', '2026-04-30', 'kyc'], ['cna-guide-2026', '2026-01', 'insurance'],
-  ['ld-06-2025', '2025-11-12', 'aml'], ['ld-04-2025', '2025-10-26', 'aml'], ['ld-05-2025', '2025-10-26', 'aml'],
-  ['loi-25-11', '2025-07-24', 'privacy'], ['ld-03-2025', '2025-07-08', 'aml'], ['csa-ld-2025', '2025-06-01', 'insurance'],
-  ['ld-02-2025', '2025-05-26', 'kyc'], ['ld-01-2025', '2025-04-06', 'aml'], ['dec-25-sanctions', '2025-03-12', 'aml'],
-  ['instr-01-25', '2025-03-02', 'banking'], ['ld-02-2024', '2024-11-28', 'kyc'], ['instr-03-2024', '2024-11-24', 'kyc'],
-  ['csa-instr-01-2024', '2024-11-21', 'insurance'], ['csa-reg-01-2024', '2024-11-06', 'insurance'],
-  ['reg-24-03', '2024-07-24', 'aml'], ['dec-24-242', '2024-07-23', 'aml'],
-  ['be-registre', '2023-11-29', 'kyc'], ['dec-23-430', '2023-11-29', 'regulation'], ['loi-23-09', '2023-06-21', 'banking']
+  ['gafi-r16-2030', '2030', 'aml', 'gafi'], ['ue-amlr-2027', '2027-07-10', 'aml', 'ue'],
+  ['gafi-juin-2026', '2026-06-19', 'aml', 'gafi'], ['gafi-fur-2026', '2026-05-31', 'aml', 'gafi'],
+  ['instr-04-2026', '2026-04-30', 'kyc', 'dz'], ['gafi-fev-2026', '2026-02-13', 'aml', 'gafi'], ['cna-guide-2026', '2026-01', 'insurance', 'dz'],
+  ['ld-06-2025', '2025-11-12', 'aml', 'dz'], ['ld-04-2025', '2025-10-26', 'aml', 'dz'], ['ld-05-2025', '2025-10-26', 'aml', 'dz'],
+  ['loi-25-11', '2025-07-24', 'privacy', 'dz'], ['ld-03-2025', '2025-07-08', 'aml', 'dz'], ['gafi-r16-2025', '2025-06-18', 'aml', 'gafi'],
+  ['ue-liste-pays-2025', '2025-06-10', 'aml', 'ue'], ['csa-ld-2025', '2025-06-01', 'insurance', 'dz'],
+  ['ld-02-2025', '2025-05-26', 'kyc', 'dz'], ['ld-01-2025', '2025-04-06', 'aml', 'dz'], ['dec-25-sanctions', '2025-03-12', 'aml', 'dz'],
+  ['instr-01-25', '2025-03-02', 'banking', 'dz'], ['gafi-r1-2025', '2025-02-25', 'aml', 'gafi'],
+  ['ld-02-2024', '2024-11-28', 'kyc', 'dz'], ['instr-03-2024', '2024-11-24', 'kyc', 'dz'],
+  ['csa-instr-01-2024', '2024-11-21', 'insurance', 'dz'], ['csa-reg-01-2024', '2024-11-06', 'insurance', 'dz'],
+  ['gafi-liste-grise-2024', '2024-10-25', 'aml', 'gafi'], ['reg-24-03', '2024-07-24', 'aml', 'dz'], ['dec-24-242', '2024-07-23', 'aml', 'dz'],
+  ['ue-amlr-2024', '2024-05-31', 'aml', 'ue'],
+  ['be-registre', '2023-11-29', 'kyc', 'dz'], ['dec-23-430', '2023-11-29', 'regulation', 'dz'], ['dec-23-431', '2023-11-29', 'aml', 'dz'],
+  ['loi-23-09', '2023-06-21', 'banking', 'dz'], ['gafi-rem-2023', '2023-05', 'aml', 'gafi'], ['loi-23-01', '2023-02-07', 'aml', 'dz']
 ];
 
 export const fiches = [
@@ -80,7 +87,7 @@ export default {
           ['1re ligne : les opérations appliquent les procédures et préparent les dossiers', '2e ligne : conformité et risques qualifient, valident et suivent', '3e ligne : l’audit interne évalue de façon indépendante', 'L’organe de surveillance fixe le cadre et reçoit les rapports'],
           ['Laisser valider un dossier par la personne qui l’a préparé', 'Confier à l’audit des tâches de contrôle quotidien']]
       },
-      watch: { intro: ['Veille réglementaire', 'Ce qui a changé depuis 2023', 'Les textes algériens qui ont fait évoluer vos obligations, du plus récent au plus ancien. Chaque entrée renvoie au texte officiel.'], all: 'Tout', official: 'Texte officiel', source: 'Source (présentation)', count: 'textes', themes: { kyc: 'KYC et bénéficiaires effectifs', aml: 'LCB-FT et sanctions', banking: 'Cadre bancaire', insurance: 'Assurances', privacy: 'Protection des données', regulation: 'Autorités de contrôle' } },
+      watch: { intro: ['Veille réglementaire', 'Ce qui a changé depuis 2023', 'Les textes algériens et internationaux qui font évoluer vos obligations, des échéances à venir aux plus anciens. Chaque entrée renvoie à sa source.'], all: 'Tout', none: 'Aucun texte pour cette combinaison de filtres.', upcoming: 'À venir', theme: 'Thème', scope: 'Portée', scopes: { dz: 'Algérie', gafi: 'GAFI', ue: 'Union européenne' }, intl: 'Les textes du GAFI et de l’Union européenne s’imposent à vos partenaires étrangers et pèsent sur vos opérations internationales.', official: 'Texte officiel', source: 'Source (présentation)', count: 'textes', themes: { kyc: 'KYC et bénéficiaires effectifs', aml: 'LCB-FT et sanctions', banking: 'Cadre bancaire', insurance: 'Assurances', privacy: 'Protection des données', regulation: 'Autorités de contrôle' } },
       articlesTitle: ['Articles', 'Publications à venir', 'Nos analyses sur la connaissance client, la LCB-FT et la conception de solutions RegTech.']
     }
   },
@@ -141,7 +148,7 @@ export default {
           ['First line: operations apply procedures and prepare files', 'Second line: compliance and risk review, approve and monitor', 'Third line: internal audit provides independent assurance', 'The governing body sets the framework and receives reports'],
           ['Letting the person who prepared a file approve it', 'Giving internal audit day-to-day control tasks']]
       },
-      watch: { intro: ['Regulatory watch', 'What has changed since 2023', 'The Algerian texts that changed your obligations, newest first. Each entry links to the official text.'], all: 'All', official: 'Official text', source: 'Source (summary)', count: 'texts', themes: { kyc: 'KYC and beneficial owners', aml: 'AML/CFT and sanctions', banking: 'Banking framework', insurance: 'Insurance', privacy: 'Data protection', regulation: 'Supervisory authorities' } },
+      watch: { intro: ['Regulatory watch', 'What has changed since 2023', 'The Algerian and international texts that shape your obligations, from upcoming deadlines to the oldest. Each entry links to its source.'], all: 'All', none: 'No text matches these filters.', upcoming: 'Coming up', theme: 'Topic', scope: 'Scope', scopes: { dz: 'Algeria', gafi: 'FATF', ue: 'European Union' }, intl: 'FATF and EU texts bind your foreign partners and weigh on your international transactions.', official: 'Official text', source: 'Source (summary)', count: 'texts', themes: { kyc: 'KYC and beneficial owners', aml: 'AML/CFT and sanctions', banking: 'Banking framework', insurance: 'Insurance', privacy: 'Data protection', regulation: 'Supervisory authorities' } },
       articlesTitle: ['Articles', 'Coming soon', 'Our analysis of customer due diligence, AML/CFT and RegTech design.']
     }
   },
@@ -202,7 +209,7 @@ export default {
           ['الخط الأول: تطبّق العمليات الإجراءات وتُعدّ الملفات', 'الخط الثاني: يدرس الامتثال والمخاطر ويعتمدان ويتابعان', 'الخط الثالث: يقيّم التدقيق الداخلي باستقلالية', 'تحدّد هيئة الإشراف الإطار وتتلقى التقارير'],
           ['ترك الشخص الذي أعدّ الملف يعتمده', 'تكليف التدقيق بمهام رقابة يومية']]
       },
-      watch: { intro: ['اليقظة التنظيمية', 'ما الذي تغيّر منذ 2023', 'النصوص الجزائرية التي غيّرت التزاماتك، من الأحدث إلى الأقدم. كل مدخل يحيل إلى النص الرسمي.'], all: 'الكل', official: 'النص الرسمي', source: 'المصدر (عرض)', count: 'نصوص', themes: { kyc: 'معرفة العميل والمستفيدون الحقيقيون', aml: 'مكافحة غسل الأموال والعقوبات', banking: 'الإطار المصرفي', insurance: 'التأمينات', privacy: 'حماية البيانات', regulation: 'سلطات الرقابة' } },
+      watch: { intro: ['اليقظة التنظيمية', 'ما الذي تغيّر منذ 2023', 'النصوص الجزائرية والدولية التي تُغيّر التزاماتك، من الآجال القادمة إلى الأقدم. كل مدخل يحيل إلى مصدره.'], all: 'الكل', none: 'لا يوجد نص يطابق هذه التصفية.', upcoming: 'قادم', theme: 'الموضوع', scope: 'النطاق', scopes: { dz: 'الجزائر', gafi: 'مجموعة العمل المالي', ue: 'الاتحاد الأوروبي' }, intl: 'تُلزم نصوص مجموعة العمل المالي والاتحاد الأوروبي شركاءكم الأجانب وتؤثر في عملياتكم الدولية.', official: 'النص الرسمي', source: 'المصدر (عرض)', count: 'نصوص', themes: { kyc: 'معرفة العميل والمستفيدون الحقيقيون', aml: 'مكافحة غسل الأموال والعقوبات', banking: 'الإطار المصرفي', insurance: 'التأمينات', privacy: 'حماية البيانات', regulation: 'سلطات الرقابة' } },
       articlesTitle: ['مقالات', 'منشورات قادمة', 'تحليلاتنا حول معرفة العميل ومكافحة غسل الأموال وتصميم حلول التكنولوجيا التنظيمية.']
     }
   }

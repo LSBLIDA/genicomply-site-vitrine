@@ -203,26 +203,37 @@ export function productBottom(site, locale, product, ctx) {
     </div></section>`;
 }
 
-// Veille réglementaire datée, filtrable par thème (filtres ajoutés par JS ; tout reste visible sans JS).
+// Veille réglementaire datée, filtrable par thème et par portée (filtres ajoutés par JS ;
+// tout reste visible sans JS). Les échéances futures sont regroupées sous « À venir ».
 const dateTag = { fr: 'fr-FR', en: 'en-GB', ar: 'ar-DZ-u-nu-latn' };
 function watchDate(locale, value) {
   const [y, m, d] = value.split('-').map(Number);
+  if (!m) return String(y);
   const options = d ? { day: 'numeric', month: 'long', year: 'numeric' } : { month: 'long', year: 'numeric' };
   return new Intl.DateTimeFormat(dateTag[locale], { ...options, timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d || 1)));
 }
-export function watchContent(locale) {
+export function watchContent(locale, today = new Date().toISOString().slice(0, 10)) {
   const w = aboutText[locale].resources.watch;
-  const themes = Object.keys(w.themes).filter(theme => watch.some(([, , t]) => t === theme));
-  const years = [...new Set(watch.map(([, date]) => date.slice(0, 4)))];
-  const item = ([id, date, theme]) => {
+  const count = (key, value) => watch.filter(entry => entry[key] === value).length;
+  const themes = Object.keys(w.themes).filter(theme => count(2, theme));
+  const scopes = Object.keys(w.scopes).filter(scope => count(3, scope));
+  const isFuture = ([, date]) => (date.length === 4 ? `${date}-12-31` : date.length === 7 ? `${date}-31` : date) > today;
+  const groups = [[w.upcoming, watch.filter(isFuture), true],
+    ...[...new Set(watch.filter(e => !isFuture(e)).map(([, date]) => date.slice(0, 4)))].map(year => [year, watch.filter(e => !isFuture(e) && e[1].startsWith(year)), false])]
+    .filter(([, list]) => list.length);
+  const item = ([id, date, theme, scope]) => {
     const [title, use] = references[id][locale];
-    return `<li data-theme="${theme}"><time datetime="${date}">${esc(watchDate(locale, date))}</time>
-      <div><span class="watch-theme is-${theme}">${esc(w.themes[theme])}</span><h4>${esc(title)}</h4><p>${esc(use)}</p>
+    return `<li data-theme="${theme}" data-scope="${scope}"><time datetime="${date}">${esc(watchDate(locale, date))}</time>
+      <div><p class="watch-tags"><span class="watch-scope is-${scope}">${esc(w.scopes[scope])}</span><span class="watch-theme is-${theme}">${esc(w.themes[theme])}</span></p><h4>${esc(title)}</h4><p>${esc(use)}</p>
       <a class="text-link" href="${references[id].url}" rel="noopener">${esc(watchSecondary.includes(id) ? w.source : w.official)}${icon('arrow')}</a></div></li>`;
   };
+  const filterRow = (kind, label, keys, names, index) => `<div class="watch-filter-row" role="group" aria-label="${esc(label)}"><span>${esc(label)}</span>
+      <button type="button" aria-pressed="true" data-${kind}="">${esc(w.all)} <span>${watch.length}</span></button>${keys.map(key =>
+      `<button type="button" aria-pressed="false" data-${kind}="${key}">${esc(names[key])} <span>${count(index, key)}</span></button>`).join('')}</div>`;
   return `<section class="resources-block watch" id="veille">${intro(w.intro)}
-    <div class="watch-filters" hidden data-watch-filters><button type="button" aria-pressed="true" data-watch="">${esc(w.all)} <span>${watch.length}</span></button>${themes.map(theme =>
-      `<button type="button" aria-pressed="false" data-watch="${theme}">${esc(w.themes[theme])} <span>${watch.filter(([, , t]) => t === theme).length}</span></button>`).join('')}</div>
-    ${years.map(year => `<div class="watch-year" data-watch-year><h3>${year}</h3><ol class="watch-list">${watch.filter(([, date]) => date.startsWith(year)).map(item).join('')}</ol></div>`).join('')}
+    <p class="watch-intl">${icon('globe')}${esc(w.intl)}</p>
+    <div class="watch-filters" hidden data-watch-filters>${filterRow('scope', w.scope, scopes, w.scopes, 3)}${filterRow('theme', w.theme, themes, w.themes, 2)}</div>
+    ${groups.map(([label, list, future]) => `<div class="watch-year${future ? ' is-upcoming' : ''}" data-watch-year><h3>${esc(label)}</h3><ol class="watch-list">${list.map(item).join('')}</ol></div>`).join('')}
+    <p class="watch-empty" hidden data-watch-empty>${esc(w.none)}</p>
   </section>`;
 }
