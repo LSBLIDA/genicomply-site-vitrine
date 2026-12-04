@@ -124,7 +124,7 @@ export default {
     geniscreen: ['Apply freezing measures without delay to persons and entities on UN lists and the national list', 'Identify politically exposed persons and apply enhanced due diligence', 'Screen against lists applied by foreign correspondents: OFAC, European Union, United Kingdom', 'Keep a record of the checks'],
     genirisk: ['Classify each customer using the institution’s risk self-assessment', 'Apply enhanced measures to PEPs and high-risk countries', 'Document the assessment and update it when the profile changes', 'Keep a record of decisions'],
     genirevision: ['Keep customer information up to date throughout the relationship', 'Review high-risk customers more often and record each review', 'Keep a record of the checks'],
-    geniaml: ['Monitor transactions against the customer’s profile', 'Report suspicious transactions to the CTRF, following the institution’s procedures']
+    geniaml: ['Monitor transactions against the customer’s profile', 'Report suspicious transactions to the CTRF, following the institution’s procedures', 'Keep a record of the analysis', 'Keep the suspicious transaction report confidential: do not inform the customer (Law No. 05-01)']
   },
   demoSteps: ['How the conversation works', [
     ['You write to us', 'Describe your institution, your priorities and the modules that interest you, without attaching customer data.'],

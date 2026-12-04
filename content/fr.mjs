@@ -124,7 +124,7 @@ export default {
     geniscreen: ['Appliquer sans délai les mesures de gel aux personnes et entités inscrites sur les listes de l’ONU et la liste nationale', 'Identifier les personnes politiquement exposées et appliquer une vigilance renforcée', 'Filtrer les listes appliquées par les correspondants étrangers : OFAC, Union européenne, Royaume-Uni', 'Conserver la trace des vérifications'],
     genirisk: ['Classer chaque client selon l’auto-évaluation des risques de l’établissement', 'Renforcer les mesures pour les PPE et les pays à haut risque', 'Documenter l’évaluation et la mettre à jour quand le profil change', 'Conserver la trace des décisions'],
     genirevision: ['Tenir à jour les informations du client pendant toute la relation', 'Réviser plus souvent les clients à risque élevé et tracer chaque révision', 'Conserver la trace des vérifications'],
-    geniaml: ['Surveiller les opérations au regard du profil du client', 'Déclarer à la CTRF les opérations suspectes, selon les procédures de l’établissement']
+    geniaml: ['Surveiller les opérations au regard du profil du client', 'Déclarer à la CTRF les opérations suspectes, selon les procédures de l’établissement', 'Conserver la trace de l’analyse', 'Garder confidentielle la déclaration de soupçon : ne pas en informer le client (loi n° 05-01)']
   },
   demoSteps: ['Comment se déroule l’échange', [
     ['Vous nous écrivez', 'Présentez votre établissement, vos priorités et les modules qui vous intéressent, sans joindre de données clients.'],

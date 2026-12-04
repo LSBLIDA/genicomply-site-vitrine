@@ -106,7 +106,7 @@ export default {
         geniscreen: ['Refiltrage du portefeuille à chaque mise à jour', 'Filtrage PPE, famille et proches associés', 'Listes OFAC, UE et Royaume-Uni', 'Motif et éléments consultés conservés pour chaque correspondance qualifiée'],
         genirisk: ['Grille de l’établissement, versionnée et datée', 'Facteurs PPE et pays à haut risque pondérés', 'Versions datées de la grille et réévaluation ciblée des dossiers', 'Dérogation avec motif, habilitation et historique'],
         genirevision: ['Révisions planifiées et événementielles', 'Fréquences selon le risque, chaque révision tracée', 'Historique des interventions et des validations de chaque révision'],
-        geniaml: ['Alertes au regard du profil d’activité', 'Éléments regroupés, décision humaine de déclaration']
+        geniaml: ['Alertes au regard du profil d’activité', 'Éléments regroupés, décision humaine de déclaration', 'Conclusion motivée et horodatée', 'Accès aux alertes et aux analyses limité selon les habilitations']
       }
     }
   },
@@ -214,7 +214,7 @@ export default {
         geniscreen: ['Portfolio re-screened after every update', 'PEP, family and close associate screening', 'OFAC, EU and UK lists', 'Reason and evidence kept for every reviewed match'],
         genirisk: ['The institution’s grid, versioned and dated', 'Weighted PEP and high-risk country factors', 'Dated grid versions and targeted reassessment of files', 'Overrides with a reason, authorisation and history'],
         genirevision: ['Scheduled and event-driven reviews', 'Frequencies by risk, every review logged', 'History of the actions and approvals of each review'],
-        geniaml: ['Alerts against the activity profile', 'Elements gathered, human decision to report']
+        geniaml: ['Alerts against the activity profile', 'Elements gathered, human decision to report', 'Reasoned, time-stamped conclusion', 'Access to alerts and analyses restricted by role']
       }
     }
   },
@@ -322,7 +322,7 @@ export default {
         geniscreen: ['إعادة فحص المحفظة بعد كل تحديث', 'فحص المعرّضين سياسيًا وأسرهم والمقرّبين منهم', 'قوائم OFAC والاتحاد الأوروبي والمملكة المتحدة', 'الاحتفاظ بالسبب والعناصر المطّلع عليها لكل تطابق تمت دراسته'],
         genirisk: ['شبكة المؤسسة مؤرَّخة ومرقّمة النسخ', 'عوامل مرجّحة للمعرّضين سياسيًا والبلدان عالية المخاطر', 'نسخ مؤرَّخة من الشبكة وإعادة تقييم موجّهة للملفات', 'استثناء بسبب وصلاحية وسجل محفوظ'],
         genirevision: ['مراجعات مخطّطة وأخرى عند وقوع حدث', 'دورية حسب المخاطر وتسجيل كل مراجعة', 'سجل التدخلات والمصادقات لكل مراجعة'],
-        geniaml: ['تنبيهات في ضوء ملف النشاط', 'تجميع العناصر وقرار بشري بالإخطار']
+        geniaml: ['تنبيهات في ضوء ملف النشاط', 'تجميع العناصر وقرار بشري بالإخطار', 'استنتاج معلَّل ومؤرَّخ بالساعة', 'وصول إلى التنبيهات والتحليلات محصور حسب الصلاحيات']
       }
     }
   }
