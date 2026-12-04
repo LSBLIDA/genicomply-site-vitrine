@@ -1715,3 +1715,15 @@ button, input, select { font-family: inherit; }
 .acc-body p { margin: 0 0 .6rem; } .acc-body b { color: #163a33; }
 .acc-body ul { margin: .2rem 0 .8rem; padding-inline-start: 1.1rem; display: grid; gap: .3rem; }
 @media (max-width: 40rem) { .acc-body { padding-inline: 1rem; } }
+
+/* Section des points façon capture : titre seul à gauche, piste grise à droite */
+.clm-power-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.clm-power-text { position: sticky; inset-block-start: 7rem; }
+.clm-power-text h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.2; max-inline-size: 14ch; }
+.clm-power-text > p { max-inline-size: 30rem; }
+.clm-steps { gap: 2.2rem; }
+.clm-steps::before { inset-block: 0 -1rem; inset-inline-start: .6rem; inline-size: 2.3rem; border-radius: 0; background: #edf1ef; }
+.clm-show { background: #fffdf9; padding-block: 0 clamp(3rem, 6vw, 5rem); }
+.clm-show .product-visual { max-inline-size: 46rem; margin-inline: auto; }
+.clm-show .pv figcaption { color: #6b7a86; }
+@media (max-width: 62rem) { .clm-power-text { position: static; } }

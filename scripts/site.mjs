@@ -382,9 +382,10 @@ ${productBottom(site, locale, product, { t, link, faq: (lang, id) => translation
     <div class="clm-pills" role="img" aria-label="${esc(clm.alt)}">${pills}</div>
   </div></section>
   <section class="band clm-power"><div class="wrap clm-power-grid">
-    <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p><div class="product-visual">${productVisual(locale, product.id)}</div></div>
+    <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p></div>
     <ol class="clm-steps">${clm.points.map(([title, text], i) => `<li><span class="clm-num">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
   </div></section>
+  <section class="band clm-show"><div class="wrap"><div class="product-visual">${productVisual(locale, product.id)}</div></div></section>
   <section class="band clm-acc"><div class="wrap clm-acc-wrap">
     <h2>${esc(clm.deliversTitle)}</h2><p class="clm-acc-sub">${esc(clm.deliversSub)}</p>
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
