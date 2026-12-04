@@ -440,3 +440,26 @@ initDemos(document);
   if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   for (const video of document.querySelectorAll('video[autoplay]')) { video.removeAttribute('autoplay'); video.pause(); }
 })();
+
+// Menu Secteurs : le secteur survolé ou ciblé affiche ses segments, le segment choisi affiche ses solutions.
+(() => {
+  for (const menu of document.querySelectorAll('[data-seg-menu]')) {
+    const show = (sector, item) => {
+      for (const a of menu.querySelectorAll('[data-seg-sector]')) a.classList.toggle('is-active', a.dataset.segSector === sector);
+      for (const pane of menu.querySelectorAll('[data-seg-pane]')) pane.hidden = pane.dataset.segPane !== sector;
+      const target = item || `${sector}-0`;
+      for (const b of menu.querySelectorAll('[data-seg-item]')) { const on = b.dataset.segItem === target; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); }
+      for (const sol of menu.querySelectorAll('[data-seg-sol]')) sol.hidden = sol.dataset.segSol !== target;
+    };
+    for (const a of menu.querySelectorAll('[data-seg-sector]')) {
+      a.addEventListener('mouseenter', () => show(a.dataset.segSector));
+      a.addEventListener('focus', () => show(a.dataset.segSector));
+    }
+    for (const b of menu.querySelectorAll('[data-seg-item]')) {
+      const pick = () => show(b.dataset.segItem.split('-')[0], b.dataset.segItem);
+      b.addEventListener('click', pick);
+      b.addEventListener('mouseenter', pick);
+      b.addEventListener('focus', pick);
+    }
+  }
+})();

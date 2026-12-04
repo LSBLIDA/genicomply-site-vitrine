@@ -13,7 +13,7 @@ import diagramText from '../content/diagrams.mjs';
 import exploreText from '../content/explore.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
-import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
+import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, diagnosticContent, tourContent, answersContent, productBottom } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -83,16 +83,25 @@ function header(site, t, locale, key, article) {
     </details>`;
     }
     if (id === 'sectors') {
-      const l = sectorLabels(locale);
-      const sectorLink = sector => `<a href="${route(locale, sector)}"${key === sector ? ' aria-current="page"' : ''}>
-          <span class="icon-box">${icon(sector)}</span><span><b>${esc(t.sectors[sector][0])}</b><small>${esc(t.sectors[sector][1])}</small></span></a>`;
+      const l = sectorLabels(locale), g = segMenuText(locale);
+      const enabled = new Map(site.products.filter(p => p.enabled).map(p => [p.id, p]));
       const aside = ([title, text], href, symbol) => `<a class="popover-feature" href="${href}"><span class="icon-box">${icon(symbol)}</span><span><b>${esc(title)}</b><small>${esc(text)}</small></span></a>`;
+      const sectorsCol = children.map((sector, i) => `<li><a class="seg-sector${i ? '' : ' is-active'}" href="${route(locale, sector)}" data-seg-sector="${sector}"${key === sector ? ' aria-current="page"' : ''}>${esc(t.sectors[sector][0])}</a></li>`).join('');
+      const segCol = children.map((sector, i) => `<ul class="seg-list" data-seg-pane="${sector}"${i ? ' hidden' : ''}>${g.segments[sector].map(([name], k) =>
+        `<li><button type="button" class="seg-item${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`).join('');
+      const modules = sector => (segModules[sector] || []).filter(id2 => enabled.has(id2)).map(id2 => { const p = enabled.get(id2);
+        return `<li><a href="${route(locale, id2)}"><bdi>${esc(p.name)}</bdi><small>${esc(translations[locale][id2][0])}</small>${p.status === 'upcoming' ? `<span class="seg-soon">${esc(g.soon)}</span>` : ''}</a></li>`; }).join('');
+      const solCol = children.map((sector, i) => g.segments[sector].map(([name, line], k) => `<div class="seg-sol" data-seg-sol="${sector}-${k}"${i || k ? ' hidden' : ''}>
+          <a class="seg-how" href="${route(locale, sector)}">${esc(g.how[sector])}${icon('arrow')}</a><p class="seg-line"><b>${esc(name)}</b> · ${esc(line)}</p>
+          <ul class="seg-modules">${modules(sector)}</ul></div>`).join('')).join('');
       return `<details class="nav-item sectors" data-popover>
       <summary>${esc(t.ui.sectors)}${icon('chevron')}</summary>
-      <div class="popover"><div class="popover-items sectors-menu"><div class="popover-group">${children.map(sectorLink).join('')}</div>
-        <div class="popover-group popover-aside"><p class="popover-label">${esc(l.menuMore)}</p>
-          ${aside(l.menuMatrix, `${route(locale, 'sectors')}#matrix`, 'grid')}${aside(l.menuDiag, route(locale, 'diagnostic'), 'chart')}</div></div>
-      ${link(locale, 'sectors', t.pages.sectors[0], 'popover-index')}</div>
+      <div class="popover seg-menu" data-seg-menu>
+        <div class="seg-col"><p class="seg-label">${esc(g.filter)}</p><ul class="seg-sectors">${sectorsCol}</ul>
+          <div class="seg-more">${aside(l.menuMatrix, `${route(locale, 'sectors')}#matrix`, 'grid')}${aside(l.menuDiag, route(locale, 'diagnostic'), 'chart')}</div></div>
+        <div class="seg-col seg-col-2"><p class="seg-label">${esc(g.segment)}</p>${segCol}</div>
+        <div class="seg-col seg-panel"><p class="seg-label">${esc(g.solutions)}</p>${solCol}</div>
+        ${link(locale, 'sectors', t.pages.sectors[0], 'popover-index')}</div>
     </details>`;
     }
     const items = id === 'solutions'

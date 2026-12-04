@@ -23,6 +23,15 @@ export const sectorExtras = {
 
 export default {
   fr: {
+    segMenu: { filter: 'Filtrer par secteur', segment: 'Segment de clientèle', solutions: 'Solutions', soon: 'à venir',
+      how: { bank: 'Comment GENI aide les banques', finance: 'Comment GENI aide les établissements financiers', fintech: 'Comment GENI aide les FinTech et le paiement', insurance: 'Comment GENI aide les assureurs', post: 'Comment GENI aide les services financiers postaux' },
+      segments: {
+        bank: [['Particuliers', 'Pièces d’identité et justificatifs lus en français et en arabe, révisions selon le risque.'], ['Professionnels et commerçants', 'Activité déclarée, registre du commerce et filtrage du titulaire.'], ['Entreprises', 'Gérants, associés et bénéficiaires effectifs identifiés avec la chaîne de détention.'], ['Associations et organismes', 'Dirigeants, statuts et origine des fonds documentés.'], ['Clients occasionnels', 'Identification et filtrage même sans relation d’affaires durable.']],
+        finance: [['Entreprises en crédit-bail', 'Associés, bénéficiaires effectifs et pièces de la société vérifiés dès la demande.'], ['Professionnels', 'Dossier du professionnel et filtrage du titulaire.'], ['Tiers du financement', 'Fournisseur de l’équipement ou débiteur cédé filtrés comme le client.']],
+        fintech: [['Particuliers en ligne', 'Lecture des pièces, contrôles et filtrage pendant le parcours en ligne.'], ['Commerçants', 'Dossier du commerçant, bénéficiaires effectifs et révision du profil dans la durée.']],
+        insurance: [['Souscripteurs particuliers', 'Identité vérifiée et filtrage à la souscription.'], ['Entreprises souscriptrices', 'Représentants et bénéficiaires effectifs de la société cliente.'], ['Bénéficiaires de contrats', 'Bénéficiaires identifiés et filtrés avant le versement.']],
+        post: [['Titulaires de comptes', 'Dossiers tenus à jour dans un réseau de bureaux étendu.'], ['Bénéficiaires de transferts', 'Filtrage des personnes avant le paiement des transferts.'], ['Clients occasionnels', 'Identification et filtrage des opérations ponctuelles.']]
+      } },
     labels: { menuMore: 'Pour aller plus loin', menuMatrix: ['Quel module pour mon secteur ?', 'Le tableau croisé des 7 modules'], menuDiag: ['Autodiagnostic LCB-FT', '10 questions, résultat immédiat'], regulator: 'Autorité de contrôle', mapTitle: 'Ce que demandent les textes, ce que fait GENI', need: 'Obligation', answer: 'Module GENI',
       refs: 'Textes de référence du secteur', diagnostic: 'Situez votre dispositif en 10 questions', diagnosticCta: 'Faire l’autodiagnostic',
       matrixTitle: 'Quels modules pour quel secteur ?', matrixIntro: 'Chaque secteur a ses obligations : voici les modules GENI qui y répondent.', module: 'Module', yes: 'Utile', roadmap: 'Feuille de route' },
@@ -73,6 +82,15 @@ export default {
     }
   },
   en: {
+    segMenu: { filter: 'Filter by sector', segment: 'Customer segment', solutions: 'Solutions', soon: 'coming',
+      how: { bank: 'How GENI helps banks', finance: 'How GENI helps financial institutions', fintech: 'How GENI helps FinTech and payments', insurance: 'How GENI helps insurers', post: 'How GENI helps postal financial services' },
+      segments: {
+        bank: [['Individuals', 'ID documents and proofs read in French and Arabic, reviews by risk.'], ['Professionals and merchants', 'Declared activity, trade register and screening of the holder.'], ['Companies', 'Managers, partners and beneficial owners identified with the ownership chain.'], ['Associations and organisations', 'Officers, articles and source of funds documented.'], ['Occasional customers', 'Identification and screening even without a lasting relationship.']],
+        finance: [['Leasing companies’ clients', 'Partners, beneficial owners and company documents checked from the request.'], ['Professionals', 'Professional’s file and screening of the holder.'], ['Financing third parties', 'Equipment supplier or assigned debtor screened like the customer.']],
+        fintech: [['Online individuals', 'Document reading, checks and screening during the online journey.'], ['Merchants', 'Merchant file, beneficial owners and profile review over time.']],
+        insurance: [['Individual policyholders', 'Identity verified and screened at subscription.'], ['Corporate policyholders', 'Representatives and beneficial owners of the client company.'], ['Policy beneficiaries', 'Beneficiaries identified and screened before payment.']],
+        post: [['Account holders', 'Files kept up to date across a wide network of offices.'], ['Transfer recipients', 'People screened before transfers are paid.'], ['Occasional customers', 'Identification and screening of one-off transactions.']]
+      } },
     labels: { menuMore: 'Go further', menuMatrix: ['Which module for my sector?', 'The 7-module cross-reference table'], menuDiag: ['AML/CFT self-assessment', '10 questions, instant result'], regulator: 'Supervisor', mapTitle: 'What the texts require, what GENI does', need: 'Obligation', answer: 'GENI module',
       refs: 'Sector reference texts', diagnostic: 'Assess your framework in 10 questions', diagnosticCta: 'Take the self-assessment',
       matrixTitle: 'Which modules for which sector?', matrixIntro: 'Each sector has its own obligations: here are the GENI modules that address them.', module: 'Module', yes: 'Relevant', roadmap: 'Roadmap' },
@@ -123,6 +141,15 @@ export default {
     }
   },
   ar: {
+    segMenu: { filter: 'تصفية حسب القطاع', segment: 'شريحة العملاء', solutions: 'الحلول', soon: 'قادم',
+      how: { bank: 'كيف يساعد GENI البنوك', finance: 'كيف يساعد GENI المؤسسات المالية', fintech: 'كيف يساعد GENI التكنولوجيا المالية والدفع', insurance: 'كيف يساعد GENI شركات التأمين', post: 'كيف يساعد GENI الخدمات المالية البريدية' },
+      segments: {
+        bank: [['الأفراد', 'وثائق الهوية والإثباتات تُقرأ بالعربية والفرنسية، ومراجعات حسب المخاطر.'], ['المهنيون والتجار', 'النشاط المصرّح به والسجل التجاري وفحص صاحب الحساب.'], ['المؤسسات', 'تحديد المسيّرين والشركاء والمستفيدين الفعليين مع سلسلة الملكية.'], ['الجمعيات والهيئات', 'توثيق المسيّرين والقانون الأساسي ومصدر الأموال.'], ['العملاء العرضيون', 'تحديد الهوية والفحص حتى دون علاقة عمل دائمة.']],
+        finance: [['مؤسسات الاعتماد الإيجاري', 'التحقق من الشركاء والمستفيدين الفعليين ووثائق الشركة منذ الطلب.'], ['المهنيون', 'ملف المهني وفحص صاحبه.'], ['أطراف التمويل', 'فحص مورد المعدات أو المدين المحال كالعميل.']],
+        fintech: [['الأفراد عبر الإنترنت', 'قراءة الوثائق والفحوص وفحص القوائم أثناء المسار الإلكتروني.'], ['التجار', 'ملف التاجر والمستفيدون الفعليون ومراجعة الملف مع الوقت.']],
+        insurance: [['المكتتبون الأفراد', 'التحقق من الهوية والفحص عند الاكتتاب.'], ['المؤسسات المكتتبة', 'ممثلو الشركة العميلة ومستفيدوها الفعليون.'], ['المستفيدون من العقود', 'تحديد المستفيدين وفحصهم قبل الدفع.']],
+        post: [['أصحاب الحسابات', 'ملفات محيّنة عبر شبكة مكاتب واسعة.'], ['المستفيدون من التحويلات', 'فحص الأشخاص قبل دفع التحويلات.'], ['العملاء العرضيون', 'تحديد هوية العمليات الظرفية وفحصها.']]
+      } },
     labels: { menuMore: 'للمضيّ أبعد', menuMatrix: ['أي وحدة لقطاعي؟', 'الجدول المتقاطع للوحدات السبع'], menuDiag: ['التشخيص الذاتي لمكافحة غسل الأموال', '10 أسئلة ونتيجة فورية'], regulator: 'سلطة الرقابة', mapTitle: 'ما تفرضه النصوص وما يقوم به GENI', need: 'الالتزام', answer: 'وحدة GENI',
       refs: 'النصوص المرجعية للقطاع', diagnostic: 'قيّم منظومتك في 10 أسئلة', diagnosticCta: 'ابدأ التشخيص الذاتي',
       matrixTitle: 'أي وحدات لأي قطاع؟', matrixIntro: 'لكل قطاع التزاماته: هذه وحدات GENI التي تستجيب لها.', module: 'الوحدة', yes: 'مفيدة', roadmap: 'خارطة الطريق' },

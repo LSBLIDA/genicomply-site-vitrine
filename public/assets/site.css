@@ -1601,3 +1601,48 @@ button, input, select { font-family: inherit; }
 @media (max-width: 62rem) { .rd-layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 40rem) { .rd-figure svg { display: none; } .rd-list { display: grid; } }
 .rd-title { font-size: 30px; } .rd-sub { font-size: 23px; } .rd-core-t { font-size: 24px; } .rd-core-s { font-size: 13px; } @media (min-width: 62.01rem) { .rd-layout { grid-template-columns: minmax(0, .62fr) minmax(0, 1.6fr); } }
+
+/* Menu Secteurs : secteur, segment de clientèle, solutions */
+.sectors .popover.seg-menu { inline-size: min(62rem, calc(100vw - 3rem)); inset-inline-start: -12rem; display: grid; grid-template-columns: 1fr 1.15fr 1.25fr; padding: 0; overflow: hidden; border: 0; background: #0f2f2b; color: white; box-shadow: 0 1.6rem 3.5rem rgb(9 30 26 / .35); }
+.seg-col { padding: 1.4rem 1.2rem 1.2rem; display: grid; align-content: start; gap: .35rem; }
+.seg-label { margin: 0 0 .5rem; font-size: .95rem; font-weight: 600; color: #3cc9ad; letter-spacing: normal; text-transform: none; }
+.seg-sectors, .seg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; border-inline-start: 1px solid rgb(255 255 255 / .18); }
+.seg-menu .seg-sector, .seg-item { display: block; min-block-size: 0; padding: .6rem 1.1rem; border: 0; border-radius: 0 999px 999px 0; background: none; color: white; font: inherit; font-size: .98rem; font-weight: 500; text-align: start; cursor: pointer; margin-inline-start: -1px; }
+[dir="rtl"] .seg-menu .seg-sector, [dir="rtl"] .seg-item { border-radius: 999px 0 0 999px; }
+.seg-menu .seg-sector:hover, .seg-item:hover { background: rgb(255 255 255 / .07); color: white; }
+.seg-menu .seg-sector.is-active, .seg-item.is-active { background: #3cc9ad; color: #0b2420; }
+.seg-menu .seg-sector[aria-current] { background: rgb(60 201 173 / .2); color: white; }
+.seg-menu .seg-sector.is-active[aria-current] { background: #3cc9ad; color: #0b2420; }
+.seg-more { margin-block-start: 1rem; display: grid; gap: .25rem; }
+.seg-menu .seg-more .popover-feature { color: #d8e3df; padding: .55rem .6rem; }
+.seg-menu .seg-more .popover-feature:hover { background: rgb(255 255 255 / .07); color: white; }
+.seg-menu .seg-more small { color: #9fb5af; }
+.seg-menu .seg-more .icon-box { background: rgb(255 255 255 / .08); color: #8fe3cf; }
+.seg-panel { background: #3cc9ad; color: #0b2420; padding-inline: 1.6rem; }
+.seg-panel .seg-label { color: #0b2420; font-size: 1.05rem; }
+.seg-menu .seg-how { display: flex; align-items: center; gap: .5rem; padding: 0 0 .9rem; border-radius: 0; color: #0b2420; font-size: 1.05rem; font-weight: 500; line-height: 1.35; border-block-end: 3px solid #0b2420; min-block-size: 0; }
+.seg-menu .seg-how:hover { background: none; color: #0b2420; text-decoration: underline; }
+.seg-how .icon { inline-size: 1rem; block-size: 1rem; flex: none; }
+[dir="rtl"] .seg-how .icon { transform: scaleX(-1); }
+.seg-line { margin: .8rem 0 .4rem; font-size: .86rem; line-height: 1.45; color: #12352f; }
+.seg-modules { list-style: none; margin: 0; padding: 0; display: grid; gap: .05rem; }
+.seg-menu .seg-modules a { display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; align-items: baseline; padding: .4rem 0; border-radius: 0; min-block-size: 0; color: #0b2420; font-weight: 600; }
+.seg-menu .seg-modules a:hover { background: none; color: #0b2420; text-decoration: underline; }
+.seg-modules small { grid-column: 1 / -1; color: #1d4a42 !important; font-size: .78rem !important; font-weight: 400; }
+.seg-soon { justify-self: start; padding: .05rem .45rem; border-radius: 999px; background: #0b2420; color: #cdd68a; font-size: .68rem; font-weight: 700; }
+.seg-menu .popover-index { grid-column: 1 / -1; margin: 0; padding: .8rem 1.4rem; background: #0b2420; color: #8fe3cf; border: 0; }
+.seg-menu .popover-index:hover { background: #082019; color: white; }
+@media (max-width: 75rem) and (min-width: 66.01rem) { .sectors .popover.seg-menu { inline-size: min(56rem, calc(100vw - 2rem)); inset-inline-start: -10rem; } }
+@media (max-width: 66rem) {
+  .sectors .popover.seg-menu { inline-size: auto; grid-template-columns: minmax(0, 1fr); background: #0f2f2b; }
+  .seg-col-2, .seg-panel { display: none; }
+}
+@media (min-width: 66.01rem) {
+  .header-inner { position: relative; }
+  .main-nav, .nav-item.sectors { position: static !important; }
+  .sectors .popover.seg-menu { inset-inline-start: 50% !important; translate: -50% 0; inset-block-start: calc(100% - .2rem); }
+  [dir="rtl"] .sectors .popover.seg-menu { translate: 50% 0; }
+}
+.seg-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; margin-block-start: .3rem; }
+.seg-modules small { display: none !important; }
+.seg-menu .seg-modules a { grid-template-columns: auto; padding: .35rem 0; font-size: .95rem; }
