@@ -154,7 +154,7 @@ export default {
       ['Filtrer et geler sans délai', 'Confronter la clientèle aux listes des Nations unies et à la liste nationale, qui fondent le gel des fonds, ainsi qu’aux listes OFAC, UE et Royaume-Uni appliquées par les correspondants étrangers. Documenter le traitement de chaque correspondance.', ['geniscreen']]
     ],
     textsIntro: ['Textes de référence', 'Le cadre de référence de GENI COMPLY', 'Droit bancaire et prudentiel, dispositif anti-blanchiment, standards de contrôle interne et normes internationales, avec des liens vers les publications officielles. Les textes cités sur chaque fiche produit proviennent de cette liste.'],
-    groups: { 'bank-law': 'Droit bancaire et prudentiel national', aml: 'Dispositif national de lutte anti-blanchiment', 'ic-intl': 'Standards internationaux de contrôle interne', intl: 'Normes internationales de conformité financière', insurance: 'Secteur des assurances', lists: 'Listes de sanctions de référence', data: 'Protection des données personnelles' },
+    groups: { 'bank-law': 'Droit bancaire et prudentiel national', aml: 'Dispositif national de lutte anti-blanchiment', 'ic-intl': 'Standards internationaux de contrôle interne', intl: 'Normes internationales de conformité financière', insurance: 'Secteur des assurances', lists: 'Listes de sanctions de référence', data: 'Protection des données et cybersécurité', ai: 'Intelligence artificielle' },
     disclaimer: 'Synthèse informative établie à partir des textes publiés, à jour au 3 décembre 2026. Elle ne constitue pas un avis juridique : référez-vous au Journal officiel et aux publications de la Banque d’Algérie.'
   }
 };

@@ -20,7 +20,7 @@ export default {
   ],
   geniocr: [
     'Lecture et extraction des pièces, en français et en arabe',
-    'GeniOCR lit les pièces d’un dossier, en français comme en arabe, et en extrait les champs utiles. Chaque valeur incertaine est signalée pour vérification, jamais validée en silence.',
+    'GeniOCR s’appuie sur l’intelligence artificielle pour lire les pièces d’un dossier, en français comme en arabe, et en extraire les champs utiles. Chaque valeur incertaine est signalée pour vérification, jamais validée en silence.',
     'Ressaisir une pièce d’identité ou un extrait du registre du commerce prend du temps et introduit des erreurs. Les documents algériens mêlent l’arabe et le français, et la qualité des numérisations varie d’une agence à l’autre.',
     ['Reconnaissance optique de caractères (OCR)', 'Extraction structurée des champs', 'Analyse et classification des pièces administratives', 'Prise en compte des documents algériens', 'Reconnaissance du français et de l’arabe', 'Vérification de cohérence', 'Intégration par API'],
     'Un chargé de clientèle numérise la carte d’identité et l’extrait du registre du commerce d’un gérant. GeniOCR reconnaît les deux documents, préremplit le dossier et signale un numéro peu lisible, que l’analyste confirme à partir de la pièce.',
@@ -92,7 +92,7 @@ export default {
   ],
   genirevision: [
     'Pilotage des révisions KYC',
-    'GeniRevision organisera les campagnes de révision : échéances fixées selon le risque, révisions déclenchées par un événement, et suivi de l’avancement par équipe.',
+    'GeniRevision organisera les campagnes de révision, avec l’intelligence artificielle pour aider à prioriser les dossiers : échéances fixées selon le risque, révisions déclenchées par un événement, et suivi de l’avancement par équipe.',
     'Les clients à risque élevé doivent être revus plus souvent, et un changement d’actionnaire ou une pièce expirée ne peut pas attendre l’échéance. Sans pilotage, les retards s’accumulent et restent invisibles jusqu’au contrôle.',
     ['Calendriers de révision selon les règles internes', 'Déclenchement événementiel', 'Files de travail et rappels', 'Suivi des pièces à actualiser', 'Historisation des interventions et validations'],
     'L’équipe conformité ouvre la campagne du mois : 42 dossiers à revoir. Un changement d’actionnaire signalé chez un client entreprise ajoute un dossier prioritaire, affecté à l’analyste qui suit déjà ce portefeuille.',

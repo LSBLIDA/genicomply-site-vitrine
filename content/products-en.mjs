@@ -19,7 +19,7 @@ export default {
   ],
   geniocr: [
     'Document reading and extraction, in French and Arabic',
-    'GeniOCR reads the documents in a customer file, in French and in Arabic, and extracts the fields that matter. Every uncertain value is flagged for review, never approved silently.',
+    'GeniOCR uses artificial intelligence to read the documents in a customer file, in French and in Arabic, and extract the fields that matter. Every uncertain value is flagged for review, never approved silently.',
     'Re-keying an ID card or a trade register extract takes time and introduces errors. Algerian documents mix Arabic and French, and scan quality varies from branch to branch.',
     ['Optical character recognition (OCR)', 'Structured field extraction', 'Administrative document analysis and classification', 'Support for Algerian documents', 'French and Arabic recognition', 'Consistency checks', 'API integration'],
     'A relationship manager scans a manager’s ID card and trade register extract. GeniOCR recognises both documents, pre-fills the file and flags a hard-to-read number, which the analyst confirms from the document.',
@@ -91,7 +91,7 @@ export default {
   ],
   genirevision: [
     'KYC review management',
-    'GeniRevision will organise review campaigns: due dates set by risk, reviews triggered by events, and progress tracked by team.',
+    'GeniRevision will organise review campaigns, with artificial intelligence helping to prioritise files: due dates set by risk, reviews triggered by events, and progress tracked by team.',
     'High-risk customers must be reviewed more often, and a change of shareholder or an expired document cannot wait for the due date. Without oversight, delays pile up and stay invisible until the inspection.',
     ['Review schedules based on internal rules', 'Event-driven reviews', 'Work queues and reminders', 'Tracking documents due for renewal', 'Review and approval history'],
     'The compliance team opens this month’s campaign: 42 files to review. A change of shareholder reported for a business customer adds a priority file, assigned to the analyst already handling that portfolio.',

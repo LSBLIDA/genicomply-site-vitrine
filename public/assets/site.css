@@ -1028,3 +1028,5 @@ details.refs[open] > summary .icon:last-child { transform: rotate(180deg); }
 [dir="rtl"] .hero-latest-all svg { transform: scaleX(-1); }
 @media (max-width: 60rem) { .page-hero > .wrap:has(.hero-latest) { flex-direction: column; align-items: stretch; } .hero-latest { flex-basis: auto; } }
 .resources-block[id] { scroll-margin-block-start: 6rem; }
+.watch-theme.is-ai { background: #fdf0e1; color: #7a4a08; }
+.watch-theme.is-cyber { background: #e8eefb; color: #23407a; }

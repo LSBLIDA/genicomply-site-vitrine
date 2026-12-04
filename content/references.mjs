@@ -2,6 +2,69 @@
 // Chaque entrée : lien officiel (HTTPS) puis, par langue, [intitulé, utilité pour le lecteur].
 // Vérifier les intitulés et liens au Journal officiel avant toute mise à jour.
 export const references = {
+  'strat-ia-2026': {
+    url: 'https://news.radioalgerie.dz/fr/node/86941',
+    fr: ['Stratégie nationale d’intelligence artificielle : examen du projet en réunion du Gouvernement, 25 mai 2026',
+      'Cadre national de l’IA, autour des données, des infrastructures numériques et des compétences ; sa mise en œuvre est suivie depuis l’été 2026.'],
+    en: ['National artificial intelligence strategy: draft reviewed at a Government meeting, 25 May 2026',
+      'The national AI framework, built on data, digital infrastructure and skills; its implementation has been monitored since summer 2026.'],
+    ar: ['الاستراتيجية الوطنية للذكاء الاصطناعي: دراسة المشروع في اجتماع الحكومة، 25 مايو 2026',
+      'الإطار الوطني للذكاء الاصطناعي حول البيانات والبنى التحتية الرقمية والكفاءات، وتُتابَع عملية تنفيذه منذ صيف 2026.']
+  },
+  'ue-ai-act-2024': {
+    url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj',
+    fr: ['Règlement (UE) 2024/1689 sur l’intelligence artificielle (AI Act), entré en vigueur le 1er août 2024',
+      'Classe les systèmes d’IA par niveau de risque ; l’évaluation de la solvabilité des personnes figure parmi les usages à haut risque. Concerne vos partenaires européens.'],
+    en: ['Regulation (EU) 2024/1689 on artificial intelligence (AI Act), in force since 1 August 2024',
+      'Classifies AI systems by risk level; creditworthiness assessment of individuals is among the high-risk uses. It concerns your European partners.'],
+    ar: ['اللائحة (الاتحاد الأوروبي) 2024/1689 بشأن الذكاء الاصطناعي، السارية منذ 1 أغسطس 2024',
+      'تصنّف أنظمة الذكاء الاصطناعي حسب مستوى المخاطر، ومن الاستخدامات عالية المخاطر تقييم الجدارة الائتمانية للأشخاص. وتعني شركاءكم الأوروبيين.']
+  },
+  'ue-ai-omnibus-2026': {
+    url: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj',
+    fr: ['Règlement (UE) 2026/1744 « Omnibus numérique sur l’IA », entré en vigueur le 27 juillet 2026',
+      'Reporte les obligations des systèmes d’IA à haut risque de l’annexe III, dont la notation de crédit, du 2 août 2026 au 2 décembre 2027.'],
+    en: ['Regulation (EU) 2026/1744 “Digital Omnibus on AI”, in force since 27 July 2026',
+      'Postpones obligations for Annex III high-risk AI systems, including credit scoring, from 2 August 2026 to 2 December 2027.'],
+    ar: ['اللائحة (الاتحاد الأوروبي) 2026/1744 «الحزمة الرقمية الشاملة للذكاء الاصطناعي»، السارية منذ 27 يوليو 2026',
+      'تؤجّل التزامات أنظمة الذكاء الاصطناعي عالية المخاطر الواردة في الملحق الثالث، ومنها التنقيط الائتماني، من 2 أغسطس 2026 إلى 2 ديسمبر 2027.']
+  },
+  'ue-ai-2027': {
+    url: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj',
+    fr: ['Application des obligations de l’AI Act aux systèmes d’IA à haut risque de l’annexe III, 2 décembre 2027',
+      'Gestion des risques, gouvernance des données, documentation et contrôle humain deviennent obligatoires pour ces systèmes dans l’Union européenne.'],
+    en: ['AI Act obligations apply to Annex III high-risk AI systems, 2 December 2027',
+      'Risk management, data governance, documentation and human oversight become mandatory for these systems in the European Union.'],
+    ar: ['تطبيق التزامات قانون الذكاء الاصطناعي على الأنظمة عالية المخاطر الواردة في الملحق الثالث، 2 ديسمبر 2027',
+      'تصبح إدارة المخاطر وحوكمة البيانات والتوثيق والإشراف البشري إلزامية لهذه الأنظمة في الاتحاد الأوروبي.']
+  },
+  'dp-26-07': {
+    url: 'https://fr.apanews.net/security/algerie-un-cadre-reglementaire-renforce-pour-la-cybersecurite-du-secteur-public/',
+    fr: ['Décret présidentiel n° 26-07 du 7 janvier 2026 relatif aux structures chargées de la cybersécurité',
+      'Chaque institution, administration et organisme public doit se doter d’une structure de sécurité des systèmes d’information, distincte de la gestion technique (présentation par APA News, source secondaire).'],
+    en: ['Presidential Decree No. 26-07 of 7 January 2026 on cybersecurity structures',
+      'Every public institution, administration and body must set up an information security unit, separate from technical IT management (summary by APA News, secondary source).'],
+    ar: ['المرسوم الرئاسي رقم 26-07 المؤرخ في 7 يناير 2026 المتعلق بالهياكل المكلفة بالأمن السيبراني',
+      'على كل مؤسسة وإدارة وهيئة عمومية إنشاء هيكل لأمن أنظمة المعلومات مستقل عن التسيير التقني (عرض APA News، مصدر ثانوي).']
+  },
+  'strat-cyber-2025': {
+    url: 'https://www.osiris.sn/cybersecurite-l-algerie-adopte-sa-strategie-nationale-2025-2029.html',
+    fr: ['Stratégie nationale 2025-2029 pour la sécurité des systèmes d’information, dévoilée le 3 mars 2026',
+      'Cadre national de cybersécurité et de souveraineté numérique (présentation par WeAreTech Africa, source secondaire).'],
+    en: ['National 2025-2029 information systems security strategy, unveiled on 3 March 2026',
+      'The national cybersecurity and digital sovereignty framework (summary by WeAreTech Africa, secondary source).'],
+    ar: ['الاستراتيجية الوطنية 2025-2029 لأمن أنظمة المعلومات، المعلن عنها في 3 مارس 2026',
+      'الإطار الوطني للأمن السيبراني والسيادة الرقمية (عرض WeAreTech Africa، مصدر ثانوي).']
+  },
+  'dp-26-359': {
+    url: 'https://www.tsa-algerie.com/certification-electronique-et-souverainete-numerique-lalgerie-se-dote-dune-autorite-et-deux-agences/',
+    fr: ['Décret présidentiel n° 26-359 du 10 novembre 2026 fixant l’organisation et le fonctionnement de l’autorité nationale de certification électronique',
+      'Encadre la certification électronique, base de la signature et de l’identification électroniques (présentation par TSA, source secondaire).'],
+    en: ['Presidential Decree No. 26-359 of 10 November 2026 on the organisation and functioning of the national electronic certification authority',
+      'Governs electronic certification, the basis of electronic signatures and identification (summary by TSA, secondary source).'],
+    ar: ['المرسوم الرئاسي رقم 26-359 المؤرخ في 10 نوفمبر 2026 المحدد لتنظيم السلطة الوطنية للتصديق الإلكتروني وسيرها',
+      'يؤطّر التصديق الإلكتروني، أساس التوقيع والتعريف الإلكترونيين (عرض TSA، مصدر ثانوي).']
+  },
   'loi-23-01': {
     url: 'https://mfa.gov.dz/media/Loi_23-01-6_Finale_Fr.pdf',
     fr: ['Loi n° 23-01 du 7 février 2023 modifiant et complétant la loi n° 05-01 relative à la prévention et à la lutte contre le blanchiment d’argent et le financement du terrorisme',
@@ -482,5 +545,6 @@ export const referenceGroups = [
   ['intl', ['gafi-recos', 'gafi-r1-2025', 'gafi-r16-2025', 'gafi-bo', 'gafi-rem-2023', 'gafi-liste-grise-2024', 'gafi-fev-2026', 'gafi-fur-2026', 'gafi-juin-2026', 'ue-amlr-2024', 'ue-liste-pays-2025', 'ocde']],
   ['lists', ['onu-liste', 'ofac-sdn', 'ue-liste', 'uk-liste']],
   ['insurance', ['csa-reg-01-2024', 'csa-instr-01-2024', 'csa-ld-2025', 'cna-guide-2026']],
-  ['data', ['loi-18-07', 'loi-25-11']]
+  ['data', ['loi-18-07', 'loi-25-11', 'dp-26-07', 'strat-cyber-2025', 'dp-26-359']],
+  ['ai', ['strat-ia-2026', 'ue-ai-act-2024', 'ue-ai-omnibus-2026']]
 ];

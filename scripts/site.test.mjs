@@ -257,7 +257,7 @@ test('veille réglementaire datée et filtrable', () => {
   for (const [locale, path] of [['fr', 'fr/ressources/index.html'], ['en', 'en/resources/index.html']]) {
     const html = rendered.get(artifact(locale, "resources"));
     assert.ok(html, path);
-    assert.equal((html.match(/<li data-theme="/g) ?? []).length, 34, locale);
+    assert.equal((html.match(/<li data-theme="/g) ?? []).length, 41, locale);
     assert.match(html, /data-scope="gafi"/);
     assert.match(html, /is-upcoming/);
     assert.match(html, /data-watch-filters/);
