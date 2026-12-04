@@ -1780,3 +1780,11 @@ button, input, select { font-family: inherit; }
 .people-photo:nth-child(1) img { object-position: 70% 50%; }
 @media (max-width: 75rem) { .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 14rem); } .people-photo:nth-child(1), .people-photo:nth-child(4) { grid-row: auto; grid-column: auto; } }
 @media (max-width: 48rem) { .people-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 13rem; } }
+
+/* Texte à gauche, mosaïque à droite */
+.people-split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(2rem, 4.5vw, 4rem); align-items: center; }
+.people-split .people-head { margin-block-end: 0; }
+.people-split .people-head h2 { font-size: clamp(1.8rem, 2.8vw, 2.4rem); }
+.people-split .people-grid { grid-template-rows: repeat(2, clamp(9rem, 13vw, 12rem)); }
+.people-split .people-photo figcaption { font-size: .78rem; padding: .35rem .75rem; inset-inline-start: .7rem; inset-block-end: .7rem; }
+@media (max-width: 62rem) { .people-split { grid-template-columns: minmax(0, 1fr); } .people-split .people-head { margin-block-end: .5rem; } }
