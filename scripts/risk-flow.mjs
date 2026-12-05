@@ -22,15 +22,18 @@ const T = {
 };
 
 const C = {
-  fr: { client: ['Dossier client', 'CL-20481', ['Entreprise', 'Import-export', 'Agence']], level: 'Niveau de risque', kv: [['Facteur le plus élevé', 'Élevé', 'is-high'], ['Risque pondéré', 'Modéré', 'is-warn']],
-    hist: [['EV-1042', 'il y a 1 min', 'Pays à haut risque ajouté', 'niveau = élevé'], ['EV-1041', 'il y a 1 min', 'Bénéficiaire effectif modifié', 'niveau = élevé'], ['EV-1040', 'il y a 3 min', 'Nouvelle activité · import', 'niveau = modéré'], ['EV-1039', 'il y a 5 min', 'Revue périodique', 'niveau = faible']],
-    rule: ['SI', 'Score de risque', '≥', '60', 'ET', 'Ancienneté', '<', '6 mois', 'ALORS'], acts: ['Valider', 'Revue analyste', 'Refuser'] },
-  en: { client: ['Customer file', 'CL-20481', ['Company', 'Import-export', 'Branch']], level: 'Risk level', kv: [['Highest factor', 'High', 'is-high'], ['Weighted risk', 'Medium', 'is-warn']],
-    hist: [['EV-1042', '1 min ago', 'High-risk country added', 'level = high'], ['EV-1041', '1 min ago', 'Beneficial owner changed', 'level = high'], ['EV-1040', '3 min ago', 'New activity · import', 'level = medium'], ['EV-1039', '5 min ago', 'Periodic review', 'level = low']],
-    rule: ['IF', 'Risk score', '≥', '60', 'AND', 'Relationship age', '<', '6 months', 'THEN'], acts: ['Approve', 'Analyst review', 'Decline'] },
-  ar: { client: ['ملف العميل', 'CL-20481', ['شركة', 'استيراد وتصدير', 'وكالة']], level: 'مستوى المخاطر', kv: [['أعلى عامل', 'مرتفع', 'is-high'], ['المخاطر المرجَّحة', 'متوسط', 'is-warn']],
-    hist: [['EV-1042', 'منذ دقيقة', 'إضافة بلد عالي المخاطر', 'المستوى = مرتفع'], ['EV-1041', 'منذ دقيقة', 'تغيير المستفيد الفعلي', 'المستوى = مرتفع'], ['EV-1040', 'منذ 3 دقائق', 'نشاط جديد · استيراد', 'المستوى = متوسط'], ['EV-1039', 'منذ 5 دقائق', 'مراجعة دورية', 'المستوى = منخفض']],
-    rule: ['إذا', 'درجة المخاطر', '≥', '60', 'و', 'أقدمية العلاقة', '<', '6 أشهر', 'إذن'], acts: ['قبول', 'مراجعة المحلل', 'رفض'] }
+  fr: { client: ['Dossier client', 'P-1187', ['Société', 'Import', 'À distance']], level: 'Niveau de risque', kv: [['Facteur principal', 'Pays · +20', 'is-high'], ['Niveau pondéré', 'Modéré', 'is-warn']],
+    hist: [['EV-1042', 'il y a 1 min', 'Nouveau pays partenaire', 'niveau = élevé'], ['EV-1041', 'il y a 1 min', 'Alerte de filtrage · PPE', 'niveau = élevé'], ['EV-1040', 'il y a 3 min', 'Nouvelle activité · import', 'niveau = modéré'], ['EV-1039', 'il y a 5 min', 'Revue périodique', 'niveau = faible']],
+    rule: ['SI', 'Pays partenaire', '=', 'Haut risque', 'ET', 'Activité', '=', 'Import', 'ALORS'], acts: ['Vigilance standard', 'Revue analyste', 'Vigilance renforcée'],
+    text: ['Activité, pays, produits, canaux et statut PPE sont pondérés par votre grille : le niveau ressort, avec le facteur qui pèse le plus.', 'Chaque changement dans le dossier déclenche une nouvelle évaluation, datée et rattachée à la version de la grille.'] },
+  en: { client: ['Customer file', 'P-1187', ['Company', 'Import', 'Remote']], level: 'Risk level', kv: [['Top factor', 'Country · +20', 'is-high'], ['Weighted level', 'Medium', 'is-warn']],
+    hist: [['EV-1042', '1 min ago', 'New partner country', 'level = high'], ['EV-1041', '1 min ago', 'Screening alert · PEP', 'level = high'], ['EV-1040', '3 min ago', 'New activity · import', 'level = medium'], ['EV-1039', '5 min ago', 'Periodic review', 'level = low']],
+    rule: ['IF', 'Partner country', '=', 'High risk', 'AND', 'Activity', '=', 'Import', 'THEN'], acts: ['Standard', 'Analyst review', 'Enhanced'],
+    text: ['Activity, countries, products, channels and PEP status are weighted by your grid: the level stands out, with the factor that weighs most.', 'Every change in the file triggers a new assessment, dated and linked to the grid version.'] },
+  ar: { client: ['ملف العميل', 'P-1187', ['شركة', 'استيراد', 'عن بُعد']], level: 'مستوى المخاطر', kv: [['العامل الرئيسي', 'البلد · 20+', 'is-high'], ['المستوى المرجَّح', 'متوسط', 'is-warn']],
+    hist: [['EV-1042', 'منذ دقيقة', 'بلد شريك جديد', 'المستوى = مرتفع'], ['EV-1041', 'منذ دقيقة', 'تنبيه الفحص · شخص معرض سياسيًا', 'المستوى = مرتفع'], ['EV-1040', 'منذ 3 دقائق', 'نشاط جديد · استيراد', 'المستوى = متوسط'], ['EV-1039', 'منذ 5 دقائق', 'مراجعة دورية', 'المستوى = منخفض']],
+    rule: ['إذا', 'البلد الشريك', '=', 'عالي المخاطر', 'و', 'النشاط', '=', 'استيراد', 'إذن'], acts: ['يقظة عادية', 'مراجعة المحلل', 'يقظة مشددة'],
+    text: ['يُرجَّح النشاط والبلدان والمنتجات والقنوات وصفة الشخص المعرض سياسيًا وفق شبكتكم: يظهر المستوى مع العامل الأكثر تأثيرًا.', 'كل تغيير في الملف يطلق تقييمًا جديدًا مؤرَّخًا ومرتبطًا بنسخة الشبكة.'] }
 };
 
 export function riskFlow(locale) {
@@ -44,7 +47,7 @@ export function riskFlow(locale) {
     <div class="sf-head"><p class="eyebrow">${esc(t.eyebrow)}</p><h2>${esc(t.title)}</h2><p>${esc(t.intro)}</p></div>
     <div class="rk-cards">${(() => { const c = C[locale], chev = '<svg class="rk-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>';
       const tone = v => /élevé|high|مرتفع/.test(v) ? 'is-high' : /modéré|medium|متوسط/.test(v) ? 'is-warn' : 'is-low';
-      const ic = ['<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2z"/><path d="M8 6.5v3"/></svg>', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>'];
+      const ic = ['<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2z"/><path d="M8 6.5v3"/></svg>', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 13 4v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z"/></svg>'];
       return `
       <article class="rk-card"><div class="rk-visual">
         <div class="rk-mock rk-client"><p><span class="rk-av" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.6"/><path d="M3 14c.6-2.8 2.6-4.2 5-4.2s4.4 1.4 5 4.2"/></svg></span><b>${esc(c.client[0])}</b><small dir="ltr">${esc(c.client[1])}</small></p>
@@ -56,11 +59,11 @@ export function riskFlow(locale) {
           <g class="rk-needle"><line x1="100" y1="105" x2="45" y2="105"/><circle cx="100" cy="105" r="6"/></g></g></svg>
           <p><b>${esc(t.cards.levels[1])}</b><span>${esc(c.level)}</span></p></div>
           <ul class="rk-kv">${c.kv.map(([k, v, cl]) => `<li><span>${esc(k)}</span><em class="${cl}">${esc(v)}</em></li>`).join('')}</ul></div></div>
-        <h3>${esc(t.steps[0][0])}</h3><p>${esc(t.steps[0][1])}</p></article>
+        <h3>${esc(t.steps[0][0])}</h3><p>${esc(c.text[0])}</p></article>
       <article class="rk-card"><div class="rk-visual"><div class="rk-mock rk-hist">${c.hist.map(([id, when, what, lvl], i) => `<div class="rk-row rk-row-${i + 1}"><p><b dir="ltr">${esc(id)}</b> <small>${esc(when)}</small></p><p><span>${esc(what)}</span><em class="${tone(lvl)}">${esc(lvl)}</em></p></div>`).join('')}</div></div>
-        <h3>${esc(t.steps[1][0])}</h3><p>${esc(t.steps[1][1])}</p></article>
+        <h3>${esc(t.steps[1][0])}</h3><p>${esc(c.text[1])}</p></article>
       <article class="rk-card"><div class="rk-visual"><div class="rk-mock rk-rule">
-          <small>${esc(c.rule[0])}</small><p><span class="rk-sel">${esc(c.rule[1])}${chev}</span><span class="rk-op" dir="ltr">${esc(c.rule[2])}${chev}</span><span class="rk-val" dir="ltr">${esc(c.rule[3])}</span></p>
+          <small>${esc(c.rule[0])}</small><p><span class="rk-sel">${esc(c.rule[1])}${chev}</span><span class="rk-op" dir="ltr">${esc(c.rule[2])}${chev}</span><span class="rk-val">${esc(c.rule[3])}</span></p>
           <small>${esc(c.rule[4])}</small><p><span class="rk-sel">${esc(c.rule[5])}${chev}</span><span class="rk-op" dir="ltr">${esc(c.rule[6])}${chev}</span><span class="rk-val">${esc(c.rule[7])}</span></p></div>
         <small class="rk-then-k">${esc(c.rule[8])}</small><p class="rk-then">${c.acts.map((a, i) => `<span class="rk-act rk-act-${i + 1}">${ic[i]}${esc(a)}</span>`).join('')}</p></div>
         <h3>${esc(t.steps[2][0])}</h3><p>${esc(t.steps[2][1])}</p></article>`; })()}

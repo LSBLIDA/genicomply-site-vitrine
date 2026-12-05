@@ -3,26 +3,26 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 
 const T = {
   fr: { label: 'Du dossier au niveau de risque',
-    steps: ['Données du dossier', 'Bénéficiaires effectifs', 'Facteurs de risque', 'Revue de l’analyste', 'Décision'], ok: 'Validé', run: 'En cours',
-    branches: ['Conforme', 'À examiner', 'Bloquant'],
-    cards: [['Facteurs conformes', ['Activité à faible risque', 'Pays hors liste à risque'], '+3 autres'],
-      ['Revue manuelle requise', ['Détention sur plusieurs niveaux', 'Flux en espèces élevés'], '+2 autres'],
-      ['Facteurs bloquants', ['Bénéficiaire non déclaré', 'Société liée radiée'], '+1 autre']],
-    result: ['Modéré', 'Niveau de risque', 'Revue manuelle requise'], note: 'Exemple illustratif, données fictives.' },
+    steps: ['Données du dossier', 'Résultat du filtrage', 'Facteurs de risque', 'Revue de l’analyste', 'Décision'], ok: 'Validé', run: 'En cours',
+    branches: ['Faible', 'Modéré', 'Élevé'],
+    cards: [['Facteurs à risque faible', ['Ancienneté de la relation · −5', 'Statut PPE : non'], '+1 autre'],
+      ['Facteurs à risque modéré', ['Opérations à distance · +12', 'Commerce extérieur'], '+1 autre'],
+      ['Facteurs à risque élevé', ['Pays partenaire · +20', 'Activité d’import · +18'], '']],
+    result: ['Modéré', 'Niveau de risque · 45 / 100', 'Revue analyste requise'], note: 'Exemple illustratif, données fictives.' },
   en: { label: 'From the file to the risk level',
-    steps: ['File data', 'Beneficial owners', 'Risk factors', 'Analyst review', 'Decision'], ok: 'Passed', run: 'In progress',
-    branches: ['Compliant', 'To review', 'Blocking'],
-    cards: [['Compliant factors', ['Low-risk activity', 'Country not on risk lists'], '+3 more'],
-      ['Manual review required', ['Multi-layered ownership', 'High cash flows'], '+2 more'],
-      ['Blocking factors', ['Undeclared beneficial owner', 'Linked company struck off'], '+1 more']],
-    result: ['Medium', 'Risk level', 'Manual review required'], note: 'Illustrative example, fictitious data.' },
+    steps: ['File data', 'Screening result', 'Risk factors', 'Analyst review', 'Decision'], ok: 'Passed', run: 'In progress',
+    branches: ['Low', 'Medium', 'High'],
+    cards: [['Low-risk factors', ['Length of relationship · −5', 'PEP status: no'], '+1 more'],
+      ['Medium-risk factors', ['Remote operations · +12', 'Foreign trade'], '+1 more'],
+      ['High-risk factors', ['Partner country · +20', 'Import activity · +18'], '']],
+    result: ['Medium', 'Risk level · 45 / 100', 'Analyst review required'], note: 'Illustrative example, fictitious data.' },
   ar: { label: 'من الملف إلى مستوى المخاطر',
-    steps: ['بيانات الملف', 'المستفيدون الفعليون', 'عوامل المخاطر', 'مراجعة المحلل', 'القرار'], ok: 'مقبول', run: 'قيد المعالجة',
-    branches: ['مطابق', 'للفحص', 'مانع'],
-    cards: [['عوامل مطابقة', ['نشاط منخفض المخاطر', 'بلد خارج قوائم المخاطر'], '+3 أخرى'],
-      ['مراجعة يدوية مطلوبة', ['ملكية على عدة مستويات', 'تدفقات نقدية مرتفعة'], '+2 أخرى'],
-      ['عوامل مانعة', ['مستفيد فعلي غير مصرَّح به', 'شركة مرتبطة مشطوبة'], '+1 أخرى']],
-    result: ['متوسط', 'مستوى المخاطر', 'مراجعة يدوية مطلوبة'], note: 'مثال توضيحي، بيانات وهمية.' }
+    steps: ['بيانات الملف', 'نتيجة الفحص', 'عوامل المخاطر', 'مراجعة المحلل', 'القرار'], ok: 'مقبول', run: 'قيد المعالجة',
+    branches: ['منخفض', 'متوسط', 'مرتفع'],
+    cards: [['عوامل منخفضة المخاطر', ['أقدمية العلاقة · 5−', 'شخص معرض سياسيًا: لا'], '+1 أخرى'],
+      ['عوامل متوسطة المخاطر', ['عمليات عن بُعد · 12+', 'التجارة الخارجية'], '+1 أخرى'],
+      ['عوامل مرتفعة المخاطر', ['البلد الشريك · 20+', 'نشاط الاستيراد · 18+'], '']],
+    result: ['متوسط', 'مستوى المخاطر: 45 من 100', 'مراجعة المحلل مطلوبة'], note: 'مثال توضيحي، بيانات وهمية.' }
 };
 
 export function riskDecision(locale) {
@@ -45,7 +45,7 @@ export function riskDecision(locale) {
   }).join('');
   const branches = by.map((y, i) => `<path class="sf-line kf-ln kf-ln-${i + 1}" d="${curve(476, 560, mid, y)}"/>
     <g class="kf-pill kf-pill-${i + 1} is-${kind[i]}"><rect x="${R(560, 156)}" y="${y - 22}" width="156" height="44" rx="10"/>
-      ${mark(kind[i], 576, y + 1)}<text x="${X(602)}" y="${y + 6}" text-anchor="${start}" class="kf-pl">${esc(t.branches[i])}</text></g>
+      <circle class="kf-dot is-${kind[i]}" cx="${X(584)}" cy="${y}" r="6"/><text x="${X(600)}" y="${y + 6}" text-anchor="${start}" class="kf-pl">${esc(t.branches[i])}</text></g>
     <path class="sf-line kf-ln kf-ln-${i + 1}" d="M${X(716)} ${y} H ${X(780)}"/><circle class="kf-dot is-${kind[i]}" cx="${X(748)}" cy="${y}" r="5"/>`).join('');
   const cards = t.cards.map(([h, items, more], i) => { const y = by[i] - 62;
     return `<g class="kf-card kf-card-${i + 1}"><rect class="kf-box" x="${R(780, 272)}" y="${y}" width="272" height="124" rx="14"/>
