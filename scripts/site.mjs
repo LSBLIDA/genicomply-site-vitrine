@@ -9,6 +9,7 @@ import { references, productReferences, referenceGroups } from '../content/refer
 import { icon } from './icons.mjs';
 import { productVisual, uboSection, screenRadar } from './visuals.mjs';
 import { screenFlow } from './screen-flow.mjs';
+import { homeKyc } from '../content/home-kyc.mjs';
 import { riskFlow } from './risk-flow.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
@@ -294,7 +295,10 @@ function home(site, t, locale, articles) {
     </div>
     <figure class="hero-film video-frame"><video autoplay muted loop playsinline controls preload="metadata" poster="/assets/video/geni-presentation-poster.jpg" aria-label="${esc(h.introBlock.label)}">
       <source src="/assets/video/geni-presentation-fr.mp4" type="video/mp4"></video></figure>
-  </div></section>
+  </div>
+  ${(() => { const k = homeKyc[locale]; return `<div class="wrap hero-kyc"><div class="hero-kyc-head"><h2>${esc(k.title)}</h2><p>${esc(k.intro)}</p><p class="hero-kyc-lead">${esc(k.lead)}</p></div>
+    <ol class="hero-kyc-list">${k.points.map(([h, p], i) => `<li><span class="hero-kyc-n" aria-hidden="true">${i + 1}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join('')}</ol></div>`; })()}
+  </section>
   <section class="band intro-text"><div class="wrap intro-split"><div><p class="eyebrow">${esc(h.introBlock.eyebrow)}</p><h2>${esc(h.introBlock.title)}</h2></div>
     <div class="intro-paras">${[].concat(h.introBlock.text).map(par => `<p>${esc(par)}</p>`).join('')}</div></div></section>
   ${(() => { const pp = peopleText[locale]; return `<section class="band people-band"><div class="wrap people-split">
@@ -370,7 +374,7 @@ function productPage(site, t, locale, product) {
         <div class="subsection"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
     </div></section>` : '';
-  const rest = () => `${product.id === 'genikyc' ? productVideo(t) : ''}${hasBlocks(locale, product.id) ? showcase : `
+  const rest = () => `${hasBlocks(locale, product.id) ? showcase : `
     <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
     </div></section>
