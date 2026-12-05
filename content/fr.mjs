@@ -39,7 +39,7 @@ export default {
   status: { development: 'En développement', pilot: 'En phase pilote', demo: 'Disponible en démonstration', commercial: 'Commercialisable', upcoming: 'À venir' },
   categories: { kyc: 'KYC et KYB', aml: 'LCB-FT', banking: 'Conformité bancaire', ai: 'Intelligence artificielle', fraud: 'Fraude documentaire', privacy: 'Protection des données', regulation: 'Réglementation' },
   home: {
-    eyebrow: 'RegTech · Conformité financière', title: 'Démontrez la maîtrise de vos risques.', hook: ['Vos contrôles maîtrisés,', 'vos décisions accélérées.'], accent: 'Une RegTech conçue pour la finance algérienne.',
+    eyebrow: 'RegTech · Conformité financière', title: 'Démontrez la maîtrise de vos risques.', hook: ['Une conformité solide,', 'des décisions rapides.'], accent: 'Une RegTech conçue pour la finance algérienne.',
     intro: "Dossiers KYC, pièces en français et en arabe, filtrage des listes, notation du risque, révisions : tous vos contrôles dans un même parcours, tracé de bout en bout.",
     market: 'Conçu à partir des besoins du marché algérien',
     sectors: ['Secteurs d’activité', 'Votre secteur. Vos textes. Vos contrôles.', 'Banques, établissements financiers, FinTech et assurances : chacun ses obligations, chacun son parcours.'],
