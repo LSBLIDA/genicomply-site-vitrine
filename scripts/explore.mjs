@@ -7,8 +7,8 @@ import { blockVisual } from './blocks.mjs';
 import aboutText, { fiches, watch, watchSecondary } from '../content/about.mjs';
 import { references } from '../content/references.mjs';
 import glossary, { glossaryTopics } from '../content/glossary.mjs';
-import sectorText, { sectorOrder, sectorModules, sectorExtras } from '../content/sectors.mjs';
-export { sectorOrder, sectorModules };
+import sectorText, { sectorOrder, sectorModules, sectorExtras, moduleOrder, moduleFallback } from '../content/sectors.mjs';
+export { sectorOrder, sectorModules, moduleOrder, moduleFallback };
 
 const esc = value => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);

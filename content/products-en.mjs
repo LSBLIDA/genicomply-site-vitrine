@@ -38,11 +38,11 @@ export default {
   genirisk: [
     'Customer risk scoring',
     'GeniRisk rates each customer using your institution’s risk grid and shows, factor by factor, what led to the result.',
-    'When each branch applies its own grid, two comparable customers end up with different ratings. During an inspection, you must be able to explain a rating and find the grid version that was used.',
-    ['Customer risk assessment and classification', 'Configurable scoring matrices', 'Risk factor weighting', 'Customisable business rules', 'Explainable results', 'Assessment history', 'Risk reassessment'],
+    'When each branch applies its own grid, two comparable customers end up with different ratings. During an inspection, you must be able to explain a rating and find the grid version that was used. And due diligence must stay proportionate: simplified, standard or enhanced (EDD) depending on the assessed level, taking screening results into account.',
+    ['Customer risk assessment and classification', 'Configurable scoring matrices', 'Risk factor weighting', 'Customisable business rules', 'Explainable results', 'Assessment history', 'Risk reassessment', 'Due diligence derived from the level: simplified, standard, enhanced (EDD)', 'GeniScreen results built in'],
     'A business customer adds an import activity with a partner country rated high risk. GeniRisk reassesses the file: the rating moves from low to moderate, showing the two factors involved, and the analyst approves the new rating.',
     ['Gather the factors', 'Apply the grid', 'Review contributions', 'Approve and archive'],
-    'Consistent ratings across branches, explainable factor by factor, and linked to a dated version of the grid.',
+    'Consistent ratings across branches, explainable factor by factor, and linked to a dated version of the grid. The due diligence applied follows the level: simplified, standard or enhanced (EDD).',
     'GeniRisk receives data from the GeniKYC file and GeniScreen results, then returns a detailed risk rating. The grid and its weightings are those your institution approves.',
     [
      ['Who sets the weightings?', 'The institution. It configures its grid, and every change is approved and dated.'],

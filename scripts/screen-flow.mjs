@@ -17,6 +17,39 @@ const T = {
     steps: [['يُحال الملف إلى الفحص', 'العميل والممثلون والمستفيدون الفعليون، عند الدخول في العلاقة وعند كل تحديث.'], ['تُستعلَم القوائم', 'حسب سياسة المؤسسة: العقوبات والمراسلون والمعرّضون سياسيًا والقوائم الداخلية.'], ['تُقارَب الأسماء', 'بالعربية والفرنسية، مع صيغ الكتابة المختلفة ونسبة تشابه.'], ['يكيّف المحلل الحالة', 'إيجابية خاطئة تُستبعد أو حالة تُصعَّد: يُحتفظ بالقرار وصاحبه وسببه.']] }
 };
 
+// Correspondance bancaire : ce que le filtrage couvre quand l'établissement agit comme banque correspondante.
+const CB = {
+  fr: { eyebrow: 'Cas particulier', title: 'Correspondance bancaire : ce que le filtrage couvre',
+    intro: 'Quand l’établissement agit comme banque correspondante, le filtrage s’étend à la banque cliente et à son environnement.',
+    items: [['Pas de banque sans présence physique', 'Le correspondant est vérifié avant l’ouverture : aucun compte pour une banque sans implantation réelle dans son pays.'],
+      ['La banque cliente et son entourage filtrés', 'Direction, actionnaires et tiers qui utiliseront les services du correspondant sont confrontés aux listes de sanctions et de PPE.'],
+      ['Le pays du correspondant pris en compte', 'Un pays à haut risque, ou jugé non coopératif par le GAFI, entraîne des contrôles préalables plus rigoureux.'],
+      ['Les comptes utilisés par des tiers signalés', 'Comptes « payable-through » et opérations pour compte de tiers sont signalés pour un examen renforcé.']],
+    note: 'Le dossier KYB du correspondant relève de GeniKYC ; son niveau de risque et la vigilance renforcée, de GeniRisk.' },
+  en: { eyebrow: 'Special case', title: 'Correspondent banking: what screening covers',
+    intro: 'When the institution acts as a correspondent bank, screening extends to the respondent bank and its surroundings.',
+    items: [['No bank without physical presence', 'The respondent is checked before opening: no account for a bank with no real presence in its country.'],
+      ['The respondent bank and its circle screened', 'Management, shareholders and third parties who will use the correspondent services are checked against sanctions and PEP lists.'],
+      ['The respondent’s country taken into account', 'A high-risk country, or one the FATF deems non-cooperative, triggers stricter prior checks.'],
+      ['Accounts used by third parties flagged', '“Payable-through” accounts and transactions on behalf of third parties are flagged for enhanced review.']],
+    note: 'The respondent’s KYB file is handled by GeniKYC; its risk level and enhanced due diligence by GeniRisk.' },
+  ar: { eyebrow: 'حالة خاصة', title: 'المراسلة المصرفية: ما يشمله الفحص',
+    intro: 'عندما تعمل المؤسسة بصفتها بنكًا مراسلًا، يمتد الفحص إلى البنك العميل وإلى محيطه.',
+    items: [['لا بنك دون وجود فعلي', 'يُتحقَّق من البنك المراسل قبل الفتح: لا حساب لبنك ليس له وجود فعلي في بلده.'],
+      ['فحص البنك العميل ومحيطه', 'تُقارَن الإدارة والمساهمون والأطراف الثالثة التي ستستعمل خدمات المراسلة بقوائم العقوبات والأشخاص المعرضين سياسيًا.'],
+      ['مراعاة بلد البنك المراسل', 'يستدعي البلد عالي المخاطر، أو الذي تعتبره مجموعة العمل المالي غير متعاون، تحققات مسبقة أكثر صرامة.'],
+      ['الإشارة إلى الحسابات التي يستعملها الغير', 'يُشار إلى حسابات «payable-through» والعمليات لحساب الغير لفحص معزَّز.']],
+    note: 'ملف KYB للبنك المراسل من اختصاص GeniKYC، ومستوى مخاطره واليقظة المشددة من اختصاص GeniRisk.' }
+};
+
+export function correspondentBlock(locale, band = false) {
+  const c = CB[locale];
+  const block = `<div class="sf-cb" id="correspondance-bancaire"><p class="eyebrow">${esc(c.eyebrow)}</p><h3 class="sf-cb-title">${esc(c.title)}</h3><p class="sf-cb-intro">${esc(c.intro)}</p>
+      <ol class="sf-cb-list">${c.items.map(([h, p], i) => `<li><span class="sf-cb-n" aria-hidden="true">${i + 1}</span><div><h4>${esc(h)}</h4><p>${esc(p)}</p></div></li>`).join('')}</ol>
+      <p class="sf-cb-note">${esc(c.note)}</p></div>`;
+  return band ? `<section class="band cb-band"><div class="wrap">${block}</div></section>` : block;
+}
+
 export function screenFlow(locale, part = 'all') {
   const t = T[locale], rtl = locale === 'ar', W = 560;
   // Schéma vertical : le dossier en haut, les listes au milieu, le résultat en bas. En arabe, miroir horizontal.
@@ -50,5 +83,6 @@ export function screenFlow(locale, part = 'all') {
     <div class="sf-grid">
 ${part === 'steps' ? '' : fig}    <ol class="sf-steps">${t.steps.map(([h, p], i) => `<li><span class="sf-ic" aria-hidden="true">${icon(['identity', 'search', 'layers', 'check'][i])}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
     </div>
+    ${part === 'steps' ? correspondentBlock(locale) : ''}
   </div></section>`;
 }

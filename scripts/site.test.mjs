@@ -215,10 +215,11 @@ test('Parcours : profils, autodiagnostic, visite guidée et Centre de réponses'
 
 test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () => {
   for (const locale of locales) {
-    for (const product of site.products.filter(p => p.enabled)) {
+    for (const product of site.products.filter(p => p.enabled && p.id !== 'genirisk')) {
       const sheet = rendered.get(artifact(locale, product.id));
       assert.match(sheet, new RegExp(`<figure class="pv pv-${product.id}[ "]`), `${locale} ${product.id}`);
     }
+    assert.match(rendered.get(artifact(locale, 'genirisk')), /class="sf-figure kf-figure kf-live"/, `${locale} genirisk : schéma animé unique`);
     const kyc = rendered.get(artifact(locale, 'genikyc'));
     assert.equal(kyc.match(/<li class="ubo-person/g)?.length, 4);
     assert.equal(kyc.match(/<li class="ubo-person is-ubo"/g)?.length, 2, 'seuil par défaut : 25 % (GAFI)');
