@@ -7,7 +7,7 @@ import productsAr from '../content/products-ar.mjs';
 import { routes, locales, categories, families } from '../content/routes.mjs';
 import { references, productReferences, referenceGroups } from '../content/references.mjs';
 import { icon } from './icons.mjs';
-import { productVisual, uboSection, screenRadar } from './visuals.mjs';
+import { productVisual, uboSection } from './visuals.mjs';
 import { screenFlow } from './screen-flow.mjs';
 import { homeKyc } from '../content/home-kyc.mjs';
 import { riskFlow } from './risk-flow.mjs';
@@ -394,7 +394,7 @@ function productPage(site, t, locale, product) {
     <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p></div>
     <ol class="clm-steps">${clm.points.map(([title, text], i) => `<li><span class="clm-num">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
   </div></section>
-  ${product.id === 'geniscreen' ? screenRadar(locale, true) : (() => { const ph = photoText[locale][product.id]; if (!ph) return ''; const [eb, ti, tx, alt] = ph;
+  ${product.id === 'geniscreen' ? '' : (() => { const ph = photoText[locale][product.id]; if (!ph) return ''; const [eb, ti, tx, alt] = ph;
     return `<section class="band clm-photo"><div class="wrap clm-photo-grid">
     <div class="clm-photo-text"><p class="eyebrow">${esc(eb)}</p><h2>${esc(ti)}</h2><p>${esc(tx)}</p>${credit(locale, `solutions/${product.id}.jpg`)}</div>
     ${['genikyc', 'geniscreen', 'genirevision'].includes(product.id) ? `<div class="clm-wins clm-wins-plain"><img src="/assets/solutions/${product.id}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async"></div>` : `<div class="clm-wins is-cubes" role="img" aria-label="${esc(alt)}">${[1, 2].map(i => `<span class="clm-pipe clm-pipe-${i}" aria-hidden="true"><img src="/assets/solutions/${product.id}.jpg" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>`}
