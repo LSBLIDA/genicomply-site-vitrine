@@ -2435,3 +2435,8 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 [dir="rtl"] .hero-kyc-tool .icon { transform: scaleX(-1); }
 .hero-kyc-tool.is-soon { background: #eef0d9; color: #5d6624; }
 @media (max-width: 40rem) { .hero-kyc.is-titles .hero-kyc-list li { grid-template-columns: 2.4rem minmax(0, 1fr); } .hero-kyc-tool { grid-column: 2; justify-self: start; } }
+
+/* Accueil : connaissance client, sans numéros ni modules */
+.hero-kyc.is-titles .hero-kyc-list.is-plain { list-style: none; margin: 0; padding: 0; }
+.hero-kyc.is-titles .hero-kyc-list.is-plain li { grid-template-columns: 2.4rem minmax(0, 1fr); }
+.hero-kyc-list.is-plain .hero-kyc-n .icon { inline-size: 1.1rem; block-size: 1.1rem; }
