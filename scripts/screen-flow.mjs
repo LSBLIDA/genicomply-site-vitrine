@@ -18,33 +18,35 @@ const T = {
 };
 
 export function screenFlow(locale) {
-  const t = T[locale], rtl = locale === 'ar', W = 980;
-  // En arabe, le schéma est en miroir ; « start » suit déjà le sens de lecture (direction rtl).
-  const X = x => rtl ? W - x : x, A = a => a;
-  const srcY = [70, 150, 230, 310];
-  const fileCx = 140, srcX = 470, outX = 800;
-  const paths = srcY.map(y => `M${X(fileCx + 110)} 190 C ${X(300)} 190, ${X(310)} ${y}, ${X(srcX - 140)} ${y}`);
-  const back = `M${X(srcX + 150)} 70 C ${X(650)} 70, ${X(660)} 150, ${X(outX - 110)} 150`;
-  return `<section class="band screen-flow"><div class="wrap">
+  const t = T[locale], rtl = locale === 'ar', W = 560;
+  // Schéma vertical : le dossier en haut, les listes au milieu, le résultat en bas. En arabe, miroir horizontal.
+  const X = x => rtl ? W - x : x, R = (x, w) => rtl ? W - x - w : x;
+  const cx = W / 2, pillY = [324, 376, 428, 480], pw = 400, ph = 40;
+  // Tronc commun à gauche, une branche par liste (comme un arbre).
+  const paths = pillY.map(y => `M${X(80)} 226 H ${X(46)} V ${y + 20} H ${X(80)}`);
+  const back = `M${X(cx)} 520 L${X(cx)} 570`;
+  const label = (y, i) => `<text x="${X(80)}" y="${y}" text-anchor="start" class="sf-col">${esc(t.cols[i])}</text>`;
+  return `<section class="band screen-flow is-vertical"><div class="wrap">
     <div class="sf-head"><p class="eyebrow">${esc(t.eyebrow)}</p><h2>${esc(t.title)}</h2><p>${esc(t.intro)}</p></div>
-    <figure class="sf-figure"><svg viewBox="0 0 ${W} 396" role="img" aria-label="${esc(t.title)}">
-      ${[[fileCx, 0], [srcX + 5, 1], [outX, 2]].map(([x, i]) => `<text x="${X(x)}" y="22" text-anchor="middle" class="sf-col">${esc(t.cols[i])}</text>`).join('')}
-      <g transform="translate(0 16)">
-      ${paths.map((d, i) => `<path class="sf-line" d="${d}"/><circle class="sf-dot" r="5"><animateMotion dur="2.4s" begin="${(i * 0.35).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`).join('')}
-      <path class="sf-line is-back" d="${back}"/><circle class="sf-dot is-back" r="5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="${back}"/></circle>
-      <g class="sf-file"><rect x="${X(fileCx - 110) - (rtl ? 220 : 0)}" y="95" width="220" height="190" rx="18"/>
-        <text x="${X(fileCx)}" y="132" text-anchor="middle" class="sf-h">${esc(t.file)}</text>
-        ${t.people.map((p, i) => `<rect class="sf-chip sf-chip-${i + 1}" x="${X(fileCx - 90) - (rtl ? 180 : 0)}" y="${150 + i * 40}" width="180" height="30" rx="15"/><circle class="sf-av" cx="${X(fileCx - 72)}" cy="${165 + i * 40}" r="8"/><circle class="sf-av-h" cx="${X(fileCx - 72)}" cy="${162 + i * 40}" r="3"/><path class="sf-av-h" d="M${X(fileCx - 77)} ${170 + i * 40} Q ${X(fileCx - 72)} ${165 + i * 40} ${X(fileCx - 67)} ${170 + i * 40}"/><text x="${X(fileCx + 8)}" y="${170 + i * 40}" text-anchor="middle" class="sf-chip-t">${esc(p)}</text>`).join('')}</g>
-      ${srcY.map((y, i) => `<g class="sf-src sf-src-${i + 1}"><rect x="${X(srcX - 140) - (rtl ? 290 : 0)}" y="${y - 24}" width="290" height="48" rx="24"/><circle cx="${X(srcX - 116)}" cy="${y}" r="7" class="sf-ping"/><text x="${X(srcX - 100)}" y="${y + 5}" text-anchor="${A('start')}" class="sf-src-t">${esc(t.sources[i])}</text></g>`).join('')}
-      <g class="sf-out sf-out-1"><rect x="${X(outX - 110) - (rtl ? 220 : 0)}" y="96" width="220" height="108" rx="16"/>
-        <text x="${X(outX - 90)}" y="126" text-anchor="${A('start')}" class="sf-k">${esc(t.match[0])}</text><text x="${X(outX - 90)}" y="154" text-anchor="${A('start')}" class="sf-h">${esc(t.match[1])}</text>
-        <rect class="sf-bar-bg" x="${X(outX - 90) - (rtl ? 180 : 0)}" y="162" width="180" height="6" rx="3"/><rect class="sf-bar" x="${X(outX - 90) - (rtl ? 156.6 : 0)}" y="162" width="156.6" height="6" rx="3"/>
-        <rect class="sf-tag is-warn" x="${X(outX - 90) - (rtl ? 110 : 0)}" y="174" width="110" height="24" rx="12"/><text x="${X(outX - 35)}" y="191" text-anchor="middle" class="sf-tag-t">${esc(t.match[2])}</text></g>
-      <g class="sf-out sf-out-2"><rect x="${X(outX - 110) - (rtl ? 220 : 0)}" y="218" width="220" height="100" rx="16"/>
-        <text x="${X(outX - 90)}" y="248" text-anchor="${A('start')}" class="sf-k">${esc(t.decide[0])}</text><text x="${X(outX - 90)}" y="276" text-anchor="${A('start')}" class="sf-h">${esc(t.decide[1])}</text>
-        <text x="${X(outX - 90)}" y="300" text-anchor="${A('start')}" class="sf-s">${esc(t.decide[2])}</text></g>
-      <g class="sf-out sf-out-3"><rect class="sf-trace" x="${X(outX - 110) - (rtl ? 220 : 0)}" y="332" width="220" height="34" rx="17"/><text x="${X(outX)}" y="354" text-anchor="middle" class="sf-trace-t">${esc(t.trace)}</text></g>
-      </g></svg></figure>
+    <div class="sf-grid">
+    <figure class="sf-figure"><svg viewBox="0 0 ${W} 880" role="img" aria-label="${esc(t.title)}">
+      ${label(32, 0)}${label(306, 1)}${label(556, 2)}
+      ${paths.map((d, i) => `<path class="sf-line" d="${d}"/><circle class="sf-dot" r="5"><animateMotion dur="2.2s" begin="${(i * 0.35).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`).join('')}
+      <path class="sf-line is-back" d="${back}"/><circle class="sf-dot is-back" r="5"><animateMotion dur="1.6s" begin="1.2s" repeatCount="indefinite" path="${back}"/></circle>
+      <g class="sf-file"><rect x="${R(80, 400)}" y="46" width="400" height="206" rx="18"/>
+        <text x="${X(cx)}" y="84" text-anchor="middle" class="sf-h">${esc(t.file)}</text>
+        ${t.people.map((p, i) => { const y = 104 + i * 46; return `<rect class="sf-chip sf-chip-${i + 1}" x="${R(104, 352)}" y="${y}" width="352" height="36" rx="18"/><circle class="sf-av" cx="${X(128)}" cy="${y + 18}" r="9"/><circle class="sf-av-h" cx="${X(128)}" cy="${y + 15}" r="3.2"/><path class="sf-av-h" d="M${X(122)} ${y + 24} Q ${X(128)} ${y + 18} ${X(134)} ${y + 24}"/><text x="${X(cx + 10)}" y="${y + 23}" text-anchor="middle" class="sf-chip-t">${esc(p)}</text>`; }).join('')}</g>
+      ${pillY.map((y, i) => `<g class="sf-src sf-src-${i + 1}"><rect x="${R(80, pw)}" y="${y}" width="${pw}" height="${ph}" rx="20"/><circle cx="${X(102)}" cy="${y + 20}" r="6.5" class="sf-ping"/><text x="${X(120)}" y="${y + 25}" text-anchor="start" class="sf-src-t">${esc(t.sources[i])}</text></g>`).join('')}
+      <g class="sf-out sf-out-1"><rect x="${R(80, 400)}" y="570" width="400" height="116" rx="16"/>
+        <text x="${X(104)}" y="602" text-anchor="start" class="sf-k">${esc(t.match[0])}</text><text x="${X(104)}" y="632" text-anchor="start" class="sf-h">${esc(t.match[1])}</text>
+        <rect class="sf-bar-bg" x="${R(104, 352)}" y="648" width="352" height="7" rx="3.5"/><rect class="sf-bar" x="${R(104, 306)}" y="648" width="306" height="7" rx="3.5"/>
+        <rect class="sf-tag is-warn" x="${R(352, 104)}" y="612" width="104" height="26" rx="13"/><text x="${X(404)}" y="630" text-anchor="middle" class="sf-tag-t">${esc(t.match[2])}</text></g>
+      <g class="sf-out sf-out-2"><rect x="${R(80, 400)}" y="700" width="400" height="108" rx="16"/>
+        <text x="${X(104)}" y="732" text-anchor="start" class="sf-k">${esc(t.decide[0])}</text><text x="${X(104)}" y="762" text-anchor="start" class="sf-h">${esc(t.decide[1])}</text>
+        <text x="${X(104)}" y="788" text-anchor="start" class="sf-s">${esc(t.decide[2])}</text></g>
+      <g class="sf-out sf-out-3"><rect class="sf-trace" x="${R(80, 400)}" y="822" width="400" height="44" rx="22"/><text x="${X(cx)}" y="850" text-anchor="middle" class="sf-trace-t">${esc(t.trace)}</text></g>
+    </svg></figure>
     <ol class="sf-steps">${t.steps.map(([h, p], i) => `<li><span class="sf-ic" aria-hidden="true">${icon(['identity', 'search', 'layers', 'check'][i])}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+    </div>
   </div></section>`;
 }

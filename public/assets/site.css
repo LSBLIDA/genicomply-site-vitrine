@@ -2028,3 +2028,23 @@ button, input, select { font-family: inherit; }
 .sf-out-3 rect.sf-trace { fill: #94a03e; }
 .sf-trace-t { fill: #fff; }
 @media (prefers-reduced-motion: reduce) { .sf-src rect { fill: rgb(255 255 255 / .06); } }
+
+/* Filtrage en vertical : schéma à gauche, étapes à droite */
+.screen-flow.is-vertical .sf-grid { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-block-start: 2rem; }
+.screen-flow.is-vertical .sf-figure { margin: 0; }
+.screen-flow.is-vertical .sf-steps { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; margin: 0; }
+.screen-flow.is-vertical .sf-steps h3 { font-size: 1.2rem; }
+.screen-flow.is-vertical .sf-steps p { font-size: 1rem; }
+.screen-flow.is-vertical .sf-src-t { font-size: 12.5px; }
+@keyframes sfOut { 0%, 10% { opacity: .2; transform: translateY(10px); } 20%, 90% { opacity: 1; transform: none; } 100% { opacity: .2; transform: translateY(10px); } }
+[dir="rtl"] .sf-out { animation-name: sfOut; }
+@media (max-width: 62rem) { .screen-flow.is-vertical .sf-grid { grid-template-columns: minmax(0, 1fr); } .screen-flow.is-vertical .sf-figure { max-inline-size: 30rem; margin-inline: auto; } }
+.screen-flow.is-vertical .sf-grid { grid-template-columns: minmax(0, 32rem) minmax(0, 1fr); }
+.screen-flow.is-vertical .sf-h { font-size: 19px; }
+.screen-flow.is-vertical .sf-chip-t { font-size: 16px; }
+.screen-flow.is-vertical .sf-src-t { font-size: 15.5px; }
+.screen-flow.is-vertical .sf-k { font-size: 12.5px; }
+.screen-flow.is-vertical .sf-s { font-size: 14.5px; }
+.screen-flow.is-vertical .sf-col { font-size: 13px; }
+.screen-flow.is-vertical .sf-tag-t { font-size: 13px; }
+.screen-flow.is-vertical .sf-trace-t { font-size: 15.5px; }
