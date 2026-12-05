@@ -1950,3 +1950,9 @@ button, input, select { font-family: inherit; }
 .seg-foot .popover-index { flex: 1; }
 .seg-foot .popover-index + .popover-index { border-inline-start: 1px solid rgb(255 255 255 / .15); }
 @media (max-width: 66rem) { .seg-modules-view .popover-items { grid-template-columns: minmax(0, 1fr); } .seg-foot { flex-direction: column; } }
+
+/* GeniScreen : le radar remplace la photo et passe au premier plan */
+.screen-radar.is-accent { background: linear-gradient(180deg, #eaf6f2 0%, #f6faf8 100%); padding-block: clamp(3rem, 6vw, 5rem); }
+.screen-radar.is-accent .rd-layout { background: #fff; border-radius: 2rem; padding: clamp(1.5rem, 3vw, 2.8rem); box-shadow: 0 30px 70px -45px rgb(15 47 42 / .45); border: 1px solid rgb(11 158 134 / .14); position: relative; }
+.screen-radar.is-accent h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); }
+.screen-radar.is-accent .rd-figure svg { transform: scale(1.04); transform-origin: center; }

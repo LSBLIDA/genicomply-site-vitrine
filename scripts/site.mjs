@@ -371,7 +371,7 @@ function productPage(site, t, locale, product) {
         <div class="subsection"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
     </div></section>` : '';
-  const rest = () => `${product.id === 'genikyc' ? productVideo(t) : ''}${product.id === 'geniscreen' ? screenRadar(locale) : ''}${hasBlocks(locale, product.id) ? showcase : `
+  const rest = () => `${product.id === 'genikyc' ? productVideo(t) : ''}${hasBlocks(locale, product.id) ? showcase : `
     <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
     </div></section>
@@ -394,7 +394,7 @@ function productPage(site, t, locale, product) {
     <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p></div>
     <ol class="clm-steps">${clm.points.map(([title, text], i) => `<li><span class="clm-num">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
   </div></section>
-  ${(() => { const ph = photoText[locale][product.id]; if (!ph) return ''; const [eb, ti, tx, alt] = ph;
+  ${product.id === 'geniscreen' ? screenRadar(locale, true) : (() => { const ph = photoText[locale][product.id]; if (!ph) return ''; const [eb, ti, tx, alt] = ph;
     return `<section class="band clm-photo"><div class="wrap clm-photo-grid">
     <div class="clm-photo-text"><p class="eyebrow">${esc(eb)}</p><h2>${esc(ti)}</h2><p>${esc(tx)}</p>${credit(locale, `solutions/${product.id}.jpg`)}</div>
     ${['genikyc', 'geniscreen', 'genirevision'].includes(product.id) ? `<div class="clm-wins clm-wins-plain"><img src="/assets/solutions/${product.id}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="clm-plain-tube" aria-hidden="true"></span></div>` : `<div class="clm-wins" role="img" aria-label="${esc(alt)}">${[1, 2, 3, 4].map(i => `<span class="clm-pipe clm-pipe-${i}" aria-hidden="true"><img src="/assets/solutions/${product.id}.jpg" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>`}

@@ -126,7 +126,7 @@ function fraudVideo(v) {
 }
 
 // GeniScreen : radar des sources confrontées au dossier client.
-export function screenRadar(locale) {
+export function screenRadar(locale, accent = false) {
   const r = labels[locale].screenRadar;
   const cx = 450, cy = 330, R = [80, 150, 215, 280];
   const spots = [[0, 215], [45, 215], [90, 215], [135, 215], [180, 215], [225, 215], [270, 215], [315, 215]];
@@ -139,7 +139,7 @@ export function screenRadar(locale) {
     return `<g class="rd-node${i === 7 ? ' is-soon' : ''}"><circle class="rd-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.5"/>
       <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" class="rd-title">${esc(title)}</text><text x="${tx.toFixed(1)}" y="${(ty + 31).toFixed(1)}" text-anchor="${anchor}" class="rd-sub">${esc(sub)}</text></g>`;
   };
-  return `<section class="band screen-radar"><div class="wrap rd-layout">
+  return `<section class="band screen-radar${accent ? ' is-accent' : ''}"><div class="wrap rd-layout">
     <div class="rd-text"><p class="eyebrow">${esc(r.eyebrow)}</p><h2>${esc(r.title)}</h2><p>${esc(r.intro)}</p><p class="rd-note">${esc(r.note)}</p></div>
     <figure class="rd-figure"><svg viewBox="-240 0 1380 660" role="img" aria-label="${esc(r.title)}" direction="${locale === 'ar' ? 'rtl' : 'ltr'}">
       <defs><linearGradient id="rd-sweep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc9ad" stop-opacity="0"/><stop offset="1" stop-color="#3cc9ad" stop-opacity=".35"/></linearGradient></defs>
