@@ -2487,3 +2487,16 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .intro-paras .intro-kyc-list li { font-size: .88rem; font-weight: 500; color: #4f6a64; }
 .intro-paras .intro-kyc-list { grid-template-columns: minmax(0, 1fr); flex-direction: column; }
 @media (min-width: 70rem) { .screen-flow.is-vertical.is-steps .sf-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Fiche GeniKYC : contenus par segment de la banque */
+.seg-cases .section-intro { margin-block-end: 1.4rem; }
+.seg-case-tabs { display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .3rem; border-radius: 999px; background: #eef5f2; border: 1px solid rgb(22 58 51 / .08); margin-block-end: 2rem; }
+.seg-case-tab { border: 0; background: transparent; color: #36574f; font: inherit; font-weight: 650; font-size: .95rem; padding: .6rem 1.15rem; border-radius: 999px; cursor: pointer; }
+.seg-case-tab:hover { color: #0f6b55; }
+.seg-case-tab.is-active { background: #fff; color: #0f6b55; box-shadow: 0 1px 4px rgb(22 58 51 / .14); }
+.seg-case-tab:focus-visible { outline: 2px solid #0f6b55; outline-offset: 2px; }
+.seg-case-panel h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); margin: 0 0 .8rem; }
+.seg-case-panel .seg-ubo { margin-block-start: 3.5rem; }
+.seg-case-panel .sf-cb { margin-block-start: 0; }
+.seg-integration { max-inline-size: 46rem; }
+.seg-cases { scroll-margin-top: 5.5rem; }

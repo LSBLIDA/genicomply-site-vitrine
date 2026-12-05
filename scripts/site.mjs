@@ -9,6 +9,7 @@ import { references, productReferences, referenceGroups } from '../content/refer
 import { icon } from './icons.mjs';
 import { productVisual, uboSection } from './visuals.mjs';
 import { screenFlow, correspondentBlock } from './screen-flow.mjs';
+import { segmentCases, segmentAnchors } from './segment-cases.mjs';
 import { homeKyc } from '../content/home-kyc.mjs';
 import { riskFlow } from './risk-flow.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
@@ -105,7 +106,7 @@ function header(site, t, locale, key, article) {
       const solCol = children.map((sector, i) => g.segments[sector].map(([name, how, items], k) => `<div class="seg-sol" data-seg-sol="${sector}-${k}"${i || k ? ' hidden' : ''}>
           <a class="seg-how" href="${route(locale, sector)}">${esc(how)}${icon('arrow')}</a>
           <ul class="seg-elements">${moduleOrder.map(mod => { const p = enabled.get(mod); if (!p) return ''; const pick = id => items.filter(([, m]) => m === id).map(([text]) => text); const own = mod === 'genikyc' && pick('geniscreen').length ? [...(pick('genikyc').length ? pick('genikyc') : [kycShort[locale]]), ...pick('geniscreen')] : pick(mod); const text = own.length ? own.join(' · ') : moduleFallback[locale][mod];
-            return `<li><a class="seg-el${p.status === 'upcoming' ? ' is-soon' : ''}" href="${route(locale, mod)}"><span>${esc(text)}</span><span class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`).join('')).join('');
+            return `<li><a class="seg-el${p.status === 'upcoming' ? ' is-soon' : ''}" href="${route(locale, mod)}${mod === 'genikyc' && sector === 'bank' && segmentAnchors[k] ? `#segment-${segmentAnchors[k]}` : ''}"><span>${esc(text)}</span><span class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`).join('')).join('');
       const byModule = familyMembers(site).map(([family, products]) => `<div class="popover-group">
           <p class="popover-label">${esc(t.families[family][0])}</p>${products.map(productLink).join('')}</div>`).join('');
       return `<details class="nav-item solutions sectors" data-popover>
@@ -358,7 +359,8 @@ function productPage(site, t, locale, product) {
   const [subtitle, intro, problem, features, use, flow, benefits, integration, faq] = translations[locale][product.id];
   const sections = [[t.ui.problem, problem], [t.ui.use, use], [t.ui.outcomes, benefits], [t.ui.integration, integration]];
   const eyebrow = product.id === 'genikyc' ? t.ui.flagship : t.ui.product;
-  const flowList = `<ol class="product-flow">${flow.map((step, i) => `<li><span class="icon-box">${icon(['document','grid','search','check'][i])}</span>${esc(step)}</li>`).join('')}</ol>`;
+  const flowSteps = steps => `<ol class="product-flow">${steps.map((step, i) => `<li><span class="icon-box">${icon(['document','grid','search','check'][i])}</span>${esc(step)}</li>`).join('')}</ol>`;
+  const flowList = flowSteps(flow);
   // Fiche « vitrine » : enjeux et bénéfices, blocs illustrés, puis cas d’usage et parcours.
   const showcase = hasBlocks(locale, product.id) ? `
     <section class="band"><div class="wrap split">
@@ -368,11 +370,11 @@ function productPage(site, t, locale, product) {
     <section class="band soft"><div class="wrap"><h2>${esc(t.ui.features)}</h2>${featureBlocks(locale, product.id, product.name.replace(/^Geni/, '').toUpperCase())}</div></section>
     <section class="inline-cta"><div class="wrap inline-cta-inner"><p>${esc(t.ui.midCta.replace('{product}', product.name))}</p>
       ${link(locale, 'demo', t.ui.demo, 'button button-primary')}</div></section>
-    <section class="band"><div class="wrap split">
+    ${product.id === 'genikyc' ? `<section class="band"><div class="wrap"><div class="seg-integration"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div></section>` : `<section class="band"><div class="wrap split">
       <div><h2>${esc(t.ui.use)}</h2><p class="lead">${esc(use)}</p>
         <div class="subsection"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
-    </div></section>` : '';
+    </div></section>`}` : '';
   const rest = () => `${hasBlocks(locale, product.id) ? showcase : `
     <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
@@ -380,7 +382,7 @@ function productPage(site, t, locale, product) {
     <section class="band soft"><div class="wrap split">
       <div><h2>${esc(t.ui.features)}</h2>${list(features, 'check-list')}</div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
-    </div></section>`}${product.id === 'genikyc' ? uboSection(locale) : ''}
+    </div></section>`}${product.id === 'genikyc' ? segmentCases(locale, { use, steps: flow, headings: [t.ui.use, t.ui.flow], flowList: flowSteps }) : ''}
 
     ${cta(t, locale)}`;
   const clm = clmText[locale][product.id];
