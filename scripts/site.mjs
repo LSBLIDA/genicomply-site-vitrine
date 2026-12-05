@@ -295,7 +295,7 @@ function home(site, t, locale, articles) {
     </div>
   </div>
   ${(() => { const k = homeKyc[locale]; return `<div class="wrap hero-kyc is-titles"><div class="hero-kyc-head"><h2>${esc(k.title)}</h2></div>
-    <ol class="hero-kyc-list">${k.points.map(([h], i) => `<li><span class="hero-kyc-n" aria-hidden="true">${i + 1}</span><div><h3>${esc(h.replace(/\.$/, ''))}</h3></div></li>`).join('')}</ol></div>`; })()}
+    <ol class="hero-kyc-list">${k.tools.map(([h, id], i) => { const p = site.products.find(x => x.id === id); return `<li><span class="hero-kyc-n" aria-hidden="true">${i + 1}</span><div><h3>${esc(h)}</h3></div>${p ? `<a class="hero-kyc-tool${p.status === 'upcoming' ? ' is-soon' : ''}" href="${route(locale, id)}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(segMenuText(locale).soon)}` : ''}${icon('arrow')}</a>` : ''}</li>`; }).join('')}</ol></div>`; })()}
   </section>
   <section class="band intro-text"><div class="wrap intro-split"><div><p class="eyebrow">${esc(h.introBlock.eyebrow)}</p><h2>${esc(h.introBlock.title)}</h2></div>
     <div class="intro-paras">${[].concat(h.introBlock.text).map(par => `<p>${esc(par)}</p>`).join('')}</div></div></section>
