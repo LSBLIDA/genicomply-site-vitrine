@@ -1,21 +1,21 @@
 // Sous-titre, proposition de valeur, enjeu, fonctions, cas, étapes, bénéfices, intégration, questions/réponses.
 export default {
   genikyc: [
-    'Dossiers KYC et KYB, de l’entrée en relation à la révision',
+    'Dossiers KYC et KYB, filtrage des listes inclus',
     'GeniKYC réunit dans un dossier unique les pièces, les bénéficiaires effectifs, les contrôles et les décisions de chaque client, particulier ou entreprise, en suivant les étapes de la procédure KYC de la Banque d’Algérie.',
     'Pièces collectées en agence, validations échangées par email, échéances suivies dans un tableur : quand le dossier est éclaté, personne ne sait ce qui manque ni qui doit agir. Et lors d’un contrôle, l’établissement doit prouver, dossier par dossier, que la procédure KYC a été appliquée.',
     ['KYC des personnes physiques', 'KYB des personnes morales', 'Identification des bénéficiaires effectifs (UBO)', 'Gestion des clients occasionnels', 'Collecte et contrôle des documents', 'Révisions périodiques et événementielles', 'Circuits de validation', 'Alertes et tâches', 'Historisation des dossiers', 'Reporting de conformité'],
     'Ouverture d’un compte pour une SARL. L’agence charge les statuts, l’extrait du registre du commerce et la pièce d’identité du gérant ; GeniKYC signale la pièce manquante et identifie les associés qui détiennent 25 % ou plus. Le dossier complet part en validation à la conformité, qui motive sa décision.',
     ['Ouvrir le dossier', 'Collecter et vérifier les pièces', 'Valider et motiver la décision', 'Planifier la prochaine révision'],
     'Des dossiers complets avant validation, des échéances visibles pour chaque équipe, et un historique prêt pour le contrôle interne comme pour l’inspection de la Banque d’Algérie.',
-    'GeniKYC est le socle du dossier : GeniOCR, GeniFraud, GeniScreen et GeniRisk viennent s’y brancher. Les échanges avec vos outils (système central, gestion des documents) et les niveaux d’accès sont définis avec votre établissement.',
+    'GeniKYC est le socle du dossier : GeniOCR, GeniFraud et GeniRisk viennent s’y brancher. Les échanges avec vos outils (système central, gestion des documents) et les niveaux d’accès sont définis avec votre établissement.',
     [
      ['GeniKYC gère-t-il aussi les entreprises (KYB) ?', 'Oui : sociétés, associations et professionnels, avec leurs représentants et leurs bénéficiaires effectifs.'],
      ['Peut-on lancer une révision hors calendrier ?', 'Oui. Un événement (changement d’actionnaire, pièce expirée, nouvelle alerte de filtrage) peut déclencher une révision en plus des échéances périodiques.'],
      ['GeniKYC suit-il l’instruction KYC de la Banque d’Algérie ?', 'Le dossier est structuré autour des étapes d’identification et de vérification du client, de son représentant et de ses bénéficiaires effectifs, avant et pendant la relation. La correspondance avec vos procédures internes est établie lors du cadrage.'],
      ['Les pièces demandées varient-elles selon le client ?', 'Oui. L’établissement paramètre une liste de pièces par segment : particulier, professionnel, société, association ou client occasionnel.'],
      ['Comment les décisions sont-elles tracées ?', 'Chaque étape conserve l’auteur, la date, les pièces consultées et le motif de la décision. L’historique peut être présenté lors d’un contrôle interne ou d’une inspection.'],
-     ['Peut-on utiliser GeniKYC sans les autres modules ?', 'Oui. GeniKYC constitue le socle du dossier ; GeniOCR, GeniScreen, GeniRisk ou GeniFraud peuvent s’y ajouter progressivement.']
+     ['Peut-on utiliser GeniKYC sans les autres modules ?', 'Oui. GeniKYC constitue le socle du dossier ; GeniOCR, GeniRisk ou GeniFraud peuvent s’y ajouter progressivement.']
     ]
   ],
   geniocr: [
@@ -40,11 +40,11 @@ export default {
     'Évaluation du risque client',
     'GeniRisk classe chaque client selon la grille de risque de votre établissement et montre, facteur par facteur, ce qui a conduit au résultat.',
     'Quand chaque agence applique sa propre grille, deux clients comparables reçoivent des niveaux différents. Face à l’inspection, il faut pouvoir expliquer un classement et retrouver la version de la grille utilisée. Et la vigilance doit rester proportionnée : allégée, standard ou renforcée (EDD) selon le niveau évalué, en tenant compte du résultat du filtrage.',
-    ['Évaluation et classification du risque client', 'Matrices de scoring configurables', 'Pondération des facteurs', 'Règles métier personnalisables', 'Explicabilité des résultats', 'Historisation des évaluations', 'Réévaluation du risque', 'Vigilance déduite du niveau : allégée, standard, renforcée (EDD)', 'Intégration des résultats de GeniScreen'],
+    ['Évaluation et classification du risque client', 'Matrices de scoring configurables', 'Pondération des facteurs', 'Règles métier personnalisables', 'Explicabilité des résultats', 'Historisation des évaluations', 'Réévaluation du risque', 'Vigilance déduite du niveau : allégée, standard, renforcée (EDD)', 'Intégration des résultats du filtrage GeniKYC'],
     'Un client professionnel ajoute une activité d’import avec un pays partenaire classé à haut risque. GeniRisk réévalue le dossier : le niveau passe de faible à modéré, avec les deux facteurs en cause, et l’analyste valide le nouveau classement.',
     ['Rassembler les facteurs', 'Appliquer la grille', 'Examiner les contributions', 'Valider et archiver'],
     'Des classements homogènes d’une agence à l’autre, explicables facteur par facteur, et rattachés à une version datée de la grille. La vigilance appliquée suit le niveau : allégée, standard ou renforcée (EDD).',
-    'GeniRisk reçoit les données du dossier GeniKYC et les résultats de GeniScreen, puis restitue un niveau de risque détaillé. La grille et ses pondérations sont celles que votre établissement approuve.',
+    'GeniRisk reçoit les données et les résultats de filtrage du dossier GeniKYC, puis restitue un niveau de risque détaillé. La grille et ses pondérations sont celles que votre établissement approuve.',
     [
      ['Qui fixe les pondérations ?', 'L’établissement. Il configure sa grille, et chaque modification est validée puis datée.'],
      ['Les résultats sont-ils explicables ?', 'Oui. Chaque niveau de risque est accompagné des facteurs retenus et de leur contribution au score.'],

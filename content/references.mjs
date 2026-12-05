@@ -536,7 +536,8 @@ export const references = {
 
 // Textes affichés sur chaque fiche produit, du plus spécifique au plus général.
 export const productReferences = {
-  genikyc: ['instr-04-2026', 'instr-03-2024', 'ld-02-2025', 'ld-02-2024', 'be-registre', 'gafi-bo', 'dec-24-242', 'reg-24-03', 'reg-11-08', 'loi-05-01'],
+  // GeniKYC inclut le filtrage (ancien GeniScreen) : ses textes de sanctions et de PPE s'ajoutent.
+  genikyc: ['instr-04-2026', 'instr-03-2024', 'ld-02-2025', 'ld-02-2024', 'be-registre', 'gafi-bo', 'onu-liste', 'dec-25-sanctions', 'ld-01-2025', 'ofac-sdn', 'ue-liste', 'uk-liste', 'ld-04-2025', 'dec-24-242', 'reg-24-03', 'reg-11-08', 'loi-05-01'],
   geniocr: ['instr-04-2026', 'loi-18-07', 'loi-25-11'],
   genifraud: ['instr-04-2026', 'instr-03-2024', 'ld-02-2025', 'ctrf'],
   geniscreen: ['onu-liste', 'dec-25-sanctions', 'ld-01-2025', 'ofac-sdn', 'ue-liste', 'uk-liste', 'ld-04-2025', 'ld-05-2025', 'gafi-recos'],

@@ -1,20 +1,20 @@
 export default {
   genikyc: [
-    'KYC and KYB files, from onboarding to review',
+    'KYC and KYB files, list screening included',
     'GeniKYC brings each customer’s documents, beneficial owners, checks and decisions together in a single file, for individuals and companies alike, following the steps of the Bank of Algeria KYC procedure.',
     'Documents collected in branches, approvals sent by email, due dates tracked in a spreadsheet: when the file is scattered, no one knows what is missing or who should act. And during an inspection, the institution must prove file by file that the KYC procedure was applied.',
     ['KYC for individuals', 'KYB for legal entities', 'Ultimate beneficial owner (UBO) identification', 'Occasional customer management', 'Document collection and checks', 'Periodic and event-driven reviews', 'Approval workflows', 'Alerts and tasks', 'File history', 'Compliance reporting'],
     'Opening an account for a limited company. The branch uploads the articles of association, the trade register extract and the manager’s ID; GeniKYC flags the missing document and identifies shareholders holding 25% or more. The complete file goes to compliance for approval, with a recorded reason.',
     ['Open the file', 'Collect and check documents', 'Approve and justify the decision', 'Schedule the next review'],
     'Complete files before approval, due dates visible to every team, and a history ready for internal control and for Bank of Algeria inspections.',
-    'GeniKYC is the foundation of the file: GeniOCR, GeniFraud, GeniScreen and GeniRisk plug into it. Exchanges with your tools (core system, document management) and access levels are agreed with your institution.',
+    'GeniKYC is the foundation of the file: GeniOCR, GeniFraud and GeniRisk plug into it. Exchanges with your tools (core system, document management) and access levels are agreed with your institution.',
     [
      ['Does GeniKYC also handle companies (KYB)?', 'Yes: companies, associations and sole traders, with their representatives and beneficial owners.'],
      ['Can a review be started outside the schedule?', 'Yes. An event (change of shareholder, expired document, new screening alert) can trigger a review in addition to periodic due dates.'],
      ['Does GeniKYC follow the Bank of Algeria KYC instruction?', 'The file is organised around identifying and verifying the customer, their representative and beneficial owners, before and during the relationship. Mapping to your internal procedures is done during scoping.'],
      ['Do required documents vary by customer?', 'Yes. The institution sets a document checklist per segment: individual, sole trader, company, association or occasional customer.'],
      ['How are decisions recorded?', 'Each step keeps the author, date, documents consulted and the reason for the decision. The history can be presented during an internal audit or inspection.'],
-     ['Can GeniKYC be used without the other modules?', 'Yes. GeniKYC is the foundation of the file; GeniOCR, GeniScreen, GeniRisk or GeniFraud can be added over time.']
+     ['Can GeniKYC be used without the other modules?', 'Yes. GeniKYC is the foundation of the file; GeniOCR, GeniRisk or GeniFraud can be added over time.']
     ]
   ],
   geniocr: [
@@ -39,11 +39,11 @@ export default {
     'Customer risk scoring',
     'GeniRisk rates each customer using your institution’s risk grid and shows, factor by factor, what led to the result.',
     'When each branch applies its own grid, two comparable customers end up with different ratings. During an inspection, you must be able to explain a rating and find the grid version that was used. And due diligence must stay proportionate: simplified, standard or enhanced (EDD) depending on the assessed level, taking screening results into account.',
-    ['Customer risk assessment and classification', 'Configurable scoring matrices', 'Risk factor weighting', 'Customisable business rules', 'Explainable results', 'Assessment history', 'Risk reassessment', 'Due diligence derived from the level: simplified, standard, enhanced (EDD)', 'GeniScreen results built in'],
+    ['Customer risk assessment and classification', 'Configurable scoring matrices', 'Risk factor weighting', 'Customisable business rules', 'Explainable results', 'Assessment history', 'Risk reassessment', 'Due diligence derived from the level: simplified, standard, enhanced (EDD)', 'GeniKYC screening results built in'],
     'A business customer adds an import activity with a partner country rated high risk. GeniRisk reassesses the file: the rating moves from low to moderate, showing the two factors involved, and the analyst approves the new rating.',
     ['Gather the factors', 'Apply the grid', 'Review contributions', 'Approve and archive'],
     'Consistent ratings across branches, explainable factor by factor, and linked to a dated version of the grid. The due diligence applied follows the level: simplified, standard or enhanced (EDD).',
-    'GeniRisk receives data from the GeniKYC file and GeniScreen results, then returns a detailed risk rating. The grid and its weightings are those your institution approves.',
+    'GeniRisk receives data and screening results from the GeniKYC file, then returns a detailed risk rating. The grid and its weightings are those your institution approves.',
     [
      ['Who sets the weightings?', 'The institution. It configures its grid, and every change is approved and dated.'],
      ['Are the results explainable?', 'Yes. Every risk rating comes with the factors used and their contribution to the score.'],

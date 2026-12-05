@@ -7,8 +7,8 @@ import { blockVisual } from './blocks.mjs';
 import aboutText, { fiches, watch, watchSecondary } from '../content/about.mjs';
 import { references } from '../content/references.mjs';
 import glossary, { glossaryTopics } from '../content/glossary.mjs';
-import sectorText, { sectorOrder, sectorModules, sectorExtras, moduleOrder, moduleFallback } from '../content/sectors.mjs';
-export { sectorOrder, sectorModules, moduleOrder, moduleFallback };
+import sectorText, { sectorOrder, sectorModules, sectorExtras, moduleOrder, moduleFallback, kycShort } from '../content/sectors.mjs';
+export { sectorOrder, sectorModules, moduleOrder, moduleFallback, kycShort };
 
 const esc = value => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -64,15 +64,17 @@ export function diagnosticContent(site, locale, ctx) {
 
 export function tourContent(site, locale, ctx) {
   const tr = text[locale].tour;
-  const steps = tr.steps.filter(([id]) => site.products.some(p => p.id === id && p.enabled));
+  const on = id => site.products.some(p => p.id === id && p.enabled);
+  // Le filtrage fait partie de GeniKYC : l'étape « geniscreen » est rattachée à GeniKYC, avec son visuel d'origine.
+  const steps = tr.steps.map(([id, index, title, body]) => [id === 'geniscreen' && !on(id) ? 'genikyc' : id, index, title, body, id]).filter(([id]) => on(id));
   const name = id => site.products.find(p => p.id === id).name;
   return `<div class="tour" data-tour>
       <p class="tour-intro"><span class="indicator"></span>${esc(tr.intro)}</p>
       <ol class="tour-nav" data-tour-nav hidden>${steps.map(([, , title], i) => `<li><button type="button" data-goto="${i}" aria-label="${esc(`${tr.step} ${i + 1} : ${title}`)}">${i + 1}</button></li>`).join('')}</ol>
-      <ol class="tour-steps">${steps.map(([id, index, title, body], i) => `<li class="tour-step" data-step="${i}">
+      <ol class="tour-steps">${steps.map(([id, index, title, body, src], i) => `<li class="tour-step" data-step="${i}">
         <div class="tour-text"><p class="tour-meta">${esc(tr.step)} ${i + 1} / ${steps.length} · ${ctx.link(locale, id, name(id), 'pill')}</p>
           <h2>${esc(title)}</h2><p>${esc(body)}</p></div>
-        ${blockVisual(locale, id, index, name(id).replace(/^Geni/, '').toUpperCase())}</li>`).join('')}</ol>
+        ${blockVisual(locale, src, index, name(id).replace(/^Geni/, '').toUpperCase())}</li>`).join('')}</ol>
       <div class="tour-controls" data-tour-controls hidden>
         <button type="button" class="button button-outline-dark" data-prev>${esc(tr.previous)}</button><span data-tour-count aria-live="polite"></span>
         <button type="button" class="button button-primary" data-next>${esc(tr.next)}</button></div>

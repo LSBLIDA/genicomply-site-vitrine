@@ -106,6 +106,16 @@ export function render(site, allArticles) {
     for (const article of articles) add(locale, 'resources', article);
   }
   for (const locale of locales) files.set(`assets/assistant-${locale}.json`, JSON.stringify(assistantData(site, locale)) + '\n');
+  // GeniScreen fait désormais partie de GeniKYC : les anciennes adresses redirigent vers la fiche GeniKYC.
+  if (!site.products.some(p => p.id === 'geniscreen' && p.enabled)) for (const locale of locales) {
+    const to = route(locale, 'genikyc');
+    files.set(decodeURIComponent(route(locale, 'geniscreen').slice(1)) + 'index.html', `<!doctype html>
+${marked}
+<html lang="${locale}"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<link rel="canonical" href="${esc(site.origin + to)}"><meta http-equiv="refresh" content="0;url=${esc(to)}">
+<title>GeniKYC | ${esc(site.name)}</title></head><body><p><a href="${esc(to)}">GeniKYC</a></p></body></html>
+`);
+  }
   files.set('index.html', landing(site));
   files.set('404.html', landing(site, true));
   files.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.origin}/sitemap.xml\n`);

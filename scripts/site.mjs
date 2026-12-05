@@ -21,7 +21,7 @@ import photoText from '../content/clm-photo.mjs';
 import { credit } from '../content/photo-credits.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
-import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, moduleOrder, moduleFallback, explorePages, profileCards, profileIntro, sectorReferences, sectorPower, hasSectorPower, diagnosticContent, tourContent, answersContent } from './explore.mjs';
+import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, moduleOrder, moduleFallback, kycShort, explorePages, profileCards, profileIntro, sectorReferences, sectorPower, hasSectorPower, diagnosticContent, tourContent, answersContent } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -37,7 +37,7 @@ const menus = [
   ['technology', ['security']],
   ['resources', ['regulation', 'diagnostic', 'tour', 'answers']]
 ];
-const modules = ['genikyc', 'geniocr', 'genifraud', 'geniscreen', 'genirisk', 'genikyc', 'genirevision', 'genirevision'];
+const modules = ['genikyc', 'geniocr', 'genifraud', 'genikyc', 'genirisk', 'genikyc', 'genirevision', 'genirevision'];
 const flowIcons = ['document', 'scan', 'shield', 'search', 'chart', 'check', 'calendar', 'identity'];
 const lawRefs = locale => [['Loi n° 18-07', 'https://www.joradp.dz/FTP/jo-francais/2018/F2018034.pdf#page=10'], ['Loi n° 25-11', 'https://www.joradp.dz/FTP/JO-FRANCAIS/2025/F2025048.pdf#page=14']].map(([label, url]) => [locale === 'en' ? label.replace('Loi n°', 'Law No.') : locale === 'ar' ? label.replace('Loi n°', 'القانون رقم') : label, url]);
 const legalSources = [
@@ -104,7 +104,7 @@ function header(site, t, locale, key, article) {
         return `<li><a href="${route(locale, id2)}"><bdi>${esc(p.name)}</bdi><small>${esc(translations[locale][id2][0])}</small>${p.status === 'upcoming' ? `<span class="seg-soon">${esc(g.soon)}</span>` : ''}</a></li>`; }).join('');
       const solCol = children.map((sector, i) => g.segments[sector].map(([name, how, items], k) => `<div class="seg-sol" data-seg-sol="${sector}-${k}"${i || k ? ' hidden' : ''}>
           <a class="seg-how" href="${route(locale, sector)}">${esc(how)}${icon('arrow')}</a>
-          <ul class="seg-elements">${moduleOrder.map(mod => { const p = enabled.get(mod); if (!p) return ''; const own = items.filter(([, m]) => m === mod).map(([text]) => text); const text = own.length ? own.join(' · ') : moduleFallback[locale][mod];
+          <ul class="seg-elements">${moduleOrder.map(mod => { const p = enabled.get(mod); if (!p) return ''; const pick = id => items.filter(([, m]) => m === id).map(([text]) => text); const own = mod === 'genikyc' && pick('geniscreen').length ? [...(pick('genikyc').length ? pick('genikyc') : [kycShort[locale]]), ...pick('geniscreen')] : pick(mod); const text = own.length ? own.join(' · ') : moduleFallback[locale][mod];
             return `<li><a class="seg-el${p.status === 'upcoming' ? ' is-soon' : ''}" href="${route(locale, mod)}"><span>${esc(text)}</span><span class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`).join('')).join('');
       const byModule = familyMembers(site).map(([family, products]) => `<div class="popover-group">
           <p class="popover-label">${esc(t.families[family][0])}</p>${products.map(productLink).join('')}</div>`).join('');
@@ -385,11 +385,10 @@ function productPage(site, t, locale, product) {
     ${cta(t, locale)}`;
   const clm = clmText[locale][product.id];
   if (clm) {
-    const hero = `<section class="page-hero product-hero clm-hero${product.id === 'geniscreen' ? ' has-flow' : ' is-text'}"><div class="wrap">
+    const hero = `<section class="page-hero product-hero clm-hero is-text"><div class="wrap">
     <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
       ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="clm-lead">${esc(clm.lead)}</p><p>${esc(clm.text)}</p>
       <div class="actions">${badge(t, product)}<a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div></div>
-    ${product.id === 'geniscreen' ? screenFlow(locale, 'figure') : ''}
   </div></section>
   <section class="band clm-power"><div class="wrap clm-power-grid">
     <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p></div>
@@ -409,7 +408,7 @@ function productPage(site, t, locale, product) {
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
       <div class="acc-body"><p><b>${esc(strong)}</b></p><p>${esc(text)}</p></div></details>`).join('')}</div>
 
-  </div></section>${product.id === 'geniscreen' ? screenFlow(locale, 'steps') : product.id === 'genirisk' ? riskFlow(locale) : ''}${['genifraud', 'genirevision'].includes(product.id) ? correspondentBlock(locale, true) : ''}`;
+  </div></section>${product.id === 'genikyc' ? screenFlow(locale) : product.id === 'genirisk' ? riskFlow(locale) : ''}${['genifraud', 'genirevision'].includes(product.id) ? correspondentBlock(locale, true) : ''}`;
     return hero + rest();
   }
   return `<section class="page-hero product-hero"><div class="wrap">

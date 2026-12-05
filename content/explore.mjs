@@ -9,7 +9,7 @@ export default {
       resources: { aside: 'À essayer', items: [['regulation', 'bank', 'Textes en vigueur, calendrier et cadre de référence de GENI COMPLY.'], ['answers', 'document', 'Toutes les questions sur la gamme, avec recherche au fil de la frappe.'], ['tour', 'search', 'Une SARL fictive traverse la gamme GENI en 7 étapes.']],
         features: [['diagnostic', '', 'chart', 'Autodiagnostic LCB-FT', '10 questions, résultat immédiat et modules utiles']] }
     },
-    insurance: {"mapTitle": "Ce que demandent les textes du secteur, ce que fait GENI", "need": "Obligation", "answer": "Module GENI", "rows": [["Identifier et vérifier le souscripteur, l’assuré, le bénéficiaire du contrat et les bénéficiaires effectifs", "GeniKYC · GeniOCR"], ["Appliquer les mesures de gel et la vigilance renforcée aux PPE, à la souscription et avant tout règlement", "GeniScreen"], ["Mener l’autoévaluation des risques et classer chaque client", "GeniRisk"], ["Repérer les pièces incohérentes ou falsifiées à la souscription comme au sinistre", "GeniFraud"]], "case": ["Cas d’usage", "Un contrat d’assurance vie est racheté six mois après sa souscription, et le versement est demandé vers un tiers. GeniScreen filtre le nouveau bénéficiaire, GeniRisk relève le niveau de risque, et l’analyste documente sa décision avant le règlement."], "note": "GENI a été conçu d’abord pour la procédure KYC bancaire. Pour un assureur, les pièces, les rôles (souscripteur, assuré, bénéficiaire, intermédiaire) et les règles sont paramétrés avec vos équipes.", "refs": "Textes du secteur des assurances"},
+    insurance: {"mapTitle": "Ce que demandent les textes du secteur, ce que fait GENI", "need": "Obligation", "answer": "Module GENI", "rows": [["Identifier et vérifier le souscripteur, l’assuré, le bénéficiaire du contrat et les bénéficiaires effectifs", "GeniKYC · GeniOCR"], ["Appliquer les mesures de gel et la vigilance renforcée aux PPE, à la souscription et avant tout règlement", "GeniKYC"], ["Mener l’autoévaluation des risques et classer chaque client", "GeniRisk"], ["Repérer les pièces incohérentes ou falsifiées à la souscription comme au sinistre", "GeniFraud"]], "case": ["Cas d’usage", "Un contrat d’assurance vie est racheté six mois après sa souscription, et le versement est demandé vers un tiers. GeniKYC filtre le nouveau bénéficiaire, GeniRisk relève le niveau de risque, et l’analyste documente sa décision avant le règlement."], "note": "GENI a été conçu d’abord pour la procédure KYC bancaire. Pour un assureur, les pièces, les rôles (souscripteur, assuré, bénéficiaire, intermédiaire) et les règles sont paramétrés avec vos équipes.", "refs": "Textes du secteur des assurances"},
     pages: {
       diagnostic: ['Autodiagnostic LCB-FT', 'Dix questions pour situer votre dispositif de vigilance et repérer vos priorités. Trois minutes, sans inscription.'],
       tour: ['Suivez un dossier', 'De l’agence à la révision : suivez l’ouverture de compte d’une SARL fictive et voyez chaque module GENI entrer en jeu.'],
@@ -34,7 +34,7 @@ export default {
         ['documents', 'Documents et fraude', ['geniocr', 'genifraud'], 'Lire les pièces sans ressaisie et contrôler leur cohérence réduit les erreurs et repère les falsifications.', [
           'Les données des pièces sont-elles extraites sans ressaisie manuelle ?',
           'La cohérence et l’authenticité des pièces sont-elles contrôlées de façon systématique ?']],
-        ['screening', 'Filtrage', ['geniscreen'], 'Le gel sans délai suppose un refiltrage à chaque mise à jour et des décisions motivées.', [
+        ['screening', 'Filtrage', ['genikyc'], 'Le gel sans délai suppose un refiltrage à chaque mise à jour et des décisions motivées.', [
           'Votre clientèle est-elle refiltrée à chaque mise à jour des listes de l’ONU et de la liste nationale ?',
           'Chaque correspondance écartée est-elle motivée et conservée ?']],
         ['risk', 'Évaluation du risque', ['genirisk'], 'Une grille unique, versionnée et explicable rend chaque classement défendable devant l’inspection.', [
@@ -71,7 +71,7 @@ export default {
       count: '{n} question(s)', empty: ['Aucune réponse pour cette recherche.', 'Posez votre question : un expert GENI vous répond.'], ask: 'Poser ma question',
       generalQs: [
         ['GENI convient-il aussi aux compagnies d’assurance ?', 'Oui. Depuis le règlement n° 01 de 2024 de la Commission de supervision des assurances, les assureurs ont des obligations de vigilance proches de celles des banques. Les rôles propres au secteur (souscripteur, assuré, bénéficiaire, intermédiaire) sont paramétrés avec vos équipes.'],
-        ['Peut-on commencer par un seul module ?', 'Oui. La gamme est modulaire : un établissement peut démarrer par GeniKYC ou GeniScreen, puis ajouter les autres modules sur le même dossier client.'],
+        ['Peut-on commencer par un seul module ?', 'Oui. La gamme est modulaire : un établissement peut démarrer par GeniKYC, puis ajouter les autres modules sur le même dossier client.'],
         ['GENI remplace-t-il l’analyste conformité ?', 'Non. Les moteurs proposent, contrôlent et expliquent ; les décisions restent prises par des personnes habilitées, et chaque action est journalisée.'],
         ['Où sont hébergées les données ?', 'En Algérie : la plateforme est hébergée par GENI en Algérie ou installée chez l’établissement. Les seuls échanges avec l’étranger concernent la récupération des listes internationales de sanctions (ONU, OFAC, UE, Royaume-Uni) ; le filtrage des clients se fait en Algérie, dans le respect de la loi n° 18-07 modifiée par la loi n° 25-11.'],
         ['Quelles données personnelles sont traitées ?', 'Celles qu’exigent les obligations de vigilance, dans le cadre de la loi n° 18-07 sur la protection des données personnelles.'],
@@ -82,11 +82,11 @@ export default {
     solutionsPage: {
       needs: ['Par besoin', 'Quel module pour quel besoin ?', 'Partez de la situation que vous voulez traiter : voici les modules qui s’enchaînent.'],
       needList: [
-        ['Ouvrir le compte d’une société', 'Pièces, bénéficiaires effectifs, filtrage et niveau de risque dans un même dossier.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
-        ['Vérifier un client contre les listes', 'Sanctions, liste nationale et PPE, puis une notation du risque qui en tient compte.', ['geniscreen', 'genirisk']],
+        ['Ouvrir le compte d’une société', 'Pièces, bénéficiaires effectifs, filtrage et niveau de risque dans un même dossier.', ['genikyc', 'geniocr', 'genirisk']],
+        ['Vérifier un client contre les listes', 'Sanctions, liste nationale et PPE, puis une notation du risque qui en tient compte.', ['genikyc', 'genirisk']],
         ['Détecter une pièce falsifiée', 'Analyser le scan, vérifier la pièce auprès de sources officielles et expliquer chaque anomalie à l’analyste.', ['geniocr', 'genifraud']],
-        ['Réviser les dossiers arrivés à échéance', 'Planifier selon le risque, mettre à jour les pièces et refiltrer le client.', ['genirevision', 'genikyc', 'geniscreen']],
-        ['Préparer une inspection', 'Retrouver, dossier par dossier, les pièces, les contrôles et les décisions motivées.', ['genikyc', 'geniscreen', 'genirisk']]
+        ['Réviser les dossiers arrivés à échéance', 'Planifier selon le risque, mettre à jour les pièces et refiltrer le client.', ['genirevision', 'genikyc']],
+        ['Préparer une inspection', 'Retrouver, dossier par dossier, les pièces, les contrôles et les décisions motivées.', ['genikyc', 'genirisk']]
       ],
       base: ['Socle commun', 'Ce que partagent tous les modules', 'Chaque module peut être déployé seul ; ensemble, ils s’appuient sur le même socle.'],
       baseList: [['layers', 'Dossier client unique', 'Tous les modules enrichissent le même dossier : aucune double saisie.'], ['document', 'Journal d’audit', 'Chaque action garde son auteur, sa date et son motif.'], ['user', 'Habilitations par rôle', 'Chacun voit et valide ce que son rôle autorise.'], ['grid', 'Intégration par API', 'Les modules se branchent sur vos outils, un par un ou ensemble.']],
@@ -117,7 +117,7 @@ export default {
       resources: { aside: 'Try it', items: [['regulation', 'bank', 'Texts in force, timeline and the GENI COMPLY reference framework.'], ['answers', 'document', 'Every question about the range, with search as you type.'], ['tour', 'search', 'A fictional company moves through the GENI range in 7 steps.']],
         features: [['diagnostic', '', 'chart', 'AML/CFT self-assessment', '10 questions, instant result and relevant modules']] }
     },
-    insurance: {"mapTitle": "What the sector’s texts require, what GENI does", "need": "Obligation", "answer": "GENI module", "rows": [["Identify and verify the policyholder, the insured, the contract beneficiary and beneficial owners", "GeniKYC · GeniOCR"], ["Apply freezing measures and enhanced due diligence on PEPs, at underwriting and before any payment", "GeniScreen"], ["Carry out the risk self-assessment and rate each customer", "GeniRisk"], ["Spot inconsistent or forged documents at underwriting and at claim", "GeniFraud"]], "case": ["Use case", "A life policy is surrendered six months after it was taken out, with payment requested to a third party. GeniScreen screens the new beneficiary, GeniRisk raises the risk rating, and the analyst records the decision before payment."], "note": "GENI was designed first for the banking KYC procedure. For an insurer, documents, roles (policyholder, insured, beneficiary, intermediary) and rules are configured with your teams.", "refs": "Insurance sector texts"},
+    insurance: {"mapTitle": "What the sector’s texts require, what GENI does", "need": "Obligation", "answer": "GENI module", "rows": [["Identify and verify the policyholder, the insured, the contract beneficiary and beneficial owners", "GeniKYC · GeniOCR"], ["Apply freezing measures and enhanced due diligence on PEPs, at underwriting and before any payment", "GeniKYC"], ["Carry out the risk self-assessment and rate each customer", "GeniRisk"], ["Spot inconsistent or forged documents at underwriting and at claim", "GeniFraud"]], "case": ["Use case", "A life policy is surrendered six months after it was taken out, with payment requested to a third party. GeniKYC screens the new beneficiary, GeniRisk raises the risk rating, and the analyst records the decision before payment."], "note": "GENI was designed first for the banking KYC procedure. For an insurer, documents, roles (policyholder, insured, beneficiary, intermediary) and rules are configured with your teams.", "refs": "Insurance sector texts"},
     pages: {
       diagnostic: ['AML/CFT self-assessment', 'Ten questions to gauge your due diligence framework and spot your priorities. Three minutes, no sign-up.'],
       tour: ['Follow a file', 'From branch to review: follow a fictional limited company opening an account and see each GENI module come into play.'],
@@ -142,7 +142,7 @@ export default {
         ['documents', 'Documents and fraud', ['geniocr', 'genifraud'], 'Reading documents without re-keying and checking their consistency reduces errors and catches forgeries.', [
           'Is document data extracted without manual re-keying?',
           'Are document consistency and authenticity checked systematically?']],
-        ['screening', 'Screening', ['geniscreen'], 'Freezing without delay requires re-screening after every update and justified decisions.', [
+        ['screening', 'Screening', ['genikyc'], 'Freezing without delay requires re-screening after every update and justified decisions.', [
           'Is your customer base re-screened after every update of the UN and national lists?',
           'Is every dismissed match justified and kept on record?']],
         ['risk', 'Risk assessment', ['genirisk'], 'A single, versioned and explainable grid makes every rating defensible during inspections.', [
@@ -179,7 +179,7 @@ export default {
       count: '{n} question(s)', empty: ['No answer matches this search.', 'Ask your question: a GENI expert will reply.'], ask: 'Ask my question',
       generalQs: [
         ['Is GENI suitable for insurance companies too?', 'Yes. Since Regulation No. 01 of 2024 of the Insurance Supervision Commission, insurers have due diligence obligations close to those of banks. Sector-specific roles (policyholder, insured, beneficiary, intermediary) are configured with your teams.'],
-        ['Can we start with a single module?', 'Yes. The range is modular: an institution can start with GeniKYC or GeniScreen, then add other modules on the same customer file.'],
+        ['Can we start with a single module?', 'Yes. The range is modular: an institution can start with GeniKYC, then add other modules on the same customer file.'],
         ['Does GENI replace the compliance analyst?', 'No. The engines suggest, check and explain; decisions remain with authorised people, and every action is logged.'],
         ['Where is the data hosted?', 'In Algeria: the platform is hosted by GENI in Algeria or installed at the institution. The only exchanges abroad are retrieving the international sanctions lists (UN, OFAC, EU, United Kingdom); customer screening runs in Algeria, in line with Law No. 18-07 as amended by Law No. 25-11.'],
         ['What personal data is processed?', 'The data required by due diligence obligations, under Law No. 18-07 on personal data protection.'],
@@ -190,11 +190,11 @@ export default {
     solutionsPage: {
       needs: ['By need', 'Which module for which need?', 'Start from the situation you want to handle: here are the modules that work together.'],
       needList: [
-        ['Open an account for a company', 'Documents, beneficial owners, screening and risk level in a single file.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
-        ['Check a customer against the lists', 'Sanctions, national list and PEPs, then a risk rating that takes them into account.', ['geniscreen', 'genirisk']],
+        ['Open an account for a company', 'Documents, beneficial owners, screening and risk level in a single file.', ['genikyc', 'geniocr', 'genirisk']],
+        ['Check a customer against the lists', 'Sanctions, national list and PEPs, then a risk rating that takes them into account.', ['genikyc', 'genirisk']],
         ['Detect a forged document', 'Analyse the scan, check the document against official sources and explain each anomaly to the analyst.', ['geniocr', 'genifraud']],
-        ['Review files that are due', 'Schedule by risk, update documents and re-screen the customer.', ['genirevision', 'genikyc', 'geniscreen']],
-        ['Prepare for an inspection', 'Retrieve, file by file, the documents, checks and reasoned decisions.', ['genikyc', 'geniscreen', 'genirisk']]
+        ['Review files that are due', 'Schedule by risk, update documents and re-screen the customer.', ['genirevision', 'genikyc']],
+        ['Prepare for an inspection', 'Retrieve, file by file, the documents, checks and reasoned decisions.', ['genikyc', 'genirisk']]
       ],
       base: ['Shared foundation', 'What every module shares', 'Each module can be deployed on its own; together, they rely on the same foundation.'],
       baseList: [['layers', 'Single customer file', 'Every module enriches the same file: no double entry.'], ['document', 'Audit trail', 'Every action keeps its author, date and reason.'], ['user', 'Role-based access', 'Everyone sees and approves what their role allows.'], ['grid', 'API integration', 'Modules plug into your tools, one by one or together.']],
@@ -225,7 +225,7 @@ export default {
       resources: { aside: 'جرّب', items: [['regulation', 'bank', 'النصوص السارية والجدول الزمني والإطار المرجعي لـGENI COMPLY.'], ['answers', 'document', 'كل الأسئلة حول المجموعة مع بحث فوري.'], ['tour', 'search', 'شركة افتراضية تعبر مجموعة GENI في 7 مراحل.']],
         features: [['diagnostic', '', 'chart', 'التشخيص الذاتي لمكافحة غسل الأموال', '10 أسئلة ونتيجة فورية ووحدات مفيدة']] }
     },
-    insurance: {"mapTitle": "ما تفرضه نصوص القطاع وما يقوم به GENI", "need": "الالتزام", "answer": "وحدة GENI", "rows": [["تحديد هوية المكتتب والمؤمَّن له والمستفيد من العقد والمستفيدين الحقيقيين والتحقق منها", "GeniKYC · GeniOCR"], ["تطبيق تدابير التجميد واليقظة المعزّزة تجاه الأشخاص المعرّضين سياسيًا عند الاكتتاب وقبل أي تسديد", "GeniScreen"], ["إجراء التقييم الذاتي للمخاطر وتصنيف كل عميل", "GeniRisk"], ["رصد المستندات المتناقضة أو المزوّرة عند الاكتتاب وعند الحادث", "GeniFraud"]], "case": ["حالة استخدام", "يُسترد عقد تأمين على الحياة بعد ستة أشهر من اكتتابه مع طلب الدفع لطرف ثالث. يفحص GeniScreen المستفيد الجديد، ويرفع GeniRisk مستوى المخاطر، ويوثّق المحلل قراره قبل التسديد."], "note": "صُمّم GENI أولًا لإجراء معرفة العميل المصرفي. وبالنسبة لشركة التأمين، تُضبط المستندات والأدوار (المكتتب، المؤمَّن له، المستفيد، الوسيط) والقواعد مع فرقك.", "refs": "نصوص قطاع التأمين"},
+    insurance: {"mapTitle": "ما تفرضه نصوص القطاع وما يقوم به GENI", "need": "الالتزام", "answer": "وحدة GENI", "rows": [["تحديد هوية المكتتب والمؤمَّن له والمستفيد من العقد والمستفيدين الحقيقيين والتحقق منها", "GeniKYC · GeniOCR"], ["تطبيق تدابير التجميد واليقظة المعزّزة تجاه الأشخاص المعرّضين سياسيًا عند الاكتتاب وقبل أي تسديد", "GeniKYC"], ["إجراء التقييم الذاتي للمخاطر وتصنيف كل عميل", "GeniRisk"], ["رصد المستندات المتناقضة أو المزوّرة عند الاكتتاب وعند الحادث", "GeniFraud"]], "case": ["حالة استخدام", "يُسترد عقد تأمين على الحياة بعد ستة أشهر من اكتتابه مع طلب الدفع لطرف ثالث. يفحص GeniKYC المستفيد الجديد، ويرفع GeniRisk مستوى المخاطر، ويوثّق المحلل قراره قبل التسديد."], "note": "صُمّم GENI أولًا لإجراء معرفة العميل المصرفي. وبالنسبة لشركة التأمين، تُضبط المستندات والأدوار (المكتتب، المؤمَّن له، المستفيد، الوسيط) والقواعد مع فرقك.", "refs": "نصوص قطاع التأمين"},
     pages: {
       diagnostic: ['تشخيص ذاتي لمكافحة غسل الأموال وتمويل الإرهاب', 'عشرة أسئلة لتقييم منظومة اليقظة لديك وتحديد أولوياتك. ثلاث دقائق دون تسجيل.'],
       tour: ['تابع ملفًا', 'من الوكالة إلى المراجعة: تابع فتح حساب لشركة افتراضية وشاهد تدخّل كل وحدة من GENI.'],
@@ -250,7 +250,7 @@ export default {
         ['documents', 'المستندات والاحتيال', ['geniocr', 'genifraud'], 'قراءة المستندات دون إعادة إدخال والتحقق من اتساقها يقلّلان الأخطاء ويكشفان التزوير.', [
           'هل تُستخرج بيانات المستندات دون إعادة إدخال يدوي؟',
           'هل يُتحقق من اتساق المستندات وصحتها بشكل منتظم؟']],
-        ['screening', 'الفحص', ['geniscreen'], 'التجميد دون تأخير يقتضي إعادة الفحص بعد كل تحديث وقرارات معلَّلة.', [
+        ['screening', 'الفحص', ['genikyc'], 'التجميد دون تأخير يقتضي إعادة الفحص بعد كل تحديث وقرارات معلَّلة.', [
           'هل يُعاد فحص العملاء بعد كل تحديث لقوائم الأمم المتحدة والقائمة الوطنية؟',
           'هل يُعلَّل كل تطابق مستبعد ويُحفظ؟']],
         ['risk', 'تقييم المخاطر', ['genirisk'], 'شبكة واحدة مؤرَّخة وقابلة للتفسير تجعل كل تصنيف قابلًا للدفاع عنه أمام التفتيش.', [
@@ -287,7 +287,7 @@ export default {
       count: '{n} سؤال', empty: ['لا يوجد جواب لهذا البحث.', 'اطرح سؤالك وسيجيبك خبير من GENI.'], ask: 'اطرح سؤالي',
       generalQs: [
         ['هل يناسب GENI شركات التأمين أيضًا؟', 'نعم. منذ النظام رقم 01 لسنة 2024 للجنة الإشراف على التأمينات، أصبحت على شركات التأمين التزامات يقظة قريبة من التزامات البنوك. وتُضبط الأدوار الخاصة بالقطاع (المكتتب، المؤمَّن له، المستفيد، الوسيط) مع فرقك.'],
-        ['هل يمكن البدء بوحدة واحدة؟', 'نعم. المجموعة معيارية: يمكن للمؤسسة البدء بـGeniKYC أو GeniScreen ثم إضافة الوحدات الأخرى على ملف العميل نفسه.'],
+        ['هل يمكن البدء بوحدة واحدة؟', 'نعم. المجموعة معيارية: يمكن للمؤسسة البدء بـGeniKYC ثم إضافة الوحدات الأخرى على ملف العميل نفسه.'],
         ['هل يحل GENI محل محلل الامتثال؟', 'لا. تقترح المحركات وتتحقق وتشرح، وتبقى القرارات بيد أشخاص مؤهَّلين، وتُسجَّل كل عملية.'],
         ['أين تُستضاف البيانات؟', 'في الجزائر: تستضيف GENI المنصة في الجزائر أو تُثبَّت لدى المؤسسة. ويقتصر التبادل مع الخارج على استرجاع قوائم العقوبات الدولية (الأمم المتحدة، OFAC، الاتحاد الأوروبي، المملكة المتحدة)، ويتم فحص العملاء في الجزائر وفق القانون رقم 18-07 المعدّل بالقانون رقم 25-11.'],
         ['ما المعطيات الشخصية التي تُعالَج؟', 'تلك التي تقتضيها التزامات اليقظة، في إطار القانون رقم 18-07 المتعلق بحماية المعطيات الشخصية.'],
@@ -298,11 +298,11 @@ export default {
     solutionsPage: {
       needs: ['حسب الحاجة', 'أي وحدة لأي حاجة؟', 'انطلق من الحالة التي تريد معالجتها: هذه هي الوحدات التي تعمل معًا.'],
       needList: [
-        ['فتح حساب لشركة', 'المستندات والمستفيدون الحقيقيون والفحص ومستوى المخاطر في ملف واحد.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
-        ['فحص عميل على القوائم', 'العقوبات والقائمة الوطنية والأشخاص المعرّضون سياسيًا، ثم تقييم مخاطر يأخذها في الحسبان.', ['geniscreen', 'genirisk']],
+        ['فتح حساب لشركة', 'المستندات والمستفيدون الحقيقيون والفحص ومستوى المخاطر في ملف واحد.', ['genikyc', 'geniocr', 'genirisk']],
+        ['فحص عميل على القوائم', 'العقوبات والقائمة الوطنية والأشخاص المعرّضون سياسيًا، ثم تقييم مخاطر يأخذها في الحسبان.', ['genikyc', 'genirisk']],
         ['كشف مستند مزوّر', 'تحليل المسح الضوئي والتحقق من المستند لدى المصادر الرسمية وشرح كل تباين للمحلل.', ['geniocr', 'genifraud']],
-        ['مراجعة الملفات التي حان أجلها', 'التخطيط حسب المخاطر وتحديث المستندات وإعادة فحص العميل.', ['genirevision', 'genikyc', 'geniscreen']],
-        ['التحضير لتفتيش', 'استرجاع المستندات والضوابط والقرارات المعلّلة، ملفًا بملف.', ['genikyc', 'geniscreen', 'genirisk']]
+        ['مراجعة الملفات التي حان أجلها', 'التخطيط حسب المخاطر وتحديث المستندات وإعادة فحص العميل.', ['genirevision', 'genikyc']],
+        ['التحضير لتفتيش', 'استرجاع المستندات والضوابط والقرارات المعلّلة، ملفًا بملف.', ['genikyc', 'genirisk']]
       ],
       base: ['أساس مشترك', 'ما تتقاسمه كل الوحدات', 'يمكن نشر كل وحدة بمفردها؛ ومعًا تستند إلى الأساس نفسه.'],
       baseList: [['layers', 'ملف عميل موحّد', 'كل الوحدات تُثري الملف نفسه: لا إدخال مزدوج.'], ['document', 'سجل التدقيق', 'يحتفظ كل إجراء بصاحبه وتاريخه وسببه.'], ['user', 'صلاحيات حسب الدور', 'يرى كل شخص ويصادق على ما يسمح به دوره.'], ['grid', 'التكامل عبر API', 'تتصل الوحدات بأدواتكم، واحدة تلو الأخرى أو معًا.']],
