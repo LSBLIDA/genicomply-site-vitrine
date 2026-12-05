@@ -2107,3 +2107,11 @@ button, input, select { font-family: inherit; }
 .clm-pipe-2 img { width: 361.90%; height: 106.82%; left: -130.95%; top: -1.14%; }
 .clm-pipe-3 { left: 68.42%; top: 14.89%; width: 27.63%; height: 84.04%; }
 .clm-pipe-3 img { width: 361.90%; height: 118.99%; left: -247.62%; top: -17.72%; }
+
+/* Variante « deux cubes » : deux grands carrés arrondis, décalés, une seule photo */
+.clm-wins.is-cubes { aspect-ratio: 760 / 640; }
+.is-cubes .clm-pipe { border-radius: 1.8rem; }
+.is-cubes .clm-pipe-1 { left: 1.32%; top: 4.69%; width: 50.00%; height: 59.38%; }
+.is-cubes .clm-pipe-1 img { width: 200.00%; height: 168.42%; left: -2.63%; top: -7.89%; }
+.is-cubes .clm-pipe-2 { left: 48.68%; top: 39.06%; width: 50.00%; height: 59.38%; }
+.is-cubes .clm-pipe-2 img { width: 200.00%; height: 168.42%; left: -97.37%; top: -65.79%; }
