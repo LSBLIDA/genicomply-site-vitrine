@@ -57,13 +57,12 @@ const T = {
 
 export function riskVigilance(locale) {
   const t = T[locale], kind = ['ok', 'warn', 'ko'];
-  return `<section class="band rv-band" id="vigilance"><div class="wrap">
-    <div class="rv-head"><p class="eyebrow">${esc(t.eyebrow)}</p><h2>${esc(t.title)}</h2><p>${esc(t.intro)}</p></div>
+  return `<div class="rv-detail" id="vigilance">
     <div class="rv-grid">${t.cols.map(([lvl, h, paras, items, after], i) => `<article class="rv-col is-${kind[i]}">
       <p class="rv-lvl"><i aria-hidden="true"></i>${esc(lvl)}</p><h3>${esc(h)}</h3>
       ${paras.map(p => `<p>${esc(p)}</p>`).join('')}
       <ul>${items.map(it => `<li>${esc(it)}</li>`).join('')}</ul>
       ${after ? `<p class="rv-after">${esc(after)}</p>` : ''}</article>`).join('')}</div>
     <p class="rv-geni">${esc(t.geni)}</p>
-  </div></section>`;
+  </div>`;
 }

@@ -2385,3 +2385,8 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .kf-swipe { display: none; margin: 0 0 .6rem; font-size: .85rem; font-weight: 600; color: #8fe3cf; }
 [dir="rtl"] .kf-swipe { direction: rtl; }
 @media (max-width: 62rem) { .kf-swipe { display: block; } }
+
+/* GeniRisk : détail des vigilances sous le schéma, dans la même section */
+.risk-flow .rv-detail { margin-block-start: 2.4rem; }
+.risk-flow .rv-col { background: rgb(255 255 255 / .97); }
+.screen-flow.is-vertical.risk-flow .sf-figure.kf-figure { margin-block-start: 2rem; }
