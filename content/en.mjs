@@ -39,7 +39,7 @@ export default {
   status: { development: 'In development', pilot: 'In pilot', demo: 'Available for demo', commercial: 'Commercially available', upcoming: 'Upcoming' },
   categories: { kyc: 'KYC and KYB', aml: 'AML/CFT', banking: 'Banking compliance', ai: 'Artificial intelligence', fraud: 'Document fraud', privacy: 'Data protection', regulation: 'Regulation' },
   home: {
-    eyebrow: 'RegTech · Financial compliance', title: 'Demonstrate control of your risks.', hook: ['Stay in control.', 'Decide faster.', 'Prove it effortlessly.'], accent: 'RegTech built for Algerian finance.',
+    eyebrow: 'RegTech · Financial compliance', title: 'Demonstrate control of your risks.', hook: ['Your controls mastered,', 'your decisions accelerated.'], accent: 'RegTech built for Algerian finance.',
     intro: "KYC files, documents in French and Arabic, list screening, risk scoring, reviews: all your checks in a single workflow, traceable end to end.",
     market: 'Designed around the needs of the Algerian market',
     sectors: ['Industries', 'Your sector. Your rules. Your controls.', 'Banks, financial institutions, FinTech and insurance: each with its own obligations, each with its own journey.'],
