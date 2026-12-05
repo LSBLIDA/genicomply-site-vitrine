@@ -1937,3 +1937,16 @@ button, input, select { font-family: inherit; }
 .sector-power { background: none; padding-block: 1rem 2.5rem; }
 .sector-acc { background: none; padding-block: 0 2rem; }
 .sector-acc .clm-acc-wrap { max-inline-size: none; }
+
+/* Menu « Solutions » unique : onglets Par secteur / Par module */
+.seg-tabs { grid-column: 1 / -1; display: flex; gap: .4rem; padding: .9rem 1.4rem .2rem; border-block-end: 1px solid rgb(22 58 51 / .08); }
+.seg-tab { font: inherit; font-weight: 600; font-size: .92rem; padding: .5rem 1rem; border-radius: 999px; border: 1px solid rgb(22 58 51 / .15); background: #fff; color: #163a33; cursor: pointer; margin-block-end: .7rem; }
+.seg-tab:hover { background: #f1f6f4; }
+.seg-tab.is-active { background: #163a33; color: #fff; border-color: #163a33; }
+.seg-view:not([hidden]) { display: contents; }
+.seg-modules-view:not([hidden]) { display: block; grid-column: 1 / -1; padding: 1rem 1.4rem; }
+.seg-modules-view .popover-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.seg-foot { grid-column: 1 / -1; display: flex; }
+.seg-foot .popover-index { flex: 1; }
+.seg-foot .popover-index + .popover-index { border-inline-start: 1px solid rgb(255 255 255 / .15); }
+@media (max-width: 66rem) { .seg-modules-view .popover-items { grid-template-columns: minmax(0, 1fr); } .seg-foot { flex-direction: column; } }

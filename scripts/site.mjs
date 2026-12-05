@@ -31,8 +31,7 @@ const legalPages = ['legal', 'privacy'];
 const languages = { fr: 'Français', en: 'English', ar: 'العربية' };
 const sectorIds = sectorOrder;
 const menus = [
-  ['solutions', []],
-  ['sectors', sectorOrder],
+  ['solutions', sectorOrder],
   ['technology', ['security']],
   ['resources', ['regulation', 'diagnostic', 'tour', 'answers']]
 ];
@@ -88,8 +87,10 @@ function header(site, t, locale, key, article) {
       ${link(locale, id, t.pages[id][0], 'popover-index')}</div>
     </details>`;
     }
-    if (id === 'sectors') {
+    if (id === 'solutions') {
+      // Un seul menu « Solutions » : par secteur (secteur → segment → solutions), ou par module.
       const l = sectorLabels(locale), g = segMenuText(locale);
+      const tabs = { fr: ['Par secteur', 'Par module'], en: ['By sector', 'By module'], ar: ['حسب القطاع', 'حسب الوحدة'] }[locale];
       const enabled = new Map(site.products.filter(p => p.enabled).map(p => [p.id, p]));
       const aside = ([title, text], href, symbol) => `<a class="popover-feature" href="${href}"><span class="icon-box">${icon(symbol)}</span><span><b>${esc(title)}</b><small>${esc(text)}</small></span></a>`;
       const sectorsCol = children.map((sector, i) => `<li><a class="seg-sector${i ? '' : ' is-active'}" href="${route(locale, sector)}" data-seg-sector="${sector}"${key === sector ? ' aria-current="page"' : ''}>${esc(t.sectors[sector][0])}</a></li>`).join('');
@@ -100,14 +101,19 @@ function header(site, t, locale, key, article) {
       const solCol = children.map((sector, i) => g.segments[sector].map(([name, how, items], k) => `<div class="seg-sol" data-seg-sol="${sector}-${k}"${i || k ? ' hidden' : ''}>
           <a class="seg-how" href="${route(locale, sector)}">${esc(how)}${icon('arrow')}</a>
           <ul class="seg-elements">${items.map(([text, mod]) => { const p = enabled.get(mod); return `<li><span>${esc(text)}</span>${p ? `<a href="${route(locale, mod)}" class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}</a>` : ''}</li>`; }).join('')}</ul></div>`).join('')).join('');
-      return `<details class="nav-item sectors" data-popover>
-      <summary>${esc(t.ui.sectors)}${icon('chevron')}</summary>
+      const byModule = familyMembers(site).map(([family, products]) => `<div class="popover-group">
+          <p class="popover-label">${esc(t.families[family][0])}</p>${products.map(productLink).join('')}</div>`).join('');
+      return `<details class="nav-item solutions sectors" data-popover>
+      <summary>${esc(t.ui.solutions)}${icon('chevron')}</summary>
       <div class="popover seg-menu" data-seg-menu>
+        <div class="seg-tabs">${tabs.map((name, i) => `<button type="button" class="seg-tab${i ? '' : ' is-active'}" data-seg-view="${i ? 'module' : 'sector'}" aria-pressed="${i ? 'false' : 'true'}">${esc(name)}</button>`).join('')}</div>
+        <div class="seg-view" data-seg-view-pane="sector">
         <div class="seg-col"><p class="seg-label">${esc(g.filter)}</p><ul class="seg-sectors">${sectorsCol}</ul>
           <div class="seg-more">${aside(l.menuMatrix, `${route(locale, 'sectors')}#matrix`, 'grid')}${aside(l.menuDiag, route(locale, 'diagnostic'), 'chart')}</div></div>
         <div class="seg-col seg-col-2"><p class="seg-label">${esc(g.segment)}</p>${segCol}</div>
-        <div class="seg-col seg-panel"><p class="seg-label">${esc(g.solutions)}</p>${solCol}</div>
-        ${link(locale, 'sectors', t.pages.sectors[0], 'popover-index')}</div>
+        <div class="seg-col seg-panel"><p class="seg-label">${esc(g.solutions)}</p>${solCol}</div></div>
+        <div class="seg-view seg-modules-view" data-seg-view-pane="module" hidden><div class="popover-items">${byModule}</div></div>
+        <div class="seg-foot">${link(locale, 'sectors', t.pages.sectors[0], 'popover-index')}${link(locale, 'solutions', t.ui.allSolutions, 'popover-index')}</div></div>
     </details>`;
     }
     const items = id === 'solutions'

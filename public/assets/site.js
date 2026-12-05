@@ -460,6 +460,13 @@ initDemos(document);
     for (const b of menu.querySelectorAll('[data-seg-item]')) {
       b.addEventListener('click', () => show(b.dataset.segItem.split('-')[0], b.dataset.segItem));
     }
+    // Onglets « Par secteur » / « Par module »
+    for (const tab of menu.querySelectorAll('[data-seg-view]')) {
+      tab.addEventListener('click', () => {
+        for (const t of menu.querySelectorAll('[data-seg-view]')) { const on = t === tab; t.classList.toggle('is-active', on); t.setAttribute('aria-pressed', String(on)); }
+        for (const pane of menu.querySelectorAll('[data-seg-view-pane]')) pane.hidden = pane.dataset.segViewPane !== tab.dataset.segView;
+      });
+    }
   }
 })();
 
