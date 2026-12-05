@@ -387,7 +387,7 @@ function productPage(site, t, locale, product) {
     <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
       ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="clm-lead">${esc(clm.lead)}</p><p>${esc(clm.text)}</p>
       <div class="actions">${badge(t, product)}<a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div></div>
-    <div class="clm-pills" role="img" aria-label="${esc(clm.alt)}">${pills}</div>
+    <div class="clm-pills${product.id === 'geniscreen' ? ' is-flat' : ''}" role="img" aria-label="${esc(clm.alt)}">${pills}</div>
   </div></section>
   <section class="band clm-power"><div class="wrap clm-power-grid">
     <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p></div>
