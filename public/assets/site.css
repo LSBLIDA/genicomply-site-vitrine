@@ -2422,3 +2422,16 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .screen-flow.is-vertical .sf-fraud .sf-h { font-size: 17px; }
 @media (prefers-reduced-motion: reduce) { .sf-fraud-ck { animation: none; stroke-dashoffset: 0; } }
 @media (min-width: 70rem) { .screen-flow.is-vertical.is-steps .sf-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* Accueil : bloc connaissance client, titres seuls */
+.hero-kyc.is-titles { align-items: center; }
+.hero-kyc.is-titles .hero-kyc-head h2 { margin: 0; }
+.hero-kyc.is-titles .hero-kyc-list li { align-items: center; padding-block: .9rem; }
+.hero-kyc.is-titles .hero-kyc-list h3 { margin: 0; }
+.hero-kyc.is-titles .hero-kyc-list li { grid-template-columns: 2.4rem minmax(0, 1fr) auto; }
+.hero-kyc-tool { display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .7rem; border-radius: .55rem; background: #0b6f5f; color: #fff; font-size: .78rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.hero-kyc-tool:hover { background: #163a33; color: #8fe3cf; }
+.hero-kyc-tool .icon { inline-size: .85rem; block-size: .85rem; }
+[dir="rtl"] .hero-kyc-tool .icon { transform: scaleX(-1); }
+.hero-kyc-tool.is-soon { background: #eef0d9; color: #5d6624; }
+@media (max-width: 40rem) { .hero-kyc.is-titles .hero-kyc-list li { grid-template-columns: 2.4rem minmax(0, 1fr); } .hero-kyc-tool { grid-column: 2; justify-self: start; } }

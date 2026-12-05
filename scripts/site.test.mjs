@@ -147,7 +147,7 @@ test('Tableau de bord de l’accueil et schémas explicatifs', () => {
   for (const locale of locales) {
     const home = rendered.get(artifact(locale, 'home'));
     const hero = home.match(/<section class="hero hero-simple[^"]*">[\s\S]*?<\/section>/)?.[0] ?? '';
-    assert.match(hero, /<img class="hero-logo" src="\/assets\/brand\/logo-hero\.png"/, `${locale} : logo dans le haut de page`);
+    assert.ok(!hero.includes('hero-logo'), `${locale} : un seul logo, celui de la barre de navigation`);
     assert.ok(hero.includes(`href="${route(locale, 'demo')}"`), `${locale} : demande de démo dans le haut de page`);
     assert.ok(hero.includes('hero-hook'), `${locale} : accroche dans le haut de page`);
     assert.ok(!/<video/.test(hero), `${locale} : pas de vidéo dans le haut de page`);
