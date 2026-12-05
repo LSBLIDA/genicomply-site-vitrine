@@ -23,8 +23,8 @@ export const watch = [
 ];
 
 export const fiches = [
-  { id: 'ppe', symbol: 'identity', refs: ['ld-04-2025', 'gafi-recos'], modules: ['geniscreen', 'genirisk'] },
-  { id: 'gel', symbol: 'shield', refs: ['dec-25-sanctions', 'ld-01-2025', 'onu-liste'], modules: ['geniscreen'] },
+  { id: 'ppe', symbol: 'identity', refs: ['ld-04-2025', 'gafi-recos'], modules: ['genikyc', 'genirisk'] },
+  { id: 'gel', symbol: 'shield', refs: ['dec-25-sanctions', 'ld-01-2025', 'onu-liste'], modules: ['genikyc'] },
   { id: 'kyc', symbol: 'search', refs: ['instr-04-2026', 'ld-02-2025', 'reg-24-03'], modules: ['genikyc', 'genirisk', 'genirevision'] },
   { id: 'be', symbol: 'layers', refs: ['be-registre', 'gafi-bo'], modules: ['genikyc'] },
   { id: 'lignes', symbol: 'bank', refs: ['reg-11-08', 'iia-3-lignes'], modules: ['genikyc', 'genirevision'] }

@@ -34,7 +34,7 @@ export default {
         ['documents', 'Documents et fraude', ['geniocr', 'genifraud'], 'Lire les pièces sans ressaisie et contrôler leur cohérence réduit les erreurs et repère les falsifications.', [
           'Les données des pièces sont-elles extraites sans ressaisie manuelle ?',
           'La cohérence et l’authenticité des pièces sont-elles contrôlées de façon systématique ?']],
-        ['screening', 'Filtrage', ['geniscreen'], 'Le gel sans délai suppose un refiltrage à chaque mise à jour et des décisions motivées.', [
+        ['screening', 'Filtrage', ['genikyc'], 'Le gel sans délai suppose un refiltrage à chaque mise à jour et des décisions motivées.', [
           'Votre clientèle est-elle refiltrée à chaque mise à jour des listes de l’ONU et de la liste nationale ?',
           'Chaque correspondance écartée est-elle motivée et conservée ?']],
         ['risk', 'Évaluation du risque', ['genirisk'], 'Une grille unique, versionnée et explicable rend chaque classement défendable devant l’inspection.', [
@@ -82,11 +82,11 @@ export default {
     solutionsPage: {
       needs: ['Par besoin', 'Quel module pour quel besoin ?', 'Partez de la situation que vous voulez traiter : voici les modules qui s’enchaînent.'],
       needList: [
-        ['Ouvrir le compte d’une société', 'Pièces, bénéficiaires effectifs, filtrage et niveau de risque dans un même dossier.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
-        ['Vérifier un client contre les listes', 'Sanctions, liste nationale et PPE, puis une notation du risque qui en tient compte.', ['geniscreen', 'genirisk']],
+        ['Ouvrir le compte d’une société', 'Pièces, bénéficiaires effectifs, filtrage et niveau de risque dans un même dossier.', ['genikyc', 'geniocr', 'genirisk']],
+        ['Vérifier un client contre les listes', 'Sanctions, liste nationale et PPE, puis une notation du risque qui en tient compte.', ['genikyc', 'genirisk']],
         ['Détecter une pièce falsifiée', 'Analyser le scan, vérifier la pièce auprès de sources officielles et expliquer chaque anomalie à l’analyste.', ['geniocr', 'genifraud']],
-        ['Réviser les dossiers arrivés à échéance', 'Planifier selon le risque, mettre à jour les pièces et refiltrer le client.', ['genirevision', 'genikyc', 'geniscreen']],
-        ['Préparer une inspection', 'Retrouver, dossier par dossier, les pièces, les contrôles et les décisions motivées.', ['genikyc', 'geniscreen', 'genirisk']]
+        ['Réviser les dossiers arrivés à échéance', 'Planifier selon le risque, mettre à jour les pièces et refiltrer le client.', ['genirevision', 'genikyc']],
+        ['Préparer une inspection', 'Retrouver, dossier par dossier, les pièces, les contrôles et les décisions motivées.', ['genikyc', 'genirisk']]
       ],
       base: ['Socle commun', 'Ce que partagent tous les modules', 'Chaque module peut être déployé seul ; ensemble, ils s’appuient sur le même socle.'],
       baseList: [['layers', 'Dossier client unique', 'Tous les modules enrichissent le même dossier : aucune double saisie.'], ['document', 'Journal d’audit', 'Chaque action garde son auteur, sa date et son motif.'], ['user', 'Habilitations par rôle', 'Chacun voit et valide ce que son rôle autorise.'], ['grid', 'Intégration par API', 'Les modules se branchent sur vos outils, un par un ou ensemble.']],
@@ -142,7 +142,7 @@ export default {
         ['documents', 'Documents and fraud', ['geniocr', 'genifraud'], 'Reading documents without re-keying and checking their consistency reduces errors and catches forgeries.', [
           'Is document data extracted without manual re-keying?',
           'Are document consistency and authenticity checked systematically?']],
-        ['screening', 'Screening', ['geniscreen'], 'Freezing without delay requires re-screening after every update and justified decisions.', [
+        ['screening', 'Screening', ['genikyc'], 'Freezing without delay requires re-screening after every update and justified decisions.', [
           'Is your customer base re-screened after every update of the UN and national lists?',
           'Is every dismissed match justified and kept on record?']],
         ['risk', 'Risk assessment', ['genirisk'], 'A single, versioned and explainable grid makes every rating defensible during inspections.', [
@@ -190,11 +190,11 @@ export default {
     solutionsPage: {
       needs: ['By need', 'Which module for which need?', 'Start from the situation you want to handle: here are the modules that work together.'],
       needList: [
-        ['Open an account for a company', 'Documents, beneficial owners, screening and risk level in a single file.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
-        ['Check a customer against the lists', 'Sanctions, national list and PEPs, then a risk rating that takes them into account.', ['geniscreen', 'genirisk']],
+        ['Open an account for a company', 'Documents, beneficial owners, screening and risk level in a single file.', ['genikyc', 'geniocr', 'genirisk']],
+        ['Check a customer against the lists', 'Sanctions, national list and PEPs, then a risk rating that takes them into account.', ['genikyc', 'genirisk']],
         ['Detect a forged document', 'Analyse the scan, check the document against official sources and explain each anomaly to the analyst.', ['geniocr', 'genifraud']],
-        ['Review files that are due', 'Schedule by risk, update documents and re-screen the customer.', ['genirevision', 'genikyc', 'geniscreen']],
-        ['Prepare for an inspection', 'Retrieve, file by file, the documents, checks and reasoned decisions.', ['genikyc', 'geniscreen', 'genirisk']]
+        ['Review files that are due', 'Schedule by risk, update documents and re-screen the customer.', ['genirevision', 'genikyc']],
+        ['Prepare for an inspection', 'Retrieve, file by file, the documents, checks and reasoned decisions.', ['genikyc', 'genirisk']]
       ],
       base: ['Shared foundation', 'What every module shares', 'Each module can be deployed on its own; together, they rely on the same foundation.'],
       baseList: [['layers', 'Single customer file', 'Every module enriches the same file: no double entry.'], ['document', 'Audit trail', 'Every action keeps its author, date and reason.'], ['user', 'Role-based access', 'Everyone sees and approves what their role allows.'], ['grid', 'API integration', 'Modules plug into your tools, one by one or together.']],
@@ -250,7 +250,7 @@ export default {
         ['documents', 'المستندات والاحتيال', ['geniocr', 'genifraud'], 'قراءة المستندات دون إعادة إدخال والتحقق من اتساقها يقلّلان الأخطاء ويكشفان التزوير.', [
           'هل تُستخرج بيانات المستندات دون إعادة إدخال يدوي؟',
           'هل يُتحقق من اتساق المستندات وصحتها بشكل منتظم؟']],
-        ['screening', 'الفحص', ['geniscreen'], 'التجميد دون تأخير يقتضي إعادة الفحص بعد كل تحديث وقرارات معلَّلة.', [
+        ['screening', 'الفحص', ['genikyc'], 'التجميد دون تأخير يقتضي إعادة الفحص بعد كل تحديث وقرارات معلَّلة.', [
           'هل يُعاد فحص العملاء بعد كل تحديث لقوائم الأمم المتحدة والقائمة الوطنية؟',
           'هل يُعلَّل كل تطابق مستبعد ويُحفظ؟']],
         ['risk', 'تقييم المخاطر', ['genirisk'], 'شبكة واحدة مؤرَّخة وقابلة للتفسير تجعل كل تصنيف قابلًا للدفاع عنه أمام التفتيش.', [
@@ -298,11 +298,11 @@ export default {
     solutionsPage: {
       needs: ['حسب الحاجة', 'أي وحدة لأي حاجة؟', 'انطلق من الحالة التي تريد معالجتها: هذه هي الوحدات التي تعمل معًا.'],
       needList: [
-        ['فتح حساب لشركة', 'المستندات والمستفيدون الحقيقيون والفحص ومستوى المخاطر في ملف واحد.', ['genikyc', 'geniocr', 'geniscreen', 'genirisk']],
-        ['فحص عميل على القوائم', 'العقوبات والقائمة الوطنية والأشخاص المعرّضون سياسيًا، ثم تقييم مخاطر يأخذها في الحسبان.', ['geniscreen', 'genirisk']],
+        ['فتح حساب لشركة', 'المستندات والمستفيدون الحقيقيون والفحص ومستوى المخاطر في ملف واحد.', ['genikyc', 'geniocr', 'genirisk']],
+        ['فحص عميل على القوائم', 'العقوبات والقائمة الوطنية والأشخاص المعرّضون سياسيًا، ثم تقييم مخاطر يأخذها في الحسبان.', ['genikyc', 'genirisk']],
         ['كشف مستند مزوّر', 'تحليل المسح الضوئي والتحقق من المستند لدى المصادر الرسمية وشرح كل تباين للمحلل.', ['geniocr', 'genifraud']],
-        ['مراجعة الملفات التي حان أجلها', 'التخطيط حسب المخاطر وتحديث المستندات وإعادة فحص العميل.', ['genirevision', 'genikyc', 'geniscreen']],
-        ['التحضير لتفتيش', 'استرجاع المستندات والضوابط والقرارات المعلّلة، ملفًا بملف.', ['genikyc', 'geniscreen', 'genirisk']]
+        ['مراجعة الملفات التي حان أجلها', 'التخطيط حسب المخاطر وتحديث المستندات وإعادة فحص العميل.', ['genirevision', 'genikyc']],
+        ['التحضير لتفتيش', 'استرجاع المستندات والضوابط والقرارات المعلّلة، ملفًا بملف.', ['genikyc', 'genirisk']]
       ],
       base: ['أساس مشترك', 'ما تتقاسمه كل الوحدات', 'يمكن نشر كل وحدة بمفردها؛ ومعًا تستند إلى الأساس نفسه.'],
       baseList: [['layers', 'ملف عميل موحّد', 'كل الوحدات تُثري الملف نفسه: لا إدخال مزدوج.'], ['document', 'سجل التدقيق', 'يحتفظ كل إجراء بصاحبه وتاريخه وسببه.'], ['user', 'صلاحيات حسب الدور', 'يرى كل شخص ويصادق على ما يسمح به دوره.'], ['grid', 'التكامل عبر API', 'تتصل الوحدات بأدواتكم، واحدة تلو الأخرى أو معًا.']],

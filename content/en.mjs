@@ -179,8 +179,8 @@ export default {
     impacts: [
       ['Demonstrate effectiveness, file by file', 'Be able to show what was checked, by whom, when and on what basis, and retrieve it during an internal audit or inspection.', ['genikyc', 'genirevision']],
       ['Apply a unified KYC procedure', 'Identify and verify the customer, their representative and beneficial owners before onboarding and throughout the relationship.', ['genikyc', 'geniocr', 'genifraud']],
-      ['Match due diligence to risk', 'Classify customers using the institution’s risk self-assessment and apply enhanced measures to PEPs and high-risk countries.', ['genirisk', 'geniscreen']],
-      ['Screen and freeze without delay', 'Check customers against United Nations lists and the national list, which underpin asset freezing, and against OFAC, EU and UK lists applied by foreign correspondent banks. Document how each match is handled.', ['geniscreen']]
+      ['Match due diligence to risk', 'Classify customers using the institution’s risk self-assessment and apply enhanced measures to PEPs and high-risk countries.', ['genirisk', 'genikyc']],
+      ['Screen and freeze without delay', 'Check customers against United Nations lists and the national list, which underpin asset freezing, and against OFAC, EU and UK lists applied by foreign correspondent banks. Document how each match is handled.', ['genikyc']]
     ],
     textsIntro: ['Reference texts', 'The GENI COMPLY reference framework', 'Banking and prudential law, the anti-money laundering framework, internal control standards and international standards, with links to official publications. The texts cited on each product page come from this list.'],
     groups: { 'bank-law': 'National banking and prudential law', aml: 'National anti-money laundering framework', 'ic-intl': 'International internal control standards', intl: 'International financial compliance standards', insurance: 'Insurance sector', lists: 'Reference sanctions lists', data: 'Data protection and cybersecurity', ai: 'Artificial intelligence' },
