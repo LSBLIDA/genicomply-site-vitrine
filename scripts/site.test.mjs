@@ -146,11 +146,11 @@ test('Tableau de bord de l’accueil et schémas explicatifs', () => {
   const block = (html, name) => html.match(new RegExp(`<figure class="diagram ${name}"[\\s\\S]*?</figure>`))?.[0] ?? '';
   for (const locale of locales) {
     const home = rendered.get(artifact(locale, 'home'));
-    const hero = home.match(/<section class="hero hero-simple">[\s\S]*?<\/section>/)?.[0] ?? '';
+    const hero = home.match(/<section class="hero hero-simple[^"]*">[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.match(hero, /<img class="hero-logo" src="\/assets\/brand\/logo-hero\.png"/, `${locale} : logo dans le haut de page`);
     assert.ok(hero.includes(`href="${route(locale, 'demo')}"`), `${locale} : demande de démo dans le haut de page`);
-    assert.match(hero, /<video autoplay muted loop playsinline controls[^>]*>\s*<source src="\/assets\/video\/geni-presentation-fr\.mp4"/, `${locale} : vidéo de présentation`);
-    assert.equal(home.match(/geni-presentation-fr\.mp4/g)?.length, 1, `${locale} : vidéo présente une seule fois`);
+    assert.ok(hero.includes('hero-hook'), `${locale} : accroche dans le haut de page`);
+    assert.ok(!/<video/.test(hero), `${locale} : pas de vidéo dans le haut de page`);
     const lifecycle = block(home, 'lifecycle');
     assert.equal(lifecycle.match(/class="lc-stage[ "]/g)?.length, 4, `${locale} cycle de vie`);
     assert.match(lifecycle, /is-decision/);

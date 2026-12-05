@@ -287,14 +287,11 @@ function home(site, t, locale, articles) {
   const h = t.home;
   const lc = diagramText[locale].lifecycle;
   const productHref = id => route(locale, id);
-  return `<section class="hero hero-simple"><div class="wrap hero-simple-grid">
+  return `<section class="hero hero-simple is-call"><div class="wrap hero-simple-grid">
     <div class="hero-copy"><img class="hero-logo" src="/assets/brand/logo-hero.png" alt="${esc(site.name)}" width="1272" height="239">
       <h1 class="hero-hook">${h.hook.map((line, i) => i === h.hook.length - 1 ? `<em>${esc(line)}</em>` : `<span>${esc(line)}</span>`).join(' ')}</h1>
-      <p class="hero-intro">${esc(h.intro)}</p>
       <div class="actions"><a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div>
     </div>
-    <figure class="hero-film video-frame"><video autoplay muted loop playsinline controls preload="metadata" poster="/assets/video/geni-presentation-poster.jpg" aria-label="${esc(h.introBlock.label)}">
-      <source src="/assets/video/geni-presentation-fr.mp4" type="video/mp4"></video></figure>
   </div>
   ${(() => { const k = homeKyc[locale]; return `<div class="wrap hero-kyc"><div class="hero-kyc-head"><h2>${esc(k.title)}</h2><p>${esc(k.intro)}</p><p class="hero-kyc-lead">${esc(k.lead)}</p></div>
     <ol class="hero-kyc-list">${k.points.map(([h, p], i) => `<li><span class="hero-kyc-n" aria-hidden="true">${i + 1}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join('')}</ol></div>`; })()}

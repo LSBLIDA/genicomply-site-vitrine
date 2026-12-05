@@ -2323,3 +2323,8 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .hero-kyc-n { background: #e3f4ef; color: #0b6f5f; }
 .hero-kyc-list h3 { color: #163a33; }
 .hero-kyc-list p { color: #5b6f6a; }
+
+/* Accueil : en-tête sans vidéo, accroche seule */
+.hero-simple.is-call .hero-simple-grid { grid-template-columns: minmax(0, 1fr); }
+.hero-simple.is-call .hero-copy { max-inline-size: 60rem; }
+.hero-simple.is-call .hero-hook { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.05; }
