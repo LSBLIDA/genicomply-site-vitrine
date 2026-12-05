@@ -2008,3 +2008,23 @@ button, input, select { font-family: inherit; }
 [dir="rtl"] .sf-out { animation-name: sfOutRtl; }
 @keyframes sfOutRtl { 0%, 10% { opacity: .2; transform: translateX(-14px); } 20%, 90% { opacity: 1; transform: none; } 100% { opacity: .2; transform: translateX(-14px); } }
 @media (prefers-reduced-motion: reduce) { .sf-line, .sf-chip, .sf-src rect, .sf-bar { animation: none; } .sf-out { transform: none; } }
+
+/* Style revu : panneau vert profond, colonnes titrées, sources lumineuses */
+.sf-figure { background: radial-gradient(120% 140% at 80% 0%, #1f4d43 0%, #12352f 55%, #0d2925 100%); border: 1px solid rgb(60 201 173 / .18); box-shadow: 0 40px 80px -50px rgb(9 30 26 / .8); }
+.sf-col { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; fill: #9fd9c9; }
+.sf-line { stroke: #3cc9ad; stroke-opacity: .55; }
+.sf-line.is-back { stroke: #c9d27a; stroke-opacity: .7; }
+.sf-dot { fill: #6fe3c8; filter: drop-shadow(0 0 4px #3cc9ad); }
+.sf-dot.is-back { fill: #d6dd8e; filter: drop-shadow(0 0 4px #c9d27a); }
+.sf-file rect:first-child { fill: #fff; stroke: none; }
+.sf-av { fill: #0b9e86; } .sf-av-h { fill: #fff; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+.sf-av-h:is(path) { fill: none; }
+@keyframes sfSrc { 0%, 55%, 100% { fill: rgb(255 255 255 / .06); stroke: rgb(60 201 173 / .3); } 72% { fill: rgb(60 201 173 / .2); stroke: #3cc9ad; } }
+.sf-src rect { fill: rgb(255 255 255 / .06); stroke: rgb(60 201 173 / .3); }
+.sf-src-t { fill: #e9f5f1; }
+.sf-ping { fill: #3cc9ad; filter: drop-shadow(0 0 6px #3cc9ad); }
+.sf-out rect:first-child { fill: #fff; stroke: none; }
+.sf-bar-bg { fill: #eef1ef; } .sf-bar { fill: #e8a857; }
+.sf-out-3 rect.sf-trace { fill: #94a03e; }
+.sf-trace-t { fill: #fff; }
+@media (prefers-reduced-motion: reduce) { .sf-src rect { fill: rgb(255 255 255 / .06); } }
