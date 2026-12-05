@@ -6,15 +6,18 @@ const T = {
   fr: { eyebrow: 'Comment nous procédons', title: 'Le calcul du risque, étape par étape', intro: 'Les facteurs du dossier sont pondérés par la grille de votre établissement ; le niveau obtenu est expliqué, puis validé par un analyste.',
     cols: ['Les facteurs du dossier', 'Votre grille', 'Le résultat'], factors: [['Activité', '+18'], ['Pays et zones', '+12'], ['Produits et canaux', '+9'], ['Ancienneté de la relation', '+15']],
     grid: ['Grille de risque v3', 'Pondérations fixées par votre politique'], score: ['Niveau de risque', '54 / 100', 'Modéré'], decide: ['Analyste', 'Niveau validé', 'Motif saisi'], trace: 'Évaluation datée et historisée',
-    steps: [['Des facteurs pondérés par votre grille', 'Activité, pays, produits et ancienneté sont lus dans le dossier, puis pondérés selon votre politique, dans une version datée.'], ['Un niveau expliqué, facteur par facteur', 'Faible, modéré ou élevé : la contribution de chaque facteur est visible pour l’analyste et l’inspection.'], ['Une décision validée et historisée', 'L’analyste confirme ou ajuste le niveau avec un motif ; chaque évaluation est conservée.']] },
+    cards: { gauge: ['Niveau de risque', 'Modéré', 'Plus haut facteur', 'Pondéré'], hist: [['EV-1042', 'il y a 2 min', 'Nouvelle activité · import', 'Faible → Modéré'], ['EV-1041', 'il y a 1 h', 'Pays à haut risque ajouté', 'Modéré → Élevé'], ['EV-1040', 'hier', 'Revue périodique', 'Inchangé']], rule: ['SI', 'Pays', 'haut risque', 'ET', 'Activité', 'sensible', 'ALORS', ['Vigilance standard', 'Revue analyste', 'Vigilance renforcée']] },
+    steps: [['Repérer les clients à risque élevé', 'Activité, pays, produits et ancienneté sont pondérés par votre grille : le niveau ressort, avec le facteur qui pèse le plus.'], ['Une trace de chaque réévaluation', 'Chaque changement dans le dossier déclenche une nouvelle évaluation, datée, avec l’ancien et le nouveau niveau.'], ['Une politique appliquée partout', 'Vos règles décident de la suite : vigilance standard, revue par un analyste ou vigilance renforcée, dans toutes les agences.']] },
   en: { eyebrow: 'How we work', title: 'Risk scoring, step by step', intro: 'The file’s factors are weighted by your institution’s grid; the resulting level is explained, then approved by an analyst.',
     cols: ['Factors in the file', 'Your grid', 'The outcome'], factors: [['Activity', '+18'], ['Countries and areas', '+12'], ['Products and channels', '+9'], ['Length of relationship', '+15']],
     grid: ['Risk grid v3', 'Weights set by your policy'], score: ['Risk level', '54 / 100', 'Medium'], decide: ['Analyst', 'Level approved', 'Reason recorded'], trace: 'Assessment dated and logged',
-    steps: [['Factors weighted by your grid', 'Activity, countries, products and length of relationship are read from the file, then weighted by your policy, in a dated version.'], ['A level explained, factor by factor', 'Low, medium or high: each factor’s contribution is visible to the analyst and the inspection.'], ['A decision approved and logged', 'The analyst confirms or adjusts the level with a reason; every assessment is kept.']] },
+    cards: { gauge: ['Risk level', 'Medium', 'Top factor', 'Weighted'], hist: [['EV-1042', '2 min ago', 'New activity · import', 'Low → Medium'], ['EV-1041', '1 h ago', 'High-risk country added', 'Medium → High'], ['EV-1040', 'yesterday', 'Periodic review', 'Unchanged']], rule: ['IF', 'Country', 'high risk', 'AND', 'Activity', 'sensitive', 'THEN', ['Standard', 'Analyst review', 'Enhanced']] },
+    steps: [['Spot high-risk customers', 'Activity, countries, products and length of relationship are weighted by your grid: the level stands out, with the factor that weighs most.'], ['A record of every re-scoring', 'Every change in the file triggers a new, dated assessment, with the previous and new level.'], ['One policy, applied everywhere', 'Your rules decide what comes next: standard, analyst review or enhanced due diligence, in every branch.']] },
   ar: { eyebrow: 'كيف نعمل', title: 'حساب المخاطر خطوة بخطوة', intro: 'تُرجَّح عوامل الملف وفق شبكة مؤسستكم، ويُشرح المستوى الناتج ثم يصادق عليه محلل.',
     cols: ['عوامل الملف', 'شبكتكم', 'النتيجة'], factors: [['النشاط', '+18'], ['البلدان والمناطق', '+12'], ['المنتجات والقنوات', '+9'], ['أقدمية العلاقة', '+15']],
     grid: ['شبكة المخاطر v3', 'أوزان تحددها سياستكم'], score: ['مستوى المخاطر', '54 / 100', 'متوسط'], decide: ['المحلل', 'المستوى مُصادَق عليه', 'السبب مُدوَّن'], trace: 'تقييم مؤرَّخ ومؤرشف',
-    steps: [['عوامل ترجّحها شبكتكم', 'يُقرأ النشاط والبلدان والمنتجات وأقدمية العلاقة من الملف، ثم تُرجَّح وفق سياستكم في نسخة مؤرَّخة.'], ['مستوى مشروح عاملًا بعامل', 'منخفض أو متوسط أو مرتفع: مساهمة كل عامل ظاهرة للمحلل وللتفتيش.'], ['قرار مُصادَق عليه ومؤرشف', 'يؤكد المحلل المستوى أو يعدّله مع ذكر السبب، ويُحفظ كل تقييم.']] }
+    cards: { gauge: ['مستوى المخاطر', 'متوسط', 'أعلى عامل', 'مرجَّح'], hist: [['EV-1042', 'منذ دقيقتين', 'نشاط جديد · استيراد', 'منخفض ← متوسط'], ['EV-1041', 'منذ ساعة', 'إضافة بلد عالي المخاطر', 'متوسط ← مرتفع'], ['EV-1040', 'أمس', 'مراجعة دورية', 'دون تغيير']], rule: ['إذا', 'البلد', 'عالي المخاطر', 'و', 'النشاط', 'حساس', 'إذن', ['يقظة عادية', 'مراجعة المحلل', 'يقظة مشددة']] },
+    steps: [['رصد العملاء ذوي المخاطر المرتفعة', 'يُرجَّح النشاط والبلدان والمنتجات وأقدمية العلاقة وفق شبكتكم: يظهر المستوى مع العامل الأكثر تأثيرًا.'], ['أثر لكل إعادة تقييم', 'كل تغيير في الملف يطلق تقييمًا جديدًا مؤرَّخًا، مع المستوى السابق والجديد.'], ['سياسة تُطبَّق في كل مكان', 'تحدد قواعدكم الخطوة التالية: يقظة عادية أو مراجعة المحلل أو يقظة مشددة، في كل الوكالات.']] }
 };
 
 export function riskFlow(locale) {
@@ -26,7 +29,21 @@ export function riskFlow(locale) {
   const label = (y, i) => `<text x="${X(80)}" y="${y}" text-anchor="start" class="sf-col">${esc(t.cols[i])}</text>`;
   return `<section class="band screen-flow is-vertical risk-flow"><div class="wrap">
     <div class="sf-head"><p class="eyebrow">${esc(t.eyebrow)}</p><h2>${esc(t.title)}</h2><p>${esc(t.intro)}</p></div>
-    <ul class="rk-cols">${t.steps.map(([h, p], i) => `<li><span class="rk-ic" aria-hidden="true">${icon(['layers', 'chart', 'check'][i])}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ul>
+    <div class="rk-cards">
+      <article class="rk-card"><span class="rk-badge" aria-hidden="true">${icon('chart')}</span>
+        <div class="rk-mock rk-gauge"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="rk-arc-bg" d="M20 105 A80 80 0 0 1 180 105"/><path class="rk-arc" d="M20 105 A80 80 0 0 1 180 105" pathLength="100"/></svg>
+          <div class="rk-gauge-c"><b>54</b><span>${esc(t.cards.gauge[1])}</span></div>
+          <ul class="rk-kv"><li><span>${esc(t.cards.gauge[0])}</span><em class="is-warn">${esc(t.cards.gauge[1])}</em></li><li><span>${esc(t.cards.gauge[2])}</span><em>${esc(t.factors[0][0])} ${esc(t.factors[0][1])}</em></li></ul></div>
+        <h3>${esc(t.steps[0][0])}</h3><p>${esc(t.steps[0][1])}</p></article>
+      <article class="rk-card"><span class="rk-badge" aria-hidden="true">${icon('calendar')}</span>
+        <div class="rk-mock rk-hist">${t.cards.hist.map(([id, when, what, lvl], i) => `<div class="rk-row rk-row-${i + 1}"><p><b dir="ltr">${esc(id)}</b> <small>${esc(when)}</small></p><p><span>${esc(what)}</span><em class="${i === 1 ? 'is-high' : i === 0 ? 'is-warn' : ''}">${esc(lvl)}</em></p></div>`).join('')}</div>
+        <h3>${esc(t.steps[1][0])}</h3><p>${esc(t.steps[1][1])}</p></article>
+      <article class="rk-card"><span class="rk-badge" aria-hidden="true">${icon('layers')}</span>
+        <div class="rk-mock rk-rule"><small>${esc(t.cards.rule[0])}</small><p><span class="rk-sel">${esc(t.cards.rule[1])}</span><span class="rk-op">=</span><span class="rk-val">${esc(t.cards.rule[2])}</span></p>
+          <small>${esc(t.cards.rule[3])}</small><p><span class="rk-sel">${esc(t.cards.rule[4])}</span><span class="rk-op">=</span><span class="rk-val">${esc(t.cards.rule[5])}</span></p>
+          <small>${esc(t.cards.rule[6])}</small><p class="rk-then">${t.cards.rule[7].map((a, i) => `<span class="rk-act rk-act-${i + 1}">${esc(a)}</span>`).join('')}</p></div>
+        <h3>${esc(t.steps[2][0])}</h3><p>${esc(t.steps[2][1])}</p></article>
+    </div>
     <div class="rk-stage">
     <figure class="sf-figure"><svg viewBox="0 0 ${W} 770" role="img" aria-label="${esc(t.title)}">
       ${label(32, 0)}${label(292, 1)}${label(422, 2)}
