@@ -2304,3 +2304,27 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .screen-flow.is-vertical.is-steps .sf-grid { grid-template-columns: minmax(0, 1fr); }
 .screen-flow.is-vertical.is-steps .sf-steps { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 @media (max-width: 62rem) { .clm-hero.has-flow > .wrap { grid-template-columns: minmax(0, 1fr); } }
+/* Accueil : « Une connaissance approfondie du client » dans l'en-tête */
+.hero-kyc { margin-block-start: clamp(2.5rem, 5vw, 4rem); padding-block-start: clamp(2rem, 4vw, 3rem); border-block-start: 1px solid rgb(255 255 255 / .14); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 4vw, 4rem); }
+.hero-kyc h2 { color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin: 0 0 1rem; }
+.hero-kyc-head p { color: rgb(255 255 255 / .78); margin: 0 0 .8rem; line-height: 1.65; }
+.hero-kyc-head .hero-kyc-lead { color: #3cc9ad; font-weight: 600; }
+.hero-kyc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.hero-kyc-list li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 1rem; padding: 1.1rem 1.2rem; border-radius: 1rem; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .1); }
+.hero-kyc-n { inline-size: 2.4rem; block-size: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: #3cc9ad; color: #0f2f2b; font-weight: 700; }
+.hero-kyc-list h3 { color: #fff; font-size: 1.05rem; margin: 0 0 .35rem; line-height: 1.4; }
+.hero-kyc-list p { color: rgb(255 255 255 / .72); margin: 0; font-size: .95rem; line-height: 1.6; }
+@media (max-width: 62rem) { .hero-kyc { grid-template-columns: minmax(0, 1fr); } }
+.hero-kyc { border-block-start-color: rgb(22 58 51 / .12); }
+.hero-kyc h2 { color: #163a33; }
+.hero-kyc-head p { color: #4f6a64; }
+.hero-kyc-head .hero-kyc-lead { color: #0b6f5f; }
+.hero-kyc-list li { background: #fff; border-color: rgb(22 58 51 / .1); box-shadow: 0 12px 28px -24px rgb(15 47 42 / .5); }
+.hero-kyc-n { background: #e3f4ef; color: #0b6f5f; }
+.hero-kyc-list h3 { color: #163a33; }
+.hero-kyc-list p { color: #5b6f6a; }
+
+/* Accueil : en-tête sans vidéo, accroche seule */
+.hero-simple.is-call .hero-simple-grid { grid-template-columns: minmax(0, 1fr); }
+.hero-simple.is-call .hero-copy { max-inline-size: 60rem; }
+.hero-simple.is-call .hero-hook { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.05; }
