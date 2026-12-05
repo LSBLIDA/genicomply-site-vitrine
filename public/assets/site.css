@@ -2460,3 +2460,9 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .seg-menu .seg-el { inline-size: calc(100% + 1.1rem); box-sizing: border-box; }
 .seg-menu .seg-el .seg-tag { justify-content: flex-start; }
 .seg-menu .seg-el .seg-tag .icon { margin-inline-start: auto; }
+
+/* Accueil : la liste vient sous le titre */
+.hero-kyc.is-titles { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.hero-kyc.is-titles .hero-kyc-list.is-plain { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.hero-kyc.is-titles .hero-kyc-list.is-plain li { align-items: center; block-size: 100%; box-sizing: border-box; }
+@media (max-width: 62rem) { .hero-kyc.is-titles .hero-kyc-list.is-plain { grid-template-columns: minmax(0, 1fr); } }
