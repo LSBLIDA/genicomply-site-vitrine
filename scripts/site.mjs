@@ -289,7 +289,7 @@ function home(site, t, locale, articles) {
   const lc = diagramText[locale].lifecycle;
   const productHref = id => route(locale, id);
   return `<section class="hero hero-simple is-call"><div class="wrap hero-simple-grid">
-    <div class="hero-copy"><img class="hero-logo" src="/assets/brand/logo-hero.png" alt="${esc(site.name)}" width="1272" height="239">
+    <div class="hero-copy">
       <h1 class="hero-hook">${h.hook.map((line, i) => i === h.hook.length - 1 ? `<em>${esc(line)}</em>` : `<span>${esc(line)}</span>`).join(' ')}</h1>
       <div class="actions"><a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div>
     </div>
