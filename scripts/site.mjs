@@ -599,7 +599,7 @@ export function page(site, locale, key, articles, article) {
 ${header(site, t, locale, key, article)}
 <main id="main" tabindex="-1">${body}</main>
 ${footer(site, t, locale)}
-${key === 'home' ? assistant(t, locale) : ''}
+
 </body>
 </html>
 `;
