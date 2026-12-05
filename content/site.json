@@ -13,20 +13,77 @@
   "favicon": "/assets/brand/favicon-corporate.svg",
   "socialImage": "/assets/brand/social.png",
   "partners": [
-    { "name": "GENI COMPLY", "logo": "", "url": "" },
-    { "name": "Tadjeddine & Partners", "logo": "", "url": "" }
+    {
+      "name": "GENI COMPLY",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Tadjeddine & Partners",
+      "logo": "",
+      "url": ""
+    }
   ],
   "editorCredit": "",
   "legalApproved": false,
   "demoUrl": "",
   "socialLinks": [],
   "products": [
-    { "id": "genikyc", "name": "GeniKYC", "status": "development", "icon": "identity", "family": "onboarding", "enabled": true },
-    { "id": "geniocr", "name": "GeniOCR", "status": "development", "icon": "scan", "family": "onboarding", "enabled": true },
-    { "id": "genifraud", "name": "GeniFraud", "status": "development", "icon": "shield", "family": "onboarding", "enabled": true },
-    { "id": "geniscreen", "name": "GeniScreen", "status": "development", "icon": "search", "family": "screening", "enabled": true },
-    { "id": "genirisk", "name": "GeniRisk", "status": "development", "icon": "chart", "family": "screening", "enabled": true },
-    { "id": "genirevision", "name": "GeniRevision", "status": "upcoming", "icon": "calendar", "family": "monitoring", "enabled": true },
-    { "id": "geniaml", "name": "GeniAML", "status": "upcoming", "icon": "pulse", "family": "monitoring", "enabled": true }
+    {
+      "id": "genikyc",
+      "name": "GeniKYC",
+      "status": "development",
+      "icon": "identity",
+      "family": "onboarding",
+      "enabled": true
+    },
+    {
+      "id": "geniocr",
+      "name": "GeniOCR",
+      "status": "development",
+      "icon": "scan",
+      "family": "onboarding",
+      "enabled": true
+    },
+    {
+      "id": "genifraud",
+      "name": "GeniFraud",
+      "status": "development",
+      "icon": "shield",
+      "family": "onboarding",
+      "enabled": true
+    },
+    {
+      "id": "geniscreen",
+      "name": "GeniScreen",
+      "status": "development",
+      "icon": "search",
+      "family": "screening",
+      "enabled": false
+    },
+    {
+      "id": "genirisk",
+      "name": "GeniRisk",
+      "status": "development",
+      "icon": "chart",
+      "family": "screening",
+      "enabled": true
+    },
+    {
+      "id": "genirevision",
+      "name": "GeniRevision",
+      "status": "upcoming",
+      "icon": "calendar",
+      "family": "monitoring",
+      "enabled": true
+    },
+    {
+      "id": "geniaml",
+      "name": "GeniAML",
+      "status": "upcoming",
+      "icon": "pulse",
+      "family": "monitoring",
+      "enabled": true
+    }
   ]
 }

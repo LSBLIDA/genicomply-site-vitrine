@@ -2486,3 +2486,4 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .intro-paras .intro-kyc-list { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .45rem; }
 .intro-paras .intro-kyc-list li { font-size: .88rem; font-weight: 500; color: #4f6a64; }
 .intro-paras .intro-kyc-list { grid-template-columns: minmax(0, 1fr); flex-direction: column; }
+@media (min-width: 70rem) { .screen-flow.is-vertical.is-steps .sf-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

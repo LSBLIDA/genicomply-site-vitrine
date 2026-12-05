@@ -4,7 +4,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 
 const T = {
   fr: { label: 'Du dossier à la vigilance adaptée',
-    steps: [['Dossier client', 'GeniKYC'], ['Filtrage des listes', 'GeniScreen'], ['Facteurs de risque', 'GeniRisk'], ['Contrôle documentaire', 'GeniFraud'], ['Révision du dossier', 'GeniRevision']], ok: 'Reçu', run: 'Analyse', soon: 'À venir',
+    steps: [['Dossier client', 'GeniKYC'], ['Filtrage des listes', 'GeniKYC'], ['Facteurs de risque', 'GeniRisk'], ['Contrôle documentaire', 'GeniFraud'], ['Révision du dossier', 'GeniRevision']], ok: 'Reçu', run: 'Analyse', soon: 'À venir',
     levels: ['Faible', 'Modéré', 'Élevé'],
     cards: [['Vigilance allégée', ['Vérifications simplifiées', 'Exonération possible du BE']],
       ['Vigilance standard', ['Client et BE identifiés', 'Vérifiés avant l’entrée en relation']],
@@ -12,7 +12,7 @@ const T = {
     clients: [['Client S-0412', 'Score 18 / 100'], ['Client P-1187', 'Score 45 / 100'], ['Client E-0931', 'Score 78 / 100']],
     result: 'Niveau de risque', swipe: 'Faites défiler pour voir le résultat', note: 'Exemple illustratif, données fictives.' },
   en: { label: 'From the file to matching due diligence',
-    steps: [['Customer file', 'GeniKYC'], ['List screening', 'GeniScreen'], ['Risk factors', 'GeniRisk'], ['Document checks', 'GeniFraud'], ['File review', 'GeniRevision']], ok: 'Received', run: 'Analysing', soon: 'Coming soon',
+    steps: [['Customer file', 'GeniKYC'], ['List screening', 'GeniKYC'], ['Risk factors', 'GeniRisk'], ['Document checks', 'GeniFraud'], ['File review', 'GeniRevision']], ok: 'Received', run: 'Analysing', soon: 'Coming soon',
     levels: ['Low', 'Medium', 'High'],
     cards: [['Simplified due diligence', ['Simplified checks', 'BO exemption possible']],
       ['Standard due diligence', ['Customer and BO identified', 'Verified before onboarding']],
@@ -20,7 +20,7 @@ const T = {
     clients: [['Customer S-0412', 'Score 18 / 100'], ['Customer P-1187', 'Score 45 / 100'], ['Customer E-0931', 'Score 78 / 100']],
     result: 'Risk level', swipe: 'Scroll to see the result', note: 'Illustrative example, fictitious data.' },
   ar: { label: 'من الملف إلى اليقظة الملائمة',
-    steps: [['ملف العميل', 'GeniKYC'], ['الفحص على القوائم', 'GeniScreen'], ['عوامل المخاطر', 'GeniRisk'], ['التحقق من الوثائق', 'GeniFraud'], ['مراجعة الملف', 'GeniRevision']], ok: 'مستلم', run: 'تحليل', soon: 'قادم',
+    steps: [['ملف العميل', 'GeniKYC'], ['الفحص على القوائم', 'GeniKYC'], ['عوامل المخاطر', 'GeniRisk'], ['التحقق من الوثائق', 'GeniFraud'], ['مراجعة الملف', 'GeniRevision']], ok: 'مستلم', run: 'تحليل', soon: 'قادم',
     levels: ['منخفض', 'متوسط', 'مرتفع'],
     cards: [['يقظة مخففة', ['تحققات مبسطة', 'إعفاء ممكن من تحديد المستفيد']],
       ['يقظة عادية', ['تحديد العميل والمستفيد الفعلي', 'التحقق قبل الدخول في العلاقة']],

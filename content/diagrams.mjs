@@ -16,7 +16,7 @@ export default {
       audit: 'Journal d’audit',
       entries: [
         ['09:42', 'Analyste conformité', 'Correspondance écartée : homonyme, motif enregistré', 'human'],
-        ['09:31', 'GeniScreen', '2 correspondances potentielles à qualifier', 'auto'],
+        ['09:31', 'GeniKYC', '2 correspondances potentielles à qualifier', 'auto'],
         ['09:15', 'Chargé de clientèle', 'Dossier KYB-0288 transmis pour validation', 'human']
       ],
       kinds: { human: 'Humain', auto: 'Automatique' }
@@ -99,7 +99,7 @@ export default {
       audit: 'Audit trail',
       entries: [
         ['09:42', 'Compliance analyst', 'Match dismissed: namesake, reason recorded', 'human'],
-        ['09:31', 'GeniScreen', '2 potential matches to review', 'auto'],
+        ['09:31', 'GeniKYC', '2 potential matches to review', 'auto'],
         ['09:15', 'Relationship manager', 'KYB file 0288 sent for approval', 'human']
       ],
       kinds: { human: 'Human', auto: 'Automated' }
@@ -182,7 +182,7 @@ export default {
       audit: 'سجل التدقيق',
       entries: [
         ['09:42', 'محلل الامتثال', 'استبعاد تطابق: تشابه أسماء، مع تسجيل السبب', 'human'],
-        ['09:31', 'GeniScreen', 'حالتا تطابق محتملتان للدراسة', 'auto'],
+        ['09:31', 'GeniKYC', 'حالتا تطابق محتملتان للدراسة', 'auto'],
         ['09:15', 'المكلّف بالعلاقة مع العملاء', 'إحالة ملف المؤسسة 0288 إلى الاعتماد', 'human']
       ],
       kinds: { human: 'بشري', auto: 'آلي' }
