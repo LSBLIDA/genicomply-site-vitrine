@@ -384,7 +384,7 @@ function productPage(site, t, locale, product) {
   if (clm) {
     const wave = ys => 'M0 ' + ys[0] + ys.slice(1).map((y, k) => ` C${k * 120 + 60} ${ys[k]} ${k * 120 + 60} ${y} ${(k + 1) * 120} ${y}`).join('');
     const shapes = [[220, 140, 260, 110, 210, 150], [150, 250, 120, 240, 130, 230], [260, 170, 200, 270, 160, 200], [220, 140, 260, 110, 210, 150]].map(wave);
-    const pills = `<svg class="clm-line" viewBox="0 0 600 360" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="clm-line-g" x1="0" x2="1"><stop offset="0" stop-color="#8fe3cf"/><stop offset=".5" stop-color="#3cc9ad"/><stop offset="1" stop-color="#0e9a7e"/></linearGradient></defs>
+    const pills = `<svg class="clm-line" viewBox="0 0 600 360" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="clm-line-g" x1="0" x2="1"><stop offset="0" stop-color="#6ff2cc"/><stop offset=".5" stop-color="#1fd8a4"/><stop offset="1" stop-color="#0bb886"/></linearGradient></defs>
       <path class="clm-line-glow" d="${shapes[0]}"><animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="${shapes.join(';')}"/></path>
       <path class="clm-line-main" d="${shapes[0]}"><animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="${shapes.join(';')}"/></path></svg>`;
     const hero = `<section class="page-hero product-hero clm-hero"><div class="wrap">

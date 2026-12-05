@@ -2308,3 +2308,6 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 [dir="rtl"] .clm-line { transform: scaleX(-1); }
 @media (prefers-reduced-motion: reduce) { .clm-line animate { display: none; } }
 @media (max-width: 40rem) { .clm-pills.is-line { block-size: 9rem; } }
+.clm-line-main { stroke-width: 14; }
+.clm-line-glow { stroke: #1fd8a4; stroke-width: 40; opacity: .22; filter: blur(10px); }
+.clm-pills.is-line { margin-inline: -1rem; }
