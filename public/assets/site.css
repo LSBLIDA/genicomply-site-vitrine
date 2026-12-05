@@ -2214,3 +2214,34 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .risk-flow .sf-out-1 rect:first-child { height: 132px; }
 @media (prefers-reduced-motion: reduce) { .rk-needle { animation: none; } }
 [dir="rtl"] .rk-gauge svg { transform: scaleX(-1); }
+
+/* GeniRisk : du dossier au niveau de risque (schéma horizontal) */
+.kf-figure { margin-block-start: 2.4rem; }
+.kf-scroll { overflow-x: auto; }
+.kf-scroll svg { min-inline-size: 860px; }
+.kf-box { fill: #fff; stroke: rgb(22 58 51 / .1); }
+.kf-n { font-size: 13px; fill: #8a979f; }
+.kf-ico { fill: #e3f4ef; }
+.kf-l { font-size: 16px; font-weight: 500; fill: #163a33; }
+.kf-st { font-size: 14px; } .kf-st-ok { fill: #0b6f5f; } .kf-st-run { fill: #0b9e86; font-weight: 600; }
+.kf-step.is-run .kf-box { stroke: #0b9e86; stroke-width: 1.5; }
+.kf-step.is-todo .kf-box { fill: rgb(255 255 255 / .07); stroke: rgb(255 255 255 / .14); } .kf-step.is-todo .kf-l { fill: rgb(255 255 255 / .6); } .kf-step.is-todo .kf-ico { fill: rgb(255 255 255 / .1); }
+.kf-n { fill: rgb(255 255 255 / .55); }
+.kf-ic-ok, .kf-ic-ko { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.kf-ic-ok { stroke: #0b9e86; } .kf-ic-ko { stroke: #d9776f; }
+.kf-ic-warn path { fill: none; stroke: #e8a857; stroke-width: 2; stroke-linejoin: round; } .kf-ic-warn line { stroke: #e8a857; stroke-width: 2; stroke-linecap: round; }
+.kf-spin { fill: none; stroke: #0b9e86; stroke-width: 2.4; stroke-dasharray: 60 40; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: kfSpin 1.1s linear infinite; }
+@keyframes kfSpin { to { transform: rotate(360deg); } }
+.kf-node { fill: #b8c4c0; }
+.kf-pill rect { fill: #fff; stroke: rgb(22 58 51 / .14); } .kf-pl { font-size: 15px; font-weight: 600; fill: #163a33; }
+.kf-dot.is-ok { fill: #0b9e86; } .kf-dot.is-warn { fill: #e8a857; } .kf-dot.is-ko { fill: #d9776f; }
+.kf-ch { font-size: 14px; font-weight: 600; fill: #163a33; } .kf-ci { font-size: 13px; fill: #5b6f6a; } .kf-more { font-size: 13px; font-weight: 600; fill: #163a33; }
+.kf-lvl { font-size: 20px; font-weight: 700; fill: #163a33; }
+.kf-alert { fill: #fbeed6; } .kf-al { font-size: 12px; font-weight: 600; fill: #9a6412; }
+.kf-pill, .kf-card { animation: kfPulse 6s ease-in-out infinite; }
+.kf-pill-1, .kf-card-1 { animation-delay: 0s; } .kf-pill-2, .kf-card-2 { animation-delay: 2s; } .kf-pill-3, .kf-card-3 { animation-delay: 4s; }
+@keyframes kfPulse { 0%, 100% { opacity: .82; } 12%, 30% { opacity: 1; } 45% { opacity: .82; } }
+.kf-pill-2 rect, .kf-card-2 .kf-box { stroke: #e8a857; stroke-width: 1.5; }
+.kf-result { animation: kfPulse 6s ease-in-out infinite; animation-delay: 2.4s; }
+.kf-note { margin-block-start: .8rem; font-size: .85rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .kf-spin, .kf-pill, .kf-card, .kf-result { animation: none; opacity: 1; } }

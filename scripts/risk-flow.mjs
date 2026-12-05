@@ -1,5 +1,6 @@
 // GeniRisk : comment le niveau de risque est calculé (schéma vertical animé, données fictives).
 import { icon } from './icons.mjs';
+import { riskDecision } from './risk-decision.mjs';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const T = {
@@ -48,25 +49,6 @@ export function riskFlow(locale) {
           <small>${esc(t.cards.rule[6])}</small><p class="rk-then">${t.cards.rule[7].map((a, i) => `<span class="rk-act rk-act-${i + 1}">${esc(a)}</span>`).join('')}</p></div>
         <h3>${esc(t.steps[2][0])}</h3><p>${esc(t.steps[2][1])}</p></article>
     </div>
-    <div class="rk-stage">
-    <figure class="sf-figure"><svg viewBox="0 0 ${W} 770" role="img" aria-label="${esc(t.title)}">
-      ${label(32, 0)}${label(292, 1)}${label(422, 2)}
-      ${paths.map((d, i) => `<path class="sf-line" d="${d}"/><circle class="sf-dot" r="5"><animateMotion dur="2.2s" begin="${(i * 0.35).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`).join('')}
-      <path class="sf-line is-back" d="${down}"/><circle class="sf-dot is-back" r="5"><animateMotion dur="1.4s" begin="1.2s" repeatCount="indefinite" path="${down}"/></circle>
-      ${fy.map((y, i) => `<g class="sf-src sf-src-${i + 1}"><rect x="${R(80, 400)}" y="${y}" width="400" height="40" rx="20"/><circle cx="${X(102)}" cy="${y + 20}" r="6.5" class="sf-ping"/>
-        <text x="${X(120)}" y="${y + 25}" text-anchor="start" class="sf-src-t">${esc(t.factors[i][0])}</text><text x="${X(460)}" y="${y + 25}" text-anchor="${rtl ? 'start' : 'end'}" direction="ltr" class="sf-w">${esc(t.factors[i][1])}</text></g>`).join('')}
-      <g class="sf-file"><rect x="${R(80, 400)}" y="306" width="400" height="70" rx="16"/>
-        <text x="${X(cx)}" y="336" text-anchor="middle" class="sf-h">${esc(t.grid[0])}</text><text x="${X(cx)}" y="360" text-anchor="middle" class="sf-s">${esc(t.grid[1])}</text></g>
-      <g class="sf-out sf-out-1"><rect x="${R(80, 400)}" y="436" width="400" height="124" rx="16"/>
-        <text x="${X(104)}" y="466" text-anchor="start" class="sf-k">${esc(t.score[0])}</text><text x="${X(104)}" y="504" text-anchor="${rtl ? 'end' : 'start'}" direction="ltr" class="sf-big">${esc(t.score[1])}</text>
-        <rect class="sf-tag is-warn" x="${R(364, 92)}" y="482" width="92" height="28" rx="14"/><text x="${X(410)}" y="501" text-anchor="middle" class="sf-tag-t">${esc(t.score[2])}</text>
-        ${[0, 1, 2].map(k => `<rect class="sf-lvl sf-lvl-${k + 1}" x="${R(104 + k * 119, 114)}" y="524" width="114" height="8" rx="4"/><text x="${X(104 + k * 119 + 57)}" y="549" text-anchor="middle" class="sf-lvl-t${k === 1 ? ' is-on' : ''}">${esc(t.cards.levels[k])}</text>`).join('')}
-        <path class="sf-mark" d="M${X(294)} 520 l-6 -9 h12 z"/></g>
-      <g class="sf-out sf-out-2"><rect x="${R(80, 400)}" y="574" width="400" height="104" rx="16"/>
-        <text x="${X(104)}" y="606" text-anchor="start" class="sf-k">${esc(t.decide[0])}</text><text x="${X(104)}" y="636" text-anchor="start" class="sf-h">${esc(t.decide[1])}</text>
-        <text x="${X(104)}" y="660" text-anchor="start" class="sf-s">${esc(t.decide[2])}</text></g>
-      <g class="sf-out sf-out-3"><rect class="sf-trace" x="${R(80, 400)}" y="692" width="400" height="44" rx="22"/><text x="${X(cx)}" y="720" text-anchor="middle" class="sf-trace-t">${esc(t.trace)}</text></g>
-    </svg></figure>
-    </div>
+    ${riskDecision(locale)}
   </div></section>`;
 }
