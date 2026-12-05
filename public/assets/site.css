@@ -2080,3 +2080,12 @@ button, input, select { font-family: inherit; }
 
 /* Plus aucun liseré doré sur les photos */
 .clm-pipe-3 { outline: none; }
+
+/* Trois grands tubes, photo moins découpée */
+.clm-pipe-4 { display: none; }
+.clm-pipe-1 { left: 3.95%; top: 13.33%; width: 27.63%; height: 73.33%; }
+.clm-pipe-1 img { width: 361.90%; height: 136.36%; left: -14.29%; top: -18.18%; }
+.clm-pipe-2 { left: 36.18%; top: 3.33%; width: 27.63%; height: 80.00%; }
+.clm-pipe-2 img { width: 361.90%; height: 125.00%; left: -130.95%; top: -4.17%; }
+.clm-pipe-3 { left: 68.42%; top: 18.33%; width: 27.63%; height: 73.33%; }
+.clm-pipe-3 img { width: 361.90%; height: 136.36%; left: -247.62%; top: -25.00%; }
