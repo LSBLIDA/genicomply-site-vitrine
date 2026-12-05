@@ -1989,3 +1989,22 @@ button, input, select { font-family: inherit; }
 @media (max-width: 40rem) { .sf-steps { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .sf-ping, .sf-out { animation: none; opacity: 1; } .sf-dot { display: none; } }
 .sf-out-3 rect.sf-trace { fill: #163a33; stroke: none; }
+
+/* Animation renforcée du filtrage */
+.sf-line { animation: sfFlow 1.2s linear infinite; }
+@keyframes sfFlow { to { stroke-dashoffset: -16; } }
+.sf-chip { animation: sfChip 3.6s ease-in-out infinite; }
+.sf-chip-2 { animation-delay: 1.2s; } .sf-chip-3 { animation-delay: 2.4s; }
+@keyframes sfChip { 0%, 40%, 100% { fill: #e3f4ef; } 12%, 28% { fill: #a8e6d6; } }
+.sf-src rect { animation: sfSrc 2.4s ease-in-out infinite; }
+.sf-src-2 rect { animation-delay: .35s; } .sf-src-3 rect { animation-delay: .7s; } .sf-src-4 rect { animation-delay: 1.05s; }
+@keyframes sfSrc { 0%, 55%, 100% { fill: #fff; stroke: rgb(11 158 134 / .3); } 72% { fill: #e3f4ef; stroke: #0b9e86; } }
+.sf-bar-bg { fill: #eef1ef; }
+.sf-bar { fill: #e8a857; transform-box: fill-box; transform-origin: left center; animation: sfBar 7.2s ease-out infinite; }
+[dir="rtl"] .sf-bar { transform-origin: right center; }
+@keyframes sfBar { 0%, 8% { transform: scaleX(0); } 24%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.sf-out { transform-box: fill-box; }
+@keyframes sfOut { 0%, 10% { opacity: .2; transform: translateX(14px); } 20%, 90% { opacity: 1; transform: none; } 100% { opacity: .2; transform: translateX(14px); } }
+[dir="rtl"] .sf-out { animation-name: sfOutRtl; }
+@keyframes sfOutRtl { 0%, 10% { opacity: .2; transform: translateX(-14px); } 20%, 90% { opacity: 1; transform: none; } 100% { opacity: .2; transform: translateX(-14px); } }
+@media (prefers-reduced-motion: reduce) { .sf-line, .sf-chip, .sf-src rect, .sf-bar { animation: none; } .sf-out { transform: none; } }

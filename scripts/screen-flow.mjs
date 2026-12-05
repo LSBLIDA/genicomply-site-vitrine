@@ -32,11 +32,12 @@ export function screenFlow(locale) {
       <path class="sf-line is-back" d="${back}"/><circle class="sf-dot is-back" r="5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="${back}"/></circle>
       <g class="sf-file"><rect x="${X(fileCx - 110) - (rtl ? 220 : 0)}" y="95" width="220" height="190" rx="18"/>
         <text x="${X(fileCx)}" y="132" text-anchor="middle" class="sf-h">${esc(t.file)}</text>
-        ${t.people.map((p, i) => `<rect class="sf-chip" x="${X(fileCx - 90) - (rtl ? 180 : 0)}" y="${150 + i * 40}" width="180" height="30" rx="15"/><text x="${X(fileCx)}" y="${170 + i * 40}" text-anchor="middle" class="sf-chip-t">${esc(p)}</text>`).join('')}</g>
+        ${t.people.map((p, i) => `<rect class="sf-chip sf-chip-${i + 1}" x="${X(fileCx - 90) - (rtl ? 180 : 0)}" y="${150 + i * 40}" width="180" height="30" rx="15"/><text x="${X(fileCx)}" y="${170 + i * 40}" text-anchor="middle" class="sf-chip-t">${esc(p)}</text>`).join('')}</g>
       ${srcY.map((y, i) => `<g class="sf-src sf-src-${i + 1}"><rect x="${X(srcX - 140) - (rtl ? 290 : 0)}" y="${y - 24}" width="290" height="48" rx="24"/><circle cx="${X(srcX - 116)}" cy="${y}" r="7" class="sf-ping"/><text x="${X(srcX - 100)}" y="${y + 5}" text-anchor="${A('start')}" class="sf-src-t">${esc(t.sources[i])}</text></g>`).join('')}
       <g class="sf-out sf-out-1"><rect x="${X(outX - 110) - (rtl ? 220 : 0)}" y="96" width="220" height="108" rx="16"/>
         <text x="${X(outX - 90)}" y="126" text-anchor="${A('start')}" class="sf-k">${esc(t.match[0])}</text><text x="${X(outX - 90)}" y="154" text-anchor="${A('start')}" class="sf-h">${esc(t.match[1])}</text>
-        <rect class="sf-tag is-warn" x="${X(outX - 90) - (rtl ? 110 : 0)}" y="168" width="110" height="24" rx="12"/><text x="${X(outX - 35)}" y="185" text-anchor="middle" class="sf-tag-t">${esc(t.match[2])}</text></g>
+        <rect class="sf-bar-bg" x="${X(outX - 90) - (rtl ? 180 : 0)}" y="162" width="180" height="6" rx="3"/><rect class="sf-bar" x="${X(outX - 90) - (rtl ? 156.6 : 0)}" y="162" width="156.6" height="6" rx="3"/>
+        <rect class="sf-tag is-warn" x="${X(outX - 90) - (rtl ? 110 : 0)}" y="174" width="110" height="24" rx="12"/><text x="${X(outX - 35)}" y="191" text-anchor="middle" class="sf-tag-t">${esc(t.match[2])}</text></g>
       <g class="sf-out sf-out-2"><rect x="${X(outX - 110) - (rtl ? 220 : 0)}" y="218" width="220" height="100" rx="16"/>
         <text x="${X(outX - 90)}" y="248" text-anchor="${A('start')}" class="sf-k">${esc(t.decide[0])}</text><text x="${X(outX - 90)}" y="276" text-anchor="${A('start')}" class="sf-h">${esc(t.decide[1])}</text>
         <text x="${X(outX - 90)}" y="300" text-anchor="${A('start')}" class="sf-s">${esc(t.decide[2])}</text></g>
