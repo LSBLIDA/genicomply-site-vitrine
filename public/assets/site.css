@@ -2412,3 +2412,13 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .kf-st-soon { fill: #8a6d16; font-weight: 600; }
 .kf-run.is-ok { fill: #3cc9ad; } .kf-run.is-warn { fill: #e8a857; } .kf-run.is-ko { fill: #e48b80; }
 @media (prefers-reduced-motion: reduce) { .kf-run, .kf-flow { display: none; } }
+
+/* GeniScreen : étape GeniFraud avant le filtrage */
+.sf-fraud > rect:first-child { fill: #fff; stroke: rgb(22 58 51 / .1); }
+.sf-fraud-ic { fill: #fbe4e1; }
+.sf-fraud-ck { fill: none; stroke: #b4483d; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; animation: sfCheck 3s ease-in-out infinite; }
+@keyframes sfCheck { 0%, 15% { stroke-dashoffset: 24; } 40%, 100% { stroke-dashoffset: 0; } }
+.sf-tag.is-fraud { fill: #fbe4e1; } .sf-tag-t.is-fraud { fill: #b4483d; }
+.screen-flow.is-vertical .sf-fraud .sf-h { font-size: 17px; }
+@media (prefers-reduced-motion: reduce) { .sf-fraud-ck { animation: none; stroke-dashoffset: 0; } }
+@media (min-width: 70rem) { .screen-flow.is-vertical.is-steps .sf-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
