@@ -441,25 +441,38 @@ initDemos(document);
   for (const video of document.querySelectorAll('video[autoplay]')) { video.removeAttribute('autoplay'); video.pause(); }
 })();
 
-// Menu Secteurs : le secteur survolé ou ciblé affiche ses segments, le segment choisi affiche ses solutions.
+// Menu Secteurs : un clic sur un secteur bascule sur ses segments, un clic sur un segment bascule sur ses solutions.
+// (Le survol ne change plus rien ; la page du secteur reste accessible par le lien « Comment GENI aide… ».)
 (() => {
   for (const menu of document.querySelectorAll('[data-seg-menu]')) {
     const show = (sector, item) => {
-      for (const a of menu.querySelectorAll('[data-seg-sector]')) a.classList.toggle('is-active', a.dataset.segSector === sector);
+      for (const a of menu.querySelectorAll('[data-seg-sector]')) { const on = a.dataset.segSector === sector; a.classList.toggle('is-active', on); a.setAttribute('aria-pressed', String(on)); }
       for (const pane of menu.querySelectorAll('[data-seg-pane]')) pane.hidden = pane.dataset.segPane !== sector;
       const target = item || `${sector}-0`;
       for (const b of menu.querySelectorAll('[data-seg-item]')) { const on = b.dataset.segItem === target; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); }
       for (const sol of menu.querySelectorAll('[data-seg-sol]')) sol.hidden = sol.dataset.segSol !== target;
     };
     for (const a of menu.querySelectorAll('[data-seg-sector]')) {
-      a.addEventListener('mouseenter', () => show(a.dataset.segSector));
-      a.addEventListener('focus', () => show(a.dataset.segSector));
+      a.setAttribute('role', 'button');
+      a.setAttribute('aria-pressed', String(a.classList.contains('is-active')));
+      a.addEventListener('click', event => { event.preventDefault(); show(a.dataset.segSector); });
     }
     for (const b of menu.querySelectorAll('[data-seg-item]')) {
-      const pick = () => show(b.dataset.segItem.split('-')[0], b.dataset.segItem);
-      b.addEventListener('click', pick);
-      b.addEventListener('mouseenter', pick);
-      b.addEventListener('focus', pick);
+      b.addEventListener('click', () => show(b.dataset.segItem.split('-')[0], b.dataset.segItem));
+    }
+    // Onglets « Par secteur » / « Par module »
+    for (const tab of menu.querySelectorAll('[data-seg-view]')) {
+      tab.addEventListener('click', () => {
+        for (const t of menu.querySelectorAll('[data-seg-view]')) { const on = t === tab; t.classList.toggle('is-active', on); t.setAttribute('aria-pressed', String(on)); }
+        for (const pane of menu.querySelectorAll('[data-seg-view-pane]')) pane.hidden = pane.dataset.segViewPane !== tab.dataset.segView;
+      });
     }
   }
+})();
+
+// Contexte réglementaire : le lien d'une page Secteur ouvre directement les textes de ce secteur.
+(() => {
+  const open = () => { const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && target.matches('details.sector-ref')) { for (const d of document.querySelectorAll('details.sector-ref')) d.open = d === target; target.scrollIntoView({ block: 'start' }); } };
+  open(); window.addEventListener('hashchange', open);
 })();

@@ -123,11 +123,11 @@ test('Familles de produits, textes de référence et contexte réglementaire', (
     for (const product of site.products.filter(p => p.enabled)) {
       assert.ok(solutions.includes(`href="${route(locale, product.id)}"`), `${locale} ${product.id}`);
       const sheet = rendered.get(artifact(locale, product.id));
-      assert.equal(sheet.match(/<details class="faq"( open)?>/g)?.length, 6, `${locale} ${product.id} FAQ`);
-      assert.equal(sheet.match(/class="reference-list"[\s\S]*?<\/ul>/)[0].match(/<li>/g).length, productReferences[product.id].length);
-      assert.ok(sheet.includes(`href="${route(locale, 'regulation')}"`));
-      assert.equal(sheet.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, copy[locale].aml[product.id].length, `${locale} ${product.id} volet LCB-FT`);
-      assert.match(sheet, /<ol class="roadmap">[\s\S]*?aria-current="step"/, `${locale} ${product.id} feuille de route`);
+      assert.doesNotMatch(sheet, /<details class="faq"/, `${locale} ${product.id} : questions retirées des fiches`);
+      assert.doesNotMatch(sheet, /class="reference-list"|<ol class="obligation-map">/, `${locale} ${product.id} : textes de loi regroupés dans le contexte réglementaire`);
+      const regulationPage = rendered.get(artifact(locale, 'regulation'));
+      for (const id of productReferences[product.id]) assert.ok(regulationPage.includes(`href="${references[id].url.replace(/&/g, '&amp;')}"`), `${locale} ${product.id} : ${id} présent dans le contexte réglementaire`);
+      assert.doesNotMatch(sheet, /<ol class="roadmap">/, `${locale} ${product.id} : « Où en est » retiré des fiches`);
     }
     const regulation = rendered.get(artifact(locale, 'regulation'));
     for (const [id, { url }] of Object.entries(references)) assert.ok(regulation.includes(`href="${url.replace(/&/g, '&amp;')}"`), `${locale} ${id}`);
@@ -193,9 +193,9 @@ test('Parcours : profils, autodiagnostic, visite guidée et Centre de réponses'
     assert.equal(tour.match(/class="fbv"/g)?.length, 7);
     for (const key of ['bank', 'finance', 'fintech', 'insurance']) {
       const page = rendered.get(artifact(locale, key));
-      assert.equal(page.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 4, `${locale} ${key} obligations`);
-      assert.match(page, /class="sector-regulator"/);
-      assert.match(page, /class="fbv"/, `${locale} ${key} illustration`);
+      assert.equal(page.match(/<ol class="clm-steps">[\s\S]*?<\/ol>/)?.[0].match(/<li>/g).length, 5, `${locale} ${key} : cinq points`);
+      assert.match(page, /class="subsection clm-acc sector-acc"/, `${locale} ${key} : modules en accordéon`);
+      assert.doesNotMatch(page, /class="obligation-map"/, `${locale} ${key} : ancienne page retirée`);
       assert.ok(home.includes(`href="${route(locale, key)}"`), `${locale} carte ${key}`);
     }
     assert.equal(rendered.get(artifact(locale, 'sectors')).match(/<table class="sector-matrix">[\s\S]*?<\/table>/)[0].match(/<tr>/g).length, 1 + site.products.filter(p => p.enabled).length);

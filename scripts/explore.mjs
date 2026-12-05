@@ -99,19 +99,85 @@ export function answersContent(site, locale, ctx) {
     </div>`;
 }
 
+const SECTOR_REFS = {
+  fr: { eyebrow: 'Par secteur', title: 'Textes de référence par secteur', intro: 'Pour chaque secteur : l’autorité de contrôle et les textes qui encadrent la connaissance client et la LCB-FT.', link: 'Textes de référence de ce secteur (contexte réglementaire)' },
+  en: { eyebrow: 'By sector', title: 'Reference texts by sector', intro: 'For each sector: the supervisory authority and the texts governing customer due diligence and AML/CFT.', link: 'Reference texts for this sector (regulatory context)' },
+  ar: { eyebrow: 'حسب القطاع', title: 'النصوص المرجعية حسب القطاع', intro: 'لكل قطاع: سلطة الرقابة والنصوص التي تؤطّر معرفة العملاء ومكافحة غسل الأموال وتمويل الإرهاب.', link: 'النصوص المرجعية لهذا القطاع (السياق التنظيمي)' }
+};
+
+// Rubrique juridique : textes de référence et autorité de contrôle de chaque secteur (retirés des pages Secteurs).
+export function sectorReferences(locale, ctx) {
+  const l = sectorText[locale].labels, cards = sectorText[locale].cards, g = SECTOR_REFS[locale];
+  return `<section class="band soft" id="textes-secteurs"><div class="wrap"><div class="section-intro"><p class="eyebrow">${esc(g.eyebrow)}</p><h2>${esc(g.title)}</h2><p>${esc(g.intro)}</p></div>
+    <div class="sector-refs">${sectorOrder.map(key => { const d = sectorText[locale].detail[key];
+      return `<details class="sector-ref" id="textes-${key}"><summary><span class="acc-sign" aria-hidden="true"></span><b>${esc(cards[key][0])}</b><small>${esc(d.regulator)}</small></summary>
+        <div class="sector-ref-body"><p class="sector-regulator">${icon('bank')}<span><b>${esc(l.regulator)} :</b> ${esc(d.regulator)}</span></p>
+        ${d.legal ? `<aside class="legal-status"><p class="legal-status-title">${icon('bank')}${esc(d.legal[0])}</p><p>${esc(d.legal[1])}</p></aside>` : ''}
+        <div class="reference-group"><h3>${esc(l.refs)}</h3>${ctx.refs(sectorExtras[key].refs)}</div></div></details>`; }).join('')}</div>
+  </div></section>`;
+}
+
+// Section « Ce que GENI change » façon fiche GeniKYC (titre à gauche, cinq points sur une piste) : les quatre secteurs.
+const SECTOR_POWER = {
+  bank: {
+    fr: ["Ce que GENI change pour les banques", "Des dossiers complets dans tout le réseau, et des décisions prouvées lors d’une inspection.", [["Une entrée en relation homogène", "Les mêmes pièces par segment, du particulier à l’entreprise, dans toutes les agences."], ["Des bénéficiaires effectifs identifiés", "Pour chaque société cliente, représentants, associés et bénéficiaires effectifs sont rattachés au dossier."], ["Un filtrage sans délai", "Clients et bénéficiaires effectifs sont confrontés aux listes de sanctions et de PPE, à l’ouverture et à chaque mise à jour."], ["Des révisions pilotées selon le risque", "Avec GeniRevision, à venir : campagnes par niveau de risque et retards visibles par agence avant l’échéance."], ["La preuve pour l’inspection", "Chaque contrôle et chaque décision gardent leur auteur, leur date et leur motif."]]],
+    en: ["What GENI changes for banks", "Complete files across the whole network, and decisions you can prove during an inspection.", [["Consistent onboarding", "The same documents by segment, from individuals to companies, in every branch."], ["Beneficial owners identified", "For every corporate customer, representatives, partners and beneficial owners are linked to the file."], ["Screening without delay", "Customers and beneficial owners are checked against sanctions and PEP lists, at onboarding and at every update."], ["Reviews driven by risk", "With GeniRevision, coming soon: campaigns by risk level and delays visible by branch before the due date."], ["Evidence for the inspection", "Every check and every decision keeps its author, date and reason."]]],
+    ar: ["ما الذي يغيّره GENI للبنوك", "ملفات مكتملة في كامل الشبكة، وقرارات يمكن إثباتها عند التفتيش.", [["دخول متجانس في العلاقة", "الوثائق نفسها حسب الشريحة، من الفرد إلى المؤسسة، في كل الوكالات."], ["مستفيدون فعليون محدَّدون", "لكل شركة عميلة، يُربط الممثلون والشركاء والمستفيدون الفعليون بالملف."], ["فحص دون تأخير", "يُقارَن العملاء والمستفيدون الفعليون بقوائم العقوبات والمعرّضين سياسيًا، عند الفتح وعند كل تحديث."], ["مراجعات حسب المخاطر", "مع GeniRevision القادم: حملات حسب مستوى المخاطر وتأخيرات ظاهرة لكل وكالة قبل الأجل."], ["الدليل أمام التفتيش", "يحتفظ كل فحص وكل قرار بصاحبه وتاريخه وسببه."]]],
+  },
+  finance: {
+    fr: ["Ce que GENI change pour les établissements financiers", "Leasing et crédit spécialisé : clients entreprises, associés et garants vérifiés avec la même rigueur.", [["Des dossiers entreprises complets", "Statuts, registre du commerce et pièces des dirigeants sont lus et rangés dans un seul dossier."], ["Associés et bénéficiaires effectifs identifiés", "La chaîne de détention et le seuil de 25 % sont pris en compte pour chaque société cliente."], ["Les garants vérifiés eux aussi", "Garants et représentants rattachés au dossier sont confrontés aux listes, au même titre que le client."], ["Un risque noté selon votre grille", "Activité, pays et nature du financement pèsent dans le niveau, expliqué facteur par facteur."], ["La preuve pour l’inspection", "Chaque contrôle et chaque décision gardent leur auteur, leur date et leur motif."]]],
+    en: ["What GENI changes for financial institutions", "Leasing and specialised lending: corporate customers, partners and guarantors checked with the same rigour.", [["Complete corporate files", "Articles of association, trade register and directors’ documents are read and filed in a single record."], ["Partners and beneficial owners identified", "The ownership chain and the 25% threshold are taken into account for every corporate customer."], ["Guarantors checked too", "Guarantors and representatives linked to the file are screened against the lists, just like the customer."], ["Risk scored with your grid", "Activity, country and type of financing weigh on the level, explained factor by factor."], ["Evidence for the inspection", "Every check and every decision keeps its author, date and reason."]]],
+    ar: ["ما الذي يغيّره GENI للمؤسسات المالية", "الإيجار والقرض المتخصص: عملاء مؤسسات وشركاء وضامنون يُتحقَّق منهم بالصرامة نفسها.", [["ملفات مؤسسات مكتملة", "تُقرأ القوانين الأساسية والسجل التجاري ووثائق المسيّرين وتُرتَّب في ملف واحد."], ["شركاء ومستفيدون فعليون محدَّدون", "تُراعى سلسلة الملكية وعتبة 25% لكل شركة عميلة."], ["الضامنون يُتحقَّق منهم أيضًا", "يُقارَن الضامنون والممثلون المرتبطون بالملف بالقوائم، مثل العميل تمامًا."], ["مخاطر تُقيَّم بشبكتكم", "يؤثر النشاط والبلد وطبيعة التمويل في المستوى، مع شرح عاملًا بعامل."], ["الدليل أمام التفتيش", "يحتفظ كل فحص وكل قرار بصاحبه وتاريخه وسببه."]]],
+  },
+  insurance: {
+    fr: ["Ce que GENI change pour les assurances", "Souscripteurs et bénéficiaires de contrats vérifiés selon les exigences de la Commission de supervision des assurances.", [["Des souscripteurs vérifiés", "Particuliers et entreprises sont identifiés à la souscription, pièces lues en français comme en arabe."], ["Les bénéficiaires des contrats pris en compte", "Bénéficiaires et représentants sont rattachés au dossier et vérifiés eux aussi."], ["Un filtrage à la souscription", "Souscripteurs et bénéficiaires sont confrontés aux listes de sanctions et de PPE."], ["Une grille de risque par type de contrat", "Vie ou dommages : le niveau de risque tient compte du produit souscrit."], ["La preuve pour le contrôle", "Chaque vérification garde son auteur, sa date et son motif, prête pour un contrôle."]]],
+    en: ["What GENI changes for insurers", "Policyholders and contract beneficiaries checked in line with the Insurance Supervision Commission’s requirements.", [["Verified policyholders", "Individuals and companies are identified at subscription, with documents read in French and Arabic."], ["Contract beneficiaries covered", "Beneficiaries and representatives are linked to the file and checked as well."], ["Screening at subscription", "Policyholders and beneficiaries are checked against sanctions and PEP lists."], ["A risk grid by contract type", "Life or non-life: the risk level takes the product subscribed into account."], ["Evidence for supervision", "Every check keeps its author, date and reason, ready for an inspection."]]],
+    ar: ["ما الذي يغيّره GENI للتأمين", "مكتتبون ومستفيدون من العقود يُتحقَّق منهم وفق متطلبات لجنة الإشراف على التأمينات.", [["مكتتبون متحقَّق منهم", "يُحدَّد الأفراد والمؤسسات عند الاكتتاب، وتُقرأ الوثائق بالعربية والفرنسية."], ["مستفيدو العقود في الحسبان", "يُربط المستفيدون والممثلون بالملف ويُتحقَّق منهم أيضًا."], ["فحص عند الاكتتاب", "يُقارَن المكتتبون والمستفيدون بقوائم العقوبات والمعرّضين سياسيًا."], ["شبكة مخاطر حسب نوع العقد", "تأمين على الحياة أو على الأضرار: يراعي مستوى المخاطر المنتج المكتتب."], ["الدليل أمام الرقابة", "يحتفظ كل تحقق بصاحبه وتاريخه وسببه، جاهزًا للتفتيش."]]],
+  },
+  fintech: {
+    fr: ['Ce que GENI change pour les FinTech', 'Une conformité qui suit le rythme du numérique : fluide pour vos clients, solide face au régulateur.', [
+      ['Une entrée en relation en ligne', 'Les pièces sont lues et vérifiées à distance, en français comme en arabe, sans passage en agence.'],
+      ['Des contrôles appelés par API', 'Lecture des pièces, filtrage et notation du risque s’intègrent à votre parcours, au moment voulu.'],
+      ['Moins de friction pour le client', 'Les dossiers simples avancent sans attente ; seuls les cas à risque partent en revue humaine.'],
+      ['Une conformité qui suit votre croissance', 'Grille de risque, filtrage et révisions tiennent le rythme quand le nombre de clients et de commerçants augmente.'],
+      ['La preuve pour le régulateur', 'Chaque contrôle et chaque décision gardent leur auteur, leur date et leur motif, prêts pour une inspection.']]],
+    en: ['What GENI changes for FinTechs', 'Compliance that keeps pace with digital: smooth for your customers, solid for the regulator.', [
+      ['Online onboarding', 'Documents are read and checked remotely, in French and Arabic, with no branch visit.'],
+      ['Checks called by API', 'Document reading, screening and risk scoring fit into your journey, exactly when you need them.'],
+      ['Less friction for the customer', 'Simple files move ahead without waiting; only risky cases go to human review.'],
+      ['Compliance that scales with you', 'Risk grid, screening and reviews keep pace as customers and merchants grow in number.'],
+      ['Evidence for the regulator', 'Every check and every decision keeps its author, date and reason, ready for an inspection.']]],
+    ar: ['ما الذي يغيّره GENI للتقنية المالية', 'امتثال يواكب إيقاع الرقمنة: سلس لعملائكم، ومتين أمام الجهة الرقابية.', [
+      ['الدخول في العلاقة عبر الإنترنت', 'تُقرأ الوثائق ويُتحقَّق منها عن بُعد، بالعربية والفرنسية، دون التنقل إلى الوكالة.'],
+      ['ضوابط تُستدعى عبر واجهة برمجية', 'قراءة الوثائق وفحص القوائم وتقييم المخاطر تندمج في مساركم، في الوقت المطلوب.'],
+      ['احتكاك أقل مع العميل', 'تتقدم الملفات البسيطة دون انتظار، ولا تُحال إلى المراجعة البشرية إلا الحالات الخطرة.'],
+      ['امتثال يواكب نموّكم', 'شبكة المخاطر والفحص والمراجعات تواكب ارتفاع عدد العملاء والتجار.'],
+      ['الدليل أمام الجهة الرقابية', 'يحتفظ كل فحص وكل قرار بصاحبه وتاريخه وسببه، جاهزًا للتفتيش.']]]
+  }
+};
+
+export const hasSectorPower = key => Boolean(SECTOR_POWER[key]);
+export function sectorPower(locale, key) {
+  const power = SECTOR_POWER[key]?.[locale];
+  const powerBlock = power ? `<div class="subsection clm-power sector-power"><div class="clm-power-grid">
+      <div class="clm-power-text"><h2>${esc(power[0])}</h2><p>${esc(power[1])}</p></div>
+      <ol class="clm-steps">${power[2].map(([title, text], i) => `<li><span class="clm-num">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
+    </div></div>` : '';
+  return powerBlock;
+}
+
 export function sectorContent(site, locale, key, ctx) {
   const l = sectorText[locale].labels;
   const d = sectorText[locale].detail[key];
   const [id, index] = sectorExtras[key].visual;
   const product = site.products.find(p => p.id === id && p.enabled);
-  return `<p class="sector-regulator">${icon('bank')}<span><b>${esc(l.regulator)} :</b> ${esc(d.regulator)}</span></p>
-    <div class="subsection"><h2>${esc(l.mapTitle)}</h2>
+  return `<div class="subsection"><h2>${esc(l.mapTitle)}</h2>
       <ol class="obligation-map">${d.rows.map(([need, answer]) => `<li><div class="ob-need"><span>${esc(l.need)}</span>${esc(need)}</div>
         <span class="ob-arrow" aria-hidden="true">${icon('arrow')}</span><div class="ob-answer"><span>${esc(l.answer)}</span><bdi>${esc(answer)}</bdi></div></li>`).join('')}</ol></div>
     <div class="subsection sector-case"><div><h2>${esc(ctx.t.ui.use)}</h2><p class="lead">${esc(d.case)}</p>
       ${d.note ? `<p class="scope">${icon('document')}${esc(d.note)}</p>` : ''}</div>
       ${product ? blockVisual(locale, id, index, product.name.replace(/^Geni/, '').toUpperCase()) : ''}</div>
-    <div class="subsection reference-group"><h3>${esc(l.refs)}</h3>${d.legal ? `<aside class="legal-status"><p class="legal-status-title">${icon('bank')}${esc(d.legal[0])}</p><p>${esc(d.legal[1])}</p></aside>` : ''}${ctx.refs(sectorExtras[key].refs)}</div>
+    <p class="sector-texts-link">${icon('document')}<a class="text-link" href="${ctx.regulationHref}#textes-${key}">${esc(SECTOR_REFS[locale].link)}</a></p>
     <div class="roadmap-cta sector-diag"><p>${esc(l.diagnostic)}</p>${ctx.link(locale, 'diagnostic', l.diagnosticCta, 'button button-primary')}</div>`;
 }
 
@@ -187,32 +253,6 @@ export function resourcesContent(site, locale, ctx) {
     ${glossaryContent(locale)}
     ${watchContent(locale)}
     ${ctx.hasArticles ? `<section class="resources-block">${intro(r.articlesTitle)}${ctx.articles}</section>` : ''}`;
-}
-
-export function productBottom(site, locale, product, ctx) {
-  const pr = text[locale].product;
-  const name = { product: product.name };
-  const obligations = ctx.t.aml[product.id];
-  const responses = pr.responses[product.id];
-  const stage = { upcoming: 0, development: 1, pilot: 2, demo: 2, commercial: 3 }[product.status] ?? 1;
-  const state = i => i < stage ? 'done' : i === stage ? 'current' : 'next';
-  return `<section class="band"><div class="wrap">
-      <p class="section-eyebrow">${esc(pr.complianceEyebrow)}</p><h2>${esc(fill(pr.complianceTitle, name))}</h2>
-      <ol class="obligation-map">${obligations.map((ob, i) => `<li><div class="ob-need"><span>${esc(pr.obligation)}</span>${esc(ob)}</div>
-        <span class="ob-arrow" aria-hidden="true">${icon('arrow')}</span><div class="ob-answer"><span>${esc(fill(pr.response, name))}</span>${esc(responses[i])}</div></li>`).join('')}</ol>
-      ${ctx.refs}
-    </div></section>
-    <section class="band soft"><div class="wrap roadmap-wrap">
-      <div><p class="section-eyebrow">${esc(pr.roadmapEyebrow)}</p><h2>${esc(fill(pr.roadmapTitle, name))}</h2></div>
-      <ol class="roadmap">${pr.stages.map((label, i) => `<li class="is-${state(i)}"${state(i) === 'current' ? ' aria-current="step"' : ''}><b>${esc(label)}</b><span>${esc(pr.states[state(i)])}</span></li>`).join('')}</ol>
-      <div class="roadmap-cta"><p>${esc(pr.roadmapCta)}</p>${ctx.link(locale, 'demo', ctx.t.ui.demo, 'button button-primary')}</div>
-    </div></section>
-    <section class="band"><div class="wrap faq-layout">
-      <div class="faq-aside"><h2>${esc(fill(pr.faqTitle, name))}</h2><p>${esc(pr.faqAside)}</p>
-        <div class="actions">${ctx.link(locale, 'contact', text[locale].answers.ask, 'button button-primary')}</div>
-        ${ctx.link(locale, 'answers', pr.faqAll, 'text-link')}</div>
-      <div>${ctx.faq(locale, product.id).map(([q, a], i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-    </div></section>`;
 }
 
 // Veille réglementaire datée, filtrable par thème et par portée (filtres ajoutés par JS ;

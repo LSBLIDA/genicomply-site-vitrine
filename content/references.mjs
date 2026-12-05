@@ -2,6 +2,14 @@
 // Chaque entrée : lien officiel (HTTPS) puis, par langue, [intitulé, utilité pour le lecteur].
 // Vérifier les intitulés et liens au Journal officiel avant toute mise à jour.
 export const references = {
+  'reg-25-03': { url: 'https://www.bank-of-algeria.dz/inclusion-financiere-reglement/',
+    fr: ['Règlement de la Banque d’Algérie n° 25-03 du 14 avril 2025 relatif à la protection de la clientèle des banques, établissements financiers et autres assujettis', 'Conventions écrites, protection des données, traitement des réclamations et possibilité de saisir la Banque d’Algérie.'],
+    en: ['Bank of Algeria Regulation No. 25-03 of 14 April 2025 on the protection of customers of banks, financial institutions and other reporting entities', 'Written agreements, data protection, complaint handling and the option to refer a dispute to the Bank of Algeria.'],
+    ar: ['نظام بنك الجزائر رقم 25-03 المؤرخ في 14 أبريل 2025 المتعلق بحماية زبائن البنوك والمؤسسات المالية والخاضعين الآخرين', 'اتفاقيات مكتوبة، وحماية المعطيات، ومعالجة الشكاوى، وإمكانية اللجوء إلى بنك الجزائر.'] },
+  'reg-25-02': { url: 'https://www.bank-of-algeria.dz/stoodroa/2025/05/REG.N%C2%B025-02.FR_.pdf',
+    fr: ['Règlement de la Banque d’Algérie n° 25-02 du 14 avril 2025 fixant les conditions d’autorisation de constitution, d’agrément et d’exercice d’activités des prestataires de services de paiement', 'Cadre des prestataires de services de paiement, que le règlement n° 25-14 compte parmi les institutions assujetties au dispositif LBC/FT/FP.'],
+    en: ['Bank of Algeria Regulation No. 25-02 of 14 April 2025 on the authorisation, licensing and activities of payment service providers', 'Framework for payment service providers, which Regulation No. 25-14 lists among the institutions subject to the AML/CFT/CPF framework.'],
+    ar: ['نظام بنك الجزائر رقم 25-02 المؤرخ في 14 أبريل 2025 الذي يحدد شروط الترخيص بتأسيس مقدمي خدمات الدفع واعتمادهم وممارسة نشاطهم', 'إطار مقدمي خدمات الدفع، الذين يعدّهم النظام رقم 25-14 من المؤسسات الخاضعة لنظام مكافحة غسل الأموال وتمويل الإرهاب وانتشار التسلح.'] },
   'strat-ia-2026': {
     url: 'https://news.radioalgerie.dz/fr/node/86941',
     fr: ['Stratégie nationale d’intelligence artificielle : examen du projet en réunion du Gouvernement, 25 mai 2026',
@@ -539,7 +547,7 @@ export const productReferences = {
 
 // Regroupement sur la page « Contexte réglementaire », dans l’ordre du cadre de référence GENI COMPLY.
 export const referenceGroups = [
-  ['bank-law', ['loi-23-09', 'reg-11-08', 'reg-14-prudentiel', 'instr-01-25']],
+  ['bank-law', ['loi-23-09', 'reg-11-08', 'reg-14-prudentiel', 'instr-01-25', 'reg-25-03', 'reg-25-02']],
   ['aml', ['loi-05-01', 'loi-23-01', 'dec-23-431', 'reg-24-03', 'dec-24-242', 'be-registre', 'dec-23-430', 'dec-25-sanctions', 'instr-03-2024', 'instr-04-2026', 'ld-02-2025', 'ld-02-2024', 'ld-01-2025', 'ld-03-2025', 'ld-04-2025', 'ld-05-2025', 'ld-06-2025', 'ba-esr-2025', 'ctrf']],
   ['ic-intl', ['coso-2013', 'iia-3-lignes', 'bcbs-gouvernance', 'bcbs-conformite']],
   ['intl', ['gafi-recos', 'gafi-r1-2025', 'gafi-r16-2025', 'gafi-bo', 'gafi-rem-2023', 'gafi-liste-grise-2024', 'gafi-fev-2026', 'gafi-fur-2026', 'gafi-juin-2026', 'ue-amlr-2024', 'ue-liste-pays-2025', 'ocde']],

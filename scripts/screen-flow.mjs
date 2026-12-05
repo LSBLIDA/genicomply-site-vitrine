@@ -1,0 +1,52 @@
+// GeniScreen : comment nous procédons au filtrage (animation SVG, sans nommer de site ni de fournisseur).
+import { icon } from './icons.mjs';
+const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+const T = {
+  fr: { cols: ['Le dossier', 'Les listes interrogées', 'Le résultat'], eyebrow: 'Comment nous procédons', title: 'Le filtrage, étape par étape', intro: 'Chaque personne du dossier est confrontée aux listes applicables ; les correspondances sont rapprochées, puis qualifiées par un analyste.',
+    file: 'Dossier client', people: ['Client', 'Représentant', 'Bénéficiaire effectif'], sources: ['Sanctions · gel des fonds', 'Listes des correspondants', 'Personnes politiquement exposées', 'Listes internes'],
+    match: ['Correspondance', 'Similarité 87 %', 'À qualifier'], decide: ['Analyste', 'Homonyme écarté', 'Motif saisi'], trace: 'Décision datée et tracée',
+    steps: [['Le dossier part au filtrage', 'Client, représentants et bénéficiaires effectifs, à l’entrée en relation et à chaque mise à jour.'], ['Les listes sont interrogées', 'Selon la politique de l’établissement : sanctions, correspondants, PPE, listes internes.'], ['Les noms sont rapprochés', 'En arabe comme en français, variantes d’écriture comprises, avec un taux de similarité.'], ['Un analyste qualifie', 'Faux positif écarté ou cas escaladé : la décision, son auteur et son motif sont conservés.']] },
+  en: { cols: ['The file', 'Lists queried', 'The outcome'], eyebrow: 'How we work', title: 'Screening, step by step', intro: 'Every person in the file is checked against the applicable lists; matches are compared, then qualified by an analyst.',
+    file: 'Customer file', people: ['Customer', 'Representative', 'Beneficial owner'], sources: ['Sanctions · asset freezing', 'Correspondent lists', 'Politically exposed persons', 'Internal lists'],
+    match: ['Match', 'Similarity 87%', 'To qualify'], decide: ['Analyst', 'Namesake cleared', 'Reason recorded'], trace: 'Decision dated and recorded',
+    steps: [['The file goes to screening', 'Customer, representatives and beneficial owners, at onboarding and at every update.'], ['The lists are queried', 'According to the institution’s policy: sanctions, correspondents, PEPs, internal lists.'], ['Names are compared', 'In Arabic and French, spelling variants included, with a similarity rate.'], ['An analyst qualifies', 'False positive cleared or case escalated: the decision, its author and reason are kept.']] },
+  ar: { cols: ['الملف', 'القوائم المستعلَمة', 'النتيجة'], eyebrow: 'كيف نعمل', title: 'الفحص خطوة بخطوة', intro: 'يُقارَن كل شخص في الملف بالقوائم المعمول بها، وتُقارَب حالات التطابق ثم يكيّفها محلل.',
+    file: 'ملف العميل', people: ['العميل', 'الممثل', 'المستفيد الفعلي'], sources: ['العقوبات · تجميد الأموال', 'قوائم المراسلين', 'الأشخاص المعرّضون سياسيًا', 'القوائم الداخلية'],
+    match: ['تطابق', 'نسبة التشابه 87%', 'للتكييف'], decide: ['المحلل', 'استُبعد تشابه الأسماء', 'السبب مُدوَّن'], trace: 'قرار مؤرَّخ وموثَّق',
+    steps: [['يُحال الملف إلى الفحص', 'العميل والممثلون والمستفيدون الفعليون، عند الدخول في العلاقة وعند كل تحديث.'], ['تُستعلَم القوائم', 'حسب سياسة المؤسسة: العقوبات والمراسلون والمعرّضون سياسيًا والقوائم الداخلية.'], ['تُقارَب الأسماء', 'بالعربية والفرنسية، مع صيغ الكتابة المختلفة ونسبة تشابه.'], ['يكيّف المحلل الحالة', 'إيجابية خاطئة تُستبعد أو حالة تُصعَّد: يُحتفظ بالقرار وصاحبه وسببه.']] }
+};
+
+export function screenFlow(locale) {
+  const t = T[locale], rtl = locale === 'ar', W = 560;
+  // Schéma vertical : le dossier en haut, les listes au milieu, le résultat en bas. En arabe, miroir horizontal.
+  const X = x => rtl ? W - x : x, R = (x, w) => rtl ? W - x - w : x;
+  const cx = W / 2, pillY = [324, 376, 428, 480], pw = 400, ph = 40;
+  // Tronc commun à gauche, une branche par liste (comme un arbre).
+  const paths = pillY.map(y => `M${X(80)} 226 H ${X(46)} V ${y + 20} H ${X(80)}`);
+  const back = `M${X(cx)} 520 L${X(cx)} 570`;
+  const label = (y, i) => `<text x="${X(80)}" y="${y}" text-anchor="start" class="sf-col">${esc(t.cols[i])}</text>`;
+  return `<section class="band screen-flow is-vertical"><div class="wrap">
+    <div class="sf-head"><p class="eyebrow">${esc(t.eyebrow)}</p><h2>${esc(t.title)}</h2><p>${esc(t.intro)}</p></div>
+    <div class="sf-grid">
+    <figure class="sf-figure"><svg viewBox="0 0 ${W} 880" role="img" aria-label="${esc(t.title)}">
+      ${label(32, 0)}${label(306, 1)}${label(556, 2)}
+      ${paths.map((d, i) => `<path class="sf-line" d="${d}"/><circle class="sf-dot" r="5"><animateMotion dur="2.2s" begin="${(i * 0.35).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`).join('')}
+      <path class="sf-line is-back" d="${back}"/><circle class="sf-dot is-back" r="5"><animateMotion dur="1.6s" begin="1.2s" repeatCount="indefinite" path="${back}"/></circle>
+      <g class="sf-file"><rect x="${R(80, 400)}" y="46" width="400" height="206" rx="18"/>
+        <text x="${X(cx)}" y="84" text-anchor="middle" class="sf-h">${esc(t.file)}</text>
+        ${t.people.map((p, i) => { const y = 104 + i * 46; return `<rect class="sf-chip sf-chip-${i + 1}" x="${R(104, 352)}" y="${y}" width="352" height="36" rx="18"/><circle class="sf-av" cx="${X(128)}" cy="${y + 18}" r="9"/><circle class="sf-av-h" cx="${X(128)}" cy="${y + 15}" r="3.2"/><path class="sf-av-h" d="M${X(122)} ${y + 24} Q ${X(128)} ${y + 18} ${X(134)} ${y + 24}"/><text x="${X(cx + 10)}" y="${y + 23}" text-anchor="middle" class="sf-chip-t">${esc(p)}</text>`; }).join('')}</g>
+      ${pillY.map((y, i) => `<g class="sf-src sf-src-${i + 1}"><rect x="${R(80, pw)}" y="${y}" width="${pw}" height="${ph}" rx="20"/><circle cx="${X(102)}" cy="${y + 20}" r="6.5" class="sf-ping"/><text x="${X(120)}" y="${y + 25}" text-anchor="start" class="sf-src-t">${esc(t.sources[i])}</text></g>`).join('')}
+      <g class="sf-out sf-out-1"><rect x="${R(80, 400)}" y="570" width="400" height="116" rx="16"/>
+        <text x="${X(104)}" y="602" text-anchor="start" class="sf-k">${esc(t.match[0])}</text><text x="${X(104)}" y="632" text-anchor="start" class="sf-h">${esc(t.match[1])}</text>
+        <rect class="sf-bar-bg" x="${R(104, 352)}" y="648" width="352" height="7" rx="3.5"/><rect class="sf-bar" x="${R(104, 306)}" y="648" width="306" height="7" rx="3.5"/>
+        <rect class="sf-tag is-warn" x="${R(352, 104)}" y="612" width="104" height="26" rx="13"/><text x="${X(404)}" y="630" text-anchor="middle" class="sf-tag-t">${esc(t.match[2])}</text></g>
+      <g class="sf-out sf-out-2"><rect x="${R(80, 400)}" y="700" width="400" height="108" rx="16"/>
+        <text x="${X(104)}" y="732" text-anchor="start" class="sf-k">${esc(t.decide[0])}</text><text x="${X(104)}" y="762" text-anchor="start" class="sf-h">${esc(t.decide[1])}</text>
+        <text x="${X(104)}" y="788" text-anchor="start" class="sf-s">${esc(t.decide[2])}</text></g>
+      <g class="sf-out sf-out-3"><rect class="sf-trace" x="${R(80, 400)}" y="822" width="400" height="44" rx="22"/><text x="${X(cx)}" y="850" text-anchor="middle" class="sf-trace-t">${esc(t.trace)}</text></g>
+    </svg></figure>
+    <ol class="sf-steps">${t.steps.map(([h, p], i) => `<li><span class="sf-ic" aria-hidden="true">${icon(['identity', 'search', 'layers', 'check'][i])}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+    </div>
+  </div></section>`;
+}
