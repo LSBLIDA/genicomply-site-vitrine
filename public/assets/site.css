@@ -2089,3 +2089,21 @@ button, input, select { font-family: inherit; }
 .clm-pipe-2 img { width: 361.90%; height: 125.00%; left: -130.95%; top: -4.17%; }
 .clm-pipe-3 { left: 68.42%; top: 18.33%; width: 27.63%; height: 73.33%; }
 .clm-pipe-3 img { width: 361.90%; height: 136.36%; left: -247.62%; top: -25.00%; }
+
+/* Tubes plus longs */
+.clm-wins:not(.clm-wins-plain) { aspect-ratio: 760 / 760; }
+.clm-pipe-1 { left: 3.95%; top: 9.21%; width: 27.63%; height: 84.21%; }
+.clm-pipe-1 img { width: 361.90%; height: 118.75%; left: -14.29%; top: -10.94%; }
+.clm-pipe-2 { left: 36.18%; top: 1.32%; width: 27.63%; height: 92.11%; }
+.clm-pipe-2 img { width: 361.90%; height: 108.57%; left: -130.95%; top: -1.43%; }
+.clm-pipe-3 { left: 68.42%; top: 14.47%; width: 27.63%; height: 84.21%; }
+.clm-pipe-3 img { width: 361.90%; height: 118.75%; left: -247.62%; top: -17.19%; }
+
+/* Tubes encore plus longs */
+.clm-wins:not(.clm-wins-plain) { aspect-ratio: 760 / 940; }
+.clm-pipe-1 { left: 3.95%; top: 9.57%; width: 27.63%; height: 85.11%; }
+.clm-pipe-1 img { width: 361.90%; height: 117.50%; left: -14.29%; top: -11.25%; }
+.clm-pipe-2 { left: 36.18%; top: 1.06%; width: 27.63%; height: 93.62%; }
+.clm-pipe-2 img { width: 361.90%; height: 106.82%; left: -130.95%; top: -1.14%; }
+.clm-pipe-3 { left: 68.42%; top: 14.89%; width: 27.63%; height: 84.04%; }
+.clm-pipe-3 img { width: 361.90%; height: 118.99%; left: -247.62%; top: -17.72%; }
