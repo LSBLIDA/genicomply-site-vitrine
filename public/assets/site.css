@@ -2291,10 +2291,10 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .lina-launch:hover, .lina-launch:focus-visible { opacity: 1; }
 .lina-launch:hover span, .lina-launch:focus-visible span { max-inline-size: 14rem; padding-inline: .55rem .7rem; }
 
-/* GeniScreen : vues en panneaux nets, sans forme de tube */
-.clm-pills.is-flat { align-items: center; block-size: auto; }
-.clm-pills.is-flat .clm-pill { block-size: auto; margin: 0; border-radius: 1.1rem; aspect-ratio: 330 / 470; box-shadow: 0 1rem 2rem -1rem rgb(0 0 0 / .4); }
-.clm-pills.is-flat .clm-pill img { object-position: center; }
-.clm-pills.is-flat { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.6rem, 1.2vw, 1rem); margin-block-end: 0; }
-.clm-pills.is-flat .clm-pill { flex: 0 0 calc((100% - 2 * clamp(.6rem, 1.2vw, 1rem)) / 3); aspect-ratio: 330 / 430; }
-@media (max-width: 40rem) { .clm-pills.is-flat .clm-pill { flex-basis: calc((100% - clamp(.6rem, 1.2vw, 1rem)) / 2); } }
+
+/* Fiches solutions : tubes verts unis, sans contenu (schémas à venir) */
+.clm-pill.is-plain { background: linear-gradient(180deg, #3cc9ad 0%, #0e6b55 100%); box-shadow: 0 1.2rem 2.4rem -1rem rgb(0 0 0 / .45); }
+.clm-pill-2.is-plain { background: linear-gradient(180deg, #8fe3cf 0%, #2fae95 100%); }
+.clm-pill-3.is-plain { background: linear-gradient(180deg, #1f8a72 0%, #0b4a3d 100%); }
+.clm-pill-4.is-plain { background: linear-gradient(180deg, #5fd3bb 0%, #148a72 100%); }
+.clm-pill-5.is-plain { background: linear-gradient(180deg, #b7ecdf 0%, #3cc9ad 100%); }
