@@ -2452,3 +2452,11 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .sectors .popover.seg-menu:has(.seg-sector[data-seg-sector="bank"].is-active) { grid-template-columns: 1.15fr 1.6fr; }
 .seg-menu:has(.seg-sector[data-seg-sector="bank"].is-active) .seg-col-2 { display: none; }
 @media (max-width: 66rem) { .seg-menu .seg-sub { display: none; } .sectors .popover.seg-menu:has(.seg-sector[data-seg-sector="bank"].is-active) { grid-template-columns: minmax(0, 1fr); } }
+
+/* Menu Solutions : boutons des modules alignés (même largeur) */
+.seg-menu .seg-el { display: grid; grid-template-columns: minmax(0, 1fr) 10.2rem; align-items: center; }
+.seg-menu .seg-el .seg-tag { justify-content: space-between; inline-size: 100%; box-sizing: border-box; }
+.seg-menu .seg-elements li { display: block; }
+.seg-menu .seg-el { inline-size: calc(100% + 1.1rem); box-sizing: border-box; }
+.seg-menu .seg-el .seg-tag { justify-content: flex-start; }
+.seg-menu .seg-el .seg-tag .icon { margin-inline-start: auto; }
