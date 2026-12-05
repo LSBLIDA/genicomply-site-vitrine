@@ -2077,3 +2077,6 @@ button, input, select { font-family: inherit; }
 .clm-photo .photo-credit a { color: #4f6a64; opacity: .85; }
 .clm-show { padding-block-start: 1.2rem; }
 .clm-wins.clm-wins-plain { aspect-ratio: auto; }
+
+/* Plus aucun liseré doré sur les photos */
+.clm-pipe-3 { outline: none; }
