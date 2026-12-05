@@ -382,10 +382,11 @@ function productPage(site, t, locale, product) {
     ${cta(t, locale)}`;
   const clm = clmText[locale][product.id];
   if (clm) {
-    const hero = `<section class="page-hero product-hero clm-hero is-text"><div class="wrap">
+    const hero = `<section class="page-hero product-hero clm-hero${product.id === 'geniscreen' ? ' has-flow' : ' is-text'}"><div class="wrap">
     <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
       ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="clm-lead">${esc(clm.lead)}</p><p>${esc(clm.text)}</p>
       <div class="actions">${badge(t, product)}<a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div></div>
+    ${product.id === 'geniscreen' ? screenFlow(locale, 'figure') : ''}
   </div></section>
   <section class="band clm-power"><div class="wrap clm-power-grid">
     <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p></div>
@@ -405,7 +406,7 @@ function productPage(site, t, locale, product) {
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
       <div class="acc-body"><p><b>${esc(strong)}</b></p><p>${esc(text)}</p></div></details>`).join('')}</div>
 
-  </div></section>${product.id === 'geniscreen' ? screenFlow(locale) : product.id === 'genirisk' ? riskFlow(locale) : ''}`;
+  </div></section>${product.id === 'geniscreen' ? screenFlow(locale, 'steps') : product.id === 'genirisk' ? riskFlow(locale) : ''}`;
     return hero + rest();
   }
   return `<section class="page-hero product-hero"><div class="wrap">

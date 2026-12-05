@@ -17,7 +17,7 @@ const T = {
     steps: [['يُحال الملف إلى الفحص', 'العميل والممثلون والمستفيدون الفعليون، عند الدخول في العلاقة وعند كل تحديث.'], ['تُستعلَم القوائم', 'حسب سياسة المؤسسة: العقوبات والمراسلون والمعرّضون سياسيًا والقوائم الداخلية.'], ['تُقارَب الأسماء', 'بالعربية والفرنسية، مع صيغ الكتابة المختلفة ونسبة تشابه.'], ['يكيّف المحلل الحالة', 'إيجابية خاطئة تُستبعد أو حالة تُصعَّد: يُحتفظ بالقرار وصاحبه وسببه.']] }
 };
 
-export function screenFlow(locale) {
+export function screenFlow(locale, part = 'all') {
   const t = T[locale], rtl = locale === 'ar', W = 560;
   // Schéma vertical : le dossier en haut, les listes au milieu, le résultat en bas. En arabe, miroir horizontal.
   const X = x => rtl ? W - x : x, R = (x, w) => rtl ? W - x - w : x;
@@ -26,10 +26,7 @@ export function screenFlow(locale) {
   const paths = pillY.map(y => `M${X(80)} 226 H ${X(46)} V ${y + 20} H ${X(80)}`);
   const back = `M${X(cx)} 520 L${X(cx)} 570`;
   const label = (y, i) => `<text x="${X(80)}" y="${y}" text-anchor="start" class="sf-col">${esc(t.cols[i])}</text>`;
-  return `<section class="band screen-flow is-vertical"><div class="wrap">
-    <div class="sf-head"><p class="eyebrow">${esc(t.eyebrow)}</p><h2>${esc(t.title)}</h2><p>${esc(t.intro)}</p></div>
-    <div class="sf-grid">
-    <figure class="sf-figure"><svg viewBox="0 0 ${W} 880" role="img" aria-label="${esc(t.title)}">
+  const fig = `    <figure class="sf-figure"><svg viewBox="0 0 ${W} 880" role="img" aria-label="${esc(t.title)}">
       ${label(32, 0)}${label(306, 1)}${label(556, 2)}
       ${paths.map((d, i) => `<path class="sf-line" d="${d}"/><circle class="sf-dot" r="5"><animateMotion dur="2.2s" begin="${(i * 0.35).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`).join('')}
       <path class="sf-line is-back" d="${back}"/><circle class="sf-dot is-back" r="5"><animateMotion dur="1.6s" begin="1.2s" repeatCount="indefinite" path="${back}"/></circle>
@@ -46,7 +43,12 @@ export function screenFlow(locale) {
         <text x="${X(104)}" y="788" text-anchor="start" class="sf-s">${esc(t.decide[2])}</text></g>
       <g class="sf-out sf-out-3"><rect class="sf-trace" x="${R(80, 400)}" y="822" width="400" height="44" rx="22"/><text x="${X(cx)}" y="850" text-anchor="middle" class="sf-trace-t">${esc(t.trace)}</text></g>
     </svg></figure>
-    <ol class="sf-steps">${t.steps.map(([h, p], i) => `<li><span class="sf-ic" aria-hidden="true">${icon(['identity', 'search', 'layers', 'check'][i])}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+`;
+  if (part === 'figure') return `<div class="screen-flow is-vertical is-hero">${fig}</div>`;
+  return `<section class="band screen-flow is-vertical${part === 'steps' ? ' is-steps' : ''}"><div class="wrap">
+    <div class="sf-head"><p class="eyebrow">${esc(t.eyebrow)}</p><h2>${esc(t.title)}</h2><p>${esc(t.intro)}</p></div>
+    <div class="sf-grid">
+${part === 'steps' ? '' : fig}    <ol class="sf-steps">${t.steps.map(([h, p], i) => `<li><span class="sf-ic" aria-hidden="true">${icon(['identity', 'search', 'layers', 'check'][i])}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
     </div>
   </div></section>`;
 }

@@ -2296,3 +2296,11 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 /* Fiches solutions : en-tête texte seul */
 .clm-hero.is-text > .wrap { grid-template-columns: minmax(0, 1fr); }
 .clm-hero.is-text .page-hero-text { max-inline-size: 46rem; }
+
+/* GeniScreen : le schéma vertical animé dans l'en-tête */
+.clm-hero.has-flow > .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); }
+.screen-flow.is-hero { background: transparent; padding: 0; }
+.screen-flow.is-hero .sf-figure { margin: 0; max-inline-size: 27rem; margin-inline: auto; }
+.screen-flow.is-vertical.is-steps .sf-grid { grid-template-columns: minmax(0, 1fr); }
+.screen-flow.is-vertical.is-steps .sf-steps { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+@media (max-width: 62rem) { .clm-hero.has-flow > .wrap { grid-template-columns: minmax(0, 1fr); } }
