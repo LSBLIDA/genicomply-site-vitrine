@@ -382,12 +382,16 @@ function productPage(site, t, locale, product) {
     ${cta(t, locale)}`;
   const clm = clmText[locale][product.id];
   if (clm) {
-    const pills = [1, 2, 3, 4, 5].map(i => `<span class="clm-pill clm-pill-${i} is-plain" aria-hidden="true"></span>`).join('');
+    const wave = ys => 'M0 ' + ys[0] + ys.slice(1).map((y, k) => ` C${k * 120 + 60} ${ys[k]} ${k * 120 + 60} ${y} ${(k + 1) * 120} ${y}`).join('');
+    const shapes = [[220, 140, 260, 110, 210, 150], [150, 250, 120, 240, 130, 230], [260, 170, 200, 270, 160, 200], [220, 140, 260, 110, 210, 150]].map(wave);
+    const pills = `<svg class="clm-line" viewBox="0 0 600 360" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="clm-line-g" x1="0" x2="1"><stop offset="0" stop-color="#8fe3cf"/><stop offset=".5" stop-color="#3cc9ad"/><stop offset="1" stop-color="#0e9a7e"/></linearGradient></defs>
+      <path class="clm-line-glow" d="${shapes[0]}"><animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="${shapes.join(';')}"/></path>
+      <path class="clm-line-main" d="${shapes[0]}"><animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="${shapes.join(';')}"/></path></svg>`;
     const hero = `<section class="page-hero product-hero clm-hero"><div class="wrap">
     <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
       ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="clm-lead">${esc(clm.lead)}</p><p>${esc(clm.text)}</p>
       <div class="actions">${badge(t, product)}<a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div></div>
-    <div class="clm-pills" aria-hidden="true">${pills}</div>
+    <div class="clm-pills is-line" aria-hidden="true">${pills}</div>
   </div></section>
   <section class="band clm-power"><div class="wrap clm-power-grid">
     <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p></div>
