@@ -39,11 +39,11 @@ export default {
   genirisk: [
     'Évaluation du risque client',
     'GeniRisk classe chaque client selon la grille de risque de votre établissement et montre, facteur par facteur, ce qui a conduit au résultat.',
-    'Quand chaque agence applique sa propre grille, deux clients comparables reçoivent des niveaux différents. Face à l’inspection, il faut pouvoir expliquer un classement et retrouver la version de la grille utilisée.',
-    ['Évaluation et classification du risque client', 'Matrices de scoring configurables', 'Pondération des facteurs', 'Règles métier personnalisables', 'Explicabilité des résultats', 'Historisation des évaluations', 'Réévaluation du risque'],
+    'Quand chaque agence applique sa propre grille, deux clients comparables reçoivent des niveaux différents. Face à l’inspection, il faut pouvoir expliquer un classement et retrouver la version de la grille utilisée. Et la vigilance doit rester proportionnée : allégée, standard ou renforcée (EDD) selon le niveau évalué, en tenant compte du résultat du filtrage.',
+    ['Évaluation et classification du risque client', 'Matrices de scoring configurables', 'Pondération des facteurs', 'Règles métier personnalisables', 'Explicabilité des résultats', 'Historisation des évaluations', 'Réévaluation du risque', 'Vigilance déduite du niveau : allégée, standard, renforcée (EDD)', 'Intégration des résultats de GeniScreen'],
     'Un client professionnel ajoute une activité d’import avec un pays partenaire classé à haut risque. GeniRisk réévalue le dossier : le niveau passe de faible à modéré, avec les deux facteurs en cause, et l’analyste valide le nouveau classement.',
     ['Rassembler les facteurs', 'Appliquer la grille', 'Examiner les contributions', 'Valider et archiver'],
-    'Des classements homogènes d’une agence à l’autre, explicables facteur par facteur, et rattachés à une version datée de la grille.',
+    'Des classements homogènes d’une agence à l’autre, explicables facteur par facteur, et rattachés à une version datée de la grille. La vigilance appliquée suit le niveau : allégée, standard ou renforcée (EDD).',
     'GeniRisk reçoit les données du dossier GeniKYC et les résultats de GeniScreen, puis restitue un niveau de risque détaillé. La grille et ses pondérations sont celles que votre établissement approuve.',
     [
      ['Qui fixe les pondérations ?', 'L’établissement. Il configure sa grille, et chaque modification est validée puis datée.'],

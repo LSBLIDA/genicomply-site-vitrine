@@ -107,7 +107,7 @@ export default {
     genirisk: [
       { title: 'Un score expliqué, facteur par facteur',
         text: 'Chaque facteur affiche sa contribution au score. L’analyste voit immédiatement pourquoi un client est classé à risque modéré ou élevé.',
-        points: ['Contribution de chaque facteur', 'Niveaux faible, modéré et élevé', 'Restitution lisible par l’analyste comme par l’auditeur'],
+        points: ['Contribution de chaque facteur', 'Niveaux faible, modéré et élevé, et la vigilance qui en découle', 'Restitution lisible par l’analyste comme par l’auditeur'],
         visual: 'bars', data: { title: 'Client P-1187 · score 45 / 100', level: 'Risque modéré', rows: [['Pays partenaire à haut risque', 20], ['Activité d’import', 18], ['Opérations à distance', 12], ['Ancienneté de la relation', -5]] } },
       { title: 'Votre grille, vos pondérations',
         text: 'GeniRisk applique la classification issue de l’auto-évaluation des risques de l’établissement. Facteurs et poids sont paramétrables.',
@@ -263,7 +263,7 @@ export default {
     genirisk: [
       { title: 'A score explained factor by factor',
         text: 'Each factor shows its contribution to the score. The analyst sees at once why a customer is rated moderate or high risk.',
-        points: ['Contribution of each factor', 'Low, moderate and high levels', 'Readable by analysts and auditors alike'],
+        points: ['Contribution of each factor', 'Low, moderate and high levels, and the resulting due diligence', 'Readable by analysts and auditors alike'],
         visual: 'bars', data: { title: 'Customer P-1187 · score 45 / 100', level: 'Moderate risk', rows: [['High-risk partner country', 20], ['Import activity', 18], ['Remote transactions', 12], ['Length of relationship', -5]] } },
       { title: 'Your grid, your weightings',
         text: 'GeniRisk applies the classification from the institution’s own risk assessment. Factors and weights are configurable.',
@@ -419,7 +419,7 @@ export default {
     genirisk: [
       { title: 'درجة مخاطر مشروحة عاملًا بعامل',
         text: 'يُظهر كل عامل مساهمته في الدرجة، فيرى المحلل فورًا سبب تصنيف العميل في مستوى مخاطر متوسط أو مرتفع.',
-        points: ['مساهمة كل عامل', 'مستويات منخفض ومتوسط ومرتفع', 'عرض واضح للمحلل والمدقق على حد سواء'],
+        points: ['مساهمة كل عامل', 'مستويات منخفض ومتوسط ومرتفع، واليقظة المترتبة عليها', 'عرض واضح للمحلل والمدقق على حد سواء'],
         visual: 'bars', data: { title: 'العميل P-1187 · الدرجة 45 / 100', level: 'مخاطر متوسطة', rows: [['بلد شريك عالي المخاطر', 20], ['نشاط استيراد', 18], ['عمليات عن بُعد', 12], ['أقدمية العلاقة', -5]] } },
       { title: 'شبكتك وأوزانك',
         text: 'يطبّق GeniRisk التصنيف المنبثق عن التقييم الذاتي لمخاطر المؤسسة، والعوامل وأوزانها قابلة للضبط.',

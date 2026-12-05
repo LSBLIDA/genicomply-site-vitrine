@@ -21,7 +21,7 @@ import photoText from '../content/clm-photo.mjs';
 import { credit } from '../content/photo-credits.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
-import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, explorePages, profileCards, profileIntro, sectorReferences, sectorPower, hasSectorPower, diagnosticContent, tourContent, answersContent } from './explore.mjs';
+import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, moduleOrder, moduleFallback, explorePages, profileCards, profileIntro, sectorReferences, sectorPower, hasSectorPower, diagnosticContent, tourContent, answersContent } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -102,7 +102,8 @@ function header(site, t, locale, key, article) {
         return `<li><a href="${route(locale, id2)}"><bdi>${esc(p.name)}</bdi><small>${esc(translations[locale][id2][0])}</small>${p.status === 'upcoming' ? `<span class="seg-soon">${esc(g.soon)}</span>` : ''}</a></li>`; }).join('');
       const solCol = children.map((sector, i) => g.segments[sector].map(([name, how, items], k) => `<div class="seg-sol" data-seg-sol="${sector}-${k}"${i || k ? ' hidden' : ''}>
           <a class="seg-how" href="${route(locale, sector)}">${esc(how)}${icon('arrow')}</a>
-          <ul class="seg-elements">${items.map(([text, mod]) => { const p = enabled.get(mod); return `<li><span>${esc(text)}</span>${p ? `<a href="${route(locale, mod)}" class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}</a>` : ''}</li>`; }).join('')}</ul></div>`).join('')).join('');
+          <ul class="seg-elements">${moduleOrder.map(mod => { const p = enabled.get(mod); if (!p) return ''; const own = items.filter(([, m]) => m === mod).map(([text]) => text); const text = own.length ? own.join(' · ') : moduleFallback[locale][mod];
+            return `<li><a class="seg-el${p.status === 'upcoming' ? ' is-soon' : ''}" href="${route(locale, mod)}"><span>${esc(text)}</span><span class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`).join('')).join('');
       const byModule = familyMembers(site).map(([family, products]) => `<div class="popover-group">
           <p class="popover-label">${esc(t.families[family][0])}</p>${products.map(productLink).join('')}</div>`).join('');
       return `<details class="nav-item solutions sectors" data-popover>
@@ -398,10 +399,10 @@ function productPage(site, t, locale, product) {
     <div class="clm-photo-text"><p class="eyebrow">${esc(eb)}</p><h2>${esc(ti)}</h2><p>${esc(tx)}</p>${credit(locale, `solutions/${product.id}.jpg`)}</div>
     ${['genikyc', 'geniscreen', 'genirevision'].includes(product.id) ? `<div class="clm-wins clm-wins-plain"><img src="/assets/solutions/${product.id}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async"></div>` : `<div class="clm-wins is-cubes" role="img" aria-label="${esc(alt)}">${[1, 2].map(i => `<span class="clm-pipe clm-pipe-${i}" aria-hidden="true"><img src="/assets/solutions/${product.id}.jpg" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>`}
   </div></section>`; })()}
-  <section class="band clm-show"><div class="wrap">${(() => {
+  ${product.id === 'genirisk' ? '' : `<section class="band clm-show"><div class="wrap">${(() => {
     const [show, hide] = { fr: ['Afficher le résultat', 'Masquer le résultat'], en: ['Show the result', 'Hide the result'], ar: ['عرض النتيجة', 'إخفاء النتيجة'] }[locale];
     return `<details class="clm-reveal"><summary><span class="button button-arrow clm-reveal-btn"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span><span class="when-closed">${esc(show)}</span><span class="when-open">${esc(hide)}</span></span></summary>
-      <div class="product-visual">${productVisual(locale, product.id)}</div></details>`; })()}</div></section>
+      <div class="product-visual">${productVisual(locale, product.id)}</div></details>`; })()}</div></section>`}
   <section class="band clm-acc"><div class="wrap clm-acc-wrap">
     <h2>${esc(clm.deliversTitle)}</h2><p class="clm-acc-sub">${esc(clm.deliversSub)}</p>
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
