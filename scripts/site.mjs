@@ -8,6 +8,7 @@ import { routes, locales, categories, families } from '../content/routes.mjs';
 import { references, productReferences, referenceGroups } from '../content/references.mjs';
 import { icon } from './icons.mjs';
 import { productVisual, uboSection, screenRadar } from './visuals.mjs';
+import { screenFlow } from './screen-flow.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import exploreText from '../content/explore.mjs';
@@ -408,12 +409,12 @@ function productPage(site, t, locale, product) {
     <h2>${esc(clm.deliversTitle)}</h2><p class="clm-acc-sub">${esc(clm.deliversSub)}</p>
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
       <div class="acc-body"><p><b>${esc(strong)}</b></p><p>${esc(text)}</p></div></details>`).join('')}</div>
-    <h2 class="clm-acc-second">${esc(clm.addonsTitle)}</h2><p class="clm-acc-sub">${esc(clm.addonsSub)}</p>
+    ${product.id === 'geniscreen' ? '' : `<h2 class="clm-acc-second">${esc(clm.addonsTitle)}</h2><p class="clm-acc-sub">${esc(clm.addonsSub)}</p>
     <div class="acc is-addons">${site.products.filter(p => p.enabled && p.id !== product.id).map(p => {
       const [sub, intro2, , feats] = translations[locale][p.id];
       return `<details class="acc-item"><summary><span class="acc-sign" aria-hidden="true"></span><span><bdi>${esc(p.name)}</bdi> · ${esc(sub)}</span>${p.status === 'upcoming' ? `<span class="acc-soon">${esc(clm.soon)}</span>` : ''}</summary>
-      <div class="acc-body"><p>${esc(intro2)}</p><ul>${feats.slice(0, 5).map(f => `<li>${esc(f)}</li>`).join('')}</ul>${link(locale, p.id, clm.see.replace('{name}', p.name), 'text-link')}</div></details>`; }).join('')}</div>
-  </div></section>`;
+      <div class="acc-body"><p>${esc(intro2)}</p><ul>${feats.slice(0, 5).map(f => `<li>${esc(f)}</li>`).join('')}</ul>${link(locale, p.id, clm.see.replace('{name}', p.name), 'text-link')}</div></details>`; }).join('')}</div>`}
+  </div></section>${product.id === 'geniscreen' ? screenFlow(locale) : ''}`;
     return hero + rest();
   }
   return `<section class="page-hero product-hero"><div class="wrap">
