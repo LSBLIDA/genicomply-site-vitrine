@@ -298,9 +298,8 @@ function home(site, t, locale, articles) {
   </div>
   </section>
   <section class="band intro-text"><div class="wrap intro-split"><div><p class="eyebrow">${esc(h.introBlock.eyebrow)}</p><h2>${esc(h.introBlock.title)}</h2></div>
-    <div class="intro-paras">${[].concat(h.introBlock.text).map(par => `<p>${esc(par)}</p>`).join('')}</div></div>
-    ${(() => { const k = homeKyc[locale]; return `<div class="wrap intro-kyc">
-      <ul class="hero-kyc-list is-plain intro-kyc-list">${k.tools.map(([h]) => `<li><span class="hero-kyc-n" aria-hidden="true">${icon('check')}</span><div><h3>${esc(h)}</h3></div></li>`).join('')}</ul></div>`; })()}</section>
+    <div class="intro-paras">${[].concat(h.introBlock.text).map(par => `<p>${esc(par)}</p>`).join('')}
+      <ul class="intro-kyc-list">${homeKyc[locale].tools.map(([h]) => `<li><span class="hero-kyc-n" aria-hidden="true">${icon('check')}</span><span>${esc(h)}</span></li>`).join('')}</ul></div></div></section>
   ${(() => { const pp = peopleText[locale]; return `<section class="band people-band"><div class="wrap people-split">
     <div class="people-head"><p class="eyebrow">${esc(pp.eyebrow)}</p><h2>${esc(pp.title)}</h2><p>${esc(pp.text)}</p>${credit(locale, 'solutions/genikyc.jpg')}</div>
     <figure class="people-single"><img src="/assets/solutions/genikyc.jpg" alt="${esc(pp.photos[0][1])}" width="1005" height="540" loading="lazy" decoding="async"></figure>
