@@ -382,12 +382,10 @@ function productPage(site, t, locale, product) {
     ${cta(t, locale)}`;
   const clm = clmText[locale][product.id];
   if (clm) {
-    const pills = [1, 2, 3, 4, 5].map(i => `<span class="clm-pill clm-pill-${i}"><img src="/assets/clm/${product.id}-${i}.jpg" alt="" width="330" height="720" loading="${i < 3 ? 'eager' : 'lazy'}"></span>`).join('');
-    const hero = `<section class="page-hero product-hero clm-hero"><div class="wrap">
+    const hero = `<section class="page-hero product-hero clm-hero is-text"><div class="wrap">
     <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
       ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="clm-lead">${esc(clm.lead)}</p><p>${esc(clm.text)}</p>
       <div class="actions">${badge(t, product)}<a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div></div>
-    <div class="clm-pills" role="img" aria-label="${esc(clm.alt)}">${pills}</div>
   </div></section>
   <section class="band clm-power"><div class="wrap clm-power-grid">
     <div class="clm-power-text"><h2>${esc(clm.title)}</h2><p>${esc(clm.intro)}</p></div>
@@ -598,7 +596,7 @@ export function page(site, locale, key, articles, article) {
 ${header(site, t, locale, key, article)}
 <main id="main" tabindex="-1">${body}</main>
 ${footer(site, t, locale)}
-${assistant(t, locale)}
+${key === 'home' ? assistant(t, locale) : ''}
 </body>
 </html>
 `;
