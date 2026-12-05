@@ -260,24 +260,11 @@ export function productBottom(site, locale, product, ctx) {
   const name = { product: product.name };
   const obligations = ctx.t.aml[product.id];
   const responses = pr.responses[product.id];
-  const stage = { upcoming: 0, development: 1, pilot: 2, demo: 2, commercial: 3 }[product.status] ?? 1;
-  const state = i => i < stage ? 'done' : i === stage ? 'current' : 'next';
   return `<section class="band"><div class="wrap">
       <p class="section-eyebrow">${esc(pr.complianceEyebrow)}</p><h2>${esc(fill(pr.complianceTitle, name))}</h2>
       <ol class="obligation-map">${obligations.map((ob, i) => `<li><div class="ob-need"><span>${esc(pr.obligation)}</span>${esc(ob)}</div>
         <span class="ob-arrow" aria-hidden="true">${icon('arrow')}</span><div class="ob-answer"><span>${esc(fill(pr.response, name))}</span>${esc(responses[i])}</div></li>`).join('')}</ol>
       ${ctx.refs}
-    </div></section>
-    <section class="band soft"><div class="wrap roadmap-wrap">
-      <div><p class="section-eyebrow">${esc(pr.roadmapEyebrow)}</p><h2>${esc(fill(pr.roadmapTitle, name))}</h2></div>
-      <ol class="roadmap">${pr.stages.map((label, i) => `<li class="is-${state(i)}"${state(i) === 'current' ? ' aria-current="step"' : ''}><b>${esc(label)}</b><span>${esc(pr.states[state(i)])}</span></li>`).join('')}</ol>
-      <div class="roadmap-cta"><p>${esc(pr.roadmapCta)}</p>${ctx.link(locale, 'demo', ctx.t.ui.demo, 'button button-primary')}</div>
-    </div></section>
-    <section class="band"><div class="wrap faq-layout">
-      <div class="faq-aside"><h2>${esc(fill(pr.faqTitle, name))}</h2><p>${esc(pr.faqAside)}</p>
-        <div class="actions">${ctx.link(locale, 'contact', text[locale].answers.ask, 'button button-primary')}</div>
-        ${ctx.link(locale, 'answers', pr.faqAll, 'text-link')}</div>
-      <div>${ctx.faq(locale, product.id).map(([q, a], i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
     </div></section>`;
 }
 
