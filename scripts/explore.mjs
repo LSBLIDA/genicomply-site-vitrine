@@ -255,19 +255,6 @@ export function resourcesContent(site, locale, ctx) {
     ${ctx.hasArticles ? `<section class="resources-block">${intro(r.articlesTitle)}${ctx.articles}</section>` : ''}`;
 }
 
-export function productBottom(site, locale, product, ctx) {
-  const pr = text[locale].product;
-  const name = { product: product.name };
-  const obligations = ctx.t.aml[product.id];
-  const responses = pr.responses[product.id];
-  return `<section class="band"><div class="wrap">
-      <p class="section-eyebrow">${esc(pr.complianceEyebrow)}</p><h2>${esc(fill(pr.complianceTitle, name))}</h2>
-      <ol class="obligation-map">${obligations.map((ob, i) => `<li><div class="ob-need"><span>${esc(pr.obligation)}</span>${esc(ob)}</div>
-        <span class="ob-arrow" aria-hidden="true">${icon('arrow')}</span><div class="ob-answer"><span>${esc(fill(pr.response, name))}</span>${esc(responses[i])}</div></li>`).join('')}</ol>
-      ${ctx.refs}
-    </div></section>`;
-}
-
 // Veille réglementaire datée, filtrable par thème et par portée (filtres ajoutés par JS ;
 // tout reste visible sans JS). Les échéances futures sont regroupées sous « À venir ».
 const dateTag = { fr: 'fr-FR', en: 'en-GB', ar: 'ar-DZ-u-nu-latn' };

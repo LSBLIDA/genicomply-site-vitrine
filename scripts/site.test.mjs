@@ -124,9 +124,9 @@ test('Familles de produits, textes de référence et contexte réglementaire', (
       assert.ok(solutions.includes(`href="${route(locale, product.id)}"`), `${locale} ${product.id}`);
       const sheet = rendered.get(artifact(locale, product.id));
       assert.doesNotMatch(sheet, /<details class="faq"/, `${locale} ${product.id} : questions retirées des fiches`);
-      assert.equal(sheet.match(/class="reference-list"[\s\S]*?<\/ul>/)[0].match(/<li>/g).length, productReferences[product.id].length);
-      assert.ok(sheet.includes(`href="${route(locale, 'regulation')}"`));
-      assert.equal(sheet.match(/<ol class="obligation-map">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, copy[locale].aml[product.id].length, `${locale} ${product.id} volet LCB-FT`);
+      assert.doesNotMatch(sheet, /class="reference-list"|<ol class="obligation-map">/, `${locale} ${product.id} : textes de loi regroupés dans le contexte réglementaire`);
+      const regulationPage = rendered.get(artifact(locale, 'regulation'));
+      for (const id of productReferences[product.id]) assert.ok(regulationPage.includes(`href="${references[id].url.replace(/&/g, '&amp;')}"`), `${locale} ${product.id} : ${id} présent dans le contexte réglementaire`);
       assert.doesNotMatch(sheet, /<ol class="roadmap">/, `${locale} ${product.id} : « Où en est » retiré des fiches`);
     }
     const regulation = rendered.get(artifact(locale, 'regulation'));
