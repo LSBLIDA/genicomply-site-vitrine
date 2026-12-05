@@ -49,8 +49,11 @@ export function riskDecision(locale) {
   }).join('');
   // Entrées : GeniKYC, GeniScreen, GeniFraud et GeniRevision alimentent le calcul de GeniRisk (ligne du milieu).
   const feed = [0, 1, 3, 4].map((r, k) => { const y = sy(r) + 32, d = `M${X(440)} ${y} H ${X(458)} V ${mid} H ${X(476)}`;
-    return `<path class="sf-line kf-ln" d="${d}"/><circle class="kf-flow kf-flow-${r + 1}" r="5"><animateMotion dur="1.8s" begin="${k * 0.45}s" repeatCount="indefinite" path="${d}"/></circle>`; }).join('') + `<path class="sf-line kf-ln" d="M${X(440)} ${mid} H ${X(476)}"/>`;
+    return `<path class="sf-line kf-ln" d="${d}"/><circle class="kf-flow kf-flow-${r + 1}" r="5"><animateMotion dur="1.8s" begin="-${k * 0.45}s" repeatCount="indefinite" path="${d}"/></circle>`; }).join('') + `<path class="sf-line kf-ln" d="M${X(440)} ${mid} H ${X(476)}"/>`;
+  // Acheminement : des points parcourent chaque branche, du calcul jusqu'au résultat (sous les cartes).
+  const route = y => `${curve(476, 560, mid, y)} H ${X(1070)} ${curve(1070, 1100, y, mid).replace(/^M[^H]*H/, 'H').replace(/^M\S+ \S+ /, '')}`;
   const branches = by.map((y, i) => `<g class="kf-br kf-br-${i + 1}"><path class="sf-line kf-ln" d="${curve(476, 560, mid, y)}"/>
+    ${[0, 1].map(k => `<circle class="kf-run is-${kind[i]}" r="4.5"><animateMotion dur="3s" begin="-${(k * 1.5).toFixed(1)}s" repeatCount="indefinite" path="${route(y)}"/></circle>`).join('')}
     <g class="kf-pill is-${kind[i]}"><rect x="${R(560, 156)}" y="${y - 22}" width="156" height="44" rx="10"/>
       <circle class="kf-dot is-${kind[i]}" cx="${X(584)}" cy="${y}" r="6"/><text x="${X(600)}" y="${y + 6}" text-anchor="${start}" class="kf-pl">${esc(t.levels[i])}</text></g>
     <path class="sf-line kf-ln" d="M${X(716)} ${y} H ${X(780)}"/>

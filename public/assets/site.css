@@ -2410,3 +2410,5 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .kf-flow-1 { fill: #3cc9ad; } .kf-flow-2 { fill: #e8c66a; } .kf-flow-4 { fill: #e48b80; } .kf-flow-5 { fill: #b8c4c0; }
 .kf-step.is-soon .kf-box { fill: rgb(255 255 255 / .9); stroke-dasharray: 5 4; stroke: rgb(22 58 51 / .3); }
 .kf-st-soon { fill: #8a6d16; font-weight: 600; }
+.kf-run.is-ok { fill: #3cc9ad; } .kf-run.is-warn { fill: #e8a857; } .kf-run.is-ko { fill: #e48b80; }
+@media (prefers-reduced-motion: reduce) { .kf-run, .kf-flow { display: none; } }
