@@ -354,8 +354,6 @@ function productVideo(t) {
 function productPage(site, t, locale, product) {
   const [subtitle, intro, problem, features, use, flow, benefits, integration, faq] = translations[locale][product.id];
   const sections = [[t.ui.problem, problem], [t.ui.use, use], [t.ui.outcomes, benefits], [t.ui.integration, integration]];
-  const related = { genikyc: ['geniocr', 'geniscreen', 'genirevision'], geniocr: ['genikyc', 'genifraud'], genifraud: ['geniocr', 'genikyc'],
-    geniscreen: ['genirisk', 'genikyc'], genirisk: ['geniscreen', 'genikyc'], genirevision: ['genikyc', 'geniscreen'], geniaml: ['genirisk', 'geniscreen'] }[product.id] ?? ['genikyc'];
   const eyebrow = product.id === 'genikyc' ? t.ui.flagship : t.ui.product;
   const flowList = `<ol class="product-flow">${flow.map((step, i) => `<li><span class="icon-box">${icon(['document','grid','search','check'][i])}</span>${esc(step)}</li>`).join('')}</ol>`;
   // Fiche « vitrine » : enjeux et bénéfices, blocs illustrés, puis cas d’usage et parcours.
@@ -381,7 +379,7 @@ function productPage(site, t, locale, product) {
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
     </div></section>`}${product.id === 'genikyc' ? uboSection(locale) : ''}
 
-    <section class="band soft"><div class="wrap"><h2>${esc(t.ui.related)}</h2>${productCards(site, t, locale, related.filter(id => id !== product.id))}</div></section>${cta(t, locale)}`;
+    ${cta(t, locale)}`;
   const clm = clmText[locale][product.id];
   if (clm) {
     const pills = [1, 2, 3, 4, 5].map(i => `<span class="clm-pill clm-pill-${i}"><img src="/assets/clm/${product.id}-${i}.jpg" alt="" width="330" height="720" loading="${i < 3 ? 'eager' : 'lazy'}"></span>`).join('');
@@ -409,11 +407,7 @@ function productPage(site, t, locale, product) {
     <h2>${esc(clm.deliversTitle)}</h2><p class="clm-acc-sub">${esc(clm.deliversSub)}</p>
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
       <div class="acc-body"><p><b>${esc(strong)}</b></p><p>${esc(text)}</p></div></details>`).join('')}</div>
-    ${product.id === 'geniscreen' ? '' : `<h2 class="clm-acc-second">${esc(clm.addonsTitle)}</h2><p class="clm-acc-sub">${esc(clm.addonsSub)}</p>
-    <div class="acc is-addons">${site.products.filter(p => p.enabled && p.id !== product.id).map(p => {
-      const [sub, intro2, , feats] = translations[locale][p.id];
-      return `<details class="acc-item"><summary><span class="acc-sign" aria-hidden="true"></span><span><bdi>${esc(p.name)}</bdi> · ${esc(sub)}</span>${p.status === 'upcoming' ? `<span class="acc-soon">${esc(clm.soon)}</span>` : ''}</summary>
-      <div class="acc-body"><p>${esc(intro2)}</p><ul>${feats.slice(0, 5).map(f => `<li>${esc(f)}</li>`).join('')}</ul>${link(locale, p.id, clm.see.replace('{name}', p.name), 'text-link')}</div></details>`; }).join('')}</div>`}
+
   </div></section>${product.id === 'geniscreen' ? screenFlow(locale) : ''}`;
     return hero + rest();
   }
