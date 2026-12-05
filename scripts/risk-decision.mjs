@@ -4,7 +4,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 
 const T = {
   fr: { label: 'Du dossier à la vigilance adaptée',
-    steps: [['Dossier client', 'GeniKYC'], ['Filtrage des listes', 'GeniScreen'], ['Facteurs de risque', 'GeniRisk'], ['Niveau et vigilance', 'GeniRisk'], ['Validation de l’analyste', '']], ok: 'Reçu', run: 'Analyse',
+    steps: [['Dossier client', 'GeniKYC'], ['Filtrage des listes', 'GeniScreen'], ['Facteurs de risque', 'GeniRisk'], ['Contrôle documentaire', 'GeniFraud'], ['Révision du dossier', 'GeniRevision']], ok: 'Reçu', run: 'Analyse', soon: 'À venir',
     levels: ['Faible', 'Modéré', 'Élevé'],
     cards: [['Vigilance allégée', ['Vérifications simplifiées', 'Exonération possible du BE']],
       ['Vigilance standard', ['Client et BE identifiés', 'Vérifiés avant l’entrée en relation']],
@@ -12,7 +12,7 @@ const T = {
     clients: [['Client S-0412', 'Score 18 / 100'], ['Client P-1187', 'Score 45 / 100'], ['Client E-0931', 'Score 78 / 100']],
     result: 'Niveau de risque', swipe: 'Faites défiler pour voir le résultat', note: 'Exemple illustratif, données fictives.' },
   en: { label: 'From the file to matching due diligence',
-    steps: [['Customer file', 'GeniKYC'], ['List screening', 'GeniScreen'], ['Risk factors', 'GeniRisk'], ['Level and due diligence', 'GeniRisk'], ['Analyst validation', '']], ok: 'Received', run: 'Analysing',
+    steps: [['Customer file', 'GeniKYC'], ['List screening', 'GeniScreen'], ['Risk factors', 'GeniRisk'], ['Document checks', 'GeniFraud'], ['File review', 'GeniRevision']], ok: 'Received', run: 'Analysing', soon: 'Coming soon',
     levels: ['Low', 'Medium', 'High'],
     cards: [['Simplified due diligence', ['Simplified checks', 'BO exemption possible']],
       ['Standard due diligence', ['Customer and BO identified', 'Verified before onboarding']],
@@ -20,7 +20,7 @@ const T = {
     clients: [['Customer S-0412', 'Score 18 / 100'], ['Customer P-1187', 'Score 45 / 100'], ['Customer E-0931', 'Score 78 / 100']],
     result: 'Risk level', swipe: 'Scroll to see the result', note: 'Illustrative example, fictitious data.' },
   ar: { label: 'من الملف إلى اليقظة الملائمة',
-    steps: [['ملف العميل', 'GeniKYC'], ['الفحص على القوائم', 'GeniScreen'], ['عوامل المخاطر', 'GeniRisk'], ['المستوى واليقظة', 'GeniRisk'], ['مصادقة المحلل', '']], ok: 'مستلم', run: 'تحليل',
+    steps: [['ملف العميل', 'GeniKYC'], ['الفحص على القوائم', 'GeniScreen'], ['عوامل المخاطر', 'GeniRisk'], ['التحقق من الوثائق', 'GeniFraud'], ['مراجعة الملف', 'GeniRevision']], ok: 'مستلم', run: 'تحليل', soon: 'قادم',
     levels: ['منخفض', 'متوسط', 'مرتفع'],
     cards: [['يقظة مخففة', ['تحققات مبسطة', 'إعفاء ممكن من تحديد المستفيد']],
       ['يقظة عادية', ['تحديد العميل والمستفيد الفعلي', 'التحقق قبل الدخول في العلاقة']],
@@ -38,17 +38,18 @@ export function riskDecision(locale) {
   const curve = (x0, x1, y0, y1) => y0 === y1 ? `M${X(x0)} ${y0} H ${X(x1)}`
     : `M${X(x0)} ${y0} H ${X((x0 + x1) / 2 - 16)} Q ${X((x0 + x1) / 2)} ${y0} ${X((x0 + x1) / 2)} ${y0 + (y1 > y0 ? 16 : -16)} V ${y1 + (y1 > y0 ? -16 : 16)} Q ${X((x0 + x1) / 2)} ${y1} ${X((x0 + x1) / 2 + 16)} ${y1} H ${X(x1)}`;
   const steps = t.steps.map(([s, mod], i) => {
-    const y = sy(i), state = i < 2 ? 'is-done' : i < 4 ? 'is-run' : 'is-todo';
-    const status = i < 2 ? `${check(330, y + 33)}<text x="${X(352)}" y="${y + 37}" text-anchor="${start}" class="kf-st kf-st-ok">${esc(t.ok)}</text>`
-      : i === 2 ? `<circle class="kf-spin" cx="${X(338)}" cy="${y + 32}" r="8" pathLength="100"/><text x="${X(352)}" y="${y + 37}" text-anchor="${start}" class="kf-st kf-st-run">${esc(t.run)}</text>` : '';
+    const y = sy(i), engine = i === 2, upcoming = mod === 'GeniRevision', state = engine ? 'is-run' : upcoming ? 'is-soon' : 'is-done';
+    const status = engine ? `<circle class="kf-spin" cx="${X(338)}" cy="${y + 32}" r="8" pathLength="100"/><text x="${X(352)}" y="${y + 37}" text-anchor="${start}" class="kf-st kf-st-run">${esc(t.run)}</text>`
+      : upcoming ? `<text x="${X(330)}" y="${y + 37}" text-anchor="${start}" class="kf-st kf-st-soon">${esc(t.soon)}</text>`
+      : `${check(330, y + 33)}<text x="${X(352)}" y="${y + 37}" text-anchor="${start}" class="kf-st kf-st-ok">${esc(t.ok)}</text>`;
     return `<g class="kf-step ${state}"><text x="${X(16)}" y="${y + 37}" text-anchor="middle" class="kf-n">${i + 1}</text>
       <rect class="kf-box" x="${R(36, 404)}" y="${y}" width="404" height="64" rx="12"/>
       <text x="${X(58)}" y="${y + 29}" text-anchor="${start}" class="kf-l">${esc(s)}</text>
-      ${mod ? `<text x="${X(58)}" y="${y + 50}" text-anchor="${start}" class="kf-mod${mod === 'GeniScreen' ? ' is-screen' : ''}">${esc(mod)}</text>` : ''}${status}</g>`;
+      <text x="${X(58)}" y="${y + 50}" text-anchor="${start}" class="kf-mod is-${mod.toLowerCase()}">${esc(mod)}</text>${status}</g>`;
   }).join('');
-  // Flux : le dossier (GeniKYC) et le filtrage (GeniScreen) partent vers le calcul.
-  const feed = [sy(0) + 32, sy(1) + 32].map((y, k) => { const d = `M${X(440)} ${y} H ${X(458)} V ${mid} H ${X(476)}`;
-    return `<path class="sf-line kf-ln" d="${d}"/><circle class="kf-flow${k ? ' is-screen' : ''}" r="5"><animateMotion dur="1.8s" begin="${k * 0.6}s" repeatCount="indefinite" path="${d}"/></circle>`; }).join('');
+  // Entrées : GeniKYC, GeniScreen, GeniFraud et GeniRevision alimentent le calcul de GeniRisk (ligne du milieu).
+  const feed = [0, 1, 3, 4].map((r, k) => { const y = sy(r) + 32, d = `M${X(440)} ${y} H ${X(458)} V ${mid} H ${X(476)}`;
+    return `<path class="sf-line kf-ln" d="${d}"/><circle class="kf-flow kf-flow-${r + 1}" r="5"><animateMotion dur="1.8s" begin="${k * 0.45}s" repeatCount="indefinite" path="${d}"/></circle>`; }).join('') + `<path class="sf-line kf-ln" d="M${X(440)} ${mid} H ${X(476)}"/>`;
   const branches = by.map((y, i) => `<g class="kf-br kf-br-${i + 1}"><path class="sf-line kf-ln" d="${curve(476, 560, mid, y)}"/>
     <g class="kf-pill is-${kind[i]}"><rect x="${R(560, 156)}" y="${y - 22}" width="156" height="44" rx="10"/>
       <circle class="kf-dot is-${kind[i]}" cx="${X(584)}" cy="${y}" r="6"/><text x="${X(600)}" y="${y + 6}" text-anchor="${start}" class="kf-pl">${esc(t.levels[i])}</text></g>

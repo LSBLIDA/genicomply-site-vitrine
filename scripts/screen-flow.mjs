@@ -42,6 +42,14 @@ const CB = {
     note: 'ملف KYB للبنك المراسل من اختصاص GeniKYC، ومستوى مخاطره واليقظة المشددة من اختصاص GeniRisk.' }
 };
 
+export function correspondentBlock(locale, band = false) {
+  const c = CB[locale];
+  const block = `<div class="sf-cb" id="correspondance-bancaire"><p class="eyebrow">${esc(c.eyebrow)}</p><h3 class="sf-cb-title">${esc(c.title)}</h3><p class="sf-cb-intro">${esc(c.intro)}</p>
+      <ol class="sf-cb-list">${c.items.map(([h, p], i) => `<li><span class="sf-cb-n" aria-hidden="true">${i + 1}</span><div><h4>${esc(h)}</h4><p>${esc(p)}</p></div></li>`).join('')}</ol>
+      <p class="sf-cb-note">${esc(c.note)}</p></div>`;
+  return band ? `<section class="band cb-band"><div class="wrap">${block}</div></section>` : block;
+}
+
 export function screenFlow(locale, part = 'all') {
   const t = T[locale], rtl = locale === 'ar', W = 560;
   // Schéma vertical : le dossier en haut, les listes au milieu, le résultat en bas. En arabe, miroir horizontal.
@@ -75,8 +83,6 @@ export function screenFlow(locale, part = 'all') {
     <div class="sf-grid">
 ${part === 'steps' ? '' : fig}    <ol class="sf-steps">${t.steps.map(([h, p], i) => `<li><span class="sf-ic" aria-hidden="true">${icon(['identity', 'search', 'layers', 'check'][i])}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
     </div>
-    ${part === 'steps' ? (c => `<div class="sf-cb" id="correspondance-bancaire"><p class="eyebrow">${esc(c.eyebrow)}</p><h3 class="sf-cb-title">${esc(c.title)}</h3><p class="sf-cb-intro">${esc(c.intro)}</p>
-      <ol class="sf-cb-list">${c.items.map(([h, p], i) => `<li><span class="sf-cb-n" aria-hidden="true">${i + 1}</span><div><h4>${esc(h)}</h4><p>${esc(p)}</p></div></li>`).join('')}</ol>
-      <p class="sf-cb-note">${esc(c.note)}</p></div>`)(CB[locale]) : ''}
+    ${part === 'steps' ? correspondentBlock(locale) : ''}
   </div></section>`;
 }

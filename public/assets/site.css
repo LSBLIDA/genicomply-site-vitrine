@@ -2402,3 +2402,11 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .sf-cb-list p { margin: 0; color: #5b6f6a; font-size: .94rem; line-height: 1.6; }
 .sf-cb-note { margin: 1.4rem 0 0; padding-block-start: 1rem; border-block-start: 1px dashed rgb(22 58 51 / .15); color: #0b6f5f; font-weight: 500; font-size: .94rem; }
 @media (max-width: 48rem) { .sf-cb-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* Correspondance bancaire sur GeniFraud et GeniRevision ; entrées du schéma GeniRisk */
+.cb-band { background: #fffdf9; }
+.cb-band .sf-cb { margin-block-start: 0; }
+.kf-mod.is-genikyc { fill: #0b9e86; } .kf-mod.is-geniscreen { fill: #a07a10; } .kf-mod.is-genirisk { fill: #0b6f5f; } .kf-mod.is-genifraud { fill: #b4483d; } .kf-mod.is-genirevision { fill: #6b7a86; }
+.kf-flow-1 { fill: #3cc9ad; } .kf-flow-2 { fill: #e8c66a; } .kf-flow-4 { fill: #e48b80; } .kf-flow-5 { fill: #b8c4c0; }
+.kf-step.is-soon .kf-box { fill: rgb(255 255 255 / .9); stroke-dasharray: 5 4; stroke: rgb(22 58 51 / .3); }
+.kf-st-soon { fill: #8a6d16; font-weight: 600; }

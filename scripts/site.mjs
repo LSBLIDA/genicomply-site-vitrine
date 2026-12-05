@@ -8,7 +8,7 @@ import { routes, locales, categories, families } from '../content/routes.mjs';
 import { references, productReferences, referenceGroups } from '../content/references.mjs';
 import { icon } from './icons.mjs';
 import { productVisual, uboSection } from './visuals.mjs';
-import { screenFlow } from './screen-flow.mjs';
+import { screenFlow, correspondentBlock } from './screen-flow.mjs';
 import { homeKyc } from '../content/home-kyc.mjs';
 import { riskFlow } from './risk-flow.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
@@ -408,7 +408,7 @@ function productPage(site, t, locale, product) {
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
       <div class="acc-body"><p><b>${esc(strong)}</b></p><p>${esc(text)}</p></div></details>`).join('')}</div>
 
-  </div></section>${product.id === 'geniscreen' ? screenFlow(locale, 'steps') : product.id === 'genirisk' ? riskFlow(locale) : ''}`;
+  </div></section>${product.id === 'geniscreen' ? screenFlow(locale, 'steps') : product.id === 'genirisk' ? riskFlow(locale) : ''}${['genifraud', 'genirevision'].includes(product.id) ? correspondentBlock(locale, true) : ''}`;
     return hero + rest();
   }
   return `<section class="page-hero product-hero"><div class="wrap">
