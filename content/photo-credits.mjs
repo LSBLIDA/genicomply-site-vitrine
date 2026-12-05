@@ -2,7 +2,7 @@
 // Clé : chemin de la photo sous /assets ; valeur : source. Ajouter ici chaque photo téléchargée sur Vecteezy.
 // Toutes les photos du site proviennent de Vecteezy (licence gratuite), selon GENI COMPLY.
 // Une photo par solution, rangée dans public/assets/solutions/<module>.jpg (voir docs/photos.md).
-const vz = ['genikyc', 'geniocr', 'genifraud', 'geniscreen', 'genirisk', 'genirevision', 'geniaml'].map(id => `solutions/${id}.jpg`);
+const vz = ['genikyc', 'geniocr', 'genifraud', 'geniscreen', 'genirevision', 'geniaml'].map(id => `solutions/${id}.jpg`);
 export const photoSources = Object.fromEntries(vz.map(path => [path, 'vecteezy']));
 export const sources = {
   vecteezy: { url: 'https://www.vecteezy.com/free-photos/finance', label: { fr: 'Photo : Vecteezy.com', en: 'Photo: Vecteezy.com', ar: 'صورة: Vecteezy.com' }, plural: { fr: 'Photos : Vecteezy.com', en: 'Photos: Vecteezy.com', ar: 'صور: Vecteezy.com' } }
