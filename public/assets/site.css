@@ -2466,3 +2466,11 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .hero-kyc.is-titles .hero-kyc-list.is-plain { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .hero-kyc.is-titles .hero-kyc-list.is-plain li { align-items: center; block-size: 100%; box-sizing: border-box; }
 @media (max-width: 62rem) { .hero-kyc.is-titles .hero-kyc-list.is-plain { grid-template-columns: minmax(0, 1fr); } }
+
+/* Accueil : les trois points reliés au texte KYC et LCB-FT */
+.intro-kyc { margin-block-start: clamp(1.8rem, 4vw, 2.6rem); }
+.intro-kyc-bridge { margin: 0 0 1rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); font-weight: 500; color: #0b6f5f; }
+.intro-kyc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.intro-kyc-list li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1rem 1.2rem; border-radius: 1rem; background: #fff; border: 1px solid rgb(22 58 51 / .1); box-shadow: 0 12px 28px -24px rgb(15 47 42 / .5); }
+.intro-kyc-list h3 { margin: 0; font-size: 1.02rem; color: #163a33; line-height: 1.4; }
+@media (max-width: 62rem) { .intro-kyc-list { grid-template-columns: minmax(0, 1fr); } }

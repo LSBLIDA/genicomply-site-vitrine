@@ -296,11 +296,11 @@ function home(site, t, locale, articles) {
       <div class="actions"><a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div>
     </div>
   </div>
-  ${(() => { const k = homeKyc[locale]; return `<div class="wrap hero-kyc is-titles"><div class="hero-kyc-head"><h2>${esc(k.title)}</h2></div>
-    <ul class="hero-kyc-list is-plain">${k.tools.map(([h]) => `<li><span class="hero-kyc-n" aria-hidden="true">${icon('check')}</span><div><h3>${esc(h)}</h3></div></li>`).join('')}</ul></div>`; })()}
   </section>
   <section class="band intro-text"><div class="wrap intro-split"><div><p class="eyebrow">${esc(h.introBlock.eyebrow)}</p><h2>${esc(h.introBlock.title)}</h2></div>
-    <div class="intro-paras">${[].concat(h.introBlock.text).map(par => `<p>${esc(par)}</p>`).join('')}</div></div></section>
+    <div class="intro-paras">${[].concat(h.introBlock.text).map(par => `<p>${esc(par)}</p>`).join('')}</div></div>
+    ${(() => { const k = homeKyc[locale]; return `<div class="wrap intro-kyc"><p class="intro-kyc-bridge">${esc(k.bridge)}</p>
+      <ul class="hero-kyc-list is-plain intro-kyc-list">${k.tools.map(([h]) => `<li><span class="hero-kyc-n" aria-hidden="true">${icon('check')}</span><div><h3>${esc(h)}</h3></div></li>`).join('')}</ul></div>`; })()}</section>
   ${(() => { const pp = peopleText[locale]; return `<section class="band people-band"><div class="wrap people-split">
     <div class="people-head"><p class="eyebrow">${esc(pp.eyebrow)}</p><h2>${esc(pp.title)}</h2><p>${esc(pp.text)}</p>${credit(locale, 'solutions/genikyc.jpg')}</div>
     <figure class="people-single"><img src="/assets/solutions/genikyc.jpg" alt="${esc(pp.photos[0][1])}" width="1005" height="540" loading="lazy" decoding="async"></figure>
