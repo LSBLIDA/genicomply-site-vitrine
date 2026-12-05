@@ -76,7 +76,7 @@ export default {
     },
     genikyc: {
       deliversTitle: 'Ce que GeniKYC vous apporte', deliversSub: 'Inclus en standard dans GeniKYC',
-      delivers: [['Entrée en relation et circuit de validation', 'Une entrée en relation guidée, de l’agence à la direction.', 'GeniKYC orchestre le dossier à chaque étape : constitution en agence, contrôle par la conformité, accord de la direction lorsque le risque l’exige. Personne ne valide seul ce qu’il a préparé, et chaque étape garde son auteur, sa date et son motif.'],
+      delivers: [['Entrée en relation et circuit de validation', 'Une entrée en relation guidée, de l’agence à la direction.', 'GeniKYC orchestre le dossier de bout en bout, de la demande d’ouverture à la révision. Chacun voit les tâches qui l’attendent, vos règles s’appliquent à chaque étape et le circuit de validation suit le risque : agence, conformité, puis direction quand le niveau l’exige. Personne ne valide seul ce qu’il a préparé, et chaque décision garde son auteur, sa date et son motif.'],
         ['Personnes physiques, personnes morales et parties liées', 'KYC, KYB et bénéficiaires effectifs dans le même dossier.', 'Particuliers, professionnels, sociétés, associations et clients occasionnels : représentants légaux, mandataires et associés sont rattachés au dossier, et les bénéficiaires effectifs sont identifiés à travers la chaîne de détention.'],
         ['Pièces et contrôles', 'Les bonnes pièces pour chaque segment.', 'Les listes de pièces sont paramétrées par type de client. GeniKYC collecte et contrôle les documents, et signale ceux qui manquent ou arrivent à expiration avant la validation.'],
         ['Alertes, historique et reporting', 'Tout est daté, tout est retrouvable.', 'Alertes et tâches pour les équipes, révisions périodiques et événementielles, historique complet du dossier et reporting de conformité prêt pour un contrôle.']],
@@ -167,7 +167,7 @@ export default {
     },
     genikyc: {
       deliversTitle: 'What GeniKYC delivers', deliversSub: 'Included as standard in GeniKYC',
-      delivers: [['Onboarding and approval circuit', 'Guided onboarding, from branch to management.', 'GeniKYC orchestrates the file at every step: built at the branch, checked by compliance, approved by management when the risk requires it. Nobody approves alone what they prepared, and every step keeps its author, date and reason.'],
+      delivers: [['Onboarding and approval circuit', 'Guided onboarding, from branch to management.', 'GeniKYC orchestrates the file end to end, from the account application to the review. Everyone sees the tasks waiting for them, your rules apply at every step and the approval circuit follows the risk: branch, compliance, then management when the level requires it. Nobody approves alone what they prepared, and every decision keeps its author, date and reason.'],
         ['Individuals, legal entities and related parties', 'KYC, KYB and beneficial owners in the same file.', 'Individuals, professionals, companies, associations and occasional customers: legal representatives, proxies and partners are linked to the file, and beneficial owners are identified through the ownership chain.'],
         ['Documents and checks', 'The right documents for each segment.', 'Document lists are set by customer type. GeniKYC collects and checks documents, and flags those missing or about to expire before approval.'],
         ['Alerts, history and reporting', 'Everything dated, everything retrievable.', 'Alerts and tasks for teams, periodic and event-driven reviews, full file history and compliance reporting ready for an inspection.']],
@@ -258,7 +258,7 @@ export default {
     },
     genikyc: {
       deliversTitle: 'ما يقدّمه GeniKYC', deliversSub: 'مُدرج بشكل أساسي في GeniKYC',
-      delivers: [['الدخول في العلاقة ومسار المصادقة', 'دخول موجَّه في العلاقة، من الوكالة إلى الإدارة.', 'ينظّم GeniKYC الملف في كل مرحلة: إعداده في الوكالة، وفحصه من الامتثال، وموافقة الإدارة عندما تقتضي المخاطر ذلك. لا يصادق أحد وحده على ما أعدّه، وتحتفظ كل مرحلة بصاحبها وتاريخها وسببها.'],
+      delivers: [['الدخول في العلاقة ومسار المصادقة', 'دخول موجَّه في العلاقة، من الوكالة إلى الإدارة.', 'ينسّق GeniKYC الملف من البداية إلى النهاية، من طلب فتح الحساب إلى المراجعة. يرى كل متدخل المهام التي تنتظره، وتُطبَّق قواعدكم في كل مرحلة، ويتبع مسار المصادقة مستوى المخاطر: الوكالة ثم الامتثال ثم الإدارة عندما يقتضي المستوى ذلك. لا يصادق أحد وحده على ما أعدّه، ويحتفظ كل قرار بصاحبه وتاريخه وسببه.'],
         ['الأشخاص الطبيعيون والمعنويون والأطراف المرتبطة', 'KYC وKYB والمستفيدون الفعليون في الملف نفسه.', 'الأفراد والمهنيون والشركات والجمعيات والعملاء العرضيون: يُربط الممثلون القانونيون والوكلاء والشركاء بالملف، ويُحدَّد المستفيدون الفعليون عبر سلسلة الملكية.'],
         ['الوثائق وعمليات التحقق', 'الوثائق المناسبة لكل شريحة.', 'تُضبط قوائم الوثائق حسب نوع العميل. يجمع GeniKYC الوثائق ويتحقق منها، وينبّه إلى الناقصة أو التي تقترب صلاحيتها من الانتهاء قبل المصادقة.'],
         ['التنبيهات والسجل والتقارير', 'كل شيء مؤرَّخ، وكل شيء يمكن الرجوع إليه.', 'تنبيهات ومهام للفرق، ومراجعات دورية وظرفية، وسجل كامل للملف، وتقارير امتثال جاهزة للتفتيش.']],
