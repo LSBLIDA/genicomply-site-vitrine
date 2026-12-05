@@ -95,8 +95,10 @@ function header(site, t, locale, key, article) {
       const tabs = { fr: ['Par secteur', 'Par module'], en: ['By sector', 'By module'], ar: ['حسب القطاع', 'حسب الوحدة'] }[locale];
       const enabled = new Map(site.products.filter(p => p.enabled).map(p => [p.id, p]));
       const aside = ([title, text], href, symbol) => `<a class="popover-feature" href="${href}"><span class="icon-box">${icon(symbol)}</span><span><b>${esc(title)}</b><small>${esc(text)}</small></span></a>`;
-      const sectorsCol = children.map((sector, i) => `<li><a class="seg-sector${i ? '' : ' is-active'}" href="${route(locale, sector)}" data-seg-sector="${sector}"${key === sector ? ' aria-current="page"' : ''}>${esc(t.sectors[sector][0])}</a></li>`).join('');
-      const segCol = children.map((sector, i) => `<ul class="seg-list" data-seg-pane="${sector}"${i ? ' hidden' : ''}>${g.segments[sector].map(([name], k) =>
+      const subList = (sector, i) => `<ul class="seg-sub" data-seg-pane="${sector}"${i ? ' hidden' : ''}>${g.segments[sector].map(([name], k) =>
+        `<li><button type="button" class="seg-item seg-subitem${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`;
+      const sectorsCol = children.map((sector, i) => `<li${sector === 'bank' ? ' class="has-sub"' : ''}><a class="seg-sector${i ? '' : ' is-active'}" href="${route(locale, sector)}" data-seg-sector="${sector}"${key === sector ? ' aria-current="page"' : ''}>${esc(t.sectors[sector][0])}${sector === 'bank' ? icon('chevron') : ''}</a>${sector === 'bank' ? subList(sector, i) : ''}</li>`).join('');
+      const segCol = children.filter(sector => sector !== 'bank').map(sector => `<ul class="seg-list" data-seg-pane="${sector}" hidden>${g.segments[sector].map(([name], k) =>
         `<li><button type="button" class="seg-item${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`).join('');
       const _unused = sector => (segModules[sector] || []).filter(id2 => enabled.has(id2)).map(id2 => { const p = enabled.get(id2);
         return `<li><a href="${route(locale, id2)}"><bdi>${esc(p.name)}</bdi><small>${esc(translations[locale][id2][0])}</small>${p.status === 'upcoming' ? `<span class="seg-soon">${esc(g.soon)}</span>` : ''}</a></li>`; }).join('');
