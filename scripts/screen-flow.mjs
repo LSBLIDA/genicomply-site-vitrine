@@ -91,6 +91,6 @@ export function screenFlow(locale, part = 'all') {
     <div class="sf-grid">
 ${part === 'steps' ? '' : fig}    <ol class="sf-steps">${t.steps.map(([h, p], i) => `<li><span class="sf-ic" aria-hidden="true">${icon(['identity', 'document', 'search', 'layers', 'check', 'chart'][i])}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
     </div>
-    ${part !== 'figure' ? correspondentBlock(locale) : ''}
+    
   </div></section>`;
 }
