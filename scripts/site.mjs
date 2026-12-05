@@ -134,7 +134,7 @@ function header(site, t, locale, key, article) {
     </a>
     <details class="mobile-menu" data-popover><summary aria-controls="main-nav">${icon('menu')}<span>${esc(t.ui.menu)}</span></summary></details>
     <nav class="main-nav" id="main-nav" aria-label="${esc(t.ui.nav)}">
-      ${navLink('home')}${menus.map(menuLinks).join('')}${navLink('about')}
+      ${menus.map(menuLinks).join('')}${navLink('about')}
       ${link(locale, 'demo', t.ui.demo, 'mobile-demo')}
     </nav>
     <div class="header-actions">
