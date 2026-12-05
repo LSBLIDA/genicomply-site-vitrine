@@ -15,6 +15,7 @@ import diagramText from '../content/diagrams.mjs';
 import exploreText from '../content/explore.mjs';
 import clmText from '../content/clm.mjs';
 import peopleText from '../content/people.mjs';
+import authorityText, { authorityRefs } from '../content/authorities.mjs';
 import photoText from '../content/clm-photo.mjs';
 import { credit } from '../content/photo-credits.mjs';
 import glossaryText from '../content/glossary.mjs';
@@ -502,6 +503,12 @@ function regulationPage(site, t, locale) {
       <div class="panel-grid">${r.impacts.map(([heading, text, ids]) => `<article class="panel"><h3>${esc(heading)}</h3><p>${esc(text)}</p>
         <p class="pill-row">${ids.map(productLink).join('')}</p></article>`).join('')}</div>
     </div></section>
+    ${(() => { const a = authorityText[locale];
+      return `<section class="band authorities"><div class="wrap">${sectionIntro([a.eyebrow, a.title, a.intro])}
+      <div class="auth-grid">${a.items.map(([name, role, points, ids], i) => `<article class="auth-card${i === 0 ? ' is-base' : ''}"><h3>${esc(name)}</h3><p class="auth-role">${esc(role)}</p>
+        <ul>${points.map(pt => `<li>${icon('check')}<span>${esc(pt)}</span></li>`).join('')}</ul>
+        <p class="auth-texts"><span>${esc(a.textsLabel)}</span>${ids.map(id => `<a href="${esc(references[id].url)}" rel="noopener">${esc(authorityRefs[id][locale])}</a>`).join('')}</p></article>`).join('')}</div>
+      <p class="scope">${icon('document')}${esc(a.note)}</p></div></section>`; })()}
     <section class="band"><div class="wrap">${sectionIntro(r.textsIntro)}${hierarchyDiagram(locale)}
       ${referenceGroups.map(([group, ids]) => `<div class="reference-group"><h3>${esc(r.groups[group])}</h3>${referenceList(locale, ids)}</div>`).join('')}
       <p class="scope">${icon('document')}${esc(r.disclaimer)}</p>
