@@ -294,8 +294,8 @@ function home(site, t, locale, articles) {
       <div class="actions"><a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div>
     </div>
   </div>
-  ${(() => { const k = homeKyc[locale]; return `<div class="wrap hero-kyc"><div class="hero-kyc-head"><h2>${esc(k.title)}</h2><p>${esc(k.intro)}</p><p class="hero-kyc-lead">${esc(k.lead)}</p></div>
-    <ol class="hero-kyc-list">${k.points.map(([h, p], i) => `<li><span class="hero-kyc-n" aria-hidden="true">${i + 1}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join('')}</ol></div>`; })()}
+  ${(() => { const k = homeKyc[locale]; return `<div class="wrap hero-kyc is-titles"><div class="hero-kyc-head"><h2>${esc(k.title)}</h2></div>
+    <ol class="hero-kyc-list">${k.points.map(([h], i) => `<li><span class="hero-kyc-n" aria-hidden="true">${i + 1}</span><div><h3>${esc(h.replace(/\.$/, ''))}</h3></div></li>`).join('')}</ol></div>`; })()}
   </section>
   <section class="band intro-text"><div class="wrap intro-split"><div><p class="eyebrow">${esc(h.introBlock.eyebrow)}</p><h2>${esc(h.introBlock.title)}</h2></div>
     <div class="intro-paras">${[].concat(h.introBlock.text).map(par => `<p>${esc(par)}</p>`).join('')}</div></div></section>
