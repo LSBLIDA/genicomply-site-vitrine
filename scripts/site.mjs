@@ -9,6 +9,7 @@ import { references, productReferences, referenceGroups } from '../content/refer
 import { icon } from './icons.mjs';
 import { productVisual, uboSection, screenRadar } from './visuals.mjs';
 import { screenFlow } from './screen-flow.mjs';
+import { riskFlow } from './risk-flow.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import exploreText from '../content/explore.mjs';
@@ -405,7 +406,7 @@ function productPage(site, t, locale, product) {
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
       <div class="acc-body"><p><b>${esc(strong)}</b></p><p>${esc(text)}</p></div></details>`).join('')}</div>
 
-  </div></section>${product.id === 'geniscreen' ? screenFlow(locale) : ''}`;
+  </div></section>${product.id === 'geniscreen' ? screenFlow(locale) : product.id === 'genirisk' ? riskFlow(locale) : ''}`;
     return hero + rest();
   }
   return `<section class="page-hero product-hero"><div class="wrap">
