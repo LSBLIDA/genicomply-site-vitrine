@@ -2390,3 +2390,15 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .risk-flow .rv-detail { margin-block-start: 2.4rem; }
 .risk-flow .rv-col { background: rgb(255 255 255 / .97); }
 .screen-flow.is-vertical.risk-flow .sf-figure.kf-figure { margin-block-start: 2rem; }
+
+/* GeniScreen : correspondance bancaire, sous les étapes du filtrage */
+.sf-cb { margin-block-start: 3rem; padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: 1.2rem; background: #fff; border: 1px solid rgb(22 58 51 / .1); }
+.sf-cb-title { font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin: .4rem 0 .6rem; color: #163a33; }
+.sf-cb-intro { color: #4f6a64; margin: 0 0 1.4rem; max-inline-size: 46rem; }
+.sf-cb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.6rem; }
+.sf-cb-list li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .8rem; align-items: start; }
+.sf-cb-n { inline-size: 2.2rem; block-size: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: #e3f4ef; color: #0b6f5f; font-weight: 700; }
+.sf-cb-list h4 { margin: .25rem 0 .3rem; font-size: 1.02rem; color: #163a33; }
+.sf-cb-list p { margin: 0; color: #5b6f6a; font-size: .94rem; line-height: 1.6; }
+.sf-cb-note { margin: 1.4rem 0 0; padding-block-start: 1rem; border-block-start: 1px dashed rgb(22 58 51 / .15); color: #0b6f5f; font-weight: 500; font-size: .94rem; }
+@media (max-width: 48rem) { .sf-cb-list { grid-template-columns: minmax(0, 1fr); } }
