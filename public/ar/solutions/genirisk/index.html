@@ -136,22 +136,23 @@
   </div></section><section class="band screen-flow is-vertical risk-flow"><div class="wrap">
     <div class="sf-head"><p class="eyebrow">كيف نعمل</p><h2>حساب المخاطر خطوة بخطوة</h2><p>تُرجَّح عوامل الملف وفق شبكة مؤسستكم، ويُشرح المستوى الناتج ثم يصادق عليه محلل.</p></div>
     <div class="rk-cards">
-      <article class="rk-card"><span class="rk-badge" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-3m5 3V9m5 7V5"/></svg></span>
-        <div class="rk-mock rk-gauge"><svg viewBox="0 0 200 120" aria-hidden="true">
+      <article class="rk-card"><div class="rk-visual">
+        <div class="rk-mock rk-client"><p><span class="rk-av" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.6"/><path d="M3 14c.6-2.8 2.6-4.2 5-4.2s4.4 1.4 5 4.2"/></svg></span><b>ملف العميل</b><small dir="ltr">CL-20481</small></p>
+          <ul><li>شركة</li><li>استيراد وتصدير</li><li>وكالة</li></ul></div>
+        <div class="rk-mock rk-gauge"><div class="rk-g"><svg viewBox="0 0 200 120" aria-hidden="true"><g>
           <path class="rk-seg rk-seg-1" d="M20 105 A80 80 0 0 1 180 105" pathLength="100" stroke-dasharray="32 100"/>
           <path class="rk-seg rk-seg-2" d="M20 105 A80 80 0 0 1 180 105" pathLength="100" stroke-dasharray="0 34 32 100"/>
           <path class="rk-seg rk-seg-3" d="M20 105 A80 80 0 0 1 180 105" pathLength="100" stroke-dasharray="0 68 32 100"/>
-          <g class="rk-needle"><line x1="100" y1="105" x2="38" y2="105"/><circle cx="100" cy="105" r="6"/></g></svg>
-          <div class="rk-gauge-c"><b>54</b><span>متوسط</span></div>
-          <ul class="rk-levels"><li class="rk-lv rk-lv-1"><i></i>منخفض</li><li class="rk-lv rk-lv-2 is-on"><i></i>متوسط</li><li class="rk-lv rk-lv-3"><i></i>مرتفع</li></ul></div>
+          <g class="rk-needle"><line x1="100" y1="105" x2="45" y2="105"/><circle cx="100" cy="105" r="6"/></g></g></svg>
+          <p><b>متوسط</b><span>مستوى المخاطر</span></p></div>
+          <ul class="rk-kv"><li><span>أعلى عامل</span><em class="is-high">مرتفع</em></li><li><span>المخاطر المرجَّحة</span><em class="is-warn">متوسط</em></li></ul></div></div>
         <h3>رصد العملاء ذوي المخاطر المرتفعة</h3><p>يُرجَّح النشاط والبلدان والمنتجات وأقدمية العلاقة وفق شبكتكم: يظهر المستوى مع العامل الأكثر تأثيرًا.</p></article>
-      <article class="rk-card"><span class="rk-badge" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-11 6 2 2 4-5"/></svg></span>
-        <div class="rk-mock rk-hist"><div class="rk-row rk-row-1"><p><b dir="ltr">EV-1042</b> <small>منذ دقيقتين</small></p><p><span>نشاط جديد · استيراد</span><em class="is-warn">منخفض ← متوسط</em></p></div><div class="rk-row rk-row-2"><p><b dir="ltr">EV-1041</b> <small>منذ ساعة</small></p><p><span>إضافة بلد عالي المخاطر</span><em class="is-high">متوسط ← مرتفع</em></p></div><div class="rk-row rk-row-3"><p><b dir="ltr">EV-1040</b> <small>أمس</small></p><p><span>مراجعة دورية</span><em class="">دون تغيير</em></p></div></div>
+      <article class="rk-card"><div class="rk-visual"><div class="rk-mock rk-hist"><div class="rk-row rk-row-1"><p><b dir="ltr">EV-1042</b> <small>منذ دقيقة</small></p><p><span>إضافة بلد عالي المخاطر</span><em class="is-high">المستوى = مرتفع</em></p></div><div class="rk-row rk-row-2"><p><b dir="ltr">EV-1041</b> <small>منذ دقيقة</small></p><p><span>تغيير المستفيد الفعلي</span><em class="is-high">المستوى = مرتفع</em></p></div><div class="rk-row rk-row-3"><p><b dir="ltr">EV-1040</b> <small>منذ 3 دقائق</small></p><p><span>نشاط جديد · استيراد</span><em class="is-warn">المستوى = متوسط</em></p></div><div class="rk-row rk-row-4"><p><b dir="ltr">EV-1039</b> <small>منذ 5 دقائق</small></p><p><span>مراجعة دورية</span><em class="is-low">المستوى = منخفض</em></p></div></div></div>
         <h3>أثر لكل إعادة تقييم</h3><p>كل تغيير في الملف يطلق تقييمًا جديدًا مؤرَّخًا، مع المستوى السابق والجديد.</p></article>
-      <article class="rk-card"><span class="rk-badge" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span>
-        <div class="rk-mock rk-rule"><small>إذا</small><p><span class="rk-sel">البلد</span><span class="rk-op">=</span><span class="rk-val">عالي المخاطر</span></p>
-          <small>و</small><p><span class="rk-sel">النشاط</span><span class="rk-op">=</span><span class="rk-val">حساس</span></p>
-          <small>إذن</small><p class="rk-then"><span class="rk-act rk-act-1">يقظة عادية</span><span class="rk-act rk-act-2">مراجعة المحلل</span><span class="rk-act rk-act-3">يقظة مشددة</span></p></div>
+      <article class="rk-card"><div class="rk-visual"><div class="rk-mock rk-rule">
+          <small>إذا</small><p><span class="rk-sel">درجة المخاطر<svg class="rk-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></span><span class="rk-op" dir="ltr">≥<svg class="rk-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></span><span class="rk-val" dir="ltr">60</span></p>
+          <small>و</small><p><span class="rk-sel">أقدمية العلاقة<svg class="rk-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></span><span class="rk-op" dir="ltr">&lt;<svg class="rk-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></span><span class="rk-val">6 أشهر</span></p></div>
+        <small class="rk-then-k">إذن</small><p class="rk-then"><span class="rk-act rk-act-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>قبول</span><span class="rk-act rk-act-2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2z"/><path d="M8 6.5v3"/></svg>مراجعة المحلل</span><span class="rk-act rk-act-3"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>رفض</span></p></div>
         <h3>سياسة تُطبَّق في كل مكان</h3><p>تحدد قواعدكم الخطوة التالية: يقظة عادية أو مراجعة المحلل أو يقظة مشددة، في كل الوكالات.</p></article>
     </div>
     <figure class="sf-figure kf-figure"><div class="kf-scroll"><svg viewBox="0 0 1300 440" role="img" aria-label="من الملف إلى مستوى المخاطر">

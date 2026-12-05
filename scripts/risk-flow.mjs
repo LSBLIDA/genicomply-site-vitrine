@@ -21,6 +21,18 @@ const T = {
     steps: [['رصد العملاء ذوي المخاطر المرتفعة', 'يُرجَّح النشاط والبلدان والمنتجات وأقدمية العلاقة وفق شبكتكم: يظهر المستوى مع العامل الأكثر تأثيرًا.'], ['أثر لكل إعادة تقييم', 'كل تغيير في الملف يطلق تقييمًا جديدًا مؤرَّخًا، مع المستوى السابق والجديد.'], ['سياسة تُطبَّق في كل مكان', 'تحدد قواعدكم الخطوة التالية: يقظة عادية أو مراجعة المحلل أو يقظة مشددة، في كل الوكالات.']] }
 };
 
+const C = {
+  fr: { client: ['Dossier client', 'CL-20481', ['Entreprise', 'Import-export', 'Agence']], level: 'Niveau de risque', kv: [['Facteur le plus élevé', 'Élevé', 'is-high'], ['Risque pondéré', 'Modéré', 'is-warn']],
+    hist: [['EV-1042', 'il y a 1 min', 'Pays à haut risque ajouté', 'niveau = élevé'], ['EV-1041', 'il y a 1 min', 'Bénéficiaire effectif modifié', 'niveau = élevé'], ['EV-1040', 'il y a 3 min', 'Nouvelle activité · import', 'niveau = modéré'], ['EV-1039', 'il y a 5 min', 'Revue périodique', 'niveau = faible']],
+    rule: ['SI', 'Score de risque', '≥', '60', 'ET', 'Ancienneté', '<', '6 mois', 'ALORS'], acts: ['Valider', 'Revue analyste', 'Refuser'] },
+  en: { client: ['Customer file', 'CL-20481', ['Company', 'Import-export', 'Branch']], level: 'Risk level', kv: [['Highest factor', 'High', 'is-high'], ['Weighted risk', 'Medium', 'is-warn']],
+    hist: [['EV-1042', '1 min ago', 'High-risk country added', 'level = high'], ['EV-1041', '1 min ago', 'Beneficial owner changed', 'level = high'], ['EV-1040', '3 min ago', 'New activity · import', 'level = medium'], ['EV-1039', '5 min ago', 'Periodic review', 'level = low']],
+    rule: ['IF', 'Risk score', '≥', '60', 'AND', 'Relationship age', '<', '6 months', 'THEN'], acts: ['Approve', 'Analyst review', 'Decline'] },
+  ar: { client: ['ملف العميل', 'CL-20481', ['شركة', 'استيراد وتصدير', 'وكالة']], level: 'مستوى المخاطر', kv: [['أعلى عامل', 'مرتفع', 'is-high'], ['المخاطر المرجَّحة', 'متوسط', 'is-warn']],
+    hist: [['EV-1042', 'منذ دقيقة', 'إضافة بلد عالي المخاطر', 'المستوى = مرتفع'], ['EV-1041', 'منذ دقيقة', 'تغيير المستفيد الفعلي', 'المستوى = مرتفع'], ['EV-1040', 'منذ 3 دقائق', 'نشاط جديد · استيراد', 'المستوى = متوسط'], ['EV-1039', 'منذ 5 دقائق', 'مراجعة دورية', 'المستوى = منخفض']],
+    rule: ['إذا', 'درجة المخاطر', '≥', '60', 'و', 'أقدمية العلاقة', '<', '6 أشهر', 'إذن'], acts: ['قبول', 'مراجعة المحلل', 'رفض'] }
+};
+
 export function riskFlow(locale) {
   const t = T[locale], rtl = locale === 'ar', W = 560;
   const X = x => rtl ? W - x : x, R = (x, w) => rtl ? W - x - w : x;
@@ -30,24 +42,28 @@ export function riskFlow(locale) {
   const label = (y, i) => `<text x="${X(80)}" y="${y}" text-anchor="start" class="sf-col">${esc(t.cols[i])}</text>`;
   return `<section class="band screen-flow is-vertical risk-flow"><div class="wrap">
     <div class="sf-head"><p class="eyebrow">${esc(t.eyebrow)}</p><h2>${esc(t.title)}</h2><p>${esc(t.intro)}</p></div>
-    <div class="rk-cards">
-      <article class="rk-card"><span class="rk-badge" aria-hidden="true">${icon('chart')}</span>
-        <div class="rk-mock rk-gauge"><svg viewBox="0 0 200 120" aria-hidden="true">
+    <div class="rk-cards">${(() => { const c = C[locale], chev = '<svg class="rk-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>';
+      const tone = v => /élevé|high|مرتفع/.test(v) ? 'is-high' : /modéré|medium|متوسط/.test(v) ? 'is-warn' : 'is-low';
+      const ic = ['<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2z"/><path d="M8 6.5v3"/></svg>', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>'];
+      return `
+      <article class="rk-card"><div class="rk-visual">
+        <div class="rk-mock rk-client"><p><span class="rk-av" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.6"/><path d="M3 14c.6-2.8 2.6-4.2 5-4.2s4.4 1.4 5 4.2"/></svg></span><b>${esc(c.client[0])}</b><small dir="ltr">${esc(c.client[1])}</small></p>
+          <ul>${c.client[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="rk-mock rk-gauge"><div class="rk-g"><svg viewBox="0 0 200 120" aria-hidden="true"><g>
           <path class="rk-seg rk-seg-1" d="M20 105 A80 80 0 0 1 180 105" pathLength="100" stroke-dasharray="32 100"/>
           <path class="rk-seg rk-seg-2" d="M20 105 A80 80 0 0 1 180 105" pathLength="100" stroke-dasharray="0 34 32 100"/>
           <path class="rk-seg rk-seg-3" d="M20 105 A80 80 0 0 1 180 105" pathLength="100" stroke-dasharray="0 68 32 100"/>
-          <g class="rk-needle"><line x1="100" y1="105" x2="38" y2="105"/><circle cx="100" cy="105" r="6"/></g></svg>
-          <div class="rk-gauge-c"><b>54</b><span>${esc(t.cards.gauge[1])}</span></div>
-          <ul class="rk-levels">${t.cards.levels.map((lv, i) => `<li class="rk-lv rk-lv-${i + 1}${i === 1 ? ' is-on' : ''}"><i></i>${esc(lv)}</li>`).join('')}</ul></div>
+          <g class="rk-needle"><line x1="100" y1="105" x2="45" y2="105"/><circle cx="100" cy="105" r="6"/></g></g></svg>
+          <p><b>${esc(t.cards.levels[1])}</b><span>${esc(c.level)}</span></p></div>
+          <ul class="rk-kv">${c.kv.map(([k, v, cl]) => `<li><span>${esc(k)}</span><em class="${cl}">${esc(v)}</em></li>`).join('')}</ul></div></div>
         <h3>${esc(t.steps[0][0])}</h3><p>${esc(t.steps[0][1])}</p></article>
-      <article class="rk-card"><span class="rk-badge" aria-hidden="true">${icon('calendar')}</span>
-        <div class="rk-mock rk-hist">${t.cards.hist.map(([id, when, what, lvl], i) => `<div class="rk-row rk-row-${i + 1}"><p><b dir="ltr">${esc(id)}</b> <small>${esc(when)}</small></p><p><span>${esc(what)}</span><em class="${i === 1 ? 'is-high' : i === 0 ? 'is-warn' : ''}">${esc(lvl)}</em></p></div>`).join('')}</div>
+      <article class="rk-card"><div class="rk-visual"><div class="rk-mock rk-hist">${c.hist.map(([id, when, what, lvl], i) => `<div class="rk-row rk-row-${i + 1}"><p><b dir="ltr">${esc(id)}</b> <small>${esc(when)}</small></p><p><span>${esc(what)}</span><em class="${tone(lvl)}">${esc(lvl)}</em></p></div>`).join('')}</div></div>
         <h3>${esc(t.steps[1][0])}</h3><p>${esc(t.steps[1][1])}</p></article>
-      <article class="rk-card"><span class="rk-badge" aria-hidden="true">${icon('layers')}</span>
-        <div class="rk-mock rk-rule"><small>${esc(t.cards.rule[0])}</small><p><span class="rk-sel">${esc(t.cards.rule[1])}</span><span class="rk-op">=</span><span class="rk-val">${esc(t.cards.rule[2])}</span></p>
-          <small>${esc(t.cards.rule[3])}</small><p><span class="rk-sel">${esc(t.cards.rule[4])}</span><span class="rk-op">=</span><span class="rk-val">${esc(t.cards.rule[5])}</span></p>
-          <small>${esc(t.cards.rule[6])}</small><p class="rk-then">${t.cards.rule[7].map((a, i) => `<span class="rk-act rk-act-${i + 1}">${esc(a)}</span>`).join('')}</p></div>
-        <h3>${esc(t.steps[2][0])}</h3><p>${esc(t.steps[2][1])}</p></article>
+      <article class="rk-card"><div class="rk-visual"><div class="rk-mock rk-rule">
+          <small>${esc(c.rule[0])}</small><p><span class="rk-sel">${esc(c.rule[1])}${chev}</span><span class="rk-op" dir="ltr">${esc(c.rule[2])}${chev}</span><span class="rk-val" dir="ltr">${esc(c.rule[3])}</span></p>
+          <small>${esc(c.rule[4])}</small><p><span class="rk-sel">${esc(c.rule[5])}${chev}</span><span class="rk-op" dir="ltr">${esc(c.rule[6])}${chev}</span><span class="rk-val">${esc(c.rule[7])}</span></p></div>
+        <small class="rk-then-k">${esc(c.rule[8])}</small><p class="rk-then">${c.acts.map((a, i) => `<span class="rk-act rk-act-${i + 1}">${ic[i]}${esc(a)}</span>`).join('')}</p></div>
+        <h3>${esc(t.steps[2][0])}</h3><p>${esc(t.steps[2][1])}</p></article>`; })()}
     </div>
     ${riskDecision(locale)}
   </div></section>`;
