@@ -106,10 +106,10 @@ export function render(site, allArticles) {
     for (const article of articles) add(locale, 'resources', article);
   }
   for (const locale of locales) files.set(`assets/assistant-${locale}.json`, JSON.stringify(assistantData(site, locale)) + '\n');
-  // GeniAML est mis à part pour le moment (contenu conservé, module désactivé) : redirection vers Solutions.
-  if (!site.products.some(p => p.id === 'geniaml' && p.enabled)) for (const locale of locales) {
+  // GeniAML et GeniOCR sont mis à part pour le moment (contenu conservé, module désactivé) : redirection vers Solutions.
+  for (const id of ['geniaml', 'geniocr']) if (!site.products.some(p => p.id === id && p.enabled)) for (const locale of locales) {
     const to = route(locale, 'solutions');
-    files.set(decodeURIComponent(route(locale, 'geniaml').slice(1)) + 'index.html', `<!doctype html>
+    files.set(decodeURIComponent(route(locale, id).slice(1)) + 'index.html', `<!doctype html>
 ${marked}
 <html lang="${locale}"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <link rel="canonical" href="${esc(site.origin + to)}"><meta http-equiv="refresh" content="0;url=${esc(to)}">

@@ -8,14 +8,14 @@ export default {
     'Ouverture d’un compte pour une SARL. L’agence charge les statuts, l’extrait du registre du commerce et la pièce d’identité du gérant ; GeniKYC signale la pièce manquante et identifie les associés qui détiennent 25 % ou plus. Le dossier complet part en validation à la conformité, qui motive sa décision.',
     ['Ouvrir le dossier', 'Collecter et vérifier les pièces', 'Valider et motiver la décision', 'Planifier la prochaine révision'],
     'Des dossiers complets avant validation, des échéances visibles pour chaque équipe, et un historique prêt pour le contrôle interne comme pour l’inspection de la Banque d’Algérie.',
-    'GeniKYC est le socle du dossier : GeniOCR, GeniFraud et GeniRisk viennent s’y brancher. Les échanges avec vos outils (système central, gestion des documents) et les niveaux d’accès sont définis avec votre établissement.',
+    'GeniKYC est le socle du dossier : GeniFraud et GeniRisk viennent s’y brancher. Les échanges avec vos outils (système central, gestion des documents) et les niveaux d’accès sont définis avec votre établissement.',
     [
      ['GeniKYC gère-t-il aussi les entreprises (KYB) ?', 'Oui : sociétés, associations et professionnels, avec leurs représentants et leurs bénéficiaires effectifs.'],
      ['Peut-on lancer une révision hors calendrier ?', 'Oui. Un événement (changement d’actionnaire, pièce expirée, nouvelle alerte de filtrage) peut déclencher une révision en plus des échéances périodiques.'],
      ['GeniKYC suit-il l’instruction KYC de la Banque d’Algérie ?', 'Le dossier est structuré autour des étapes d’identification et de vérification du client, de son représentant et de ses bénéficiaires effectifs, avant et pendant la relation. La correspondance avec vos procédures internes est établie lors du cadrage.'],
      ['Les pièces demandées varient-elles selon le client ?', 'Oui. L’établissement paramètre une liste de pièces par segment : particulier, professionnel, société, association ou client occasionnel.'],
      ['Comment les décisions sont-elles tracées ?', 'Chaque étape conserve l’auteur, la date, les pièces consultées et le motif de la décision. L’historique peut être présenté lors d’un contrôle interne ou d’une inspection.'],
-     ['Peut-on utiliser GeniKYC sans les autres modules ?', 'Oui. GeniKYC constitue le socle du dossier ; GeniOCR, GeniRisk ou GeniFraud peuvent s’y ajouter progressivement.']
+     ['Peut-on utiliser GeniKYC sans les autres modules ?', 'Oui. GeniKYC constitue le socle du dossier ; GeniRisk ou GeniFraud peuvent s’y ajouter progressivement.']
     ]
   ],
   geniocr: [

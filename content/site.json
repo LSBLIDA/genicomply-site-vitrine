@@ -43,7 +43,7 @@
       "status": "development",
       "icon": "scan",
       "family": "onboarding",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "genifraud",

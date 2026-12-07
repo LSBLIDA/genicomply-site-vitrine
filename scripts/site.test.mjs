@@ -195,8 +195,8 @@ test('Parcours : profils, autodiagnostic, visite guidée et Centre de réponses'
     assert.equal(diagnostic.match(/type="radio"/g)?.length, 30, `${locale} 10 questions × 3 réponses`);
     assert.match(diagnostic, /data-result hidden/);
     const tour = rendered.get(artifact(locale, 'tour'));
-    assert.equal(tour.match(/class="tour-step"/g)?.length, 7, `${locale} 7 étapes`);
-    assert.equal(tour.match(/class="fbv"/g)?.length, 7);
+    assert.equal(tour.match(/class="tour-step"/g)?.length, 5, `${locale} 5 étapes (GeniOCR et GeniAML mis à part)`);
+    assert.equal(tour.match(/class="fbv"/g)?.length, 5);
     for (const key of ['bank', 'finance', 'fintech', 'insurance']) {
       const page = rendered.get(artifact(locale, key));
       assert.equal(page.match(/<ol class="clm-steps">[\s\S]*?<\/ol>/)?.[0].match(/<li>/g).length, 5, `${locale} ${key} : cinq points`);

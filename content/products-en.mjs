@@ -7,14 +7,14 @@ export default {
     'Opening an account for a limited company. The branch uploads the articles of association, the trade register extract and the manager’s ID; GeniKYC flags the missing document and identifies shareholders holding 25% or more. The complete file goes to compliance for approval, with a recorded reason.',
     ['Open the file', 'Collect and check documents', 'Approve and justify the decision', 'Schedule the next review'],
     'Complete files before approval, due dates visible to every team, and a history ready for internal control and for Bank of Algeria inspections.',
-    'GeniKYC is the foundation of the file: GeniOCR, GeniFraud and GeniRisk plug into it. Exchanges with your tools (core system, document management) and access levels are agreed with your institution.',
+    'GeniKYC is the foundation of the file: GeniFraud and GeniRisk plug into it. Exchanges with your tools (core system, document management) and access levels are agreed with your institution.',
     [
      ['Does GeniKYC also handle companies (KYB)?', 'Yes: companies, associations and sole traders, with their representatives and beneficial owners.'],
      ['Can a review be started outside the schedule?', 'Yes. An event (change of shareholder, expired document, new screening alert) can trigger a review in addition to periodic due dates.'],
      ['Does GeniKYC follow the Bank of Algeria KYC instruction?', 'The file is organised around identifying and verifying the customer, their representative and beneficial owners, before and during the relationship. Mapping to your internal procedures is done during scoping.'],
      ['Do required documents vary by customer?', 'Yes. The institution sets a document checklist per segment: individual, sole trader, company, association or occasional customer.'],
      ['How are decisions recorded?', 'Each step keeps the author, date, documents consulted and the reason for the decision. The history can be presented during an internal audit or inspection.'],
-     ['Can GeniKYC be used without the other modules?', 'Yes. GeniKYC is the foundation of the file; GeniOCR, GeniRisk or GeniFraud can be added over time.']
+     ['Can GeniKYC be used without the other modules?', 'Yes. GeniKYC is the foundation of the file; GeniRisk or GeniFraud can be added over time.']
     ]
   ],
   geniocr: [

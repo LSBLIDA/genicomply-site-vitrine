@@ -6,7 +6,7 @@ export default {
     menus: {
       technology: { aside: 'Les schémas', items: [['technology', 'layers', 'Architecture cible, intégration par API et déploiement sur votre infrastructure.'], ['security', 'shield', 'Habilitations, journalisation, gouvernance de l’IA et localisation des données.'], ['privacy', 'lock', 'Traitement des données personnelles selon la loi n° 18-07.']],
         features: [['technology', 'architecture', 'grid', 'Vue d’ensemble de l’architecture', 'Canaux, plateforme GENI, sources externes'], ['security', 'roles', 'user', 'Qui fait quoi dans un dossier', 'Les trois lignes, de l’agence à l’audit']] },
-      resources: { aside: 'À essayer', items: [['regulation', 'bank', 'Textes en vigueur, calendrier et cadre de référence de GENI COMPLY.'], ['answers', 'document', 'Toutes les questions sur la gamme, avec recherche au fil de la frappe.'], ['tour', 'search', 'Banque Corporate (KYB) : une SARL fictive traverse la gamme GENI en 7 étapes.']],
+      resources: { aside: 'À essayer', items: [['regulation', 'bank', 'Textes en vigueur, calendrier et cadre de référence de GENI COMPLY.'], ['answers', 'document', 'Toutes les questions sur la gamme, avec recherche au fil de la frappe.'], ['tour', 'search', 'Banque Corporate (KYB) : une SARL fictive traverse la gamme GENI en 5 étapes.']],
         features: [['diagnostic', '', 'chart', 'Autodiagnostic LCB-FT', '10 questions, résultat immédiat et modules utiles']] }
     },
     insurance: {"mapTitle": "Ce que demandent les textes du secteur, ce que fait GENI", "need": "Obligation", "answer": "Module GENI", "rows": [["Identifier et vérifier le souscripteur, l’assuré, le bénéficiaire du contrat et les bénéficiaires effectifs", "GeniKYC · GeniOCR"], ["Appliquer les mesures de gel et la vigilance renforcée aux PPE, à la souscription et avant tout règlement", "GeniKYC"], ["Mener l’autoévaluation des risques et classer chaque client", "GeniRisk"], ["Repérer les pièces incohérentes ou falsifiées à la souscription comme au sinistre", "GeniFraud"]], "case": ["Cas d’usage", "Un contrat d’assurance vie est racheté six mois après sa souscription, et le versement est demandé vers un tiers. GeniKYC filtre le nouveau bénéficiaire, GeniRisk relève le niveau de risque, et l’analyste documente sa décision avant le règlement."], "note": "GENI a été conçu d’abord pour la procédure KYC bancaire. Pour un assureur, les pièces, les rôles (souscripteur, assuré, bénéficiaire, intermédiaire) et les règles sont paramétrés avec vos équipes.", "refs": "Textes du secteur des assurances"},
@@ -19,7 +19,7 @@ export default {
       intro: ['Par où commencer ?', 'Choisissez votre point de départ', 'Chaque profil a ses questions. Prenez le chemin qui vous ressemble.'],
       cards: [
         ['diagnostic', 'chart', 'Responsable conformité', 'Où en est votre dispositif LCB-FT ? Faites le point en dix questions.', 'Faire l’autodiagnostic'],
-        ['tour', 'search', 'Direction générale', 'Voyez en sept étapes comment un dossier traverse la gamme GENI.', 'Suivre un dossier'],
+        ['tour', 'search', 'Direction générale', 'Voyez en cinq étapes comment un dossier traverse la gamme GENI.', 'Suivre un dossier'],
         ['technology', 'layers', 'DSI et sécurité', 'Architecture, hébergement, droits d’accès et journalisation.', 'Voir l’architecture'],
         ['answers', 'document', 'Une question précise ?', 'Listes filtrées, bénéficiaires effectifs, API… la réponse est peut-être déjà là.', 'Chercher une réponse']
       ]
@@ -114,7 +114,7 @@ export default {
     menus: {
       technology: { aside: 'Diagrams', items: [['technology', 'layers', 'Target architecture, API integration and deployment on your infrastructure.'], ['security', 'shield', 'Access rights, logging, AI governance and data location.'], ['privacy', 'lock', 'Personal data processing under Law No. 18-07.']],
         features: [['technology', 'architecture', 'grid', 'Architecture overview', 'Channels, GENI platform, external sources'], ['security', 'roles', 'user', 'Who does what on a file', 'The three lines, from branch to audit']] },
-      resources: { aside: 'Try it', items: [['regulation', 'bank', 'Texts in force, timeline and the GENI COMPLY reference framework.'], ['answers', 'document', 'Every question about the range, with search as you type.'], ['tour', 'search', 'Corporate banking (KYB): a fictional company moves through the GENI range in 7 steps.']],
+      resources: { aside: 'Try it', items: [['regulation', 'bank', 'Texts in force, timeline and the GENI COMPLY reference framework.'], ['answers', 'document', 'Every question about the range, with search as you type.'], ['tour', 'search', 'Corporate banking (KYB): a fictional company moves through the GENI range in 5 steps.']],
         features: [['diagnostic', '', 'chart', 'AML/CFT self-assessment', '10 questions, instant result and relevant modules']] }
     },
     insurance: {"mapTitle": "What the sector’s texts require, what GENI does", "need": "Obligation", "answer": "GENI module", "rows": [["Identify and verify the policyholder, the insured, the contract beneficiary and beneficial owners", "GeniKYC · GeniOCR"], ["Apply freezing measures and enhanced due diligence on PEPs, at underwriting and before any payment", "GeniKYC"], ["Carry out the risk self-assessment and rate each customer", "GeniRisk"], ["Spot inconsistent or forged documents at underwriting and at claim", "GeniFraud"]], "case": ["Use case", "A life policy is surrendered six months after it was taken out, with payment requested to a third party. GeniKYC screens the new beneficiary, GeniRisk raises the risk rating, and the analyst records the decision before payment."], "note": "GENI was designed first for the banking KYC procedure. For an insurer, documents, roles (policyholder, insured, beneficiary, intermediary) and rules are configured with your teams.", "refs": "Insurance sector texts"},
@@ -127,7 +127,7 @@ export default {
       intro: ['Where to start?', 'Choose your starting point', 'Each role has its own questions. Take the path that fits you.'],
       cards: [
         ['diagnostic', 'chart', 'Head of compliance', 'Where does your AML/CFT framework stand? Find out in ten questions.', 'Take the self-assessment'],
-        ['tour', 'search', 'Senior management', 'See in seven steps how a file moves through the GENI range.', 'Follow a file'],
+        ['tour', 'search', 'Senior management', 'See in five steps how a file moves through the GENI range.', 'Follow a file'],
         ['technology', 'layers', 'IT and security', 'Architecture, hosting, access rights and logging.', 'See the architecture'],
         ['answers', 'document', 'A specific question?', 'Screened lists, beneficial owners, API… the answer may already be here.', 'Find an answer']
       ]
@@ -222,7 +222,7 @@ export default {
     menus: {
       technology: { aside: 'المخططات', items: [['technology', 'layers', 'البنية المستهدفة والتكامل عبر API والنشر على بنيتك التحتية.'], ['security', 'shield', 'الصلاحيات والتسجيل وحوكمة الذكاء الاصطناعي وتوطين البيانات.'], ['privacy', 'lock', 'معالجة المعطيات الشخصية وفق القانون رقم 18-07.']],
         features: [['technology', 'architecture', 'grid', 'نظرة عامة على البنية', 'القنوات ومنصة GENI والمصادر الخارجية'], ['security', 'roles', 'user', 'من يفعل ماذا في الملف', 'الخطوط الثلاثة من الوكالة إلى التدقيق']] },
-      resources: { aside: 'جرّب', items: [['regulation', 'bank', 'النصوص السارية والجدول الزمني والإطار المرجعي لـGENI COMPLY.'], ['answers', 'document', 'كل الأسئلة حول المجموعة مع بحث فوري.'], ['tour', 'search', 'بنوك المؤسسات (KYB): شركة افتراضية تعبر مجموعة GENI في 7 مراحل.']],
+      resources: { aside: 'جرّب', items: [['regulation', 'bank', 'النصوص السارية والجدول الزمني والإطار المرجعي لـGENI COMPLY.'], ['answers', 'document', 'كل الأسئلة حول المجموعة مع بحث فوري.'], ['tour', 'search', 'بنوك المؤسسات (KYB): شركة افتراضية تعبر مجموعة GENI في 5 مراحل.']],
         features: [['diagnostic', '', 'chart', 'التشخيص الذاتي لمكافحة غسل الأموال', '10 أسئلة ونتيجة فورية ووحدات مفيدة']] }
     },
     insurance: {"mapTitle": "ما تفرضه نصوص القطاع وما يقوم به GENI", "need": "الالتزام", "answer": "وحدة GENI", "rows": [["تحديد هوية المكتتب والمؤمَّن له والمستفيد من العقد والمستفيدين الحقيقيين والتحقق منها", "GeniKYC · GeniOCR"], ["تطبيق تدابير التجميد واليقظة المعزّزة تجاه الأشخاص المعرّضين سياسيًا عند الاكتتاب وقبل أي تسديد", "GeniKYC"], ["إجراء التقييم الذاتي للمخاطر وتصنيف كل عميل", "GeniRisk"], ["رصد المستندات المتناقضة أو المزوّرة عند الاكتتاب وعند الحادث", "GeniFraud"]], "case": ["حالة استخدام", "يُسترد عقد تأمين على الحياة بعد ستة أشهر من اكتتابه مع طلب الدفع لطرف ثالث. يفحص GeniKYC المستفيد الجديد، ويرفع GeniRisk مستوى المخاطر، ويوثّق المحلل قراره قبل التسديد."], "note": "صُمّم GENI أولًا لإجراء معرفة العميل المصرفي. وبالنسبة لشركة التأمين، تُضبط المستندات والأدوار (المكتتب، المؤمَّن له، المستفيد، الوسيط) والقواعد مع فرقك.", "refs": "نصوص قطاع التأمين"},
@@ -235,7 +235,7 @@ export default {
       intro: ['من أين تبدأ؟', 'اختر نقطة انطلاقك', 'لكل دور أسئلته. اختر المسار الذي يناسبك.'],
       cards: [
         ['diagnostic', 'chart', 'مسؤول الامتثال', 'أين تقف منظومتك لمكافحة غسل الأموال؟ اعرف ذلك في عشرة أسئلة.', 'ابدأ التشخيص الذاتي'],
-        ['tour', 'search', 'الإدارة العامة', 'شاهد في سبع مراحل كيف يمر الملف عبر مجموعة GENI.', 'تابع ملفًا'],
+        ['tour', 'search', 'الإدارة العامة', 'شاهد في خمس مراحل كيف يمر الملف عبر مجموعة GENI.', 'تابع ملفًا'],
         ['technology', 'layers', 'الإعلام الآلي والأمن', 'البنية، الاستضافة، صلاحيات الوصول والتسجيل.', 'اطّلع على البنية'],
         ['answers', 'document', 'سؤال محدد؟', 'القوائم المفحوصة، المستفيدون الحقيقيون، API… قد يكون الجواب هنا.', 'ابحث عن جواب']
       ]
