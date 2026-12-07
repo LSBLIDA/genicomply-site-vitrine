@@ -112,7 +112,6 @@ export default {
 
 // Onglets disponibles sur chaque fiche (la partie générale reste KYC).
 export const segmentTabs = {
-  genikyc: ['kyc', 'corporate', 'correspondants'],
   geniocr: ['kyc', 'corporate'],
   genifraud: ['kyc', 'corporate', 'correspondants'],
   genirisk: ['kyc', 'corporate'],

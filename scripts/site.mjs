@@ -384,7 +384,7 @@ function productPage(site, t, locale, product) {
     <section class="band soft"><div class="wrap split">
       <div><h2>${esc(t.ui.features)}</h2>${list(features, 'check-list')}</div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
-    </div></section>`}${segmentSection(locale, product, { use, steps: flow, headings: [t.ui.use, t.ui.flow], flowList: flowSteps })}
+    </div></section>`}${product.id === 'genikyc' ? `<section class="band"><div class="wrap">${segmentTable(locale, { route, enabled: new Set(site.products.filter(p => p.enabled).map(p => p.id)) })}</div></section>` : segmentSection(locale, product, { use, steps: flow, headings: [t.ui.use, t.ui.flow], flowList: flowSteps })}
 
     ${cta(t, locale)}`;
   const clm = clmText[locale][product.id];

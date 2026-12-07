@@ -227,9 +227,9 @@ test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () =>
     }
     assert.match(rendered.get(artifact(locale, 'genirisk')), /class="sf-figure kf-figure kf-live"/, `${locale} genirisk : schéma animé unique`);
     const kyc = rendered.get(artifact(locale, 'genikyc'));
-    assert.equal(kyc.match(/<li class="ubo-person/g)?.length, 4);
-    assert.equal(kyc.match(/<li class="ubo-person is-ubo"/g)?.length, 2, 'seuil par défaut : 25 % (GAFI)');
-    assert.match(kyc, /data-ubo-control hidden/);
+    // GeniKYC : le tableau des segments remplace les onglets par segment (KYC particulier, KYB…).
+    assert.match(kyc, /id="segments-clientele"/);
+    assert.doesNotMatch(kyc, /class="band seg-cases"/);
     const fraud = rendered.get(artifact(locale, 'genifraud'));
     assert.match(fraud, /<video autoplay muted loop playsinline controls[^>]*>\s*<source src="\/assets\/video\/genifraud-fr\.mp4"/);
   }
