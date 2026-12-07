@@ -18,12 +18,13 @@ import exploreText from '../content/explore.mjs';
 import clmText from '../content/clm.mjs';
 import peopleText from '../content/people.mjs';
 import authorityText from '../content/authorities.mjs';
+import { watchSecondary } from '../content/about.mjs';
 import { REG_UI, regTimeline, regAuthorities, regRecap } from './regulation-recap.mjs';
 import photoText from '../content/clm-photo.mjs';
 import { credit } from '../content/photo-credits.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
-import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, segmentTable, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, moduleOrder, moduleFallback, kycShort, explorePages, profileCards, profileIntro, sectorReferences, sectorPower, hasSectorPower, diagnosticContent, tourContent, answersContent } from './explore.mjs';
+import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, segmentTable, withoutSource, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, moduleOrder, moduleFallback, kycShort, explorePages, profileCards, profileIntro, sectorReferences, sectorPower, hasSectorPower, diagnosticContent, tourContent, answersContent } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -232,6 +233,8 @@ function familyGroups(site, t, locale, heading = 'label') {
 function referenceList(locale, ids) {
   return `<ul class="reference-list">${ids.map(id => {
     const { url, [locale]: [title, note] } = references[id];
+    // Source secondaire (article de presse) : le texte sans nom de média ni lien.
+    if (watchSecondary.includes(id)) return `<li><b>${esc(title)}</b><span>${esc(withoutSource(note))}</span></li>`;
     return `<li><a href="${esc(url)}" rel="noopener">${esc(title)}</a><span>${esc(note)}</span></li>`;
   }).join('')}</ul>`;
 }
