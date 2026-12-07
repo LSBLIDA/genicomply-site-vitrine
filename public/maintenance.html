@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GENI COMPLY · Site en préparation</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #163a33; background: #f3f8f6; overflow: hidden; }
+  /* Faux site en arrière-plan, volontairement flouté : rien n'est lisible. */
+  .ghost { position: fixed; inset: 0; filter: blur(18px); transform: scale(1.08); opacity: .9; pointer-events: none; }
+  .ghost .bar { height: 80px; background: #fff; }
+  .ghost .hero { height: 46vh; background: linear-gradient(135deg, #0d2d28, #1f5a4c 60%, #4d5a2a); }
+  .ghost .row { display: flex; gap: 24px; padding: 40px 6vw; }
+  .ghost .card { flex: 1; height: 180px; border-radius: 18px; background: #fff; box-shadow: 0 10px 30px rgba(13,38,34,.15); }
+  .ghost .card:nth-child(2) { background: #e3f4ef; }
+  .veil { position: fixed; inset: 0; background: rgba(243, 248, 246, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  main { position: relative; z-index: 1; min-height: 100%; display: grid; place-items: center; padding: 24px; }
+  .box { max-width: 560px; width: 100%; text-align: center; padding: 40px 32px; border-radius: 24px; background: rgba(255,255,255,.88); box-shadow: 0 30px 80px -30px rgba(13,38,34,.45); border: 1px solid rgba(22,58,51,.1); }
+  .logo { font-weight: 800; font-size: 28px; letter-spacing: -.02em; margin: 0 0 6px; }
+  .logo span { color: #0f8a6f; }
+  .tag { margin: 0 0 26px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6b7f79; }
+  h1 { font-size: 24px; margin: 0 0 10px; }
+  p { margin: 0 0 8px; line-height: 1.55; color: #36574f; }
+  .langs { margin-top: 22px; padding-top: 18px; border-top: 1px dashed rgba(22,58,51,.18); font-size: 14px; }
+  .langs p { margin: 4px 0; }
+  [dir="rtl"] { font-family: Tahoma, Arial, sans-serif; }
+</style>
+</head>
+<body>
+  <div class="ghost" aria-hidden="true"><div class="bar"></div><div class="hero"></div><div class="row"><div class="card"></div><div class="card"></div><div class="card"></div></div></div>
+  <div class="veil" aria-hidden="true"></div>
+  <main>
+    <div class="box">
+      <p class="logo">GENI <span>COMPLY</span></p>
+      <p class="tag">RegTech &amp; Banking Compliance</p>
+      <h1>Site en préparation</h1>
+      <p>Notre site est en cours de finalisation et sera bientôt disponible.</p>
+      <div class="langs">
+        <p lang="en">Our website is being finalised and will be available soon.</p>
+        <p lang="ar" dir="rtl">موقعنا قيد الإعداد وسيكون متاحًا قريبًا.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
