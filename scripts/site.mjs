@@ -9,6 +9,7 @@ import { references, productReferences, referenceGroups } from '../content/refer
 import { icon } from './icons.mjs';
 import { productVisual, uboSection } from './visuals.mjs';
 import { screenFlow, correspondentBlock } from './screen-flow.mjs';
+import { segmentSection, segmentTabs, segmentGroup } from './segment-cases.mjs';
 import { homeKyc } from '../content/home-kyc.mjs';
 import { riskFlow } from './risk-flow.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
@@ -21,7 +22,7 @@ import photoText from '../content/clm-photo.mjs';
 import { credit } from '../content/photo-credits.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
-import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, moduleOrder, moduleFallback, kycShort, explorePages, profileCards, profileIntro, sectorReferences, sectorPower, hasSectorPower, diagnosticContent, tourContent, answersContent } from './explore.mjs';
+import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, segmentTable, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, moduleOrder, moduleFallback, kycShort, explorePages, profileCards, profileIntro, sectorReferences, sectorPower, hasSectorPower, diagnosticContent, tourContent, answersContent } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -95,17 +96,23 @@ function header(site, t, locale, key, article) {
       const tabs = { fr: ['Par secteur', 'Par module'], en: ['By sector', 'By module'], ar: ['حسب القطاع', 'حسب الوحدة'] }[locale];
       const enabled = new Map(site.products.filter(p => p.enabled).map(p => [p.id, p]));
       const aside = ([title, text], href, symbol) => `<a class="popover-feature" href="${href}"><span class="icon-box">${icon(symbol)}</span><span><b>${esc(title)}</b><small>${esc(text)}</small></span></a>`;
-      const subList = (sector, i) => `<ul class="seg-sub" data-seg-pane="${sector}"${i ? ' hidden' : ''}>${g.segments[sector].map(([name], k) =>
-        `<li><button type="button" class="seg-item seg-subitem${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`;
+      // Banques : segments regroupés (Retail, Corporate), puis les correspondants bancaires.
+      const subList = (sector, i) => `<ul class="seg-sub" data-seg-pane="${sector}"${i ? ' hidden' : ''}>${g.segments[sector].map(([name, , , prof], k, all) =>
+        `${prof?.group && prof.group !== all[k - 1]?.[3]?.group ? `<li class="seg-group"><span>${esc(g.groups[prof.group])}</span></li>` : ''}<li${prof?.group ? ' class="in-group"' : ''}><button type="button" class="seg-item seg-subitem${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`;
+      // Fiche du segment : diligence, base du dossier et points de vigilance (selon la politique interne).
+      const profile = (name, prof) => prof ? `<div class="seg-profile"><p class="seg-prof-head"><b>${esc(prof.group ? `${g.groups[prof.group]} · ${name}` : name)}</b><span class="seg-dil">${esc(prof.diligence)}</span></p>
+          <dl><div><dt>${esc(g.profile[1])}</dt><dd>${esc(prof.base)}</dd></div><div><dt>${esc(g.profile[2])}</dt><dd>${esc(prof.vigilance)}</dd></div></dl>
+          <p class="seg-policy">${esc(g.policy)}</p></div>` : '';
+      const anchor = (sector, prof, mod) => { const tab = sector === 'bank' && prof && segmentGroup[prof.id]; return tab && segmentTabs[mod]?.includes(tab) ? `#segment-${tab}` : ''; };
       const sectorsCol = children.map((sector, i) => `<li${sector === 'bank' ? ' class="has-sub"' : ''}><a class="seg-sector${i ? '' : ' is-active'}" href="${route(locale, sector)}" data-seg-sector="${sector}"${key === sector ? ' aria-current="page"' : ''}>${esc(t.sectors[sector][0])}${sector === 'bank' ? icon('chevron') : ''}</a>${sector === 'bank' ? subList(sector, i) : ''}</li>`).join('');
       const segCol = children.filter(sector => sector !== 'bank').map(sector => `<ul class="seg-list" data-seg-pane="${sector}" hidden>${g.segments[sector].map(([name], k) =>
         `<li><button type="button" class="seg-item${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`).join('');
       const _unused = sector => (segModules[sector] || []).filter(id2 => enabled.has(id2)).map(id2 => { const p = enabled.get(id2);
         return `<li><a href="${route(locale, id2)}"><bdi>${esc(p.name)}</bdi><small>${esc(translations[locale][id2][0])}</small>${p.status === 'upcoming' ? `<span class="seg-soon">${esc(g.soon)}</span>` : ''}</a></li>`; }).join('');
-      const solCol = children.map((sector, i) => g.segments[sector].map(([name, how, items], k) => `<div class="seg-sol" data-seg-sol="${sector}-${k}"${i || k ? ' hidden' : ''}>
-          <a class="seg-how" href="${route(locale, sector)}">${esc(how)}${icon('arrow')}</a>
+      const solCol = children.map((sector, i) => g.segments[sector].map(([name, how, items, prof], k) => `<div class="seg-sol" data-seg-sol="${sector}-${k}"${i || k ? ' hidden' : ''}>
+          <a class="seg-how" href="${route(locale, sector)}">${esc(how)}${icon('arrow')}</a>${profile(name, prof)}
           <ul class="seg-elements">${moduleOrder.map(mod => { const p = enabled.get(mod); if (!p) return ''; const pick = id => items.filter(([, m]) => m === id).map(([text]) => text); const own = mod === 'genikyc' && pick('geniscreen').length ? [...(pick('genikyc').length ? pick('genikyc') : [kycShort[locale]]), ...pick('geniscreen')] : pick(mod); const text = own.length ? own.join(' · ') : moduleFallback[locale][mod];
-            return `<li><a class="seg-el${p.status === 'upcoming' ? ' is-soon' : ''}" href="${route(locale, mod)}"><span>${esc(text)}</span><span class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`).join('')).join('');
+            return `<li><a class="seg-el${p.status === 'upcoming' ? ' is-soon' : ''}" href="${route(locale, mod)}${anchor(sector, prof, mod)}"><span>${esc(text)}</span><span class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`).join('')).join('');
       const byModule = familyMembers(site).map(([family, products]) => `<div class="popover-group">
           <p class="popover-label">${esc(t.families[family][0])}</p>${products.map(productLink).join('')}</div>`).join('');
       return `<details class="nav-item solutions sectors" data-popover>
@@ -350,15 +357,13 @@ function videoLayout(v, file) {
   </div>`;
 }
 
-function productVideo(t) {
-  return `<section class="band video-band"><div class="wrap">${videoLayout(t.ui.video, 'genikyc')}</div></section>`;
-}
 
 function productPage(site, t, locale, product) {
   const [subtitle, intro, problem, features, use, flow, benefits, integration, faq] = translations[locale][product.id];
   const sections = [[t.ui.problem, problem], [t.ui.use, use], [t.ui.outcomes, benefits], [t.ui.integration, integration]];
   const eyebrow = product.id === 'genikyc' ? t.ui.flagship : t.ui.product;
-  const flowList = `<ol class="product-flow">${flow.map((step, i) => `<li><span class="icon-box">${icon(['document','grid','search','check'][i])}</span>${esc(step)}</li>`).join('')}</ol>`;
+  const flowSteps = steps => `<ol class="product-flow">${steps.map((step, i) => `<li><span class="icon-box">${icon(['document','grid','search','check'][i])}</span>${esc(step)}</li>`).join('')}</ol>`;
+  const flowList = flowSteps(flow);
   // Fiche « vitrine » : enjeux et bénéfices, blocs illustrés, puis cas d’usage et parcours.
   const showcase = hasBlocks(locale, product.id) ? `
     <section class="band"><div class="wrap split">
@@ -368,11 +373,11 @@ function productPage(site, t, locale, product) {
     <section class="band soft"><div class="wrap"><h2>${esc(t.ui.features)}</h2>${featureBlocks(locale, product.id, product.name.replace(/^Geni/, '').toUpperCase())}</div></section>
     <section class="inline-cta"><div class="wrap inline-cta-inner"><p>${esc(t.ui.midCta.replace('{product}', product.name))}</p>
       ${link(locale, 'demo', t.ui.demo, 'button button-primary')}</div></section>
-    <section class="band"><div class="wrap split">
+    ${product.id === 'genikyc' ? `<section class="band"><div class="wrap"><div class="seg-integration"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div></section>` : `<section class="band"><div class="wrap split">
       <div><h2>${esc(t.ui.use)}</h2><p class="lead">${esc(use)}</p>
         <div class="subsection"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
-    </div></section>` : '';
+    </div></section>`}` : '';
   const rest = () => `${hasBlocks(locale, product.id) ? showcase : `
     <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
@@ -380,7 +385,7 @@ function productPage(site, t, locale, product) {
     <section class="band soft"><div class="wrap split">
       <div><h2>${esc(t.ui.features)}</h2>${list(features, 'check-list')}</div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
-    </div></section>`}${product.id === 'genikyc' ? uboSection(locale) : ''}
+    </div></section>`}${segmentSection(locale, product, { use, steps: flow, headings: [t.ui.use, t.ui.flow], flowList: flowSteps })}
 
     ${cta(t, locale)}`;
   const clm = clmText[locale][product.id];
@@ -408,7 +413,7 @@ function productPage(site, t, locale, product) {
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
       <div class="acc-body"><p><b>${esc(strong)}</b></p><p>${esc(text)}</p></div></details>`).join('')}</div>
 
-  </div></section>${product.id === 'genikyc' ? screenFlow(locale) : product.id === 'genirisk' ? riskFlow(locale) : ''}${['genifraud', 'genirevision'].includes(product.id) ? correspondentBlock(locale, true) : ''}`;
+  </div></section>${product.id === 'genikyc' ? screenFlow(locale) : product.id === 'genirisk' ? riskFlow(locale) : ''}`;
     return hero + rest();
   }
   return `<section class="page-hero product-hero"><div class="wrap">
@@ -455,7 +460,7 @@ function generic(site, t, locale, key, articles) {
       en: [`GENI modules for ${who}`, 'Turn on the ones your journey needs', 'See {name}', 'Coming'],
       ar: [`وحدات GENI لـ${who}`, 'فعّلوا ما يحتاجه مساركم', 'عرض {name}', 'قادم'] }[locale];
     const mods = sectorModules[key].map(id => site.products.find(p => p.id === id && p.enabled)).filter(Boolean);
-    content = sectorPower(locale, key) + `<div class="subsection clm-acc sector-acc"><div class="clm-acc-wrap"><h2>${esc(acc[0])}</h2><p class="clm-acc-sub">${esc(acc[1])}</p>
+    content = sectorPower(locale, key) + (key === 'bank' ? segmentTable(locale, { route }) : '') + `<div class="subsection clm-acc sector-acc"><div class="clm-acc-wrap"><h2>${esc(acc[0])}</h2><p class="clm-acc-sub">${esc(acc[1])}</p>
       <div class="acc">${mods.map(p => { const [sub, intro2, , feats] = translations[locale][p.id];
         return `<details class="acc-item"><summary><span class="acc-sign" aria-hidden="true"></span><span><bdi>${esc(p.name)}</bdi> · ${esc(sub)}</span>${p.status === 'upcoming' ? `<span class="acc-soon">${esc(acc[3])}</span>` : ''}</summary>
         <div class="acc-body"><p>${esc(intro2)}</p><ul>${feats.slice(0, 5).map(f => `<li>${esc(f)}</li>`).join('')}</ul>${link(locale, p.id, acc[2].replace('{name}', p.name), 'text-link')}</div></details>`; }).join('')}</div></div></div>`;

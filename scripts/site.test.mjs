@@ -12,6 +12,7 @@ import { serve } from './preview.mjs';
 import diagrams from '../content/diagrams.mjs';
 import { copy } from './site.mjs';
 import blocks from '../content/blocks.mjs';
+import { segmentTabs } from '../content/segment-views.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(repo, 'public');
@@ -174,8 +175,9 @@ test('Fiches illustrées : blocs et illustrations dans les trois langues', () =>
       assert.equal(blocks[locale][product.id].length, count, `${locale} ${product.id}`);
       blocks[locale][product.id].forEach((block, i) => assert.equal(block.visual, blocks.fr[product.id][i].visual, `${locale} ${product.id} ${i}`));
       const sheet = rendered.get(artifact(locale, product.id));
-      assert.equal(sheet.match(/<article class="feature-block/g)?.length, count, `${locale} ${product.id} rendu`);
-      assert.equal(sheet.match(/class="fbv"/g)?.length, count);
+      const extra = segmentTabs[product.id]?.includes('corporate') ? 1 : 0;
+      assert.equal(sheet.match(/<article class="feature-block/g)?.length, count + extra, `${locale} ${product.id} rendu`);
+      assert.equal(sheet.match(/class="fbv"/g)?.length, count + extra);
       assert.ok(sheet.includes(`<p class="product-tagline">`) && blocks[locale].taglines[product.id], `${locale} ${product.id} promesse`);
     }
   }
@@ -264,5 +266,18 @@ test('veille réglementaire datée et filtrable', () => {
     assert.doesNotMatch(html, /class="empty"/);
     assert.equal((html.match(/class="gloss-term"/g) ?? []).length, 26, `${locale} glossaire`);
     assert.match(html, /data-res-search/);
+  }
+});
+
+test('Segments : aucune capture KYB hors des onglets Corporate et Correspondants', () => {
+  // Dossiers fictifs d’entreprise : ils n’apparaissent que dans l’onglet Corporate d’une fiche,
+  // et dans la visite guidée, qui suit une SARL (segment Corporate).
+  const kyb = /KYB-0\d|KYB file 0\d|ملف المؤسسة 0\d|ملف مؤسسة 0\d|· SARL|· LLC|Société cliente|Corporate customer|PR-0517/;
+  const tour = new Set(locales.map(locale => artifact(locale, 'tour')));
+  for (const [key, html] of rendered) {
+    if (!key.endsWith('.html') || tour.has(key)) continue;
+    const general = html.replace(/<section class="band seg-cases"[\s\S]*?<\/section>/g, '');
+    const hit = general.match(kyb);
+    assert.ok(!hit, `${key} : capture KYB hors segment (${hit?.[0]})`);
   }
 });

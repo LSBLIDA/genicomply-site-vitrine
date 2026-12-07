@@ -1,6 +1,7 @@
 // Parcours « curiosité » : entrée par profil, autodiagnostic, visite guidée, Centre de réponses
 // et bas de fiche produit. Le HTML fonctionne sans JavaScript (tout est affiché) ; site.js
 // ajoute le calcul du diagnostic, la navigation pas à pas et la recherche.
+import { segmentTabs } from '../content/segment-views.mjs';
 import text from '../content/explore.mjs';
 import { icon } from './icons.mjs';
 import { blockVisual } from './blocks.mjs';
@@ -166,6 +167,51 @@ export function sectorPower(locale, key) {
       <ol class="clm-steps">${power[2].map(([title, text], i) => `<li><span class="clm-num">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
     </div></div>` : '';
   return powerBlock;
+}
+
+// Page Banques : les segments de clientèle (mêmes données que le menu Solutions).
+// Présentation inspirée des sélecteurs « Select a topic » : onglets, panneau en deux colonnes
+// (trois lignes à icône, fiche de dossier animée), puis le tableau comparatif.
+const SEGMENT_TABLE = {
+  fr: { eyebrow: 'Banque · segments de clientèle', title: 'Les segments de clientèle de la banque', intro: 'Chaque segment a sa diligence, la base de son dossier et ses points de vigilance. Les pièces exactes, les seuils et les secteurs sensibles sont fixés selon la politique interne de la banque.',
+    segment: 'Segment', choose: 'Choisir un segment', file: 'Dossier', checked: 'Vérifié', watched: 'Surveillé', controls: 'Contrôles', modules: 'Modules GENI', compare: 'Comparer les six segments', fiche: 'Voir sur la fiche GeniKYC' },
+  en: { eyebrow: 'Banking · customer segments', title: 'The bank’s customer segments', intro: 'Each segment has its own due diligence, file basics and points of attention. The exact documents, thresholds and sensitive sectors are set according to the bank’s internal policy.',
+    segment: 'Segment', choose: 'Choose a segment', file: 'File', checked: 'Verified', watched: 'Monitored', controls: 'Checks', modules: 'GENI modules', compare: 'Compare the six segments', fiche: 'See on the GeniKYC page' },
+  ar: { eyebrow: 'البنوك · شرائح العملاء', title: 'شرائح عملاء البنك', intro: 'لكل شريحة عنايتها الواجبة وأساس ملفها ونقاط يقظتها. وتُحدَّد الوثائق الدقيقة والعتبات والقطاعات الحساسة وفق السياسة الداخلية للبنك.',
+    segment: 'الشريحة', choose: 'اختر شريحة', file: 'الملف', checked: 'مُتحقَّق منه', watched: 'تحت المراقبة', controls: 'التحققات', modules: 'وحدات GENI', compare: 'مقارنة الشرائح الست', fiche: 'عرض في صفحة GeniKYC' }
+};
+const splitList = text => text.split(/[،,]\s*/).map(x => x.trim()).filter(Boolean).map(x => x.charAt(0).toUpperCase() + x.slice(1));
+const SEG_GROUP_TAB = { independants: 'corporate', societes: 'corporate', associations: 'corporate', correspondants: 'correspondants' };
+export function segmentTable(locale, ctx = {}) {
+  const g = sectorText[locale].segMenu, T = SEGMENT_TABLE[locale];
+  const segs = g.segments.bank.filter(s => s[3]);
+  const names = { genikyc: 'GeniKYC', geniscreen: 'GeniKYC', geniocr: 'GeniOCR', genifraud: 'GeniFraud', genirisk: 'GeniRisk', genirevision: 'GeniRevision', geniaml: 'GeniAML' };
+  const tabs = segs.map(([name, , , p], i) => `<button type="button" role="tab" class="segx-tab${i ? '' : ' is-active'}" id="segx-tab-${p.id}" aria-controls="segx-${p.id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}">${p.group ? `<small>${esc(g.groups[p.group])}</small>` : '<small>KYB</small>'}<span>${esc(name)}</span></button>`).join('');
+  const panels = segs.map(([name, , items, p], i) => {
+    const base = splitList(p.base), watch = splitList(p.vigilance);
+    const mods = [...new Set(items.map(([, m]) => m).filter(m => names[m]))].map(m => m === 'geniscreen' ? 'genikyc' : m);
+    const modLinks = [...new Set(mods)].map(m => ctx.route ? `<a class="segx-mod" href="${ctx.route(locale, m)}${SEG_GROUP_TAB[p.id] && segmentTabs[m]?.includes(SEG_GROUP_TAB[p.id]) ? `#segment-${SEG_GROUP_TAB[p.id]}` : ''}"><bdi>${esc(names[m])}</bdi></a>` : `<span class="segx-mod"><bdi>${esc(names[m])}</bdi></span>`).join('');
+    const rows = [['document', g.profile[1], `<p>${esc(p.base)}</p>`], ['bell', g.profile[2], `<p>${esc(p.vigilance)}</p>`], ['layers', T.modules, `<p class="segx-mods">${modLinks}</p>`]];
+    return `<div class="segx-panel${i ? '' : ' is-active'}" role="tabpanel" id="segx-${p.id}" aria-labelledby="segx-tab-${p.id}"${i ? ' hidden' : ''}>
+      <div class="segx-text"><p class="segx-kicker">${esc(p.group ? g.groups[p.group] : 'KYB')}</p><h3>${esc(name)}</h3><p class="segx-dil"><span class="seg-dil">${esc(p.diligence)}</span></p>
+        <ul class="segx-rows">${rows.map(([sym, h, body]) => `<li><span class="segx-ico" aria-hidden="true">${icon(sym)}</span><div><h4>${esc(h)}</h4>${body}</div></li>`).join('')}</ul></div>
+      <figure class="segx-ui" aria-hidden="true">
+        <div class="segx-ui-head"><span class="segx-live"><i></i>${esc(T.file)}</span><b>${esc(name)}</b><span class="seg-dil">${esc(p.diligence)}</span></div>
+        <div class="segx-progress"><span>${esc(T.controls)}</span><b>${base.length} / ${base.length}</b><svg viewBox="0 0 100 6" preserveAspectRatio="none"><rect class="bg" width="100" height="6" rx="3"/><rect class="fg" width="100" height="6" rx="3"/></svg></div>
+        <ul class="segx-checks">${base.map(x => `<li><span class="segx-tick">${icon('check')}</span><span>${esc(x)}</span><em>${esc(T.checked)}</em></li>`).join('')}</ul>
+        <p class="segx-ui-label">${esc(g.profile[2])}</p>
+        <ul class="segx-alerts">${watch.map(x => `<li><i></i><span>${esc(x)}</span><em>${esc(T.watched)}</em></li>`).join('')}</ul>
+        <p class="segx-ui-foot">${esc(g.policy)}</p><span class="segx-scan"></span>
+      </figure></div>`;
+  }).join('');
+  const rowsTable = segs.map(([name, , , p]) => `<tr><th scope="row">${p.group ? `<small>${esc(g.groups[p.group])}</small>` : ''}${esc(name)}</th><td><span class="seg-dil">${esc(p.diligence)}</span></td><td>${esc(p.base)}</td><td>${esc(p.vigilance)}</td></tr>`).join('');
+  return `<div class="subsection segx" id="segments-clientele">
+    <header class="segx-head"><p class="eyebrow">${esc(T.eyebrow)}</p><h2>${esc(T.title)}</h2><p>${esc(T.intro)}</p></header>
+    <div class="segx-tabs" role="tablist" aria-label="${esc(T.choose)}">${tabs}</div>
+    <div class="segx-stage">${panels}</div>
+    <details class="segx-compare"><summary><span>${esc(T.compare)}</span>${icon('chevron')}</summary>
+      <div class="table-scroll"><table class="seg-table"><thead><tr><th scope="col">${esc(T.segment)}</th><th scope="col">${esc(g.profile[0])}</th><th scope="col">${esc(g.profile[1])}</th><th scope="col">${esc(g.profile[2])}</th></tr></thead><tbody>${rowsTable}</tbody></table></div></details>
+  </div>`;
 }
 
 export function sectorContent(site, locale, key, ctx) {

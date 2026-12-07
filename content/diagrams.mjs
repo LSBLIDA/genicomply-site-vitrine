@@ -5,7 +5,7 @@
 export default {
   fr: {
     dashboard: {
-      human: ['Analyste conformité', 'KYC-1042 : 2 pièces à revoir avant validation'], kpis: [['Dossier KYB-0288', '5 / 6 pièces'], ['Décisions', 'motivées et tracées']], caption: 'Illustration conceptuelle · Données fictives', bar: 'CONFORMITÉ',
+      human: ['Analyste conformité', 'KYC-1042 : 2 pièces à revoir avant validation'], kpis: [['Dossier KYC-0977', '5 / 6 pièces'], ['Décisions', 'motivées et tracées']], caption: 'Illustration conceptuelle · Données fictives', bar: 'CONFORMITÉ',
       title: 'Tableau de bord conformité', subtitle: 'Vue consolidée de la gamme GENI',
       families: [
         ['onboarding', '124', 'dossiers en cours', '9 pièces à vérifier'],
@@ -17,7 +17,7 @@ export default {
       entries: [
         ['09:42', 'Analyste conformité', 'Correspondance écartée : homonyme, motif enregistré', 'human'],
         ['09:31', 'GeniKYC', '2 correspondances potentielles à qualifier', 'auto'],
-        ['09:15', 'Chargé de clientèle', 'Dossier KYB-0288 transmis pour validation', 'human']
+        ['09:15', 'Chargé de clientèle', 'Dossier KYC-0977 transmis pour validation', 'human']
       ],
       kinds: { human: 'Humain', auto: 'Automatique' }
     },
@@ -88,7 +88,7 @@ export default {
   },
   en: {
     dashboard: {
-      human: ['Compliance analyst', 'KYC-1042: 2 documents to review before approval'], kpis: [['File KYB-0288', '5 / 6 documents'], ['Decisions', 'reasoned and logged']], caption: 'Concept illustration · Fictional data', bar: 'COMPLIANCE',
+      human: ['Compliance analyst', 'KYC-1042: 2 documents to review before approval'], kpis: [['File KYC-0977', '5 / 6 documents'], ['Decisions', 'reasoned and logged']], caption: 'Concept illustration · Fictional data', bar: 'COMPLIANCE',
       title: 'Compliance dashboard', subtitle: 'Consolidated view of the GENI range',
       families: [
         ['onboarding', '124', 'files in progress', '9 documents to check'],
@@ -100,7 +100,7 @@ export default {
       entries: [
         ['09:42', 'Compliance analyst', 'Match dismissed: namesake, reason recorded', 'human'],
         ['09:31', 'GeniKYC', '2 potential matches to review', 'auto'],
-        ['09:15', 'Relationship manager', 'KYB file 0288 sent for approval', 'human']
+        ['09:15', 'Relationship manager', 'KYC file 0977 sent for approval', 'human']
       ],
       kinds: { human: 'Human', auto: 'Automated' }
     },
@@ -171,7 +171,7 @@ export default {
   },
   ar: {
     dashboard: {
-      human: ['محلل الامتثال', 'KYC-1042: وثيقتان للمراجعة قبل المصادقة'], kpis: [['الملف KYB-0288', '5 / 6 وثائق'], ['القرارات', 'معلَّلة وموثَّقة']], caption: 'تصوّر توضيحي · بيانات افتراضية', bar: 'الامتثال',
+      human: ['محلل الامتثال', 'KYC-1042: وثيقتان للمراجعة قبل المصادقة'], kpis: [['الملف KYC-0977', '5 / 6 وثائق'], ['القرارات', 'معلَّلة وموثَّقة']], caption: 'تصوّر توضيحي · بيانات افتراضية', bar: 'الامتثال',
       title: 'لوحة متابعة الامتثال', subtitle: 'نظرة موحّدة على مجموعة GENI',
       families: [
         ['onboarding', '124', 'ملفًا قيد المعالجة', '9 مستندات للتحقق'],
@@ -183,7 +183,7 @@ export default {
       entries: [
         ['09:42', 'محلل الامتثال', 'استبعاد تطابق: تشابه أسماء، مع تسجيل السبب', 'human'],
         ['09:31', 'GeniKYC', 'حالتا تطابق محتملتان للدراسة', 'auto'],
-        ['09:15', 'المكلّف بالعلاقة مع العملاء', 'إحالة ملف المؤسسة 0288 إلى الاعتماد', 'human']
+        ['09:15', 'المكلّف بالعلاقة مع العملاء', 'إحالة الملف KYC-0977 إلى الاعتماد', 'human']
       ],
       kinds: { human: 'بشري', auto: 'آلي' }
     },

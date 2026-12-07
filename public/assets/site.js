@@ -476,3 +476,64 @@ initDemos(document);
     if (target && target.matches('details.sector-ref')) { for (const d of document.querySelectorAll('details.sector-ref')) d.open = d === target; target.scrollIntoView({ block: 'start' }); } };
   open(); window.addEventListener('hashchange', open);
 })();
+
+// Fiche GeniKYC : onglets par segment (Corporate, Correspondants bancaires). Le lien du menu ouvre le bon onglet.
+(() => {
+  const tabs = [...document.querySelectorAll('.seg-case-tab')];
+  if (!tabs.length) return;
+  const select = (tab, focus) => {
+    for (const t of tabs) { const on = t === tab; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls')); if (panel) panel.hidden = !on; }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', e => { const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!dir) return;
+      e.preventDefault(); const rtl = document.dir === 'rtl' ? -1 : 1; select(tabs[(i + dir * rtl + tabs.length) % tabs.length], true); });
+  });
+  const open = () => { const id = location.hash && decodeURIComponent(location.hash.slice(1)); const tab = id && tabs.find(t => t.id === id);
+    if (tab) { select(tab); tab.closest('.seg-cases').scrollIntoView({ block: 'start' }); } };
+  open(); window.addEventListener('hashchange', open);
+})();
+
+// Page Banques : explorateur des segments (onglets, fiche animée) et tableau comparatif.
+// Tableau croisé des modules : pastilles qui apparaissent quand le tableau devient visible.
+(() => {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canWatch = 'IntersectionObserver' in window && !still;
+  const replay = el => { el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in'); };
+  const onVisible = (el, fn) => { const io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: 0.3 }); io.observe(el); };
+  for (const box of document.querySelectorAll('.segx')) {
+    const tabs = [...box.querySelectorAll('.segx-tab')];
+    let seen = !canWatch;
+    if (canWatch) box.dataset.anim = '';
+    const select = (tab, focus) => {
+      for (const t of tabs) {
+        const on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.classList.toggle('is-active', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        if (!panel) continue;
+        panel.hidden = !on; panel.classList.toggle('is-active', on);
+        if (on && seen) replay(panel);
+      }
+      if (focus) { tab.focus(); tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', e => {
+        const dir = { ArrowRight: 1, ArrowLeft: -1, Home: 0, End: 0 }[e.key];
+        if (dir === undefined) return;
+        e.preventDefault();
+        const rtl = document.dir === 'rtl' ? -1 : 1;
+        const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + dir * rtl + tabs.length) % tabs.length;
+        select(tabs[next], true);
+      });
+    });
+    const stage = box.querySelector('.segx-stage');
+    if (canWatch && stage) onVisible(stage, () => { seen = true; const p = box.querySelector('.segx-panel.is-active'); if (p) replay(p); });
+    else for (const p of box.querySelectorAll('.segx-panel')) p.classList.add('is-in');
+    const compare = box.querySelector('.segx-compare');
+    if (compare && canWatch) compare.addEventListener('toggle', () => { if (compare.open) replay(compare); });
+  }
+  if (!canWatch) return;
+  for (const wrap of document.querySelectorAll('.matrix-wrap')) { wrap.dataset.anim = ''; onVisible(wrap, () => wrap.classList.add('is-in')); }
+})();

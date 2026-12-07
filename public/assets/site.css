@@ -2487,3 +2487,197 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .intro-paras .intro-kyc-list li { font-size: .88rem; font-weight: 500; color: #4f6a64; }
 .intro-paras .intro-kyc-list { grid-template-columns: minmax(0, 1fr); flex-direction: column; }
 @media (min-width: 70rem) { .screen-flow.is-vertical.is-steps .sf-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Fiche GeniKYC : contenus par segment de la banque */
+.seg-cases .section-intro { margin-block-end: 1.4rem; }
+.seg-case-tabs { display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .3rem; border-radius: 999px; background: #eef5f2; border: 1px solid rgb(22 58 51 / .08); margin-block-end: 2rem; }
+.seg-case-tab { border: 0; background: transparent; color: #36574f; font: inherit; font-weight: 650; font-size: .95rem; padding: .6rem 1.15rem; border-radius: 999px; cursor: pointer; }
+.seg-case-tab:hover { color: #0f6b55; }
+.seg-case-tab.is-active { background: #fff; color: #0f6b55; box-shadow: 0 1px 4px rgb(22 58 51 / .14); }
+.seg-case-tab:focus-visible { outline: 2px solid #0f6b55; outline-offset: 2px; }
+.seg-case-panel h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); margin: 0 0 .8rem; }
+.seg-case-panel .seg-ubo { margin-block-start: 3.5rem; }
+.seg-case-panel .sf-cb { margin-block-start: 0; }
+.seg-integration { max-inline-size: 46rem; }
+.seg-cases { scroll-margin-top: 5.5rem; }
+
+/* Menu Solutions > Banques : segments regroupés et fiche du segment */
+.seg-menu .seg-sub .seg-group { padding: .55rem .7rem .1rem; font-size: .72rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #6b7f79; }
+.seg-menu .seg-sub .seg-group:first-child { padding-block-start: .2rem; }
+.seg-menu .seg-sub li.in-group .seg-subitem { padding-inline-start: 1.1rem; }
+.seg-profile { margin: .8rem 0 .2rem; padding: .75rem .9rem; border-radius: .8rem; background: #fff; border: 1px solid rgb(22 58 51 / .1); font-size: .84rem; line-height: 1.4; color: #163a33; }
+.seg-prof-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin: 0 0 .5rem; }
+.seg-prof-head b { font-size: .92rem; }
+.seg-dil { flex: none; padding: .15rem .55rem; border-radius: 999px; background: #e3f4ef; color: #0f6b55; font-weight: 700; font-size: .74rem; white-space: nowrap; }
+.seg-profile dl { margin: 0; display: grid; gap: .4rem; }
+.seg-profile dt { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b7f79; }
+.seg-profile dd { margin: .05rem 0 0; }
+.seg-policy { margin: .5rem 0 0; font-size: .74rem; color: #6b7f79; font-style: italic; }
+/* Fiches : bloc illustré dans un onglet de segment */
+.seg-case-panel .seg-blocks { margin-block-start: 2.5rem; }
+.seg-case-panel > .seg-blocks:first-child { margin-block-start: 0; }
+
+/* Page Banques : tableau des segments de clientèle */
+.seg-table-wrap > p { color: #4f6a64; max-inline-size: 52rem; }
+.seg-table-wrap .table-scroll { overflow-x: auto; margin-block-start: 1.2rem; border: 1px solid rgb(22 58 51 / .12); border-radius: 1rem; background: #fff; }
+.seg-table { inline-size: 100%; min-inline-size: 44rem; border-collapse: collapse; font-size: .92rem; line-height: 1.45; color: #163a33; }
+.seg-table th, .seg-table td { padding: .85rem 1rem; text-align: start; vertical-align: top; border-block-end: 1px solid rgb(22 58 51 / .08); }
+.seg-table thead th { background: #eef5f2; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #36574f; }
+.seg-table tbody tr:last-child > * { border-block-end: 0; }
+.seg-table tbody th { font-weight: 700; inline-size: 13rem; }
+.seg-table tbody th small { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6b7f79; }
+.seg-table td:nth-child(2) { inline-size: 11rem; }
+.seg-table .seg-dil { white-space: normal; display: inline-block; }
+/* GeniRisk, onglet Corporate : la vigilance allégée des personnes morales */
+.seg-rv { margin-block-start: 2rem; max-inline-size: 46rem; }
+.seg-table .seg-dil { border-radius: .55rem; }
+
+/* ------------------------------------------------------------------
+   Page Banques : explorateur des segments (sélecteur d’onglets, panneau en
+   deux colonnes, fiche de dossier animée), puis tableau comparatif.
+   ------------------------------------------------------------------ */
+.segx { margin-block: 3.5rem; padding: clamp(1.4rem, 3.5vw, 2.6rem); border-radius: 1.6rem; background: linear-gradient(180deg, #f3f8f6 0%, #fbfaf6 100%); border: 1px solid rgb(22 58 51 / .08); }
+.segx-head { max-inline-size: 48rem; margin-block-end: 1.6rem; }
+.segx-head h2 { margin: .5rem 0 .6rem; }
+.segx-head > p:last-child { color: #4f6a64; margin: 0; }
+.segx-tabs { display: flex; gap: .45rem; padding: .35rem; margin-block-end: 1.6rem; border-radius: 1.1rem; background: #fff; border: 1px solid rgb(22 58 51 / .1); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.segx-tab { flex: 1 0 auto; scroll-snap-align: start; display: grid; gap: .1rem; text-align: start; border: 0; border-radius: .8rem; padding: .6rem .95rem; background: transparent; color: #36574f; font: inherit; cursor: pointer; transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+.segx-tab small { font-size: .66rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: #7b8f89; transition: color .25s ease; }
+.segx-tab span { font-weight: 650; font-size: .95rem; white-space: nowrap; }
+.segx-tab:hover { background: #eef5f2; color: #0f6b55; }
+.segx-tab.is-active { background: #163a33; color: #fff; box-shadow: 0 6px 18px rgb(22 58 51 / .22); }
+.segx-tab.is-active small { color: #8fe0c8; }
+.segx-tab:focus-visible { outline: 2px solid #0f6b55; outline-offset: 2px; }
+.segx-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.4rem, 4vw, 3.2rem); align-items: start; }
+.segx-panel[hidden] { display: none; }
+.segx-kicker { margin: 0; font-size: .74rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #0f8a6f; }
+.segx-text h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: .3rem 0 .5rem; color: #163a33; }
+.segx-dil { margin: 0 0 1.4rem; }
+.segx-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.segx-rows li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .9rem; padding: .9rem 0; border-block-start: 1px solid rgb(22 58 51 / .1); }
+.segx-rows li:first-child { border-block-start: 0; }
+.segx-ico { inline-size: 2.6rem; block-size: 2.6rem; border-radius: .8rem; display: grid; place-items: center; background: #e3f4ef; color: #0f6b55; }
+.segx-ico .icon { inline-size: 1.2rem; block-size: 1.2rem; }
+.segx-rows h4 { margin: .1rem 0 .25rem; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: #6b7f79; }
+.segx-rows p { margin: 0; color: #163a33; line-height: 1.5; }
+.segx-mods { display: flex; flex-wrap: wrap; gap: .4rem; }
+.segx-mod { display: inline-flex; padding: .25rem .65rem; border-radius: 999px; background: #fff; border: 1px solid rgb(15 107 85 / .25); color: #0f6b55; font-size: .82rem; font-weight: 700; text-decoration: none; transition: background .2s ease, color .2s ease; }
+a.segx-mod:hover { background: #0f6b55; color: #fff; }
+
+/* Fiche de dossier (interface illustrée, données du segment) */
+.segx-ui { position: relative; overflow: hidden; margin: 0; padding: 1.3rem 1.3rem 1.1rem; border-radius: 1.3rem; color: #e8f3ef; background: radial-gradient(120% 90% at 100% 0%, #1f5a4c 0%, #12352e 45%, #0d2622 100%); box-shadow: 0 24px 60px -24px rgb(13 38 34 / .55), inset 0 1px 0 rgb(255 255 255 / .06); }
+.segx-ui-head { display: flex; align-items: center; gap: .7rem; padding-block-end: .9rem; border-block-end: 1px solid rgb(255 255 255 / .1); }
+.segx-ui-head b { flex: 1; font-size: 1rem; color: #fff; }
+.segx-ui-head .seg-dil { background: rgb(143 224 200 / .16); color: #8fe0c8; }
+.segx-live { display: inline-flex; align-items: center; gap: .4rem; font-size: .68rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #9fb8b1; }
+.segx-live i { inline-size: .5rem; block-size: .5rem; border-radius: 50%; background: #3cc9ad; box-shadow: 0 0 0 0 rgb(60 201 173 / .6); }
+.segx-progress { display: grid; grid-template-columns: 1fr auto; gap: .35rem .6rem; margin: 1rem 0 .7rem; font-size: .78rem; color: #9fb8b1; }
+.segx-progress b { color: #fff; font-variant-numeric: tabular-nums; }
+.segx-progress svg { grid-column: 1 / -1; inline-size: 100%; block-size: 6px; }
+.segx-progress .bg { fill: rgb(255 255 255 / .1); }
+.segx-progress .fg { fill: #3cc9ad; transform-origin: 0 50%; transform-box: fill-box; }
+[dir="rtl"] .segx-progress .fg { transform-origin: 100% 50%; }
+.segx-checks, .segx-alerts { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.segx-checks li, .segx-alerts li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .6rem; padding: .5rem .65rem; border-radius: .65rem; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .06); font-size: .86rem; }
+.segx-tick { inline-size: 1.3rem; block-size: 1.3rem; border-radius: 50%; display: grid; place-items: center; background: #3cc9ad; color: #0d2622; }
+.segx-tick .icon { inline-size: .8rem; block-size: .8rem; }
+.segx-checks em, .segx-alerts em { font-style: normal; font-size: .7rem; font-weight: 700; padding: .12rem .5rem; border-radius: 999px; white-space: nowrap; }
+.segx-checks em { background: rgb(60 201 173 / .16); color: #8fe0c8; }
+.segx-alerts i { inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: #f2b33d; margin-inline: .38rem; }
+.segx-alerts em { background: rgb(242 179 61 / .16); color: #f6cd7a; }
+.segx-ui-label { margin: 1rem 0 .45rem; font-size: .68rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #9fb8b1; }
+.segx-ui-foot { margin: .9rem 0 0; font-size: .74rem; font-style: italic; color: #9fb8b1; }
+.segx-scan { position: absolute; inset-inline: 0; inset-block-start: -30%; block-size: 30%; pointer-events: none; background: linear-gradient(180deg, transparent, rgb(60 201 173 / .14), transparent); opacity: 0; }
+
+/* Animation : lancée quand la section devient visible, et à chaque changement d’onglet. */
+.segx[data-anim] .segx-panel:not(.is-in) .segx-checks li, .segx[data-anim] .segx-panel:not(.is-in) .segx-alerts li { opacity: 0; }
+.segx[data-anim] .segx-panel:not(.is-in) .segx-progress .fg { transform: scaleX(0); }
+.segx[data-anim] .segx-panel.is-in .segx-progress .fg { animation: segx-fill 1.4s cubic-bezier(.3, .7, .2, 1) both; }
+.segx[data-anim] .segx-panel.is-in .segx-checks li, .segx[data-anim] .segx-panel.is-in .segx-alerts li { animation: segx-row .5s cubic-bezier(.2, .8, .2, 1) both; }
+.segx[data-anim] .segx-panel.is-in .segx-tick { animation: segx-pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+.segx[data-anim] .segx-panel.is-in .segx-checks em, .segx[data-anim] .segx-panel.is-in .segx-alerts em { animation: segx-fade .4s ease both; }
+.segx[data-anim] .segx-panel.is-in .segx-scan { animation: segx-scan 1.8s ease-in-out .1s both; }
+.segx[data-anim] .segx-panel.is-in .segx-rows li { animation: segx-row .6s cubic-bezier(.2, .8, .2, 1) both; }
+.segx[data-anim] .segx-panel.is-in .segx-rows li:nth-child(2) { animation-delay: .1s; }
+.segx[data-anim] .segx-panel.is-in .segx-rows li:nth-child(3) { animation-delay: .2s; }
+.segx-live i { animation: segx-pulse 2s ease-out infinite; }
+.segx-checks li:nth-child(1), .segx-checks li:nth-child(1) .segx-tick, .segx-checks li:nth-child(1) em { animation-delay: .15s !important; }
+.segx-checks li:nth-child(2), .segx-checks li:nth-child(2) .segx-tick, .segx-checks li:nth-child(2) em { animation-delay: .3s !important; }
+.segx-checks li:nth-child(3), .segx-checks li:nth-child(3) .segx-tick, .segx-checks li:nth-child(3) em { animation-delay: .45s !important; }
+.segx-checks li:nth-child(4), .segx-checks li:nth-child(4) .segx-tick, .segx-checks li:nth-child(4) em { animation-delay: .6s !important; }
+.segx-checks li:nth-child(5), .segx-checks li:nth-child(5) .segx-tick, .segx-checks li:nth-child(5) em { animation-delay: .75s !important; }
+.segx-checks li:nth-child(6), .segx-checks li:nth-child(6) .segx-tick, .segx-checks li:nth-child(6) em { animation-delay: .9s !important; }
+.segx-checks li:nth-child(7), .segx-checks li:nth-child(7) .segx-tick, .segx-checks li:nth-child(7) em { animation-delay: 1.05s !important; }
+.segx-checks li .segx-tick, .segx-checks li em { animation-delay: inherit; }
+.segx-alerts li:nth-child(1), .segx-alerts li:nth-child(1) em { animation-delay: 1.15s !important; }
+.segx-alerts li:nth-child(2), .segx-alerts li:nth-child(2) em { animation-delay: 1.3s !important; }
+.segx-alerts li:nth-child(3), .segx-alerts li:nth-child(3) em { animation-delay: 1.45s !important; }
+.segx-alerts li:nth-child(4), .segx-alerts li:nth-child(4) em { animation-delay: 1.6s !important; }
+@keyframes segx-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes segx-row { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes segx-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes segx-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes segx-scan { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(460%); opacity: 0; } }
+@keyframes segx-pulse { 0% { box-shadow: 0 0 0 0 rgb(60 201 173 / .6); } 70% { box-shadow: 0 0 0 .5rem rgb(60 201 173 / 0); } 100% { box-shadow: 0 0 0 0 rgb(60 201 173 / 0); } }
+
+/* Tableau comparatif, dépliable */
+.segx-compare { margin-block-start: 2rem; }
+.segx-compare > summary { display: inline-flex; align-items: center; gap: .5rem; list-style: none; cursor: pointer; padding: .7rem 1.1rem; border-radius: 999px; background: #fff; border: 1px solid rgb(22 58 51 / .15); font-weight: 650; color: #163a33; transition: background .2s ease; }
+.segx-compare > summary::-webkit-details-marker { display: none; }
+.segx-compare > summary:hover { background: #eef5f2; }
+.segx-compare > summary .icon { inline-size: 1rem; block-size: 1rem; transition: transform .25s ease; }
+.segx-compare[open] > summary .icon { transform: rotate(180deg); }
+.segx-compare .table-scroll { overflow-x: auto; margin-block-start: 1rem; border-radius: 1rem; background: #fff; border: 1px solid rgb(22 58 51 / .12); }
+.segx-compare .seg-table thead th { background: #163a33; color: #e8f3ef; }
+.segx-compare .seg-table tbody tr { transition: background .2s ease; }
+.segx-compare .seg-table tbody tr:hover { background: #f3f8f6; }
+.segx-compare.is-in .seg-table tbody tr { animation: segx-row .45s cubic-bezier(.2, .8, .2, 1) both; }
+.segx-compare.is-in .seg-table tbody tr:nth-child(2) { animation-delay: .06s; }
+.segx-compare.is-in .seg-table tbody tr:nth-child(3) { animation-delay: .12s; }
+.segx-compare.is-in .seg-table tbody tr:nth-child(4) { animation-delay: .18s; }
+.segx-compare.is-in .seg-table tbody tr:nth-child(5) { animation-delay: .24s; }
+.segx-compare.is-in .seg-table tbody tr:nth-child(6) { animation-delay: .3s; }
+
+@media (max-width: 860px) {
+  .segx-panel { grid-template-columns: 1fr; }
+  .segx-tab { flex: 0 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .segx *, .segx-compare * { animation: none !important; transition: none !important; }
+}
+
+/* ------------------------------------------------------------------
+   Tableau croisé « Quel module pour mon secteur ? » : en-tête sombre,
+   colonne survolée mise en avant, pastilles qui apparaissent rangée par rangée.
+   ------------------------------------------------------------------ */
+.matrix-wrap { border-radius: 1.2rem; border-color: rgb(22 58 51 / .12); background: #fff; box-shadow: 0 18px 40px -28px rgb(13 38 34 / .4); }
+.sector-matrix thead th { background: #163a33; color: #e8f3ef; padding-block: .95rem; }
+.sector-matrix thead a { color: #fff; }
+.sector-matrix thead a:hover { color: #8fe0c8; }
+.sector-matrix tbody th { position: sticky; inset-inline-start: 0; background: #fff; z-index: 1; }
+.sector-matrix tbody tr:nth-child(even) > * { background: #f7faf9; }
+.sector-matrix tbody tr { transition: background .2s ease; }
+.sector-matrix tbody tr:hover > * { background: #eef5f2; }
+.sector-matrix td, .sector-matrix th { transition: background .2s ease; }
+.sector-matrix:has(tr > :nth-child(2):hover) tr > :nth-child(2),
+.sector-matrix:has(tr > :nth-child(3):hover) tr > :nth-child(3),
+.sector-matrix:has(tr > :nth-child(4):hover) tr > :nth-child(4),
+.sector-matrix:has(tr > :nth-child(5):hover) tr > :nth-child(5),
+.sector-matrix:has(tr > :nth-child(6):hover) tr > :nth-child(6) { background: #e3f4ef; }
+.sector-matrix:has(thead tr > :nth-child(n+2):hover) thead tr > :nth-child(n+2):hover { background: #0f6b55; }
+.sector-matrix .matrix-dot { transition: transform .25s ease; }
+.sector-matrix td:hover .matrix-dot { transform: scale(1.15); }
+.matrix-wrap[data-anim]:not(.is-in) .matrix-dot { opacity: 0; transform: scale(.3); }
+.matrix-wrap[data-anim].is-in .matrix-dot { animation: segx-pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+.matrix-wrap[data-anim].is-in tbody tr:nth-child(2) .matrix-dot { animation-delay: .08s; }
+.matrix-wrap[data-anim].is-in tbody tr:nth-child(3) .matrix-dot { animation-delay: .16s; }
+.matrix-wrap[data-anim].is-in tbody tr:nth-child(4) .matrix-dot { animation-delay: .24s; }
+.matrix-wrap[data-anim].is-in tbody tr:nth-child(5) .matrix-dot { animation-delay: .32s; }
+.matrix-wrap[data-anim].is-in tbody tr:nth-child(6) .matrix-dot { animation-delay: .4s; }
+.matrix-wrap[data-anim].is-in tbody tr:nth-child(7) .matrix-dot { animation-delay: .48s; }
+@media (prefers-reduced-motion: reduce) { .matrix-wrap .matrix-dot { animation: none !important; opacity: 1 !important; transform: none !important; } }
+.sector-matrix:has(tr > :nth-child(2):hover) tr > :nth-child(2) .matrix-dot:not(.is-upcoming),
+.sector-matrix:has(tr > :nth-child(3):hover) tr > :nth-child(3) .matrix-dot:not(.is-upcoming),
+.sector-matrix:has(tr > :nth-child(4):hover) tr > :nth-child(4) .matrix-dot:not(.is-upcoming),
+.sector-matrix:has(tr > :nth-child(5):hover) tr > :nth-child(5) .matrix-dot:not(.is-upcoming),
+.sector-matrix:has(tr > :nth-child(6):hover) tr > :nth-child(6) .matrix-dot:not(.is-upcoming) { background: #0f6b55; color: #fff; }
