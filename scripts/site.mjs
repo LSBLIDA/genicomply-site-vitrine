@@ -463,7 +463,7 @@ function generic(site, t, locale, key, articles) {
       en: [`GENI modules for ${who}`, 'Turn on the ones your journey needs', 'See {name}', 'Coming'],
       ar: [`وحدات GENI لـ${who}`, 'فعّلوا ما يحتاجه مساركم', 'عرض {name}', 'قادم'] }[locale];
     const mods = sectorModules[key].map(id => site.products.find(p => p.id === id && p.enabled)).filter(Boolean);
-    content = sectorPower(locale, key) + (key === 'bank' ? segmentTable(locale) : '') + `<div class="subsection clm-acc sector-acc"><div class="clm-acc-wrap"><h2>${esc(acc[0])}</h2><p class="clm-acc-sub">${esc(acc[1])}</p>
+    content = sectorPower(locale, key) + (key === 'bank' ? segmentTable(locale, { route }) : '') + `<div class="subsection clm-acc sector-acc"><div class="clm-acc-wrap"><h2>${esc(acc[0])}</h2><p class="clm-acc-sub">${esc(acc[1])}</p>
       <div class="acc">${mods.map(p => { const [sub, intro2, , feats] = translations[locale][p.id];
         return `<details class="acc-item"><summary><span class="acc-sign" aria-hidden="true"></span><span><bdi>${esc(p.name)}</bdi> · ${esc(sub)}</span>${p.status === 'upcoming' ? `<span class="acc-soon">${esc(acc[3])}</span>` : ''}</summary>
         <div class="acc-body"><p>${esc(intro2)}</p><ul>${feats.slice(0, 5).map(f => `<li>${esc(f)}</li>`).join('')}</ul>${link(locale, p.id, acc[2].replace('{name}', p.name), 'text-link')}</div></details>`; }).join('')}</div></div></div>`;
