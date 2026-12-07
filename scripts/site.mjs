@@ -322,8 +322,7 @@ function home(site, t, locale, articles) {
     <div class="actions">${link(locale, 'regulation', t.ui.regulationCta, 'button button-primary')}</div></div></div></section>
   <section class="band sector-band"><div class="wrap">${sectionIntro(h.sectors)}${sectors(t, locale)}</div></section>
   ${sovereigntyBand(locale, { link, refs: lawRefs(locale) })}
-  <section class="band"><div class="wrap">${sectionIntro(h.partnership)}${partners(site, t)}</div></section>
-  <section class="band architecture"><div class="wrap split">${sectionIntro(h.tech)}
+    <section class="band architecture"><div class="wrap split">${sectionIntro(h.tech)}
     <div class="architecture-panel"><figure class="ai-demo" aria-label="${esc(h.techDemo.title)}"><p class="ai-demo-title">${icon('document')}${esc(h.techDemo.title)}</p>
       <dl>${h.techDemo.rows.map(([label, value, extra]) => `<div class="ai-demo-row${extra === 'human' ? ' is-human' : ''}"><dt>${esc(label)}</dt><dd>${esc(value)}${typeof extra === 'number'
         ? `<svg class="ai-demo-bar" viewBox="0 0 100 6" aria-hidden="true" focusable="false"><rect width="100" height="6" rx="3"></rect><rect class="fill" width="${extra}" height="6" rx="3"></rect></svg>`
@@ -474,7 +473,6 @@ function generic(site, t, locale, key, articles) {
   if (key === 'tour') content += tourContent(site, locale, ctx);
   if (key === 'answers') content += answersContent(site, locale, ctx);
   if (key === 'about') content = aboutContent(site, locale, { link, refs: lawRefs(locale), badge: product => badge(t, product), subtitle: (lang, id) => translations[lang][id][0] }) + content;
-  if (key === 'about') content += `<div class="subsection">${sectionIntro(t.home.partnership)}${partners(site, t)}</div>`;
   if (key === 'demo') content = `<div class="subsection"><h2>${esc(t.demoSteps[0])}</h2><ol class="steps">${t.demoSteps[1].map(([step, text]) =>
     `<li><h3>${esc(step)}</h3><p>${esc(text)}</p></li>`).join('')}</ol></div>` + content;
   if (['contact', 'demo'].includes(key)) content = contact(site, t, locale, key) + content;
