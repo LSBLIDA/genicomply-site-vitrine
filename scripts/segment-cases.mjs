@@ -12,7 +12,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 export { segmentTabs };
 
 // Onglet de fiche visé par un segment du menu Banques (aucun pour les segments Retail).
-export const segmentGroup = { independants: 'corporate', societes: 'corporate', associations: 'corporate', correspondants: 'correspondants' };
+export const segmentGroup = { particuliers: 'kyc', occasionnels: 'kyc', independants: 'corporate', societes: 'corporate', associations: 'corporate', correspondants: 'correspondants' };
 
 export function segmentSection(locale, product, kyc = {}) {
   const tabs = segmentTabs[product.id];
@@ -29,7 +29,12 @@ export function segmentSection(locale, product, kyc = {}) {
     return `<div class="split seg-case-split"><div><h3>${esc(headings[0])}</h3><p class="lead">${esc(use)}</p></div>
       <div><h3>${esc(headings[1])}</h3>${flowList(steps)}</div></div>${block}${ubo}`;
   };
-  const html = { corporate, correspondants: () => correspondentBlock(locale) };
+  // Onglet KYC : le cas d’un particulier (cas d’usage et parcours de la fiche ; pour GeniKYC, cas dédié).
+  const kycTab = () => { const { use, steps, headings, flowList } = kyc;
+    const [text, flow] = product.id === 'genikyc' ? v.kycCase : [use, steps];
+    return `<div class="split seg-case-split"><div><h3>${esc(headings[0])}</h3><p class="lead">${esc(text)}</p></div>
+      <div><h3>${esc(headings[1])}</h3>${flowList(flow)}</div></div>`; };
+  const html = { kyc: kycTab, corporate, correspondants: () => correspondentBlock(locale) };
   return `<section class="band seg-cases" id="segments"><div class="wrap">
     <header class="section-intro"><p class="eyebrow">${esc(v.eyebrow)}</p><h2>${esc(v.title.replace('{product}', product.name))}</h2></header>
     <div class="seg-case-tabs" role="tablist">${tabs.map((id, i) => `<button type="button" role="tab" class="seg-case-tab${i ? '' : ' is-active'}" id="segment-${id}" aria-controls="segment-panel-${id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}">${esc(v.tabs[id])}</button>`).join('')}</div>

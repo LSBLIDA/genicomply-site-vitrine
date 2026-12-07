@@ -376,11 +376,7 @@ function productPage(site, t, locale, product) {
     <section class="band soft"><div class="wrap"><h2>${esc(t.ui.features)}</h2>${featureBlocks(locale, product.id, product.name.replace(/^Geni/, '').toUpperCase())}</div></section>
     <section class="inline-cta"><div class="wrap inline-cta-inner"><p>${esc(t.ui.midCta.replace('{product}', product.name))}</p>
       ${link(locale, 'demo', t.ui.demo, 'button button-primary')}</div></section>
-    ${product.id === 'genikyc' ? `<section class="band"><div class="wrap"><div class="seg-integration"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div></section>` : `<section class="band"><div class="wrap split">
-      <div><h2>${esc(t.ui.use)}</h2><p class="lead">${esc(use)}</p>
-        <div class="subsection"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div>
-      <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
-    </div></section>`}` : '';
+    <section class="band"><div class="wrap"><div class="seg-integration"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div></section>` : '';
   const rest = () => `${hasBlocks(locale, product.id) ? showcase : `
     <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
