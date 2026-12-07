@@ -189,7 +189,7 @@ export function segmentTable(locale, ctx = {}) {
   const tabs = segs.map(([name, , , p], i) => `<button type="button" role="tab" class="segx-tab${i ? '' : ' is-active'}" id="segx-tab-${p.id}" aria-controls="segx-${p.id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}">${p.group ? `<small>${esc(g.groups[p.group])}</small>` : '<small>KYB</small>'}<span>${esc(name)}</span></button>`).join('');
   const panels = segs.map(([name, , items, p], i) => {
     const base = splitList(p.base), watch = splitList(p.vigilance);
-    const mods = [...new Set(items.map(([, m]) => m).filter(m => names[m]))].map(m => m === 'geniscreen' ? 'genikyc' : m);
+    const mods = [...new Set(items.map(([, m]) => m).filter(m => names[m]))].map(m => m === 'geniscreen' ? 'genikyc' : m).filter(m => !ctx.enabled || ctx.enabled.has(m));
     const modLinks = [...new Set(mods)].map(m => ctx.route ? `<a class="segx-mod" href="${ctx.route(locale, m)}${SEG_GROUP_TAB[p.id] && segmentTabs[m]?.includes(SEG_GROUP_TAB[p.id]) ? `#segment-${SEG_GROUP_TAB[p.id]}` : ''}"><bdi>${esc(names[m])}</bdi></a>` : `<span class="segx-mod"><bdi>${esc(names[m])}</bdi></span>`).join('');
     const rows = [['document', g.profile[1], `<p>${esc(p.base)}</p>`], ['bell', g.profile[2], `<p>${esc(p.vigilance)}</p>`], ['layers', T.modules, `<p class="segx-mods">${modLinks}</p>`]];
     return `<div class="segx-panel${i ? '' : ' is-active'}" role="tabpanel" id="segx-${p.id}" aria-labelledby="segx-tab-${p.id}"${i ? ' hidden' : ''}>

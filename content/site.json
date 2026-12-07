@@ -83,7 +83,7 @@
       "status": "upcoming",
       "icon": "pulse",
       "family": "monitoring",
-      "enabled": true
+      "enabled": false
     }
   ]
 }
