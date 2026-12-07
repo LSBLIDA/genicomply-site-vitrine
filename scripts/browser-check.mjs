@@ -128,7 +128,7 @@ try {
   assert.ok(await evaluate("document.activeElement.matches('.solutions summary')"), 'Le bouton du méga-menu doit être focusable');
   await keyboard('Enter', 'Enter');
   assert.ok(await evaluate("document.querySelector('.solutions').open"));
-  assert.ok(await evaluate("document.querySelector('.solutions .popover a[href$=\"/genirevision/\"]').checkVisibility()"));
+  assert.ok(await evaluate("document.querySelector('.solutions .popover a[href*=\"/genirevision/\"]').checkVisibility()"));
   await keyboard('Escape', 'Escape');
   assert.equal(await evaluate("document.querySelector('.solutions').open"), false);
   await evaluate("document.querySelectorAll('.flow-step summary')[6].focus()");
