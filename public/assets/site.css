@@ -2783,3 +2783,7 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 .reg-controls .reg-regulator[hidden] { display: none; }
 .reg-recap { scroll-margin-top: 5.2rem; }
 .reg-controls .reg-select select { max-inline-size: 15rem; }
+/* Veille : titres sans lien (sources secondaires), même présentation que les titres liés. */
+.hero-latest li > span:last-child { grid-column: 1 / -1; color: white; font-size: .92rem; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.latest-cards h3 { color: #1a2733; }
+.latest-cards h3:not(:has(a)) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

@@ -6,6 +6,9 @@ import text from '../content/explore.mjs';
 import { icon } from './icons.mjs';
 import { blockVisual } from './blocks.mjs';
 import aboutText, { fiches, watch, watchSecondary } from '../content/about.mjs';
+// Sources secondaires (articles de presse) : ni nom de média ni lien, seulement le texte et son objet.
+const isSecondary = id => watchSecondary.includes(id);
+export const withoutSource = text => text.replace(/\s*\((?:présentation par|as presented by|summary by|عرض)[^()]*\)/, '');
 import { references } from '../content/references.mjs';
 import glossary, { glossaryTopics } from '../content/glossary.mjs';
 import sectorText, { sectorOrder, sectorModules, sectorExtras, moduleOrder, moduleFallback, kycShort } from '../content/sectors.mjs';
@@ -324,8 +327,8 @@ export function watchContent(locale, today = new Date().toISOString().slice(0, 1
   const item = ([id, date, theme, scope]) => {
     const [title, use] = references[id][locale];
     return `<li data-theme="${theme}" data-scope="${scope}" data-search-item><time datetime="${date}">${esc(watchDate(locale, date))}</time>
-      <div><p class="watch-tags"><span class="watch-scope is-${scope}">${esc(w.scopes[scope])}</span><span class="watch-theme is-${theme}">${esc(w.themes[theme])}</span></p><h4>${esc(title)}</h4><p>${esc(use)}</p>
-      <a class="text-link" href="${references[id].url}" rel="noopener">${esc(watchSecondary.includes(id) ? w.source : w.official)}${icon('arrow')}</a></div></li>`;
+      <div><p class="watch-tags"><span class="watch-scope is-${scope}">${esc(w.scopes[scope])}</span><span class="watch-theme is-${theme}">${esc(w.themes[theme])}</span></p><h4>${esc(title)}</h4><p>${esc(withoutSource(use))}</p>
+      ${isSecondary(id) ? '' : `<a class="text-link" href="${references[id].url}" rel="noopener">${esc(w.official)}${icon('arrow')}</a>`}</div></li>`;
   };
   const filterRow = (kind, label, keys, names, index) => `<div class="watch-filter-row" role="group" aria-label="${esc(label)}"><span>${esc(label)}</span>
       <button type="button" aria-pressed="true" data-${kind}="">${esc(w.all)} <span>${watch.length}</span></button>${keys.map(key =>
@@ -362,7 +365,7 @@ export function resourcesHero(locale, today = new Date().toISOString().slice(0, 
     extra: `<nav class="hero-jump" aria-label="${esc(w.latest)}">${w.jump.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</nav>`,
     aside: `<aside class="hero-latest"><p class="hero-latest-title">${icon('bell')}${esc(w.latest)}</p>
       <ol>${latest.map(([id, date, , scope]) => `<li><time datetime="${date}">${esc(watchDate(locale, date))}</time><span class="watch-scope is-${scope}">${esc(w.scopes[scope])}</span>
-        <a href="${references[id].url}" rel="noopener">${esc(references[id][locale][0])}</a></li>`).join('')}</ol>
+        ${isSecondary(id) ? `<span>${esc(references[id][locale][0])}</span>` : `<a href="${references[id].url}" rel="noopener">${esc(references[id][locale][0])}</a>`}</li>`).join('')}</ol>
       <a class="hero-latest-all" href="#veille">${esc(w.seeAll)}${icon('arrow')}</a></aside>`
   };
 }
@@ -390,6 +393,6 @@ export function latestWatchCards(locale, count = 3, today = new Date().toISOStri
   return `<ol class="latest-cards">${watch.filter(past).slice(0, count).map(([id, date, theme, scope]) => {
     const [title, use] = references[id][locale];
     return `<li><p class="watch-tags"><span class="watch-scope is-${scope}">${esc(w.scopes[scope])}</span><span class="watch-theme is-${theme}">${esc(w.themes[theme])}</span></p>
-      <time datetime="${date}">${esc(watchDate(locale, date))}</time><h3><a href="${references[id].url}" rel="noopener">${esc(title)}</a></h3><p>${esc(use)}</p></li>`;
+      <time datetime="${date}">${esc(watchDate(locale, date))}</time><h3>${isSecondary(id) ? esc(title) : `<a href="${references[id].url}" rel="noopener">${esc(title)}</a>`}</h3><p>${esc(withoutSource(use))}</p></li>`;
   }).join('')}</ol>`;
 }
