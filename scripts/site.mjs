@@ -357,9 +357,6 @@ function videoLayout(v, file) {
   </div>`;
 }
 
-function productVideo(t) {
-  return `<section class="band video-band"><div class="wrap">${videoLayout(t.ui.video, 'genikyc')}</div></section>`;
-}
 
 function productPage(site, t, locale, product) {
   const [subtitle, intro, problem, features, use, flow, benefits, integration, faq] = translations[locale][product.id];
