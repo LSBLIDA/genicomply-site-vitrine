@@ -17,7 +17,8 @@ import diagramText from '../content/diagrams.mjs';
 import exploreText from '../content/explore.mjs';
 import clmText from '../content/clm.mjs';
 import peopleText from '../content/people.mjs';
-import authorityText, { authorityRefs } from '../content/authorities.mjs';
+import authorityText from '../content/authorities.mjs';
+import { REG_UI, regTimeline, regAuthorities, regRecap } from './regulation-recap.mjs';
 import photoText from '../content/clm-photo.mjs';
 import { credit } from '../content/photo-credits.mjs';
 import glossaryText from '../content/glossary.mjs';
@@ -492,33 +493,30 @@ function generic(site, t, locale, key, articles) {
 }
 
 function regulationPage(site, t, locale) {
-  const r = t.regulation;
+  const r = t.regulation, ui = REG_UI[locale];
   const [title, intro] = t.pages.regulation;
   const productLink = id => {
     const product = site.products.find(p => p.id === id && p.enabled);
     return product ? link(locale, id, product.name, 'pill') : '';
   };
-  return pageHero(t, locale, title, intro, t.ui.institution, `<p class="as-of">${esc(r.asOf)}</p>`, 'document') +
+  const a = authorityText[locale];
+  // Ordre : l’essentiel (en bref, ce que cela implique), puis le temps (chronologie), les acteurs
+  // (autorités), l’articulation des textes et enfin le récapitulatif, sans lien externe.
+  const jumps = `<p class="as-of">${esc(r.asOf)}</p><p class="reg-jumps"><a class="button button-primary" href="#chronologie">${esc(ui.jumps[0])}</a><a class="button button-outline" href="#recapitulatif">${esc(ui.jumps[1])}</a></p>`;
+  return pageHero(t, locale, title, intro, t.ui.institution, jumps, 'document') +
     `<section class="band brief-band"><div class="wrap"><div class="country-brief"><h2>${esc(r.brief[0])}</h2>
       <dl>${r.brief[1].map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></div></div></section>
-    <section class="band"><div class="wrap split">${sectionIntro(r.timelineIntro)}
-      <div><ol class="timeline">${r.timeline.map(([date, text]) => `<li><time>${esc(date)}</time><p>${esc(text)}</p></li>`).join('')}</ol>
-      <p><a class="text-link" href="${route(locale, 'resources')}#veille">${esc(r.watchLink)}</a></p></div>
-    </div></section>
     <section class="band soft"><div class="wrap">${sectionIntro(r.impactIntro)}
-      <div class="panel-grid">${r.impacts.map(([heading, text, ids]) => `<article class="panel"><h3>${esc(heading)}</h3><p>${esc(text)}</p>
+      <div class="panel-grid reg-impacts">${r.impacts.map(([heading, text, ids], i) => `<article class="panel"><span class="reg-impact-n" aria-hidden="true">${i + 1}</span><h3>${esc(heading)}</h3><p>${esc(text)}</p>
         <p class="pill-row">${ids.map(productLink).join('')}</p></article>`).join('')}</div>
     </div></section>
-    ${(() => { const a = authorityText[locale];
-      return `<section class="band authorities"><div class="wrap">${sectionIntro([a.eyebrow, a.title, a.intro])}
-      <div class="auth-grid">${a.items.map(([name, role, points, ids], i) => `<article class="auth-card${i === 0 ? ' is-base' : ''}"><h3>${esc(name)}</h3><p class="auth-role">${esc(role)}</p>
-        <ul>${points.map(pt => `<li>${icon('check')}<span>${esc(pt)}</span></li>`).join('')}</ul>
-        <p class="auth-texts"><span>${esc(a.textsLabel)}</span>${ids.map(id => `<a href="${esc(references[id].url)}" rel="noopener">${esc(authorityRefs[id][locale])}</a>`).join('')}</p></article>`).join('')}</div>
-      <p class="scope">${icon('document')}${esc(a.note)}</p></div></section>`; })()}
-    <section class="band"><div class="wrap">${sectionIntro(r.textsIntro)}${hierarchyDiagram(locale)}
-      ${referenceGroups.map(([group, ids]) => `<div class="reference-group"><h3>${esc(r.groups[group])}</h3>${referenceList(locale, ids)}</div>`).join('')}
-      <p class="scope">${icon('document')}${esc(r.disclaimer)}</p>
-    </div></section>${sectorReferences(locale, { refs: ids => referenceList(locale, ids) })}${cta(t, locale)}`;
+    <section class="band" id="chronologie"><div class="wrap split">${sectionIntro(r.timelineIntro)}
+      ${regTimeline(locale, r, `<p><a class="text-link" href="${route(locale, 'resources')}#veille">${esc(r.watchLink)}</a></p>`)}
+    </div></section>
+    <section class="band authorities"><div class="wrap">${sectionIntro([a.eyebrow, a.title, a.intro])}${regAuthorities(locale)}</div></section>
+    <section class="band soft"><div class="wrap">${sectionIntro(r.textsIntro)}${hierarchyDiagram(locale)}</div></section>
+    <section class="band" id="recapitulatif"><div class="wrap">${sectionIntro([ui.recap.eyebrow, ui.recap.title, ui.recap.intro])}${regRecap(locale, r.groups, r.disclaimer)}</div></section>
+    ${cta(t, locale)}`;
 }
 
 // Assistante Lina : base de réponses tirée des contenus du site (aucun serveur).

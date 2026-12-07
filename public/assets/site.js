@@ -470,11 +470,84 @@ initDemos(document);
   }
 })();
 
-// Contexte réglementaire : le lien d'une page Secteur ouvre directement les textes de ce secteur.
+// Contexte réglementaire : chronologie filtrable, autorités en onglets, récapitulatif filtrable.
+// Le lien d'une page Secteur (#textes-banque…) ouvre le récapitulatif filtré sur ce secteur.
 (() => {
-  const open = () => { const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (target && target.matches('details.sector-ref')) { for (const d of document.querySelectorAll('details.sector-ref')) d.open = d === target; target.scrollIntoView({ block: 'start' }); } };
-  open(); window.addEventListener('hashchange', open);
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stagger = (items, step = 45) => { if (still) return; items.forEach((el, i) => { el.classList.remove('is-in'); void el.offsetWidth; el.style.animationDelay = `${Math.min(i, 14) * step}ms`; el.classList.add('is-in'); }); };
+  const press = (buttons, on) => { for (const b of buttons) { const yes = b === on; b.classList.toggle('is-active', yes); b.setAttribute('aria-pressed', String(yes)); } };
+  const onVisible = (el, fn) => { if (still || !('IntersectionObserver' in window)) return fn(); const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: 0.15 }); io.observe(el); };
+
+  for (const tl of document.querySelectorAll('[data-reg-tl]')) {
+    if (!still) tl.dataset.regAnim = '';
+    const chips = tl.querySelector('.reg-chips'), items = [...tl.querySelectorAll('.reg-timeline li')], buttons = [...chips.querySelectorAll('button')];
+    chips.hidden = false;
+    for (const b of buttons) b.addEventListener('click', () => {
+      press(buttons, b);
+      const shown = items.filter(li => { const ok = !b.dataset.tlYear || li.dataset.tlYear === b.dataset.tlYear; li.hidden = !ok; return ok; });
+      stagger(shown, 60);
+    });
+    onVisible(tl, () => stagger(items, 60));
+  }
+
+  for (const box of document.querySelectorAll('[data-reg-auth]')) {
+    if (!still) box.dataset.regAnim = '';
+    const list = box.querySelector('.reg-auth-list'), tabs = [...list.querySelectorAll('[role="tab"]')];
+    list.hidden = false; box.classList.add('is-ready');
+    const select = (tab, focus) => {
+      for (const t of tabs) {
+        const on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.classList.toggle('is-active', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        if (panel) { panel.classList.toggle('is-active', on); if (on && !still) { panel.classList.remove('is-in'); void panel.offsetWidth; panel.classList.add('is-in'); } }
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', e => {
+        const vertical = getComputedStyle(list).display !== 'flex';
+        const keys = vertical ? { ArrowDown: 1, ArrowUp: -1 } : { ArrowRight: document.dir === 'rtl' ? -1 : 1, ArrowLeft: document.dir === 'rtl' ? 1 : -1 };
+        const dir = keys[e.key] ?? (e.key === 'Home' ? 'first' : e.key === 'End' ? 'last' : null);
+        if (dir === null) return;
+        e.preventDefault();
+        select(tabs[dir === 'first' ? 0 : dir === 'last' ? tabs.length - 1 : (i + dir + tabs.length) % tabs.length], true);
+      });
+    });
+    onVisible(box, () => select(tabs.find(t => t.classList.contains('is-active')) || tabs[0]));
+  }
+
+  for (const recap of document.querySelectorAll('[data-reg-recap]')) {
+    if (!still) recap.dataset.regAnim = '';
+    const controls = recap.querySelector('.reg-controls'), sectorButtons = [...controls.querySelectorAll('[data-sector]')];
+    const domain = controls.querySelector('[data-domain]'), cards = [...recap.querySelectorAll('.reg-card')];
+    const count = controls.querySelector('.reg-count'), empty = recap.querySelector('.reg-empty');
+    const infos = [...recap.querySelectorAll('[data-sector-info]')];
+    let sector = '';
+    controls.hidden = false;
+    const apply = animate => {
+      const shown = cards.filter(card => { const ok = (!sector || card.dataset.sectors.split(' ').includes(sector)) && (!domain.value || card.dataset.group === domain.value); card.hidden = !ok; return ok; });
+      for (const info of infos) info.hidden = info.dataset.sectorInfo !== sector;
+      const n = count.querySelector('b'); n.textContent = shown.length; count.querySelector('span').textContent = shown.length > 1 ? count.dataset.countMany : count.dataset.countOne;
+      if (!still) { n.classList.remove('is-bump'); void n.offsetWidth; n.classList.add('is-bump'); }
+      empty.hidden = shown.length > 0;
+      if (animate) stagger(shown, 35);
+    };
+    const pick = (button, animate = true) => { sector = button.dataset.sector; press(sectorButtons, button); apply(animate); };
+    for (const b of sectorButtons) b.addEventListener('click', () => pick(b));
+    domain.addEventListener('change', () => apply(true));
+    recap.querySelector('[data-reset]')?.addEventListener('click', () => { domain.value = ''; pick(sectorButtons[0]); });
+    const fromHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return;
+      const button = sectorButtons.find(b => b.id && b.id === id);
+      if (button) { domain.value = ''; pick(button); recap.scrollIntoView({ block: 'start' }); return; }
+      const card = id.startsWith('ref-') && document.getElementById(id);
+      if (card && card.hidden) { domain.value = ''; pick(sectorButtons[0], false); }
+      if (card) { card.classList.add('is-target'); card.scrollIntoView({ block: 'center' }); }
+    };
+    fromHash(); window.addEventListener('hashchange', fromHash);
+    onVisible(recap, () => stagger(cards.filter(c => !c.hidden), 25));
+  }
 })();
 
 // Fiche GeniKYC : onglets par segment (Corporate, Correspondants bancaires). Le lien du menu ouvre le bon onglet.

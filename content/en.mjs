@@ -181,7 +181,7 @@ export default {
       ['Match due diligence to risk', 'Classify customers using the institution’s risk self-assessment and apply enhanced measures to PEPs and high-risk countries.', ['genirisk', 'genikyc']],
       ['Screen and freeze without delay', 'Check customers against United Nations lists and the national list, which underpin asset freezing, and against OFAC, EU and UK lists applied by foreign correspondent banks. Document how each match is handled.', ['genikyc']]
     ],
-    textsIntro: ['Reference texts', 'The GENI COMPLY reference framework', 'Banking and prudential law, the anti-money laundering framework, internal control standards and international standards, with links to official publications. The texts cited on each product page come from this list.'],
+    textsIntro: ['Reference texts', 'The GENI COMPLY reference framework', 'Banking and prudential law, the anti-money laundering framework, internal control standards and international standards. The texts cited on each product page come from this list.'],
     groups: { 'bank-law': 'National banking and prudential law', aml: 'National anti-money laundering framework', 'ic-intl': 'International internal control standards', intl: 'International financial compliance standards', insurance: 'Insurance sector', lists: 'Reference sanctions lists', data: 'Data protection and cybersecurity', ai: 'Artificial intelligence' },
     disclaimer: 'Informative summary based on published texts, as of 3 December 2026. It is not legal advice: refer to the Official Journal and Bank of Algeria publications.'
   }

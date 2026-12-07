@@ -7,7 +7,7 @@ import test from 'node:test';
 import { render } from './render.mjs';
 import { route } from './site.mjs';
 import { locales, routes, families } from '../content/routes.mjs';
-import { references, productReferences } from '../content/references.mjs';
+import { references, productReferences, referenceGroups } from '../content/references.mjs';
 import { serve } from './preview.mjs';
 import diagrams from '../content/diagrams.mjs';
 import { copy } from './site.mjs';
@@ -127,11 +127,15 @@ test('Familles de produits, textes de référence et contexte réglementaire', (
       assert.doesNotMatch(sheet, /<details class="faq"/, `${locale} ${product.id} : questions retirées des fiches`);
       assert.doesNotMatch(sheet, /class="reference-list"|<ol class="obligation-map">/, `${locale} ${product.id} : textes de loi regroupés dans le contexte réglementaire`);
       const regulationPage = rendered.get(artifact(locale, 'regulation'));
-      for (const id of productReferences[product.id]) assert.ok(regulationPage.includes(`href="${references[id].url.replace(/&/g, '&amp;')}"`), `${locale} ${product.id} : ${id} présent dans le contexte réglementaire`);
+      for (const id of productReferences[product.id]) assert.ok(regulationPage.includes(`id="ref-${id}"`), `${locale} ${product.id} : ${id} présent dans le récapitulatif`);
       assert.doesNotMatch(sheet, /<ol class="roadmap">/, `${locale} ${product.id} : « Où en est » retiré des fiches`);
     }
     const regulation = rendered.get(artifact(locale, 'regulation'));
-    for (const [id, { url }] of Object.entries(references)) assert.ok(regulation.includes(`href="${url.replace(/&/g, '&amp;')}"`), `${locale} ${id}`);
+    // Récapitulatif des textes : chaque texte du cadre de référence, une seule fois, sans lien externe.
+    for (const id of referenceGroups.flatMap(([, ids]) => ids)) assert.equal(regulation.split(`id="ref-${id}"`).length, 2, `${locale} ${id} : une fiche dans le récapitulatif`);
+    const content = regulation.slice(regulation.indexOf('<main'), regulation.indexOf('</main>'));
+    assert.doesNotMatch(content, /href="https?:\/\//, `${locale} : aucun lien externe dans le contexte réglementaire`);
+    for (const key of ['bank', 'finance', 'fintech', 'insurance']) assert.ok(regulation.includes(`id="textes-${key}"`), `${locale} : filtre ${key}`);
     const home = rendered.get(artifact(locale, 'home'));
     assert.ok(home.includes(`href="${route(locale, 'regulation')}"`));
     assert.doesNotMatch(home, /class="empty"/);
