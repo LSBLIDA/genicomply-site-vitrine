@@ -2516,3 +2516,18 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 /* Fiches : bloc illustré dans un onglet de segment */
 .seg-case-panel .seg-blocks { margin-block-start: 2.5rem; }
 .seg-case-panel > .seg-blocks:first-child { margin-block-start: 0; }
+
+/* Page Banques : tableau des segments de clientèle */
+.seg-table-wrap > p { color: #4f6a64; max-inline-size: 52rem; }
+.seg-table-wrap .table-scroll { overflow-x: auto; margin-block-start: 1.2rem; border: 1px solid rgb(22 58 51 / .12); border-radius: 1rem; background: #fff; }
+.seg-table { inline-size: 100%; min-inline-size: 44rem; border-collapse: collapse; font-size: .92rem; line-height: 1.45; color: #163a33; }
+.seg-table th, .seg-table td { padding: .85rem 1rem; text-align: start; vertical-align: top; border-block-end: 1px solid rgb(22 58 51 / .08); }
+.seg-table thead th { background: #eef5f2; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #36574f; }
+.seg-table tbody tr:last-child > * { border-block-end: 0; }
+.seg-table tbody th { font-weight: 700; inline-size: 13rem; }
+.seg-table tbody th small { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6b7f79; }
+.seg-table td:nth-child(2) { inline-size: 11rem; }
+.seg-table .seg-dil { white-space: normal; display: inline-block; }
+/* GeniRisk, onglet Corporate : la vigilance allégée des personnes morales */
+.seg-rv { margin-block-start: 2rem; max-inline-size: 46rem; }
+.seg-table .seg-dil { border-radius: .55rem; }

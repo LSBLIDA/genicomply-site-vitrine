@@ -168,6 +168,19 @@ export function sectorPower(locale, key) {
   return powerBlock;
 }
 
+// Page Banques : le tableau des segments de clientèle (mêmes données que le menu Solutions).
+const SEGMENT_TABLE = {
+  fr: ['Les segments de clientèle de la banque', 'Chaque segment a sa diligence, la base de son dossier et ses points de vigilance. Les pièces exactes, les seuils et les secteurs sensibles sont fixés selon la politique interne de la banque.', 'Segment'],
+  en: ['The bank’s customer segments', 'Each segment has its own due diligence, file basics and points of attention. The exact documents, thresholds and sensitive sectors are set according to the bank’s internal policy.', 'Segment'],
+  ar: ['شرائح عملاء البنك', 'لكل شريحة عنايتها الواجبة وأساس ملفها ونقاط يقظتها. وتُحدَّد الوثائق الدقيقة والعتبات والقطاعات الحساسة وفق السياسة الداخلية للبنك.', 'الشريحة']
+};
+export function segmentTable(locale) {
+  const g = sectorText[locale].segMenu, [title, intro, segLabel] = SEGMENT_TABLE[locale];
+  const rows = g.segments.bank.filter(s => s[3]).map(([name, , , p]) => `<tr><th scope="row">${p.group ? `<small>${esc(g.groups[p.group])}</small>` : ''}${esc(name)}</th><td><span class="seg-dil">${esc(p.diligence)}</span></td><td>${esc(p.base)}</td><td>${esc(p.vigilance)}</td></tr>`).join('');
+  return `<div class="subsection seg-table-wrap" id="segments-clientele"><h2>${esc(title)}</h2><p>${esc(intro)}</p>
+      <div class="table-scroll"><table class="seg-table"><thead><tr><th scope="col">${esc(segLabel)}</th><th scope="col">${esc(g.profile[0])}</th><th scope="col">${esc(g.profile[1])}</th><th scope="col">${esc(g.profile[2])}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
 export function sectorContent(site, locale, key, ctx) {
   const l = sectorText[locale].labels;
   const d = sectorText[locale].detail[key];

@@ -170,7 +170,7 @@
     <path class="sf-line kf-ln" d="M716 62 H 780"/>
     <g class="kf-card is-ok"><rect class="kf-box" x="780" y="10" width="290" height="104" rx="14"/>
       <text x="802" y="40" text-anchor="start" class="kf-ch">Vigilance allégée</text>
-      <circle class="kf-dot is-ok" cx="806" cy="66" r="3.5"/><text x="818" y="70" text-anchor="start" class="kf-ci">Vérifications simplifiées</text><circle class="kf-dot is-ok" cx="806" cy="91" r="3.5"/><text x="818" y="95" text-anchor="start" class="kf-ci">Exonération possible du BE</text></g>
+      <circle class="kf-dot is-ok" cx="806" cy="66" r="3.5"/><text x="818" y="70" text-anchor="start" class="kf-ci">Vérifications simplifiées</text><circle class="kf-dot is-ok" cx="806" cy="91" r="3.5"/><text x="818" y="95" text-anchor="start" class="kf-ci">Selon la politique interne</text></g>
     <path class="sf-line kf-ln" d="M1070 62 H 1069 Q 1085 62 1085 78 V 196 Q 1085 212 1101 212 H 1100"/></g><g class="kf-br kf-br-2"><path class="sf-line kf-ln" d="M476 212 H 560"/>
     <circle class="kf-run is-warn" r="4.5"><animateMotion dur="3s" begin="-0.0s" repeatCount="indefinite" path="M476 212 H 560 H 1070 H 1100"/></circle><circle class="kf-run is-warn" r="4.5"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" path="M476 212 H 560 H 1070 H 1100"/></circle>
     <g class="kf-pill is-warn"><rect x="560" y="190" width="156" height="44" rx="10"/>
@@ -196,7 +196,7 @@
         <g class="kf-needle"><line x1="100" y1="105" x2="38" y2="105"/><circle cx="100" cy="105" r="7"/></g></g></svg>
       <g class="kf-out kf-out-1">
         <text x="1196" y="238" text-anchor="middle" class="kf-lvl is-ok">Faible</text>
-        <text x="1196" y="259" text-anchor="middle" class="kf-ci">Client S-0412</text>
+        <text x="1196" y="259" text-anchor="middle" class="kf-ci">Client P-0412</text>
         <text x="1196" y="278" text-anchor="middle" class="kf-ci">Score 18 / 100</text>
         <rect class="kf-alert is-ok" x="1110" y="288" width="172" height="24" rx="7"/>
         <text x="1196" y="304" text-anchor="middle" class="kf-al is-ok">Vigilance allégée</text></g><g class="kf-out kf-out-2">
@@ -206,7 +206,7 @@
         <rect class="kf-alert is-warn" x="1110" y="288" width="172" height="24" rx="7"/>
         <text x="1196" y="304" text-anchor="middle" class="kf-al is-warn">Vigilance standard</text></g><g class="kf-out kf-out-3">
         <text x="1196" y="238" text-anchor="middle" class="kf-lvl is-ko">Élevé</text>
-        <text x="1196" y="259" text-anchor="middle" class="kf-ci">Client E-0931</text>
+        <text x="1196" y="259" text-anchor="middle" class="kf-ci">Client P-0931</text>
         <text x="1196" y="278" text-anchor="middle" class="kf-ci">Score 78 / 100</text>
         <rect class="kf-alert is-ko" x="1110" y="288" width="172" height="24" rx="7"/>
         <text x="1196" y="304" text-anchor="middle" class="kf-al is-ko">Vigilance renforcée · EDD</text></g></g>
@@ -214,9 +214,9 @@
     <div class="rv-detail" id="vigilance">
     <div class="rv-grid"><article class="rv-col is-ok">
       <p class="rv-lvl"><i aria-hidden="true"></i>Risque faible</p><h3>Vigilance allégée</h3>
-      <p>Si le risque LAB-LFT est évalué comme faible, des mesures allégées peuvent s’appliquer, dans le respect de la réglementation. Notamment pour :</p>
-      <ul><li>Les sociétés financières réglementées, dans des pays à risque « Faible » ou « Moyennement faible ».</li><li>Les sociétés cotées sur un marché réglementé, dans ces mêmes pays.</li></ul>
-      <p class="rv-after">Exonération possible d’identification du bénéficiaire effectif, si le risque est réellement faible et sans soupçon.</p></article><article class="rv-col is-warn">
+      <p>Si le risque LAB-LFT est évalué comme faible, des mesures allégées peuvent s’appliquer, dans le respect de la réglementation et selon la politique interne de la banque.</p>
+      <ul><li>Des vérifications simplifiées, proportionnées au risque.</li><li>Aucune mesure allégée en cas de soupçon.</li></ul>
+      <p class="rv-after">Les personnes morales concernées (sociétés financières réglementées, sociétés cotées) sont présentées dans l’onglet Banque Corporate.</p></article><article class="rv-col is-warn">
       <p class="rv-lvl"><i aria-hidden="true"></i>Risque standard</p><h3>Vigilance standard</h3>
       <p>Pour les clients ne présentant ni critères d’atténuation ni critères de renforcement du risque, une vigilance standard est appliquée.</p><p>Celle-ci comprend notamment :</p>
       <ul><li>L’identification du client et de son bénéficiaire effectif.</li><li>La vérification de leur identité avant l’entrée en relation.</li><li>Le recueil d’informations relatives à l’objet et à la nature de la relation d’affaires.</li></ul>
@@ -272,7 +272,8 @@
       <div class="fbv"><header class="pv-cardhead fbv-head"><h4>Notation du risque</h4><p dir="ltr">GeniRisk</p></header><span class="pv-node fbv-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-3m5 3V9m5 7V5"/></svg></span>
         <div class="fbv-body"><div class="pv-head"><b>Client professionnel PR-0517 · score 45 / 100</b><span class="pv-chip warn">Risque modéré</span></div>
     <ul class="pv-bars fbv-bars"><li class=""><span>Pays partenaire à haut risque</span><svg class="pv-meter" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="80" height="10"/></svg><bdi dir="ltr">+20</bdi></li><li class=""><span>Activité d’import</span><svg class="pv-meter" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="72" height="10"/></svg><bdi dir="ltr">+18</bdi></li><li class=""><span>Opérations à distance</span><svg class="pv-meter" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="48" height="10"/></svg><bdi dir="ltr">+12</bdi></li><li class="is-neg"><span>Ancienneté de la relation</span><svg class="pv-meter" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="20" height="10"/></svg><bdi dir="ltr">-5</bdi></li></ul></div></div>
-    </article></div><p class="pv-caption"><span class="indicator"></span>Illustrations conceptuelles · Données fictives</p></div>
+    </article></div><p class="pv-caption"><span class="indicator"></span>Illustrations conceptuelles · Données fictives</p><article class="rv-col is-ok seg-rv"><p class="rv-lvl"><i aria-hidden="true"></i>Risque faible</p><h3>Vigilance allégée : les personnes morales concernées</h3>
+      <p>Si le risque LAB-LFT est évalué comme faible, des mesures allégées peuvent s’appliquer, dans le respect de la réglementation. Notamment pour :</p><ul><li>Les sociétés financières réglementées, dans des pays à risque « Faible » ou « Moyennement faible ».</li><li>Les sociétés cotées sur un marché réglementé, dans ces mêmes pays.</li></ul><p class="rv-after">Exonération possible d’identification du bénéficiaire effectif, si le risque est réellement faible et sans soupçon.</p></article></div>
   </div></section>
 
     <section class="cta"><div class="wrap cta-inner"><div><h2>Voyons par où commencer.</h2><p>Présentez-nous vos priorités : nous vous montrons les parcours GENI qui y répondent, toujours avec des données fictives.</p>

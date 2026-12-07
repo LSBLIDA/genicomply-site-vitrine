@@ -6,10 +6,9 @@ const T = {
     intro: 'Selon le niveau de risque LAB-LFT évalué, une vigilance adaptée est appliquée : vigilance allégée pour les clients présentant un risque faible, vigilance standard pour les clients présentant un risque standard, et vigilance renforcée, incluant des mesures de diligence renforcée (EDD), pour les clients présentant un risque élevé.',
     cols: [
       ['Risque faible', 'Vigilance allégée', [
-        'Si le risque LAB-LFT est évalué comme faible, des mesures allégées peuvent s’appliquer, dans le respect de la réglementation. Notamment pour :'],
-        ['Les sociétés financières réglementées, dans des pays à risque « Faible » ou « Moyennement faible ».',
-         'Les sociétés cotées sur un marché réglementé, dans ces mêmes pays.'],
-        'Exonération possible d’identification du bénéficiaire effectif, si le risque est réellement faible et sans soupçon.'],
+        'Si le risque LAB-LFT est évalué comme faible, des mesures allégées peuvent s’appliquer, dans le respect de la réglementation et selon la politique interne de la banque.'],
+        ['Des vérifications simplifiées, proportionnées au risque.', 'Aucune mesure allégée en cas de soupçon.'],
+        'Les personnes morales concernées (sociétés financières réglementées, sociétés cotées) sont présentées dans l’onglet Banque Corporate.'],
       ['Risque standard', 'Vigilance standard', [
         'Pour les clients ne présentant ni critères d’atténuation ni critères de renforcement du risque, une vigilance standard est appliquée.',
         'Celle-ci comprend notamment :'],
@@ -23,10 +22,9 @@ const T = {
     intro: 'Depending on the AML/CFT risk level assessed, matching due diligence is applied: simplified due diligence for low-risk customers, standard due diligence for standard-risk customers, and enhanced due diligence, including EDD measures, for high-risk customers.',
     cols: [
       ['Low risk', 'Simplified due diligence', [
-        'If the AML/CFT risk is assessed as low, simplified measures may apply, in line with regulations. In particular for:'],
-        ['Regulated financial companies in countries rated “Low” or “Medium-low”.',
-         'Companies listed on a regulated market, in the same countries.'],
-        'Beneficial owner identification may be waived, if the risk is genuinely low and there is no suspicion.'],
+        'If the AML/CFT risk is assessed as low, simplified measures may apply, in line with regulations and the bank’s internal policy.'],
+        ['Simplified checks, proportionate to the risk.', 'No simplified measures where there is any suspicion.'],
+        'The legal entities concerned (regulated financial companies, listed companies) are shown in the Corporate banking tab.'],
       ['Standard risk', 'Standard due diligence', [
         'For customers with neither mitigating nor aggravating risk criteria, standard due diligence is applied.',
         'It includes in particular:'],
@@ -40,10 +38,9 @@ const T = {
     intro: 'حسب مستوى مخاطر تبييض الأموال وتمويل الإرهاب المقيَّم، تُطبَّق يقظة ملائمة: يقظة مخففة للعملاء ذوي المخاطر المنخفضة، ويقظة عادية للعملاء ذوي المخاطر العادية، ويقظة مشددة تشمل تدابير العناية الواجبة المعززة (EDD) للعملاء ذوي المخاطر المرتفعة.',
     cols: [
       ['مخاطر منخفضة', 'يقظة مخففة', [
-        'إذا قُيِّمت مخاطر تبييض الأموال وتمويل الإرهاب على أنها منخفضة، يمكن تطبيق تدابير مخففة مع احترام التنظيم، لا سيما بالنسبة إلى:'],
-        ['الشركات المالية الخاضعة للتنظيم في بلدان مصنفة «منخفضة» أو «منخفضة نسبيًا».',
-         'الشركات المدرجة في سوق منظمة، في البلدان نفسها.'],
-        'إعفاء ممكن من تحديد المستفيد الفعلي، إذا كانت المخاطر منخفضة فعلًا ودون أي اشتباه.'],
+        'إذا قُيِّمت مخاطر تبييض الأموال وتمويل الإرهاب على أنها منخفضة، يمكن تطبيق تدابير مخففة مع احترام التنظيم ووفق السياسة الداخلية للبنك.'],
+        ['تحققات مبسطة متناسبة مع المخاطر.', 'لا تدابير مخففة عند وجود أي اشتباه.'],
+        'تُعرض الأشخاص المعنوية المعنية (الشركات المالية الخاضعة للتنظيم والشركات المدرجة) في تبويب بنوك المؤسسات.'],
       ['مخاطر عادية', 'يقظة عادية', [
         'بالنسبة للعملاء الذين لا تتوفر فيهم معايير تخفيف ولا معايير تشديد للمخاطر، تُطبَّق يقظة عادية.',
         'وتشمل على وجه الخصوص:'],
