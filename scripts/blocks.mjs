@@ -54,15 +54,22 @@ export const hasBlocks = (locale, id) => Boolean(blocks[locale]?.[id]);
 
 const symbols = { genikyc: 'identity', geniocr: 'scan', genifraud: 'shield', geniscreen: 'search', genirisk: 'chart', genirevision: 'calendar', geniaml: 'pulse' };
 const names = { genikyc: 'GeniKYC', geniocr: 'GeniOCR', genifraud: 'GeniFraud', geniscreen: 'GeniScreen', genirisk: 'GeniRisk', genirevision: 'GeniRevision', geniaml: 'GeniAML' };
-export function featureBlocks(locale, id, label) {
+// Un bloc illustré : texte et points à gauche, capture (données fictives) à droite.
+export function featureBlock(locale, id, block, reversed = false, label = '') {
   const b = blocks[locale];
-  return `<div class="feature-blocks">${b[id].map((block, i) => `<article class="feature-block${i % 2 ? ' is-reversed' : ''}">
+  return `<article class="feature-block${reversed ? ' is-reversed' : ''}">
       <div class="fb-text"><h3>${esc(block.title)}</h3><p>${esc(block.text)}</p>
         <ul class="check-list">${block.points.map(point => `<li>${icon('check')}${esc(point)}</li>`).join('')}</ul></div>
       <div class="fbv"><header class="pv-cardhead fbv-head"><h4>${esc(visualLabels[locale].deck[id]?.[0] ?? label)}</h4><p dir="ltr">${esc(names[id] ?? label)}</p></header><span class="pv-node fbv-node" aria-hidden="true">${icon(symbols[id] ?? 'layers')}</span>
         <div class="fbv-body">${visuals[block.visual](block.data, locale, b.kinds)}</div></div>
-    </article>`).join('')}</div>
-    <p class="pv-caption"><span class="indicator"></span>${esc(b.caption)}</p>`;
+    </article>`;
+}
+
+export const blockCaption = locale => `<p class="pv-caption"><span class="indicator"></span>${esc(blocks[locale].caption)}</p>`;
+
+export function featureBlocks(locale, id, label) {
+  return `<div class="feature-blocks">${blocks[locale][id].map((block, i) => featureBlock(locale, id, block, i % 2 === 1, label)).join('')}</div>
+    ${blockCaption(locale)}`;
 }
 
 // Bandeau des listes filtrées, en haut de la fiche GeniScreen.

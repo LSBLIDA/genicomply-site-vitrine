@@ -22,7 +22,7 @@ export default {
     },
     revision3: { cards: [
         ['Campagne de décembre', 'Les dossiers à revoir ce mois, selon les échéances fixées par niveau de risque.', '42', 'dossiers à revoir', '4 en retard'],
-        ['Dossiers prioritaires', 'Un événement fait passer un dossier en tête de file, sans attendre l’échéance.', '3', 'dossiers prioritaires', 'dont 1 changement d’actionnaire'],
+        ['Dossiers prioritaires', 'Un événement fait passer un dossier en tête de file, sans attendre l’échéance.', '3', 'dossiers prioritaires', 'dont 1 alerte de filtrage'],
         ['Avancement par agence', 'Chaque équipe voit où elle en est ; les retards apparaissent avant l’échéance.', '20', 'dossiers clôturés', 'sur 42']],
       agencies: [['Agence Centre', 9, 16], ['Agence Est', 7, 14], ['Agence Ouest', 4, 12]],
       kpis: [['Révision déclenchée', 'Pièce expirée'], ['Échéances', 'selon le risque']] },
@@ -31,7 +31,7 @@ export default {
       facts: [['Virements sur la semaine', '14 au lieu de 2'], ['Risque client', 'Modéré'], ['Statut', 'À examiner']], roadmap: 'Scénario illustratif · module à venir' },
     fraudVideo: { label: 'Vidéo : GeniFraud en 45 secondes', note: 'Animation sans son · données fictives' },
     deck: {
-      genikyc: ['Dossier client', 'Pièces, bénéficiaires effectifs et validation au même endroit.', 'identity', 'Bénéficiaires effectifs', '2 identifiés'],
+      genikyc: ['Dossier client', 'Pièces, contrôles et validation au même endroit.', 'identity', 'Pièces vérifiées', '5 / 6'],
       geniocr: ['Lecture des pièces', 'Champs extraits en français et en arabe, chacun avec son niveau de confiance.', 'scan', 'Champs extraits', '6'],
       genifraud: ['Contrôle documentaire', 'Chaque signal est expliqué ; l’analyste examine et décide.', 'shield', 'Signaux à examiner', '4'],
       geniscreen: ['Filtrage des listes', 'Sanctions et PPE : chaque correspondance est qualifiée et tracée.', 'search', 'À qualifier', '12'],
@@ -42,10 +42,10 @@ export default {
     caption: 'Illustration conceptuelle · Données fictives',
     state: { ok: 'Vérifiée', missing: 'Manquante', review: 'À vérifier', done: 'Validé', current: 'En cours', todo: 'À venir' },
     genikyc: {
-      title: 'Dossier KYB-0288', subtitle: 'Société cliente · SARL', docs: 'Pièces du dossier', progress: '6 / 7 pièces',
-      items: ['Statuts', 'Extrait du registre du commerce', 'Attestation d’immatriculation fiscale', 'Pièce d’identité du gérant', 'Liste des associés', 'Justificatif du siège'],
+      title: 'Dossier KYC-1042', subtitle: 'Client particulier', docs: 'Pièces du dossier', progress: '5 / 6 pièces',
+      items: ['Pièce d’identité', 'Extrait d’acte de naissance', 'Justificatif de domicile', 'Justificatif de revenus ou d’activité', 'Formulaire d’entrée en relation', 'Spécimen de signature'],
       flow: 'Circuit de validation', steps: ['Agence', 'Conformité', 'Direction'],
-      ubo: 'Bénéficiaires effectifs', uboValue: '2 identifiés', next: 'Prochaine revue', nextValue: 'Décembre 2027'
+      ubo: 'Filtrage sanctions et PPE', uboValue: 'Aucune correspondance', next: 'Prochaine revue', nextValue: 'Décembre 2027'
     },
     geniocr: {
       title: 'Extraction · pièce d’identité', source: 'Pièce source', fields: 'Champs extraits', confidence: 'Confiance',
@@ -74,7 +74,7 @@ export default {
     },
     genirevision: {
       title: 'Campagne de révision · décembre', counts: ['À revoir', 'En cours', 'En retard', 'Clôturés'],
-      list: 'Dossiers prioritaires', rows: [['KYC-1042', 'Échéance périodique', '12 déc.'], ['KYB-0288', 'Changement d’actionnaire', 'Prioritaire'], ['KYC-0977', 'Pièce expirée', '18 déc.']]
+      list: 'Dossiers prioritaires', rows: [['KYC-1042', 'Échéance périodique', '12 déc.'], ['KYC-1187', 'Alerte de filtrage', 'Prioritaire'], ['KYC-0977', 'Pièce expirée', '18 déc.']]
     },
     geniaml: {
       title: 'Alerte · écart au profil', chart: 'Montants journaliers sur 30 jours', rule: 'Règle : écart au profil d’activité attendu',
@@ -113,7 +113,7 @@ export default {
     },
     revision3: { cards: [
         ['December campaign', 'Files to review this month, based on due dates set by risk level.', '42', 'files to review', '4 overdue'],
-        ['Priority files', 'An event moves a file to the top of the queue, without waiting for the due date.', '3', 'priority files', 'including 1 change of shareholder'],
+        ['Priority files', 'An event moves a file to the top of the queue, without waiting for the due date.', '3', 'priority files', 'including 1 screening alert'],
         ['Progress by branch', 'Each team sees where it stands; delays show up before the due date.', '20', 'files closed', 'out of 42']],
       agencies: [['Central branch', 9, 16], ['East branch', 7, 14], ['West branch', 4, 12]],
       kpis: [['Review triggered', 'Expired document'], ['Due dates', 'set by risk']] },
@@ -122,7 +122,7 @@ export default {
       facts: [['Transfers this week', '14 instead of 2'], ['Customer risk', 'Medium'], ['Status', 'To review']], roadmap: 'Illustrative scenario · module coming' },
     fraudVideo: { label: 'Video: GeniFraud in 45 seconds', note: 'Silent animation · fictional data · video in French' },
     deck: {
-      genikyc: ['Customer file', 'Documents, beneficial owners and approval in one place.', 'identity', 'Beneficial owners', '2 identified'],
+      genikyc: ['Customer file', 'Documents, checks and approval in one place.', 'identity', 'Documents verified', '5 / 6'],
       geniocr: ['Document reading', 'Fields extracted in French and Arabic, each with its confidence level.', 'scan', 'Fields extracted', '6'],
       genifraud: ['Document checks', 'Every signal is explained; the analyst reviews and decides.', 'shield', 'Signals to review', '4'],
       geniscreen: ['List screening', 'Sanctions and PEPs: every match is qualified and logged.', 'search', 'To qualify', '12'],
@@ -133,10 +133,10 @@ export default {
     caption: 'Concept illustration · Fictional data',
     state: { ok: 'Verified', missing: 'Missing', review: 'To check', done: 'Approved', current: 'In progress', todo: 'Next' },
     genikyc: {
-      title: 'KYB file 0288', subtitle: 'Corporate customer · LLC', docs: 'File documents', progress: '6 / 7 documents',
-      items: ['Articles of association', 'Trade register extract', 'Tax registration certificate', 'Manager’s identity document', 'List of shareholders', 'Proof of registered office'],
+      title: 'KYC file 1042', subtitle: 'Individual customer', docs: 'File documents', progress: '5 / 6 documents',
+      items: ['ID document', 'Birth certificate extract', 'Proof of address', 'Proof of income or occupation', 'Account opening form', 'Specimen signature'],
       flow: 'Approval workflow', steps: ['Branch', 'Compliance', 'Management'],
-      ubo: 'Beneficial owners', uboValue: '2 identified', next: 'Next review', nextValue: 'December 2027'
+      ubo: 'Sanctions and PEP screening', uboValue: 'No match', next: 'Next review', nextValue: 'December 2027'
     },
     geniocr: {
       title: 'Extraction · identity document', source: 'Source document', fields: 'Extracted fields', confidence: 'Confidence',
@@ -165,7 +165,7 @@ export default {
     },
     genirevision: {
       title: 'Review campaign · December', counts: ['To review', 'In progress', 'Overdue', 'Closed'],
-      list: 'Priority files', rows: [['KYC-1042', 'Periodic review', '12 Dec'], ['KYB-0288', 'Change of shareholder', 'Priority'], ['KYC-0977', 'Expired document', '18 Dec']]
+      list: 'Priority files', rows: [['KYC-1042', 'Periodic review', '12 Dec'], ['KYC-1187', 'Screening alert', 'Priority'], ['KYC-0977', 'Expired document', '18 Dec']]
     },
     geniaml: {
       title: 'Alert · profile deviation', chart: 'Daily amounts over 30 days', rule: 'Rule: deviation from expected activity profile',
@@ -204,7 +204,7 @@ export default {
     },
     revision3: { cards: [
         ['حملة ديسمبر', 'الملفات الواجب مراجعتها هذا الشهر، حسب المواعيد المحددة وفق مستوى المخاطر.', '42', 'ملفًا للمراجعة', '4 متأخرة'],
-        ['ملفات ذات أولوية', 'حدث ما يضع الملف في مقدمة القائمة دون انتظار الموعد.', '3', 'ملفات ذات أولوية', 'منها تغيير مساهم'],
+        ['ملفات ذات أولوية', 'حدث ما يضع الملف في مقدمة القائمة دون انتظار الموعد.', '3', 'ملفات ذات أولوية', 'منها تنبيه فحص'],
         ['التقدم حسب الوكالة', 'يرى كل فريق أين وصل، وتظهر التأخيرات قبل الموعد.', '20', 'ملفًا مغلقًا', 'من أصل 42']],
       agencies: [['الوكالة المركزية', 9, 16], ['وكالة الشرق', 7, 14], ['وكالة الغرب', 4, 12]],
       kpis: [['مراجعة مُطلَقة', 'وثيقة منتهية الصلاحية'], ['المواعيد', 'حسب المخاطر']] },
@@ -213,7 +213,7 @@ export default {
       facts: [['التحويلات هذا الأسبوع', '14 بدل 2'], ['مخاطر العميل', 'متوسطة'], ['الحالة', 'للفحص']], roadmap: 'سيناريو توضيحي · وحدة قادمة' },
     fraudVideo: { label: 'فيديو: GeniFraud في 45 ثانية', note: 'رسوم متحركة دون صوت · بيانات افتراضية · الفيديو بالفرنسية' },
     deck: {
-      genikyc: ['ملف العميل', 'الوثائق والمستفيدون الفعليون والمصادقة في مكان واحد.', 'identity', 'المستفيدون الفعليون', '2 محدَّدان'],
+      genikyc: ['ملف العميل', 'الوثائق والتحققات والمصادقة في مكان واحد.', 'identity', 'الوثائق المُتحقَّق منها', '5 / 6'],
       geniocr: ['قراءة الوثائق', 'حقول مستخرجة بالعربية والفرنسية، لكل منها مستوى ثقة.', 'scan', 'الحقول المستخرجة', '6'],
       genifraud: ['فحص الوثائق', 'تُشرح كل إشارة، ويفحص المحلل ويقرّر.', 'shield', 'إشارات للفحص', '4'],
       geniscreen: ['فحص القوائم', 'العقوبات والأشخاص المعرّضون سياسيًا: تُكيَّف كل حالة تطابق وتُوثَّق.', 'search', 'للدراسة', '12'],
@@ -224,10 +224,10 @@ export default {
     caption: 'تصوّر توضيحي · بيانات افتراضية',
     state: { ok: 'تم التحقق', missing: 'ناقص', review: 'للتحقق', done: 'معتمد', current: 'قيد المعالجة', todo: 'لاحقًا' },
     genikyc: {
-      title: 'ملف مؤسسة 0288', subtitle: 'شركة عميلة · ش.ذ.م.م', docs: 'مستندات الملف', progress: '6 / 7 مستندات',
-      items: ['القانون الأساسي', 'مستخرج السجل التجاري', 'شهادة التسجيل الجبائي', 'وثيقة هوية المسيّر', 'قائمة الشركاء', 'إثبات المقر'],
+      title: 'ملف KYC-1042', subtitle: 'عميل شخص طبيعي', docs: 'مستندات الملف', progress: '5 / 6 مستندات',
+      items: ['وثيقة الهوية', 'مستخرج عقد الميلاد', 'إثبات الإقامة', 'إثبات الدخل أو النشاط', 'استمارة الدخول في العلاقة', 'نموذج التوقيع'],
       flow: 'مسار الاعتماد', steps: ['الفرع', 'الامتثال', 'الإدارة'],
-      ubo: 'المستفيدون الحقيقيون', uboValue: 'تم تحديد 2', next: 'المراجعة القادمة', nextValue: 'ديسمبر 2027'
+      ubo: 'فحص العقوبات والأشخاص المعرّضين سياسيًا', uboValue: 'لا تطابق', next: 'المراجعة القادمة', nextValue: 'ديسمبر 2027'
     },
     geniocr: {
       title: 'الاستخراج · وثيقة هوية', source: 'المستند الأصلي', fields: 'الحقول المستخرجة', confidence: 'درجة الثقة',
@@ -256,7 +256,7 @@ export default {
     },
     genirevision: {
       title: 'حملة المراجعة · ديسمبر', counts: ['للمراجعة', 'قيد المعالجة', 'متأخرة', 'منتهية'],
-      list: 'ملفات ذات أولوية', rows: [['KYC-1042', 'مراجعة دورية', '12 ديسمبر'], ['KYB-0288', 'تغيّر في المساهمين', 'أولوية'], ['KYC-0977', 'مستند منتهي الصلاحية', '18 ديسمبر']]
+      list: 'ملفات ذات أولوية', rows: [['KYC-1042', 'مراجعة دورية', '12 ديسمبر'], ['KYC-1187', 'تنبيه فحص', 'أولوية'], ['KYC-0977', 'مستند منتهي الصلاحية', '18 ديسمبر']]
     },
     geniaml: {
       title: 'تنبيه · انحراف عن النمط', chart: 'المبالغ اليومية خلال 30 يومًا', rule: 'القاعدة: انحراف عن نمط النشاط المتوقع',

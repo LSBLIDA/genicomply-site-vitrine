@@ -9,7 +9,7 @@ import { references, productReferences, referenceGroups } from '../content/refer
 import { icon } from './icons.mjs';
 import { productVisual, uboSection } from './visuals.mjs';
 import { screenFlow, correspondentBlock } from './screen-flow.mjs';
-import { segmentCases, segmentAnchors } from './segment-cases.mjs';
+import { segmentSection, segmentTabs, segmentGroup } from './segment-cases.mjs';
 import { homeKyc } from '../content/home-kyc.mjs';
 import { riskFlow } from './risk-flow.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
@@ -96,17 +96,23 @@ function header(site, t, locale, key, article) {
       const tabs = { fr: ['Par secteur', 'Par module'], en: ['By sector', 'By module'], ar: ['حسب القطاع', 'حسب الوحدة'] }[locale];
       const enabled = new Map(site.products.filter(p => p.enabled).map(p => [p.id, p]));
       const aside = ([title, text], href, symbol) => `<a class="popover-feature" href="${href}"><span class="icon-box">${icon(symbol)}</span><span><b>${esc(title)}</b><small>${esc(text)}</small></span></a>`;
-      const subList = (sector, i) => `<ul class="seg-sub" data-seg-pane="${sector}"${i ? ' hidden' : ''}>${g.segments[sector].map(([name], k) =>
-        `<li><button type="button" class="seg-item seg-subitem${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`;
+      // Banques : segments regroupés (Retail, Corporate), puis les correspondants bancaires.
+      const subList = (sector, i) => `<ul class="seg-sub" data-seg-pane="${sector}"${i ? ' hidden' : ''}>${g.segments[sector].map(([name, , , prof], k, all) =>
+        `${prof?.group && prof.group !== all[k - 1]?.[3]?.group ? `<li class="seg-group"><span>${esc(g.groups[prof.group])}</span></li>` : ''}<li${prof?.group ? ' class="in-group"' : ''}><button type="button" class="seg-item seg-subitem${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`;
+      // Fiche du segment : diligence, base du dossier et points de vigilance (selon la politique interne).
+      const profile = (name, prof) => prof ? `<div class="seg-profile"><p class="seg-prof-head"><b>${esc(prof.group ? `${g.groups[prof.group]} · ${name}` : name)}</b><span class="seg-dil">${esc(prof.diligence)}</span></p>
+          <dl><div><dt>${esc(g.profile[1])}</dt><dd>${esc(prof.base)}</dd></div><div><dt>${esc(g.profile[2])}</dt><dd>${esc(prof.vigilance)}</dd></div></dl>
+          <p class="seg-policy">${esc(g.policy)}</p></div>` : '';
+      const anchor = (sector, prof, mod) => { const tab = sector === 'bank' && prof && segmentGroup[prof.id]; return tab && segmentTabs[mod]?.includes(tab) ? `#segment-${tab}` : ''; };
       const sectorsCol = children.map((sector, i) => `<li${sector === 'bank' ? ' class="has-sub"' : ''}><a class="seg-sector${i ? '' : ' is-active'}" href="${route(locale, sector)}" data-seg-sector="${sector}"${key === sector ? ' aria-current="page"' : ''}>${esc(t.sectors[sector][0])}${sector === 'bank' ? icon('chevron') : ''}</a>${sector === 'bank' ? subList(sector, i) : ''}</li>`).join('');
       const segCol = children.filter(sector => sector !== 'bank').map(sector => `<ul class="seg-list" data-seg-pane="${sector}" hidden>${g.segments[sector].map(([name], k) =>
         `<li><button type="button" class="seg-item${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`).join('');
       const _unused = sector => (segModules[sector] || []).filter(id2 => enabled.has(id2)).map(id2 => { const p = enabled.get(id2);
         return `<li><a href="${route(locale, id2)}"><bdi>${esc(p.name)}</bdi><small>${esc(translations[locale][id2][0])}</small>${p.status === 'upcoming' ? `<span class="seg-soon">${esc(g.soon)}</span>` : ''}</a></li>`; }).join('');
-      const solCol = children.map((sector, i) => g.segments[sector].map(([name, how, items], k) => `<div class="seg-sol" data-seg-sol="${sector}-${k}"${i || k ? ' hidden' : ''}>
-          <a class="seg-how" href="${route(locale, sector)}">${esc(how)}${icon('arrow')}</a>
+      const solCol = children.map((sector, i) => g.segments[sector].map(([name, how, items, prof], k) => `<div class="seg-sol" data-seg-sol="${sector}-${k}"${i || k ? ' hidden' : ''}>
+          <a class="seg-how" href="${route(locale, sector)}">${esc(how)}${icon('arrow')}</a>${profile(name, prof)}
           <ul class="seg-elements">${moduleOrder.map(mod => { const p = enabled.get(mod); if (!p) return ''; const pick = id => items.filter(([, m]) => m === id).map(([text]) => text); const own = mod === 'genikyc' && pick('geniscreen').length ? [...(pick('genikyc').length ? pick('genikyc') : [kycShort[locale]]), ...pick('geniscreen')] : pick(mod); const text = own.length ? own.join(' · ') : moduleFallback[locale][mod];
-            return `<li><a class="seg-el${p.status === 'upcoming' ? ' is-soon' : ''}" href="${route(locale, mod)}${mod === 'genikyc' && sector === 'bank' && segmentAnchors[k] ? `#segment-${segmentAnchors[k]}` : ''}"><span>${esc(text)}</span><span class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`).join('')).join('');
+            return `<li><a class="seg-el${p.status === 'upcoming' ? ' is-soon' : ''}" href="${route(locale, mod)}${anchor(sector, prof, mod)}"><span>${esc(text)}</span><span class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`).join('')).join('');
       const byModule = familyMembers(site).map(([family, products]) => `<div class="popover-group">
           <p class="popover-label">${esc(t.families[family][0])}</p>${products.map(productLink).join('')}</div>`).join('');
       return `<details class="nav-item solutions sectors" data-popover>
@@ -382,7 +388,7 @@ function productPage(site, t, locale, product) {
     <section class="band soft"><div class="wrap split">
       <div><h2>${esc(t.ui.features)}</h2>${list(features, 'check-list')}</div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
-    </div></section>`}${product.id === 'genikyc' ? segmentCases(locale, { use, steps: flow, headings: [t.ui.use, t.ui.flow], flowList: flowSteps }) : ''}
+    </div></section>`}${segmentSection(locale, product, { use, steps: flow, headings: [t.ui.use, t.ui.flow], flowList: flowSteps })}
 
     ${cta(t, locale)}`;
   const clm = clmText[locale][product.id];
@@ -410,7 +416,7 @@ function productPage(site, t, locale, product) {
     <div class="acc">${clm.delivers.map(([name, strong, text], i) => `<details class="acc-item"${i ? '' : ' open'}><summary><span class="acc-sign" aria-hidden="true"></span>${esc(name)}</summary>
       <div class="acc-body"><p><b>${esc(strong)}</b></p><p>${esc(text)}</p></div></details>`).join('')}</div>
 
-  </div></section>${product.id === 'genikyc' ? screenFlow(locale) : product.id === 'genirisk' ? riskFlow(locale) : ''}${['genifraud', 'genirevision'].includes(product.id) ? correspondentBlock(locale, true) : ''}`;
+  </div></section>${product.id === 'genikyc' ? screenFlow(locale) : product.id === 'genirisk' ? riskFlow(locale) : ''}`;
     return hero + rest();
   }
   return `<section class="page-hero product-hero"><div class="wrap">

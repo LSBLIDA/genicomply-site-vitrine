@@ -10,7 +10,7 @@ export default {
       intro: "Moins de ressaisie, moins d’erreurs, et des analystes qui vérifient au lieu de recopier.",
       points: [["Moins de ressaisie", "Les champs utiles sont lus et pré-remplis dans le dossier."], ["Moins d’erreurs", "Chaque champ porte un niveau de confiance ; les valeurs incertaines sont signalées."], ["Le français et l’arabe", "Les pièces algériennes sont lues dans les deux langues."], ["Une trace de chaque correction", "La valeur lue et la correction de l’analyste restent dans l’historique."],["Des équipes recentrées sur l’analyse", "Le temps gagné sur la saisie va aux dossiers qui demandent un jugement."]],
       deliversTitle: "Ce que GeniOCR vous apporte", deliversSub: "Inclus en standard dans GeniOCR",
-      delivers: [["Reconnaissance des caractères (OCR)", "Les pièces scannées deviennent du texte exploitable.", "Le texte des pièces est reconnu, y compris sur des scans de qualité variable, pour éviter la ressaisie."], ["Extraction structurée des champs", "Nom, date de naissance, numéro de pièce, raison sociale…", "Les champs sont rangés au bon endroit du dossier, prêts à être contrôlés."], ["Pièces administratives algériennes", "Cartes d’identité, registres du commerce, attestations.", "Les pièces sont reconnues et classées par type, en français comme en arabe."], ["Niveau de confiance et revue humaine", "Le doute est signalé, jamais caché.", "Chaque valeur porte son niveau de confiance ; sous le seuil, elle part en vérification humaine."]],
+      delivers: [["Reconnaissance des caractères (OCR)", "Les pièces scannées deviennent du texte exploitable.", "Le texte des pièces est reconnu, y compris sur des scans de qualité variable, pour éviter la ressaisie."], ["Extraction structurée des champs", "Nom, date de naissance, numéro de pièce, adresse…", "Les champs sont rangés au bon endroit du dossier, prêts à être contrôlés."], ["Pièces administratives algériennes", "Cartes d’identité, registres du commerce, attestations.", "Les pièces sont reconnues et classées par type, en français comme en arabe."], ["Niveau de confiance et revue humaine", "Le doute est signalé, jamais caché.", "Chaque valeur porte son niveau de confiance ; sous le seuil, elle part en vérification humaine."]],
       addonsTitle: "Modules complémentaires", addonsSub: "Associez GeniOCR aux autres modules GENI", see: "Voir {name}", soon: "À venir"
     },
     genifraud: {
@@ -64,12 +64,12 @@ export default {
       title: 'Ce que GeniRevision changera pour vos équipes',
       intro: 'Des révisions qui ne s’accumulent plus : la conformité voit ce qui arrive à échéance, ce qui est en retard et ce qui doit passer en priorité.',
       points: [['Aucune échéance oubliée', 'Les fréquences de révision découlent de votre politique : plus le risque est élevé, plus la revue est rapprochée.'],
-        ['Les événements traités sans attendre', 'Changement d’actionnaire, pièce expirée, nouvelle alerte de filtrage : le dossier passe en révision prioritaire.'],
+        ['Les événements traités sans attendre', 'Changement de situation, pièce expirée, nouvelle alerte de filtrage : le dossier passe en révision prioritaire.'],
         ['Une charge mieux répartie', 'Files de travail et rappels par équipe ou par agence ; les retards apparaissent avant l’échéance.'],
         ['Une trace de chaque révision', 'Pièces actualisées, contrôles refaits et validations historisés, prêts pour un contrôle.'],["Des clients moins sollicités", "Seules les pièces à actualiser sont demandées, au moment utile."]],
       deliversTitle: 'Ce que GeniRevision vous apportera', deliversSub: 'Inclus en standard dans GeniRevision',
       delivers: [['Calendriers de révision selon les règles internes', 'Une échéance pour chaque dossier, calculée selon le risque.', 'Les fréquences de revue sont paramétrées par niveau de risque à partir de votre politique ; chaque dossier reçoit sa prochaine échéance, et des rappels sont envoyés avant la date.'],
-        ['Déclenchement événementiel', 'La révision n’attend pas l’échéance quand le dossier change.', 'Un changement d’actionnaire ou de dirigeant, une pièce expirée ou une nouvelle alerte de filtrage ouvre une révision prioritaire, en lien avec le filtrage GeniKYC et GeniRisk.'],
+        ['Déclenchement événementiel', 'La révision n’attend pas l’échéance quand le dossier change.', 'Un changement de situation, une pièce expirée ou une nouvelle alerte de filtrage ouvre une révision prioritaire, en lien avec le filtrage GeniKYC et GeniRisk.'],
         ['Files de travail et rappels', 'Chaque équipe sait ce qu’elle a à faire.', 'Les dossiers sont affectés et priorisés, avec l’aide de l’intelligence artificielle ; l’avancement est suivi par équipe ou par agence, retards compris.'],
         ['Suivi des pièces et historique', 'Ce qui a été actualisé, par qui et quand.', 'Les pièces à actualiser sont suivies, et chaque intervention et validation est historisée dans le dossier.']],
       addonsTitle: 'Modules complémentaires', addonsSub: 'Associez GeniRevision aux autres modules GENI', see: 'Voir {name}', soon: 'À venir'
@@ -101,7 +101,7 @@ export default {
       intro: "Less re-keying, fewer errors, and analysts who check instead of copying.",
       points: [["Less re-keying", "Useful fields are read and pre-filled in the file."], ["Fewer errors", "Every field carries a confidence level; uncertain values are flagged."], ["French and Arabic", "Algerian documents are read in both languages."], ["A record of every correction", "The value read and the analyst’s correction stay in the history."],["Teams refocused on analysis", "Time saved on data entry goes to the files that need judgement."]],
       deliversTitle: "What GeniOCR delivers", deliversSub: "Included as standard in GeniOCR",
-      delivers: [["Optical character recognition (OCR)", "Scanned documents become usable text.", "Document text is recognised, including on scans of varying quality, to avoid re-keying."], ["Structured field extraction", "Name, date of birth, document number, company name…", "Fields are placed in the right part of the file, ready to be checked."], ["Algerian administrative documents", "ID cards, trade registers, certificates.", "Documents are recognised and classified by type, in French and Arabic."], ["Confidence level and human review", "Doubt is flagged, never hidden.", "Every value carries its confidence level; below the threshold, it goes to human review."]],
+      delivers: [["Optical character recognition (OCR)", "Scanned documents become usable text.", "Document text is recognised, including on scans of varying quality, to avoid re-keying."], ["Structured field extraction", "Name, date of birth, document number, address…", "Fields are placed in the right part of the file, ready to be checked."], ["Algerian administrative documents", "ID cards, trade registers, certificates.", "Documents are recognised and classified by type, in French and Arabic."], ["Confidence level and human review", "Doubt is flagged, never hidden.", "Every value carries its confidence level; below the threshold, it goes to human review."]],
       addonsTitle: "Additional modules", addonsSub: "Combine GeniOCR with the other GENI modules", see: "See {name}", soon: "Coming"
     },
     genifraud: {
@@ -155,12 +155,12 @@ export default {
       title: 'What GeniRevision will change for your teams',
       intro: 'Reviews that no longer pile up: compliance sees what is due, what is late and what must go first.',
       points: [['No missed due date', 'Review frequencies follow your policy: the higher the risk, the closer the review.'],
-        ['Events handled without waiting', 'Change of shareholder, expired document, new screening alert: the file moves to priority review.'],
+        ['Events handled without waiting', 'Change in circumstances, expired document, new screening alert: the file moves to priority review.'],
         ['A better-shared workload', 'Work queues and reminders by team or branch; delays show up before the due date.'],
         ['A record of every review', 'Updated documents, re-run checks and approvals logged, ready for an inspection.'],["Customers contacted less often", "Only the documents that need updating are requested, at the right time."]],
       deliversTitle: 'What GeniRevision will deliver', deliversSub: 'Included as standard in GeniRevision',
       delivers: [['Review calendars based on internal rules', 'A due date for every file, set by risk.', 'Review frequencies are set by risk level from your policy; every file gets its next due date, and reminders are sent beforehand.'],
-        ['Event-driven triggers', 'The review does not wait for the due date when the file changes.', 'A change of shareholder or officer, an expired document or a new screening alert opens a priority review, linked with GeniKYC screening and GeniRisk.'],
+        ['Event-driven triggers', 'The review does not wait for the due date when the file changes.', 'A change in circumstances, an expired document or a new screening alert opens a priority review, linked with GeniKYC screening and GeniRisk.'],
         ['Work queues and reminders', 'Every team knows what to do.', 'Files are assigned and prioritised, with the help of artificial intelligence; progress is tracked by team or branch, delays included.'],
         ['Document tracking and history', 'What was updated, by whom and when.', 'Documents to update are tracked, and every action and approval is logged in the file.']],
       addonsTitle: 'Additional modules', addonsSub: 'Combine GeniRevision with the other GENI modules', see: 'See {name}', soon: 'Coming'
@@ -246,12 +246,12 @@ export default {
       title: 'ما الذي سيغيّره GeniRevision لفرقكم',
       intro: 'مراجعات لا تتراكم بعد اليوم: يرى الامتثال ما يحلّ موعده وما تأخّر وما يجب أن يتقدّم.',
       points: [['لا موعد منسي', 'تنبع وتيرة المراجعة من سياستكم: كلما ارتفعت المخاطر اقتربت المراجعة.'],
-        ['أحداث تُعالَج دون انتظار', 'تغيير مساهم، وثيقة منتهية، تنبيه فحص جديد: ينتقل الملف إلى مراجعة ذات أولوية.'],
+        ['أحداث تُعالَج دون انتظار', 'تغيّر وضع العميل، وثيقة منتهية، تنبيه فحص جديد: ينتقل الملف إلى مراجعة ذات أولوية.'],
         ['عبء موزَّع بشكل أفضل', 'قوائم عمل وتذكيرات حسب الفريق أو الوكالة، وتظهر التأخيرات قبل الموعد.'],
         ['أثر لكل مراجعة', 'وثائق محيَّنة وفحوص معادة ومصادقات مؤرشفة، جاهزة للتفتيش.'],["عملاء يُطلب منهم أقل", "لا تُطلب إلا الوثائق التي يجب تحيينها، في الوقت المناسب."]],
       deliversTitle: 'ما سيقدّمه GeniRevision', deliversSub: 'مُدرج بشكل أساسي في GeniRevision',
       delivers: [['رزنامات المراجعة حسب القواعد الداخلية', 'موعد لكل ملف يُحسب حسب المخاطر.', 'تُضبط وتيرة المراجعة حسب مستوى المخاطر انطلاقًا من سياستكم، ويحصل كل ملف على موعده التالي، وتُرسل تذكيرات قبل التاريخ.'],
-        ['الإطلاق حسب الأحداث', 'لا تنتظر المراجعة الموعد عندما يتغير الملف.', 'تغيير مساهم أو مسيّر، أو وثيقة منتهية، أو تنبيه فحص جديد يفتح مراجعة ذات أولوية، بالارتباط مع فحص GeniKYC وGeniRisk.'],
+        ['الإطلاق حسب الأحداث', 'لا تنتظر المراجعة الموعد عندما يتغير الملف.', 'تغيّر وضع العميل، أو وثيقة منتهية، أو تنبيه فحص جديد يفتح مراجعة ذات أولوية، بالارتباط مع فحص GeniKYC وGeniRisk.'],
         ['قوائم العمل والتذكيرات', 'يعرف كل فريق ما عليه فعله.', 'تُسند الملفات وتُرتَّب حسب الأولوية بمساعدة الذكاء الاصطناعي، ويُتابَع التقدم حسب الفريق أو الوكالة، بما فيه التأخيرات.'],
         ['متابعة الوثائق والسجل', 'ما الذي حُيِّن، ومن قام بذلك ومتى.', 'تُتابَع الوثائق الواجب تحيينها، ويُؤرشف كل تدخّل ومصادقة في الملف.']],
       addonsTitle: 'وحدات مكمّلة', addonsSub: 'اجمع GeniRevision مع وحدات GENI الأخرى', see: 'عرض {name}', soon: 'قادم'
