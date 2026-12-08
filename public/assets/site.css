@@ -2941,7 +2941,7 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
   linear-gradient(var(--c), var(--c)) bottom left / 1.1rem 2.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom left / 2.5px 1.1rem no-repeat,
   linear-gradient(var(--c), var(--c)) bottom right / 1.1rem 2.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom right / 2.5px 1.1rem no-repeat; }
 .procx-tag { padding: .12rem .45rem; border-radius: .3rem; background: #a33224; color: #fff; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.procx-card .procx-tag { position: absolute; inset-block-end: .7rem; inset-inline-end: .7rem; box-shadow: 0 4px 10px -4px rgb(0 0 0 / .4); }
+.procx-card .procx-tag { position: absolute; inset-block-end: .7rem; inset-inline-start: .7rem; box-shadow: 0 4px 10px -4px rgb(0 0 0 / .4); }
 .procx-docscan { position: absolute; inset-inline: 0; top: -2.4rem; block-size: 2.4rem; pointer-events: none; opacity: 0; background: linear-gradient(180deg, transparent, rgb(60 201 173 / .28)); border-block-end: 2px solid rgb(60 201 173 / .9); }
 .procx-checks { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .procx-checks li { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .65rem .25rem .3rem; border-radius: 999px; background: #e3f4ef; color: #0f6b55; font-size: .74rem; font-weight: 700; }
@@ -2976,6 +2976,41 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 .procx.is-acc .procx-doc.is-shown .procx-rc dl div:nth-child(1) .procx-ok { animation-delay: .9s; } .procx.is-acc .procx-doc.is-shown .procx-rc dl div:nth-child(2) .procx-ok { animation-delay: 1.4s; }
 .procx.is-acc .procx-doc.is-shown .procx-rc dl div:nth-child(4) .procx-ok { animation-delay: 1.9s; }
 .procx.is-auto .proc-panel:not(.is-manual) .procx-step.has-doc.is-current .procx-bar i { animation-duration: 5.4s; }
+/* Pièce d’identité annotée : flèches vers Nom, Prénom, Date de naissance, N° du document, Date d’expiration.
+   La carte occupe les 2/3 de la boîte, les libellés le dernier tiers ; le SVG couvre la boîte (570 × 263). */
+.procx-anno { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); max-inline-size: 36rem; margin-inline: auto; }
+.procx-anno .procx-card { max-inline-size: none; margin: 0; }
+.procx-anno-lines { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
+.procx-anno-lines .halo { fill: none; stroke: #fff; stroke-width: 4.5; stroke-opacity: .9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.procx-anno-lines .ln { fill: none; stroke: #0f8a6f; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.procx-anno-lines marker path { fill: #0f8a6f; }
+.procx-anno-lines circle { fill: #0f8a6f; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.procx-anno-labels { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; pointer-events: none; }
+.procx-anno-labels li { position: absolute; left: 70.2%; transform: translateY(-50%); max-inline-size: 29.5%; padding: .14rem .5rem; border-radius: 999px; background: #e3f4ef; border: 1px solid rgb(15 138 111 / .25); color: #0f6b55; font-size: .68rem; font-weight: 750; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.procx-anno-labels .is-short { display: none; }
+.procx-anno-labels li:nth-child(1) { top: 19.77%; } .procx-anno-labels li:nth-child(2) { top: 34.22%; } .procx-anno-labels li:nth-child(3) { top: 48.67%; }
+.procx-anno-labels li:nth-child(4) { top: 63.12%; } .procx-anno-labels li:nth-child(5) { top: 81.37%; }
+.procx.is-acc .procx-doc.has-anno { inline-size: min(29rem, calc(100% + 1.4rem)); }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g { animation: segx-fade .25s ease both; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines .ln { stroke-dasharray: 1; animation: procx-draw .45s ease-out both; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-labels li { animation: segx-pop .35s cubic-bezier(.3, 1.5, .5, 1) both; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(2), .procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(2) .ln, .procx.is-acc .procx-doc.is-shown .procx-anno-labels li:nth-child(1) { animation-delay: 1s; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(3), .procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(3) .ln, .procx.is-acc .procx-doc.is-shown .procx-anno-labels li:nth-child(2) { animation-delay: 1.3s; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(4), .procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(4) .ln, .procx.is-acc .procx-doc.is-shown .procx-anno-labels li:nth-child(3) { animation-delay: 1.6s; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(5), .procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(5) .ln, .procx.is-acc .procx-doc.is-shown .procx-anno-labels li:nth-child(4) { animation-delay: 1.9s; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(6), .procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(6) .ln, .procx.is-acc .procx-doc.is-shown .procx-anno-labels li:nth-child(5) { animation-delay: 2.2s; }
+.procx.is-acc .procx-doc.is-shown.has-anno .procx-docscan { animation-iteration-count: 1; }
+.procx.is-acc .procx-doc.is-shown.has-anno .procx-checks li:nth-child(1) { animation-delay: 2.7s; }
+.procx.is-acc .procx-doc.is-shown.has-anno .procx-checks li:nth-child(2) { animation-delay: 3.1s; }
+@keyframes procx-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* La pièce d’identité bouge : elle arrive inclinée (présentée à la caméra), un reflet la traverse,
+   puis elle flotte légèrement. Flèches et libellés bougent avec elle (même boîte). */
+.procx-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 32%, rgb(255 255 255 / .6) 47%, transparent 62%); transform: translateX(-130%); }
+.procx.is-acc .procx-doc.is-shown .procx-anno { transform-origin: 45% 60%; animation: procx-present .95s cubic-bezier(.2, .8, .2, 1) .05s both, procx-float 4.2s ease-in-out 1s infinite alternate; }
+.procx.is-acc .procx-doc.is-shown .procx-anno .procx-card::after { animation: procx-glint 1.3s ease-in-out .75s both; }
+@keyframes procx-present { from { opacity: 0; transform: perspective(900px) rotateY(-26deg) rotateX(12deg) translateY(18px) scale(.9); } to { opacity: 1; transform: perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1); } }
+@keyframes procx-float { from { transform: perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0); } to { transform: perspective(900px) rotateY(-6deg) rotateX(3deg) translateY(-5px); } }
+@keyframes procx-glint { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
 /* Ordinateur : la carte du contrôle documentaire commence sous la ligne en cours de l’écran. */
 @media (min-width: 62.01rem) { .procx.is-acc .procx-doc.is-check { inset-block-start: 13.6rem; inset-block-end: auto; } }
 @keyframes procx-docscan { 0% { top: -2.4rem; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
@@ -3001,6 +3036,18 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
   .procx-ui-head b { order: 3; flex-basis: 100%; }
   .procx-ui-chip { margin-inline-start: auto; }
   .procx-rows li, .procx-final { font-size: .82rem; }
+}
+/* Pièce d’identité annotée, tablette et mobile : carte compacte (sans en-tête), calée sous la ligne en cours. */
+@media (max-width: 62rem) {
+  .procx.is-acc .procx-doc.has-anno { inset-block-start: 13.6rem; inset-block-end: auto; inline-size: min(26rem, calc(100% - 1.4rem)); padding: .65rem .7rem .75rem; }
+  .procx.is-acc .procx-doc.has-anno .procx-doc-head { display: none; }
+  .procx-anno-labels .is-long { display: none; }
+  .procx-anno-labels .is-short { display: inline; }
+}
+@media (max-width: 40rem) {
+  .procx.is-acc .procx-doc.has-anno { inset-block-start: 15.4rem; }
+  .procx-anno-labels li { font-size: .6rem; padding: .1rem .38rem; }
+  .procx.is-acc .procx-doc.has-anno .procx-checks li { font-size: .66rem; }
 }
 @media (prefers-reduced-motion: reduce) { .proc-cases *, .proc-cases *::before, .proc-cases *::after { animation: none !important; transition: none !important; } }
 

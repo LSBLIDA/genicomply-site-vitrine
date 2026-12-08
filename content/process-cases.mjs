@@ -13,7 +13,7 @@ export default {
     side: { pending: 'En attente', path: 'Parcours du dossier', factorsPath: 'Facteurs analysés', summary: 'Synthèse', steps: 'Étapes', factors: 'Facteurs', alerts: 'Points d’attention', high: 'Facteurs élevés', status: 'Statut', level: 'Niveau de risque' },
     status: { genikyc: { kyc: 'Dossier validé', kyb: 'Vigilance renforcée' }, genirisk: { kyc: 'Faible', kyb: 'Élevé' } },
     docs: { specimen: 'Spécimen', note: 'Comparés à la source officielle', rcTitle: 'Extrait du registre du commerce', rcFields: ['N° du registre', 'Raison sociale', 'Forme juridique', 'Gérant'], rcForm: 'SARL',
-      idChecks: ['Cohérence de la pièce', 'Validité · source officielle'],
+      idChecks: ['Cohérence de la pièce', 'Validité · source officielle'], idLabels: ['Nom', 'Prénom', ['Date de naissance', 'Naissance'], ['N° du document', 'N° doc.'], ['Date d’expiration', 'Expiration']],
       collect: { kyc: [['identity', 'Pièce d’identité'], ['pin', 'Justificatif de domicile'], ['finance', 'Justificatif de revenus']], kyb: [['document', 'Statuts'], ['building', 'Extrait du registre'], ['finance', 'NIF'], ['identity', 'Pièce du gérant'], ['user', 'Associés']] } },
     genikyc: {
       title: 'Contrôle documentaire et filtrage : un particulier, une SARL',
@@ -59,7 +59,7 @@ export default {
     side: { pending: 'Pending', path: 'File processing', factorsPath: 'Factors analysed', summary: 'Summary', steps: 'Steps', factors: 'Factors', alerts: 'Points to review', high: 'High-risk factors', status: 'Status', level: 'Risk level' },
     status: { genikyc: { kyc: 'File approved', kyb: 'Enhanced due diligence' }, genirisk: { kyc: 'Low', kyb: 'High' } },
     docs: { specimen: 'Specimen', note: 'Compared with the official source', rcTitle: 'Trade register extract', rcFields: ['Register no.', 'Company name', 'Legal form', 'Manager'], rcForm: 'Limited company',
-      idChecks: ['Document consistency', 'Validity · official source'],
+      idChecks: ['Document consistency', 'Validity · official source'], idLabels: ['Surname', 'Given name', 'Date of birth', ['Document no.', 'Doc. no.'], 'Expiry date'],
       collect: { kyc: [['identity', 'ID document'], ['pin', 'Proof of address'], ['finance', 'Proof of income']], kyb: [['document', 'Articles of association'], ['building', 'Register extract'], ['finance', 'NIF'], ['identity', 'Manager’s ID'], ['user', 'Shareholders']] } },
     genikyc: {
       title: 'Document checks and screening: an individual, a limited company',
@@ -105,7 +105,7 @@ export default {
     side: { pending: 'قيد الانتظار', path: 'مسار الملف', factorsPath: 'العوامل المحلَّلة', summary: 'الخلاصة', steps: 'المراحل', factors: 'العوامل', alerts: 'نقاط تستدعي الانتباه', high: 'عوامل مرتفعة المخاطر', status: 'الحالة', level: 'مستوى المخاطر' },
     status: { genikyc: { kyc: 'ملف معتمد', kyb: 'يقظة معزّزة' }, genirisk: { kyc: 'منخفض', kyb: 'مرتفع' } },
     docs: { specimen: 'نموذج', note: 'مقارنة بالمصدر الرسمي', rcTitle: 'مستخرج السجل التجاري', rcFields: ['رقم السجل', 'التسمية', 'الشكل القانوني', 'المسيّر'], rcForm: 'ش.ذ.م.م',
-      idChecks: ['اتساق الوثيقة', 'الصلاحية · المصدر الرسمي'],
+      idChecks: ['اتساق الوثيقة', 'الصلاحية · المصدر الرسمي'], idLabels: ['اللقب', 'الاسم', ['تاريخ الميلاد', 'الميلاد'], 'رقم الوثيقة', ['تاريخ الانتهاء', 'الانتهاء']],
       collect: { kyc: [['identity', 'وثيقة الهوية'], ['pin', 'إثبات الإقامة'], ['finance', 'إثبات الدخل']], kyb: [['document', 'القانون الأساسي'], ['building', 'مستخرج السجل'], ['finance', 'رقم التعريف الجبائي'], ['identity', 'هوية المسيّر'], ['user', 'الشركاء']] } },
     genikyc: {
       title: 'الفحص الوثائقي والتصفية: فرد وشركة ذات مسؤولية محدودة',

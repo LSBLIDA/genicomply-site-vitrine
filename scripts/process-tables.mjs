@@ -25,14 +25,22 @@ const ok = `<i class="procx-ok">${icon('check')}</i>`;
 // d’identité (image spécimen) pour le particulier, l’extrait du registre du commerce pour la SARL.
 // Ils flottent sur l’écran de dossier pendant leur étape (data-for = index de l’étape).
 const DOC_STEPS = { genikyc: [0, 1] };
-function docVisuals(c, rows, tab) {
+// Flèches sur la pièce d’identité (repère de l’image 380 × 263, libellés dans une colonne à droite :
+// boîte 570 × 263). Départ du libellé (x 392, y), coude à x 372, pointe sur le champ.
+const ID_ARROWS = [[52, 331, 81], [90, 327, 93], [128, 332, 112], [166, 202, 175], [214, 324, 217]];
+const idAnnotations = (labels, locale) => `<svg class="procx-anno-lines" viewBox="0 0 570 263" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs><marker id="procx-arrow-${locale}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+            ${ID_ARROWS.map(([y, x, fy]) => `<g><path class="halo" d="M392 ${y}H372L${x} ${fy}"/><path class="ln" d="M392 ${y}H372L${x} ${fy}" pathLength="1" marker-end="url(#procx-arrow-${locale})"/><circle cx="392" cy="${y}" r="2.6"/></g>`).join('')}
+          </svg><ul class="procx-anno-labels">${labels.map(l => Array.isArray(l) ? `<li><bdi class="is-long">${esc(l[0])}</bdi><bdi class="is-short">${esc(l[1])}</bdi></li>` : `<li><bdi>${esc(l)}</bdi></li>`).join('')}</ul>`;
+function docVisuals(c, rows, tab, locale) {
   const d = c.docs;
   const head = n => { const [step, module, , result, kind] = rows[n]; return `<div class="procx-doc-head"><span class="procx-doc-mod"><bdi>${esc(module)}</bdi></span><b>${esc(step)}</b><span class="procx-res is-${kind}">${esc(result)}</span></div>`; };
   const collect = `<div class="procx-doc is-collect" data-for="0">${head(0)}
           <ul class="procx-tiles">${d.collect[tab].map(([sym, label]) => `<li><span class="procx-paper">${icon(sym)}${ok}</span><span>${esc(label)}</span></li>`).join('')}</ul></div>`;
   const check = tab === 'kyc'
-    ? `<div class="procx-doc is-check" data-for="1">${head(1)}
-          <div class="procx-card"><img src="/assets/solutions/piece-identite-specimen.jpg" alt="" width="380" height="263" loading="lazy" decoding="async"><span class="procx-frame"></span><span class="procx-tag">${esc(d.specimen)}</span><span class="procx-docscan"></span></div>
+    ? `<div class="procx-doc is-check has-anno" data-for="1">${head(1)}
+          <div class="procx-anno" dir="ltr"><div class="procx-card"><img src="/assets/solutions/piece-identite-specimen.jpg" alt="" width="380" height="263" loading="lazy" decoding="async"><span class="procx-frame"></span><span class="procx-tag">${esc(d.specimen)}</span><span class="procx-docscan"></span></div>
+          ${idAnnotations(d.idLabels, locale)}</div>
           <ul class="procx-checks">${d.idChecks.map(x => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>`
     : `<div class="procx-doc is-check" data-for="1">${head(1)}
           <div class="procx-rc"><div class="procx-rc-top"><b>${esc(d.rcTitle)}</b><span class="procx-tag">${esc(d.specimen)}</span></div>
@@ -84,7 +92,7 @@ export function processTables(locale, product) {
         <ul class="procx-rows">${uiRows}</ul>
         ${end}
         <p class="procx-ui-foot">${esc(c.fictive)}</p><span class="procx-scan"></span>
-      </figure>${docSteps.length ? docVisuals(c, rows, tab) : ''}</div>
+      </figure>${docSteps.length ? docVisuals(c, rows, tab, locale) : ''}</div>
     </div>`;
   };
 
