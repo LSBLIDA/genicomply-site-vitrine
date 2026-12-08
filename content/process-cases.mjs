@@ -16,8 +16,8 @@ export default {
       idChecks: ['Cohérence de la pièce', 'Validité · source officielle'], idLabels: ['Nom', 'Prénom', ['Date de naissance', 'Naissance'], ['N° du document', 'N° doc.'], ['Date d’expiration', 'Expiration']],
       collect: { kyc: [['identity', 'Pièce d’identité'], ['pin', 'Justificatif de domicile'], ['finance', 'Justificatif de revenus']], kyb: [['document', 'Statuts'], ['building', 'Extrait du registre'], ['finance', 'NIF'], ['identity', 'Pièce du gérant'], ['user', 'Associés']] } },
     genikyc: {
-      title: 'Contrôle documentaire et filtrage : un particulier, une SARL',
-      intro: 'Le même circuit, adapté au client : les pièces sont contrôlées avant le filtrage, chaque personne concernée est filtrée, et l’analyste décide avec le motif tracé.',
+      title: 'Contrôle documentaire et filtrage d’un particulier',
+      intro: 'Les pièces sont contrôlées avant le filtrage, le client est comparé aux listes, et l’analyste décide avec le motif tracé.',
       kyc: { file: 'Dossier KYC-2041', who: 'Client particulier', rows: [
         ['Collecte', 'GeniKYC', 'Pièce d’identité, justificatif de domicile et de revenus, selon la check-list du segment.', 'Dossier complet', 'ok'],
         ['Contrôle documentaire', 'GeniFraud', 'Cohérence de la pièce d’identité et vérification de sa validité auprès de la source officielle.', 'Conforme', 'ok'],
@@ -62,8 +62,8 @@ export default {
       idChecks: ['Document consistency', 'Validity · official source'], idLabels: ['Surname', 'Given name', 'Date of birth', ['Document no.', 'Doc. no.'], 'Expiry date'],
       collect: { kyc: [['identity', 'ID document'], ['pin', 'Proof of address'], ['finance', 'Proof of income']], kyb: [['document', 'Articles of association'], ['building', 'Register extract'], ['finance', 'NIF'], ['identity', 'Manager’s ID'], ['user', 'Shareholders']] } },
     genikyc: {
-      title: 'Document checks and screening: an individual, a limited company',
-      intro: 'The same circuit, adapted to the customer: documents are checked before screening, every person concerned is screened, and the analyst decides with the reason recorded.',
+      title: 'Document checks and screening for an individual',
+      intro: 'Documents are checked before screening, the customer is compared with the lists, and the analyst decides with the reason recorded.',
       kyc: { file: 'KYC file 2041', who: 'Individual customer', rows: [
         ['Collection', 'GeniKYC', 'ID document, proof of address and of income, according to the segment checklist.', 'File complete', 'ok'],
         ['Document check', 'GeniFraud', 'Consistency of the ID document and validity checked with the official source.', 'Compliant', 'ok'],
@@ -108,8 +108,8 @@ export default {
       idChecks: ['اتساق الوثيقة', 'الصلاحية · المصدر الرسمي'], idLabels: ['اللقب', 'الاسم', ['تاريخ الميلاد', 'الميلاد'], 'رقم الوثيقة', ['تاريخ الانتهاء', 'الانتهاء']],
       collect: { kyc: [['identity', 'وثيقة الهوية'], ['pin', 'إثبات الإقامة'], ['finance', 'إثبات الدخل']], kyb: [['document', 'القانون الأساسي'], ['building', 'مستخرج السجل'], ['finance', 'رقم التعريف الجبائي'], ['identity', 'هوية المسيّر'], ['user', 'الشركاء']] } },
     genikyc: {
-      title: 'الفحص الوثائقي والتصفية: فرد وشركة ذات مسؤولية محدودة',
-      intro: 'المسار نفسه مكيَّف حسب العميل: تُفحص الوثائق قبل التصفية، ويُصفّى كل شخص معنيّ، ويقرّر المحلل مع تسجيل السبب.',
+      title: 'الفحص الوثائقي والتصفية لعميل فرد',
+      intro: 'تُفحص الوثائق قبل التصفية، ويُقارَن العميل بالقوائم، ويقرّر المحلل مع تسجيل السبب.',
       kyc: { file: 'ملف KYC-2041', who: 'عميل شخص طبيعي', rows: [
         ['الجمع', 'GeniKYC', 'وثيقة الهوية وإثبات الإقامة والدخل، حسب قائمة وثائق الشريحة.', 'ملف كامل', 'ok'],
         ['الفحص الوثائقي', 'GeniFraud', 'اتساق وثيقة الهوية والتحقق من صلاحيتها لدى المصدر الرسمي.', 'مطابق', 'ok'],
@@ -146,4 +146,6 @@ export default {
 };
 
 // Fiches qui ont un tableau de traitement, et leurs onglets (ancres #traitement-kyc, #traitement-kyb).
-export const processTabs = { genikyc: ['kyc', 'kyb'], genirisk: ['kyc', 'kyb'] };
+// GeniKYC : traitement KYC des particuliers uniquement (pas de KYB dans le KYC) ; le cas SARL reste dans
+// les données ci-dessus, non affiché. GeniRisk : niveau de risque d’un particulier et d’une SARL.
+export const processTabs = { genikyc: ['kyc'], genirisk: ['kyc', 'kyb'] };

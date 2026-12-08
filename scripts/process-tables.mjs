@@ -77,7 +77,7 @@ export function processTables(locale, product) {
         <div class="procx-meter lvl-${final}"><span class="procx-scale"><i></i><i></i><i></i><b class="procx-marker"></b></span><span class="procx-level">${['ok', 'warn', 'high'].map(k => `<em class="l-${k}">${esc(levels[k] || '')}</em>`).join('')}</span></div>`
       : `<p class="procx-ui-label">${esc(c.decision)}</p>
         <div class="procx-final is-${state}">${tick(state)}<span>${esc(status)}</span><em class="procx-wait">${esc(c.side.pending)}</em></div>`;
-    return `<div class="proc-panel procx-panel${i ? '' : ' is-active'}" role="tabpanel" id="traitement-panel-${tab}" aria-labelledby="traitement-${tab}">
+    return `<div class="proc-panel procx-panel${i ? '' : ' is-active'}"${tabs.length > 1 ? ' role="tabpanel"' : ''} id="traitement-panel-${tab}" aria-labelledby="traitement-${tab}">
       <div class="procx-text">
         <p class="procx-kicker">${esc(group)}</p><h3>${esc(who)}</h3>
         <p class="procx-meta"><bdi>${esc(file)}</bdi> · ${esc(c.fictive)}</p>
@@ -98,10 +98,10 @@ export function processTables(locale, product) {
 
   return `<section class="band proc-cases${risk ? ' is-risk' : ''}" id="traitement"><div class="wrap"><div class="procx">
     <header class="procx-head"><p class="eyebrow">${esc(c.eyebrow)}</p><h2>${esc(data.title)}</h2><p>${esc(data.intro)}</p></header>
-    <div class="procx-tabs" role="tablist">${tabs.map((tab, i) => {
+    ${tabs.length > 1 ? `<div class="procx-tabs" role="tablist">${tabs.map((tab, i) => {
       const [small, label] = tabLabel(tab);
       return `<button type="button" role="tab" class="procx-tab${i ? '' : ' is-active'}" id="traitement-${tab}" aria-controls="traitement-panel-${tab}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}"><small>${esc(small)}</small><span>${esc(label)}</span></button>`;
-    }).join('')}</div>
+    }).join('')}</div>` : `<div class="procx-tabs is-single"><p class="procx-single" id="traitement-${tabs[0]}"><small>${esc(tabLabel(tabs[0])[0])}</small><span>${esc(tabLabel(tabs[0])[1])}</span></p></div>`}
     ${tabs.map(panel).join('\n    ')}
   </div></div></section>`;
 }
