@@ -19,6 +19,27 @@ const ICONS = {
 };
 const RANK = { ok: 0, warn: 1, high: 2 };
 const tick = kind => `<span class="procx-tick">${kind === 'ok' ? icon('check') : '!'}</span>`;
+const ok = `<i class="procx-ok">${icon('check')}</i>`;
+
+// Visuels des pièces (GeniKYC) : à la collecte, les pièces reçues ; au contrôle documentaire, la pièce
+// d’identité (image spécimen) pour le particulier, l’extrait du registre du commerce pour la SARL.
+// Ils flottent sur l’écran de dossier pendant leur étape (data-for = index de l’étape).
+const DOC_STEPS = { genikyc: [0, 1] };
+function docVisuals(c, rows, tab) {
+  const d = c.docs;
+  const head = n => { const [step, module, , result, kind] = rows[n]; return `<div class="procx-doc-head"><span class="procx-doc-mod"><bdi>${esc(module)}</bdi></span><b>${esc(step)}</b><span class="procx-res is-${kind}">${esc(result)}</span></div>`; };
+  const collect = `<div class="procx-doc is-collect" data-for="0">${head(0)}
+          <ul class="procx-tiles">${d.collect[tab].map(([sym, label]) => `<li><span class="procx-paper">${icon(sym)}${ok}</span><span>${esc(label)}</span></li>`).join('')}</ul></div>`;
+  const check = tab === 'kyc'
+    ? `<div class="procx-doc is-check" data-for="1">${head(1)}
+          <div class="procx-card"><img src="/assets/solutions/piece-identite-specimen.jpg" alt="" width="380" height="263" loading="lazy" decoding="async"><span class="procx-frame"></span><span class="procx-tag">${esc(d.specimen)}</span><span class="procx-docscan"></span></div>
+          <ul class="procx-checks">${d.idChecks.map(x => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>`
+    : `<div class="procx-doc is-check" data-for="1">${head(1)}
+          <div class="procx-rc"><div class="procx-rc-top"><b>${esc(d.rcTitle)}</b><span class="procx-tag">${esc(d.specimen)}</span></div>
+            <dl>${d.rcFields.map((f, i) => i === 2 ? `<div><dt>${esc(f)}</dt><dd>${esc(d.rcForm)}</dd></div>` : `<div class="is-checked"><dt>${esc(f)}</dt><dd><i></i></dd>${ok}</div>`).join('')}</dl><span class="procx-docscan"></span></div>
+          <p class="procx-note">${icon('shield')}<span>${esc(d.note)}</span></p></div>`;
+  return collect + check;
+}
 
 export function processTables(locale, product) {
   const tabs = processTabs[product.id];
@@ -36,7 +57,8 @@ export function processTables(locale, product) {
     const [group] = tabLabel(tab);
     const status = c.status[product.id][tab];
     const final = rows.reduce((max, r) => RANK[r[4]] > RANK[max] ? r[4] : max, 'ok');
-    const steps = rows.map(([step, module, what, result, kind], n) => `<li class="procx-step is-${kind}">
+    const docSteps = DOC_STEPS[product.id] || [];
+    const steps = rows.map(([step, module, what, result, kind], n) => `<li class="procx-step is-${kind}${docSteps.includes(n) ? ' has-doc' : ''}">
             <div class="procx-step-head"><span class="procx-ico" aria-hidden="true">${icon(ICONS[product.id][tab][n] || 'check')}</span><span class="procx-step-t"><small>${esc(unit)} ${n + 1} · <bdi>${esc(module)}</bdi></small><b>${esc(step)}</b></span></div>
             <div class="procx-step-body" id="traitement-${tab}-${n + 1}"><p>${esc(what)}</p><span class="procx-res is-${kind}">${esc(result)}</span></div>
             <span class="procx-bar" aria-hidden="true"><i></i></span>
@@ -56,13 +78,13 @@ export function processTables(locale, product) {
         </ol>
         <p class="procx-decision is-${state}">${icon(state === 'ok' ? 'check' : 'shield')}<span><b>${esc(c.decision)}${colon}</b> ${esc(decision)}</span><span class="procx-bar" aria-hidden="true"><i></i></span></p>
       </div>
-      <figure class="procx-ui" aria-hidden="true">
+      <div class="procx-visual" aria-hidden="true"><figure class="procx-ui">
         <div class="procx-ui-head"><span class="procx-live"><i></i><bdi>${esc(file)}</bdi></span><b>${esc(who)}</b><span class="procx-ui-chip">${esc(group)}</span></div>
         <div class="procx-progress"><span>${esc(risk ? c.side.factors : c.side.steps)}</span><b><span class="procx-count">${rows.length}</span> / ${rows.length}</b><span class="procx-track"><i></i></span></div>
         <ul class="procx-rows">${uiRows}</ul>
         ${end}
         <p class="procx-ui-foot">${esc(c.fictive)}</p><span class="procx-scan"></span>
-      </figure>
+      </figure>${docSteps.length ? docVisuals(c, rows, tab) : ''}</div>
     </div>`;
   };
 

@@ -1,4 +1,6 @@
 // Fiches GeniKYC et GeniRisk : tableaux de traitement, un particulier (KYC) et une SARL (KYB).
+// docs : visuels des pièces de GeniKYC (pièces reçues ; pièce d’identité : image spécimen
+// public/assets/solutions/piece-identite-specimen.jpg ; extrait du registre du commerce stylisé).
 // Données fictives. Le principe de chaque étape est montré ; les réglages (pondérations,
 // indices de fraude, seuils) restent réservés aux démonstrations.
 // Ligne : [étape, module, ce qui est fait, résultat, état] ; état : ok, warn, high.
@@ -10,6 +12,9 @@ export default {
     decision: 'Décision', fictive: 'Données fictives',
     side: { pending: 'En attente', path: 'Parcours du dossier', factorsPath: 'Facteurs analysés', summary: 'Synthèse', steps: 'Étapes', factors: 'Facteurs', alerts: 'Points d’attention', high: 'Facteurs élevés', status: 'Statut', level: 'Niveau de risque' },
     status: { genikyc: { kyc: 'Dossier validé', kyb: 'Vigilance renforcée' }, genirisk: { kyc: 'Faible', kyb: 'Élevé' } },
+    docs: { specimen: 'Spécimen', note: 'Comparés à la source officielle', rcTitle: 'Extrait du registre du commerce', rcFields: ['N° du registre', 'Raison sociale', 'Forme juridique', 'Gérant'], rcForm: 'SARL',
+      idChecks: ['Cohérence de la pièce', 'Validité · source officielle'],
+      collect: { kyc: [['identity', 'Pièce d’identité'], ['pin', 'Justificatif de domicile'], ['finance', 'Justificatif de revenus']], kyb: [['document', 'Statuts'], ['building', 'Extrait du registre'], ['finance', 'NIF'], ['identity', 'Pièce du gérant'], ['user', 'Associés']] } },
     genikyc: {
       title: 'Contrôle documentaire et filtrage : un particulier, une SARL',
       intro: 'Le même circuit, adapté au client : les pièces sont contrôlées avant le filtrage, chaque personne concernée est filtrée, et l’analyste décide avec le motif tracé.',
@@ -53,6 +58,9 @@ export default {
     decision: 'Decision', fictive: 'Fictitious data',
     side: { pending: 'Pending', path: 'File processing', factorsPath: 'Factors analysed', summary: 'Summary', steps: 'Steps', factors: 'Factors', alerts: 'Points to review', high: 'High-risk factors', status: 'Status', level: 'Risk level' },
     status: { genikyc: { kyc: 'File approved', kyb: 'Enhanced due diligence' }, genirisk: { kyc: 'Low', kyb: 'High' } },
+    docs: { specimen: 'Specimen', note: 'Compared with the official source', rcTitle: 'Trade register extract', rcFields: ['Register no.', 'Company name', 'Legal form', 'Manager'], rcForm: 'Limited company',
+      idChecks: ['Document consistency', 'Validity · official source'],
+      collect: { kyc: [['identity', 'ID document'], ['pin', 'Proof of address'], ['finance', 'Proof of income']], kyb: [['document', 'Articles of association'], ['building', 'Register extract'], ['finance', 'NIF'], ['identity', 'Manager’s ID'], ['user', 'Shareholders']] } },
     genikyc: {
       title: 'Document checks and screening: an individual, a limited company',
       intro: 'The same circuit, adapted to the customer: documents are checked before screening, every person concerned is screened, and the analyst decides with the reason recorded.',
@@ -96,6 +104,9 @@ export default {
     decision: 'القرار', fictive: 'بيانات افتراضية',
     side: { pending: 'قيد الانتظار', path: 'مسار الملف', factorsPath: 'العوامل المحلَّلة', summary: 'الخلاصة', steps: 'المراحل', factors: 'العوامل', alerts: 'نقاط تستدعي الانتباه', high: 'عوامل مرتفعة المخاطر', status: 'الحالة', level: 'مستوى المخاطر' },
     status: { genikyc: { kyc: 'ملف معتمد', kyb: 'يقظة معزّزة' }, genirisk: { kyc: 'منخفض', kyb: 'مرتفع' } },
+    docs: { specimen: 'نموذج', note: 'مقارنة بالمصدر الرسمي', rcTitle: 'مستخرج السجل التجاري', rcFields: ['رقم السجل', 'التسمية', 'الشكل القانوني', 'المسيّر'], rcForm: 'ش.ذ.م.م',
+      idChecks: ['اتساق الوثيقة', 'الصلاحية · المصدر الرسمي'],
+      collect: { kyc: [['identity', 'وثيقة الهوية'], ['pin', 'إثبات الإقامة'], ['finance', 'إثبات الدخل']], kyb: [['document', 'القانون الأساسي'], ['building', 'مستخرج السجل'], ['finance', 'رقم التعريف الجبائي'], ['identity', 'هوية المسيّر'], ['user', 'الشركاء']] } },
     genikyc: {
       title: 'الفحص الوثائقي والتصفية: فرد وشركة ذات مسؤولية محدودة',
       intro: 'المسار نفسه مكيَّف حسب العميل: تُفحص الوثائق قبل التصفية، ويُصفّى كل شخص معنيّ، ويقرّر المحلل مع تسجيل السبب.',

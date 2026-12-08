@@ -633,6 +633,7 @@ initDemos(document);
         const fill = panel.querySelector('.procx-track i');
         const meter = panel.querySelector('.procx-meter');
         const ui = panel.querySelector('.procx-ui');
+        const docs = [...panel.querySelectorAll('.procx-doc')];
         const total = steps.length;
         let manual = false;
         const show = k => {
@@ -652,6 +653,7 @@ initDemos(document);
             meter.classList.remove('lvl-ok', 'lvl-warn', 'lvl-high');
             meter.classList.add(`lvl-${level}`);
           }
+          docs.forEach(doc => doc.classList.toggle('is-shown', Number(doc.dataset.for) === k));
           if (ui) { ui.classList.remove('is-scan'); void ui.offsetWidth; ui.classList.add('is-scan'); }
         };
         const restart = () => {

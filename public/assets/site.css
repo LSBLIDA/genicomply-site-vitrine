@@ -2918,11 +2918,75 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 .procx.is-acc .proc-panel.is-final .procx-final { background: rgb(255 255 255 / .09); }
 
 /* Tablette : une colonne. Mobile : onglets pleine largeur, texte des étapes sous le titre. */
+/* Visuels des pièces (GeniKYC) : pièces reçues, pièce d’identité (image spécimen), extrait du registre.
+   Mode interactif : carte flottante sur l’écran de dossier pendant son étape. Sinon : sous l’écran. */
+.procx-visual { position: relative; }
+.procx-doc { margin-block-start: 1rem; padding: .85rem .95rem 1rem; border-radius: 1.1rem; background: #fff; border: 1px solid rgb(22 58 51 / .1); box-shadow: 0 30px 60px -30px rgb(13 38 34 / .6), 0 2px 6px rgb(13 38 34 / .06); color: #163a33; }
+.procx-doc-head { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; margin-block-end: .75rem; }
+.procx-doc-head b { flex: 1; font-size: .9rem; }
+.procx-doc-mod { padding: .1rem .5rem; border-radius: 999px; background: #eef5f2; color: #0f6b55; font-size: .7rem; font-weight: 750; }
+.procx-doc .procx-res { font-size: .72rem; padding: .18rem .55rem; }
+.procx-ok { display: grid; place-items: center; inline-size: 1.15rem; block-size: 1.15rem; border-radius: 50%; background: #0f8a6f; color: #fff; font-style: normal; }
+.procx-ok .icon { inline-size: .7rem; block-size: .7rem; stroke-width: 3; }
+.procx-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem .6rem; }
+.procx-tiles li { display: grid; justify-items: center; align-content: start; gap: .45rem; text-align: center; font-size: .72rem; line-height: 1.3; font-weight: 650; color: #36574f; }
+.procx-paper { position: relative; display: grid; place-items: center; inline-size: 2.9rem; block-size: 3.6rem; border-radius: .45rem; background: linear-gradient(180deg, #fff, #f1f7f4); border: 1px solid rgb(22 58 51 / .15); box-shadow: 0 8px 16px -10px rgb(13 38 34 / .4); color: #0f6b55; }
+.procx-paper > .icon { inline-size: 1.3rem; block-size: 1.3rem; }
+.procx-paper .procx-ok { position: absolute; inset-block-start: -.45rem; inset-inline-end: -.5rem; box-shadow: 0 0 0 2px #fff; }
+.procx-card { position: relative; overflow: hidden; max-inline-size: 24rem; margin-inline: auto; border-radius: .7rem; border: 1px solid rgb(22 58 51 / .12); box-shadow: 0 10px 24px -14px rgb(13 38 34 / .45); }
+.procx-card img { display: block; inline-size: 100%; block-size: auto; }
+.procx-frame { position: absolute; inset: .4rem; pointer-events: none; --c: #0f8a6f; background:
+  linear-gradient(var(--c), var(--c)) top left / 1.1rem 2.5px no-repeat, linear-gradient(var(--c), var(--c)) top left / 2.5px 1.1rem no-repeat,
+  linear-gradient(var(--c), var(--c)) top right / 1.1rem 2.5px no-repeat, linear-gradient(var(--c), var(--c)) top right / 2.5px 1.1rem no-repeat,
+  linear-gradient(var(--c), var(--c)) bottom left / 1.1rem 2.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom left / 2.5px 1.1rem no-repeat,
+  linear-gradient(var(--c), var(--c)) bottom right / 1.1rem 2.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom right / 2.5px 1.1rem no-repeat; }
+.procx-tag { padding: .12rem .45rem; border-radius: .3rem; background: #a33224; color: #fff; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.procx-card .procx-tag { position: absolute; inset-block-end: .7rem; inset-inline-end: .7rem; box-shadow: 0 4px 10px -4px rgb(0 0 0 / .4); }
+.procx-docscan { position: absolute; inset-inline: 0; top: -2.4rem; block-size: 2.4rem; pointer-events: none; opacity: 0; background: linear-gradient(180deg, transparent, rgb(60 201 173 / .28)); border-block-end: 2px solid rgb(60 201 173 / .9); }
+.procx-checks { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.procx-checks li { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .65rem .25rem .3rem; border-radius: 999px; background: #e3f4ef; color: #0f6b55; font-size: .74rem; font-weight: 700; }
+.procx-checks .icon { inline-size: 1.05rem; block-size: 1.05rem; padding: .18rem; border-radius: 50%; background: #0f8a6f; color: #fff; stroke-width: 3; }
+.procx-rc { position: relative; overflow: hidden; padding: .7rem .85rem .45rem; border-radius: .6rem; background: #fffdf8; border: 1px solid rgb(22 58 51 / .15); box-shadow: 0 10px 24px -14px rgb(13 38 34 / .4); }
+.procx-rc-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-block-end: .5rem; margin-block-end: .2rem; border-block-end: 1px dashed rgb(22 58 51 / .22); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; }
+.procx-rc-top b { font-weight: 800; }
+.procx-rc dl { margin: 0; display: grid; }
+.procx-rc dl div { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr) 1.15rem; align-items: center; gap: .5rem; min-block-size: 2rem; border-block-end: 1px solid rgb(22 58 51 / .06); }
+.procx-rc dl div:last-child { border-block-end: 0; }
+.procx-rc dt { font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 700; color: #6b7f79; }
+.procx-rc dd { margin: 0; font-size: .8rem; font-weight: 700; }
+.procx-rc dd i { display: block; block-size: .45rem; inline-size: 72%; border-radius: 3px; background: #b8cbc4; }
+.procx-rc dl div:nth-child(2) dd i { inline-size: 58%; }
+.procx-rc dl div:nth-child(4) dd i { inline-size: 46%; }
+.procx-note { display: flex; align-items: center; gap: .4rem; margin: .75rem 0 0; font-size: .76rem; font-weight: 700; color: #0f6b55; }
+.procx-note .icon { inline-size: 1rem; block-size: 1rem; }
+
+/* Mode interactif : la carte flotte sur l’écran pendant son étape ; scan, puis coches. */
+.procx.is-acc .procx-doc { position: absolute; z-index: 2; margin: 0; inset-inline-start: -1.4rem; inset-block-end: -5.5rem; inline-size: min(21rem, 88%); opacity: 0; visibility: hidden; transform: translateY(18px) scale(.97); transition: opacity .4s ease, transform .55s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .55s; }
+.procx.is-acc .procx-doc.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity .4s ease, transform .55s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+.procx.is-acc .procx-doc.is-shown .procx-docscan { animation: procx-docscan 1.5s ease-in-out .35s 2 both; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li { animation: segx-row .45s cubic-bezier(.2, .8, .2, 1) both; }
+.procx.is-acc .procx-doc.is-shown .procx-ok, .procx.is-acc .procx-doc.is-shown .procx-checks li { animation: segx-pop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.procx.is-acc .procx-doc.is-shown .procx-note { animation: segx-fade .4s ease 2.8s both; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(2) { animation-delay: .12s; } .procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(3) { animation-delay: .24s; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(4) { animation-delay: .36s; } .procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(5) { animation-delay: .48s; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(1) .procx-ok { animation-delay: .7s; } .procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(2) .procx-ok { animation-delay: 1s; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(3) .procx-ok { animation-delay: 1.3s; } .procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(4) .procx-ok { animation-delay: 1.6s; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(5) .procx-ok { animation-delay: 1.9s; }
+.procx.is-acc .procx-doc.is-shown .procx-checks li:nth-child(1) { animation-delay: 1.9s; } .procx.is-acc .procx-doc.is-shown .procx-checks li:nth-child(2) { animation-delay: 2.6s; }
+.procx.is-acc .procx-doc.is-shown .procx-rc dl div:nth-child(1) .procx-ok { animation-delay: .9s; } .procx.is-acc .procx-doc.is-shown .procx-rc dl div:nth-child(2) .procx-ok { animation-delay: 1.4s; }
+.procx.is-acc .procx-doc.is-shown .procx-rc dl div:nth-child(4) .procx-ok { animation-delay: 1.9s; }
+.procx.is-auto .proc-panel:not(.is-manual) .procx-step.has-doc.is-current .procx-bar i { animation-duration: 5.4s; }
+/* Ordinateur : la carte du contrôle documentaire commence sous la ligne en cours de l’écran. */
+@media (min-width: 62.01rem) { .procx.is-acc .procx-doc.is-check { inset-block-start: 13.6rem; inset-block-end: auto; } }
+@keyframes procx-docscan { 0% { top: -2.4rem; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
 /* Tablette et mobile : une colonne ; l’écran de dossier passe sous le titre, avant les étapes. */
 @media (max-width: 62rem) {
   .procx-panel { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .procx-text { display: contents; }
-  .procx-ui { order: 1; margin-block-end: 1.3rem; }
+  .procx-visual { order: 1; margin-block-end: 1.3rem; }
+  .procx.is-acc .procx-visual:has(.procx-doc) { margin-block-end: 3.2rem; }
+  .procx.is-acc .procx-doc { inset-inline-start: .7rem; inset-block-end: -2.4rem; inline-size: min(21rem, calc(100% - 1.4rem)); }
   .procx-steps { order: 2; }
   .procx-decision { order: 3; }
 }
