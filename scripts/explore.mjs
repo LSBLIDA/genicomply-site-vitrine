@@ -194,7 +194,7 @@ export function segmentTable(locale, ctx = {}) {
   const panels = segs.map(([name, , items, p], i) => {
     const base = splitList(p.base), watch = splitList(p.vigilance);
     const mods = [...new Set(items.map(([, m]) => m).filter(m => names[m]))].map(m => m === 'geniscreen' ? 'genikyc' : m).filter(m => !ctx.enabled || ctx.enabled.has(m));
-    const modLinks = [...new Set(mods)].map(m => ctx.route ? `<a class="segx-mod" href="${ctx.route(locale, m)}${PROC_TAB[p.id] && processTabs[m]?.includes(PROC_TAB[p.id]) ? `#traitement-${PROC_TAB[p.id]}` : ''}"><bdi>${esc(names[m])}</bdi></a>` : `<span class="segx-mod"><bdi>${esc(names[m])}</bdi></span>`).join('');
+    const modLinks = [...new Set(mods)].map(m => ctx.route ? `<a class="segx-mod" href="${ctx.route(locale, m)}${PROC_TAB[p.id] && processTabs[m]?.includes(PROC_TAB[p.id]) ? `#traitement-${PROC_TAB[p.id]}` : ''}"><bdi>${esc(p.group === 'kyb' && m === 'genikyc' ? 'GeniKYB' : names[m])}</bdi></a>` : `<span class="segx-mod"><bdi>${esc(p.group === 'kyb' && m === 'genikyc' ? 'GeniKYB' : names[m])}</bdi></span>`).join('');
     const rows = [['document', g.profile[1], `<p>${esc(p.base)}</p>`], ['bell', g.profile[2], `<p>${esc(p.vigilance)}</p>`], ['layers', T.modules, `<p class="segx-mods">${modLinks}</p>`]];
     return `<div class="segx-panel${i ? '' : ' is-active'}" role="tabpanel" id="segx-${p.id}" aria-labelledby="segx-tab-${p.id}"${i ? ' hidden' : ''}>
       <div class="segx-text"><p class="segx-kicker">${esc(p.group ? g.groups[p.group] : 'KYB')}</p><h3>${esc(name)}</h3><p class="segx-dil"><span class="seg-dil">${esc(p.diligence)}</span></p>

@@ -710,7 +710,7 @@ initDemos(document);
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => select(tab));
       tab.addEventListener('keydown', e => {
-        const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!dir) return;
+        const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!dir || tab.parentElement.classList.contains('is-single')) return;
         e.preventDefault(); const rtl = document.dir === 'rtl' ? -1 : 1;
         select(tabs[(i + dir * rtl + tabs.length) % tabs.length], true);
       });
