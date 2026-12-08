@@ -59,6 +59,10 @@ export function route(locale, key, articleSlug) {
 }
 
 const label = (t, key) => t.ui[key] ?? t.pages[key]?.[0];
+// GeniKYC couvre aussi les entreprises sous le nom GeniKYB : la fiche affiche les deux noms (KYC / KYB).
+const productTitle = product => product.id === 'genikyc'
+  ? `<span lang="en" dir="ltr">GeniKYC</span> <span class="h1-pair" lang="en" dir="ltr">· GeniKYB</span>`
+  : esc(product.name);
 // Logo GENI COMPLY en vectoriel : le G (même tracé que l’icône du site) et le nom en Poppins, aux couleurs
 // du site (vert profond, turquoise), sans mention dessous (comme les leaders du secteur).
 // Le G s’allume comme un bouton : éteint (gris clair), le vert le remplit de gauche à droite, puis la coche
@@ -395,7 +399,7 @@ function productPage(site, t, locale, product) {
   const clm = clmText[locale][product.id];
   if (clm) {
     const hero = `<section class="page-hero product-hero clm-hero is-text"><div class="wrap">
-    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
+    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${productTitle(product)}</h1>
       ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="clm-lead">${esc(clm.lead)}</p><p>${esc(clm.text)}</p>
       <div class="actions">${badge(t, product)}<a class="button button-arrow" href="${route(locale, 'demo')}"><span class="arrow-dot" aria-hidden="true">${icon('arrow')}</span>${esc(t.ui.demo)}</a></div></div>
   </div></section>
@@ -421,7 +425,7 @@ function productPage(site, t, locale, product) {
     return hero + rest();
   }
   return `<section class="page-hero product-hero"><div class="wrap">
-    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${esc(product.name)}</h1>
+    <div class="page-hero-text"><p class="eyebrow">${esc(eyebrow)}</p><h1 dir="auto">${productTitle(product)}</h1>
       ${tagline(locale, product.id) ? `<p class="product-tagline">${esc(tagline(locale, product.id))}</p>` : ''}<p class="product-hero-sub">${esc(subtitle)}</p><p>${esc(intro)}</p>${listStrip(locale, product.id)}
       <div class="actions">${badge(t, product)}${link(locale, 'demo', t.ui.demo, 'button button-accent')}</div></div>
     <div class="product-visual">${productVisual(locale, product.id)}</div>

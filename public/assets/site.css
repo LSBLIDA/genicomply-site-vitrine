@@ -3104,3 +3104,5 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 @keyframes brand-g-glint { 0%, 80% { transform: translateX(0); } 100% { transform: translateX(330px); } }
 @keyframes brand-g-glint-now { from { transform: translateX(0); } to { transform: translateX(330px); } }
 @media (prefers-reduced-motion: reduce) { .brand-g-wipe, .brand-g-check, .brand-g-glint { animation: none !important; } }
+/* Fiche GeniKYC : second nom GeniKYB (entreprises), en turquoise. */
+.h1-pair { color: #0b9e86; }
