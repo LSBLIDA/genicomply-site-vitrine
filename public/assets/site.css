@@ -2453,6 +2453,21 @@ em.is-warn { background: #fbeed6; color: #9a6412; } em.is-high { background: #f8
 .seg-menu:has(.seg-sector[data-seg-sector="bank"].is-active) .seg-col-2 { display: none; }
 @media (max-width: 66rem) { .seg-menu .seg-sub { display: none; } .sectors .popover.seg-menu:has(.seg-sector[data-seg-sector="bank"].is-active) { grid-template-columns: minmax(0, 1fr); } }
 
+/* Menu Solutions « Par client » : KYC (personnes physiques) / KYB (personnes morales), textes courts. */
+.sectors .popover.seg-menu.is-clients { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+.seg-clients { list-style: none; margin: 0; padding: 0; display: grid; gap: .12rem; }
+.seg-clients .seg-group { padding: .75rem .7rem .25rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b7f79; }
+.seg-clients .seg-group:first-child { padding-block-start: .1rem; }
+.seg-clients .seg-group b { color: #0b9e86; font-weight: 800; }
+.seg-menu .seg-clients .seg-item { display: block; text-decoration: none; }
+.seg-base { margin: 0 0 .55rem; font-size: .9rem; font-weight: 600; color: #163a33; }
+.seg-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: 0 0 .5rem; }
+.seg-chips > span { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b7f79; margin-inline-end: .15rem; }
+.seg-menu .seg-chips a { display: inline-flex; min-block-size: 0; padding: .14rem .55rem; border-radius: 999px; background: #eef5f2; color: #0b6f5f; font-size: .74rem; font-weight: 700; text-decoration: none; }
+.seg-menu .seg-chips a:hover { background: #0b6f5f; color: #fff; }
+.seg-menu.is-clients .seg-profile { margin-block: .8rem .3rem; }
+@media (max-width: 66rem) { .sectors .popover.seg-menu.is-clients { grid-template-columns: minmax(0, 1fr); } }
+
 /* Menu Solutions : boutons des modules alignés (même largeur) */
 .seg-menu .seg-el { display: grid; grid-template-columns: minmax(0, 1fr) 10.2rem; align-items: center; }
 .seg-menu .seg-el .seg-tag { justify-content: space-between; inline-size: 100%; box-sizing: border-box; }

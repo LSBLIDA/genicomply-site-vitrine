@@ -9,7 +9,6 @@ import { references, productReferences, referenceGroups } from '../content/refer
 import { icon } from './icons.mjs';
 import { productVisual, uboSection } from './visuals.mjs';
 import { screenFlow, correspondentBlock } from './screen-flow.mjs';
-import { segmentGroup } from './segment-cases.mjs';
 import { processTables, processTabs } from './process-tables.mjs';
 import { homeKyc } from '../content/home-kyc.mjs';
 import { riskFlow } from './risk-flow.mjs';
@@ -25,7 +24,7 @@ import photoText from '../content/clm-photo.mjs';
 import { credit } from '../content/photo-credits.mjs';
 import glossaryText from '../content/glossary.mjs';
 import { hasBlocks, featureBlocks, tagline, listStrip } from './blocks.mjs';
-import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, segmentTable, withoutSource, sectorMatrix, sectorPages, segMenuText, segModules, sectorLabels, sectorOrder, sectorModules, moduleOrder, moduleFallback, kycShort, explorePages, profileCards, profileIntro, sectorReferences, sectorPower, hasSectorPower, diagnosticContent, tourContent, answersContent } from './explore.mjs';
+import { latestWatchCards, resourcesHero, solutionsContent, sovereigntyBand, sovereigntyTag, aboutContent, resourcesContent, menuText, sectorContent, segmentTable, withoutSource, sectorMatrix, sectorPages, segMenuText, sectorLabels, sectorOrder, sectorModules, moduleOrder, explorePages, profileCards, profileIntro, sectorReferences, sectorPower, hasSectorPower, diagnosticContent, tourContent, answersContent } from './explore.mjs';
 
 export const copy = { fr, en, ar };
 for (const [locale, t] of Object.entries(copy)) {
@@ -94,38 +93,38 @@ function header(site, t, locale, key, article) {
     </details>`;
     }
     if (id === 'solutions') {
-      // Un seul menu « Solutions » : par secteur (secteur → segment → solutions), ou par module.
-      const l = sectorLabels(locale), g = segMenuText(locale);
-      const tabs = { fr: ['Par secteur', 'Par module'], en: ['By sector', 'By module'], ar: ['حسب القطاع', 'حسب الوحدة'] }[locale];
+      // Un seul menu « Solutions » : par client (KYC · personnes physiques / KYB · personnes morales, comme
+      // la procédure KYC de l’instruction 04-2026), ou par module. Textes courts ; les pages par secteur
+      // restent accessibles par les pastilles « Secteurs » et par le lien « Secteurs d’activité ».
+      // Sur mobile, le panneau est masqué : chaque entrée est un lien vers le dossier traité (KYC ou KYB).
+      const l = sectorLabels(locale), g = segMenuText(locale), c = g.client;
       const enabled = new Map(site.products.filter(p => p.enabled).map(p => [p.id, p]));
       const aside = ([title, text], href, symbol) => `<a class="popover-feature" href="${href}"><span class="icon-box">${icon(symbol)}</span><span><b>${esc(title)}</b><small>${esc(text)}</small></span></a>`;
-      // Banques : segments regroupés (Retail, Corporate), puis les correspondants bancaires.
-      const subList = (sector, i) => `<ul class="seg-sub" data-seg-pane="${sector}"${i ? ' hidden' : ''}>${g.segments[sector].map(([name, , , prof], k, all) =>
-        `${prof?.group && prof.group !== all[k - 1]?.[3]?.group ? `<li class="seg-group"><span>${esc(g.groups[prof.group])}</span></li>` : ''}<li${prof?.group ? ' class="in-group"' : ''}><button type="button" class="seg-item seg-subitem${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`;
-      // Fiche du segment : diligence, base du dossier et points de vigilance (selon la politique interne).
-      const profile = (name, prof) => prof ? `<div class="seg-profile"><p class="seg-prof-head"><b>${esc(prof.group ? `${g.groups[prof.group]} · ${name}` : name)}</b><span class="seg-dil">${esc(prof.diligence)}</span></p>
-          <dl><div><dt>${esc(g.profile[1])}</dt><dd>${esc(prof.base)}</dd></div><div><dt>${esc(g.profile[2])}</dt><dd>${esc(prof.vigilance)}</dd></div></dl>
-          <p class="seg-policy">${esc(g.policy)}</p></div>` : '';
-      const anchor = (sector, prof, mod) => { const tab = sector === 'bank' && prof && ({ kyc: 'kyc', corporate: 'kyb' })[segmentGroup[prof.id]]; return tab && processTabs[mod]?.includes(tab) ? `#traitement-${tab}` : ''; };
-      const sectorsCol = children.map((sector, i) => `<li${sector === 'bank' ? ' class="has-sub"' : ''}><a class="seg-sector${i ? '' : ' is-active'}" href="${route(locale, sector)}" data-seg-sector="${sector}"${key === sector ? ' aria-current="page"' : ''}>${esc(t.sectors[sector][0])}${sector === 'bank' ? icon('chevron') : ''}</a>${sector === 'bank' ? subList(sector, i) : ''}</li>`).join('');
-      const segCol = children.filter(sector => sector !== 'bank').map(sector => `<ul class="seg-list" data-seg-pane="${sector}" hidden>${g.segments[sector].map(([name], k) =>
-        `<li><button type="button" class="seg-item${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`).join('');
-      const _unused = sector => (segModules[sector] || []).filter(id2 => enabled.has(id2)).map(id2 => { const p = enabled.get(id2);
-        return `<li><a href="${route(locale, id2)}"><bdi>${esc(p.name)}</bdi><small>${esc(translations[locale][id2][0])}</small>${p.status === 'upcoming' ? `<span class="seg-soon">${esc(g.soon)}</span>` : ''}</a></li>`; }).join('');
-      const solCol = children.map((sector, i) => g.segments[sector].map(([name, how, items, prof], k) => `<div class="seg-sol" data-seg-sol="${sector}-${k}"${i || k ? ' hidden' : ''}>
-          <a class="seg-how" href="${route(locale, sector)}">${esc(how)}${icon('arrow')}</a>${profile(name, prof)}
-          <ul class="seg-elements">${moduleOrder.map(mod => { const p = enabled.get(mod); if (!p) return ''; const pick = id => items.filter(([, m]) => m === id).map(([text]) => text); const own = mod === 'genikyc' && pick('geniscreen').length ? [...(pick('genikyc').length ? pick('genikyc') : [kycShort[locale]]), ...pick('geniscreen')] : pick(mod); const text = own.length ? own.join(' · ') : moduleFallback[locale][mod];
-            return `<li><a class="seg-el${p.status === 'upcoming' ? ' is-soon' : ''}" href="${route(locale, mod)}${anchor(sector, prof, mod)}"><span>${esc(text)}</span><span class="seg-tag${p.status === 'upcoming' ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${p.status === 'upcoming' ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`).join('')).join('');
+      const target = (grp, id2) => id2 === 'correspondants'
+        ? { href: `${route(locale, 'bank')}#segx-tab-correspondants`, label: c.see.detail, tab: '' }
+        : { href: `${route(locale, 'genikyc')}#traitement-${grp}`, label: c.see[grp], tab: grp };
+      const clientsCol = ['kyc', 'kyb'].map(grp => `<li class="seg-group"><span><b>${esc(c.groups[grp][0])}</b> · ${esc(c.groups[grp][1])}</span></li>${c.entries.filter(e => e[0] === grp).map(([, id2, name]) => {
+        const on = grp === c.entries[0][0] && id2 === c.entries[0][1];
+        return `<li><a class="seg-item seg-subitem${on ? ' is-active' : ''}" href="${target(grp, id2).href}" data-seg-item="${grp}-${id2}">${esc(name)}</a></li>`; }).join('')}`).join('');
+      const solCol = c.entries.map(([grp, id2, name, dil, base, sectors], k) => { const to = target(grp, id2);
+        return `<div class="seg-sol" data-seg-sol="${grp}-${id2}"${k ? ' hidden' : ''}>
+          <a class="seg-how" href="${to.href}">${esc(to.label)}${icon('arrow')}</a>
+          <div class="seg-profile"><p class="seg-prof-head"><b>${esc(name)}</b><span class="seg-dil">${esc(dil)}</span></p>
+            <p class="seg-base">${esc(base)}</p>
+            <p class="seg-chips"><span>${esc(c.sectors)}</span>${sectors.map(s2 => `<a href="${route(locale, s2)}">${esc(t.sectors[s2][0])}</a>`).join('')}</p>
+            <p class="seg-policy">${esc(c.policy)}</p></div>
+          <ul class="seg-elements">${moduleOrder.map(mod => { const p = enabled.get(mod); if (!p) return ''; const soon = p.status === 'upcoming';
+            const anchor = to.tab && processTabs[mod]?.includes(to.tab) ? `#traitement-${to.tab}` : '';
+            return `<li><a class="seg-el${soon ? ' is-soon' : ''}" href="${route(locale, mod)}${anchor}"><span>${esc(c.modules[mod])}</span><span class="seg-tag${soon ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${soon ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`; }).join('');
       const byModule = familyMembers(site).map(([family, products]) => `<div class="popover-group">
           <p class="popover-label">${esc(t.families[family][0])}</p>${products.map(productLink).join('')}</div>`).join('');
       return `<details class="nav-item solutions sectors" data-popover>
       <summary>${esc(t.ui.solutions)}${icon('chevron')}</summary>
-      <div class="popover seg-menu" data-seg-menu>
-        <div class="seg-tabs">${tabs.map((name, i) => `<button type="button" class="seg-tab${i ? '' : ' is-active'}" data-seg-view="${i ? 'module' : 'sector'}" aria-pressed="${i ? 'false' : 'true'}">${esc(name)}</button>`).join('')}</div>
-        <div class="seg-view" data-seg-view-pane="sector">
-        <div class="seg-col"><p class="seg-label">${esc(g.filter)}</p><ul class="seg-sectors">${sectorsCol}</ul>
+      <div class="popover seg-menu is-clients" data-seg-menu>
+        <div class="seg-tabs">${c.tabs.map((name, i) => `<button type="button" class="seg-tab${i ? '' : ' is-active'}" data-seg-view="${i ? 'module' : 'client'}" aria-pressed="${i ? 'false' : 'true'}">${esc(name)}</button>`).join('')}</div>
+        <div class="seg-view" data-seg-view-pane="client">
+        <div class="seg-col"><p class="seg-label">${esc(c.label)}</p><ul class="seg-clients">${clientsCol}</ul>
           <div class="seg-more">${aside(l.menuMatrix, `${route(locale, 'sectors')}#matrix`, 'grid')}${aside(l.menuDiag, route(locale, 'diagnostic'), 'chart')}</div></div>
-        <div class="seg-col seg-col-2"><p class="seg-label">${esc(g.segment)}</p>${segCol}</div>
         <div class="seg-col seg-panel"><p class="seg-label">${esc(g.solutions)}</p>${solCol}</div></div>
         <div class="seg-view seg-modules-view" data-seg-view-pane="module" hidden><div class="popover-items">${byModule}</div></div>
         <div class="seg-foot">${link(locale, 'sectors', t.pages.sectors[0], 'popover-index')}${link(locale, 'solutions', t.ui.allSolutions, 'popover-index')}</div></div>

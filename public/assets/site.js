@@ -457,10 +457,18 @@ initDemos(document);
       a.setAttribute('aria-pressed', String(a.classList.contains('is-active')));
       a.addEventListener('click', event => { event.preventDefault(); show(a.dataset.segSector); });
     }
+    // Entrées KYC / KYB : sur ordinateur, elles affichent leur panneau ; sur mobile, le panneau est
+    // masqué et elles restent des liens vers le dossier traité.
+    const wide = window.matchMedia('(min-width: 66.01rem)');
     for (const b of menu.querySelectorAll('[data-seg-item]')) {
-      b.addEventListener('click', () => show(b.dataset.segItem.split('-')[0], b.dataset.segItem));
+      if (b.tagName === 'A' && wide.matches) { b.setAttribute('role', 'button'); b.setAttribute('aria-pressed', String(b.classList.contains('is-active'))); }
+      b.addEventListener('click', event => {
+        if (b.tagName === 'A' && !wide.matches) return;
+        event.preventDefault();
+        show(b.dataset.segItem.split('-')[0], b.dataset.segItem);
+      });
     }
-    // Onglets « Par secteur » / « Par module »
+    // Onglets « Par client » / « Par module »
     for (const tab of menu.querySelectorAll('[data-seg-view]')) {
       tab.addEventListener('click', () => {
         for (const t of menu.querySelectorAll('[data-seg-view]')) { const on = t === tab; t.classList.toggle('is-active', on); t.setAttribute('aria-pressed', String(on)); }
@@ -601,6 +609,9 @@ initDemos(document);
         select(tabs[next], true);
       });
     });
+    // #segx-tab-correspondants (lien du menu Solutions) ouvre directement l'onglet du segment.
+    const fromHash = () => { const tab = tabs.find(t => t.id === decodeURIComponent(location.hash.slice(1))); if (tab) { select(tab); box.scrollIntoView({ block: 'start' }); } };
+    fromHash(); window.addEventListener('hashchange', fromHash);
     const stage = box.querySelector('.segx-stage');
     if (canWatch && stage) onVisible(stage, () => { seen = true; const p = box.querySelector('.segx-panel.is-active'); if (p) replay(p); });
     else for (const p of box.querySelectorAll('.segx-panel')) p.classList.add('is-in');

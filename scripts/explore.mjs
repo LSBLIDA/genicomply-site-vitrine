@@ -2,7 +2,7 @@
 // et bas de fiche produit. Le HTML fonctionne sans JavaScript (tout est affiché) ; site.js
 // ajoute le calcul du diagnostic, la navigation pas à pas et la recherche.
 import { processTabs } from '../content/process-cases.mjs';
-const PROC_TAB = { particuliers: 'kyc', occasionnels: 'kyc', independants: 'kyb', societes: 'kyb', associations: 'kyb' };
+const PROC_TAB = { particuliers: 'kyc', occasionnels: 'kyc', independants: 'kyc', societes: 'kyb', associations: 'kyb' };
 import text from '../content/explore.mjs';
 import { icon } from './icons.mjs';
 import { blockVisual } from './blocks.mjs';
@@ -185,7 +185,6 @@ const SEGMENT_TABLE = {
     segment: 'الشريحة', choose: 'اختر شريحة', file: 'الملف', checked: 'مُتحقَّق منه', watched: 'تحت المراقبة', controls: 'التحققات', modules: 'وحدات GENI', compare: 'مقارنة الشرائح الست', fiche: 'عرض في صفحة GeniKYC' }
 };
 const splitList = text => text.split(/[،,]\s*/).map(x => x.trim()).filter(Boolean).map(x => x.charAt(0).toUpperCase() + x.slice(1));
-const SEG_GROUP_TAB = { independants: 'corporate', societes: 'corporate', associations: 'corporate', correspondants: 'correspondants' };
 export function segmentTable(locale, ctx = {}) {
   const g = sectorText[locale].segMenu, T = SEGMENT_TABLE[locale];
   const segs = g.segments.bank.filter(s => s[3]);
