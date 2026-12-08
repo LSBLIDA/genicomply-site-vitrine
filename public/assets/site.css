@@ -2787,3 +2787,269 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 .hero-latest li > span:last-child { grid-column: 1 / -1; color: white; font-size: .92rem; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .latest-cards h3 { color: #1a2733; }
 .latest-cards h3:not(:has(a)) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ------------------------------------------------------------------
+   Fiches GeniKYC et GeniRisk : traitement d’un particulier (KYC) et d’une SARL (KYB).
+   Même modèle que l’explorateur des segments (page Banques) : cadre clair, onglets,
+   étapes à icône qui avancent seules (barre de progression), écran de dossier sombre
+   synchronisé, décision à la fin. Sans JS ou mouvement réduit : tout est affiché.
+   ------------------------------------------------------------------ */
+.procx { padding: clamp(1.4rem, 3.5vw, 2.6rem); border-radius: 1.6rem; background: linear-gradient(180deg, #f3f8f6 0%, #fbfaf6 100%); border: 1px solid rgb(22 58 51 / .08); }
+.procx-head { max-inline-size: 48rem; margin-block-end: 1.6rem; }
+.procx-head h2 { margin: .5rem 0 .6rem; }
+.procx-head > p:last-child { color: #4f6a64; margin: 0; }
+.procx-tabs { display: flex; gap: .45rem; inline-size: fit-content; max-inline-size: 100%; padding: .35rem; margin-block-end: 1.8rem; border-radius: 1.1rem; background: #fff; border: 1px solid rgb(22 58 51 / .1); }
+.procx-tab { display: grid; gap: .1rem; text-align: start; border: 0; border-radius: .8rem; padding: .6rem 1.15rem; background: transparent; color: #36574f; font: inherit; cursor: pointer; transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+.procx-tab small { font-size: .66rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: #7b8f89; transition: color .25s ease; }
+.procx-tab span { font-weight: 650; font-size: .95rem; }
+.procx-tab:hover { background: #eef5f2; color: #0f6b55; }
+.procx-tab.is-active { background: #163a33; color: #fff; box-shadow: 0 6px 18px rgb(22 58 51 / .22); }
+.procx-tab.is-active small { color: #8fe0c8; }
+.procx-tab:focus-visible { outline: 2px solid #0f6b55; outline-offset: 2px; }
+.proc-cases.is-ready .proc-panel:not(.is-active) { display: none; }
+.proc-cases:not(.is-ready) .proc-panel + .proc-panel { margin-block-start: 2.6rem; }
+.procx-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.4rem, 4vw, 3.2rem); align-items: start; }
+
+/* Colonne de gauche : les étapes */
+.procx-kicker { margin: 0; font-size: .74rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #0f8a6f; }
+.procx-text h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: .3rem 0 .35rem; color: #163a33; }
+.procx-meta { margin: 0 0 1.1rem; font-size: .85rem; color: #6b7f79; }
+.procx-meta bdi { font-weight: 700; color: #0f6b55; }
+.procx-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.procx-step { position: relative; border-radius: 1rem; border: 1px solid transparent; transition: background .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.procx-step + .procx-step { border-block-start-color: rgb(22 58 51 / .1); border-start-start-radius: 0; border-start-end-radius: 0; }
+.procx-step-head { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .9rem; align-items: center; padding: .8rem .9rem; border-radius: 1rem; }
+.procx-ico { inline-size: 2.6rem; block-size: 2.6rem; border-radius: .8rem; display: grid; place-items: center; background: #e3f4ef; color: #0f6b55; transition: background .3s ease, color .3s ease; }
+.procx-ico .icon { inline-size: 1.2rem; block-size: 1.2rem; }
+.procx-step.is-warn .procx-ico { background: #fdf1d6; color: #8a5a00; }
+.procx-step.is-high .procx-ico { background: #fbe2df; color: #a33224; }
+.procx-step-t { display: grid; gap: .12rem; min-inline-size: 0; }
+.procx-step-t small { font-size: .68rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #6b7f79; }
+.procx-step-t b { font-size: 1.02rem; color: #163a33; transition: color .25s ease; }
+.procx-step-body { padding-block: 0 1rem; padding-inline: calc(.9rem + 2.6rem + .9rem) .9rem; }
+.procx-step-body p { margin: 0 0 .6rem; color: #36574f; line-height: 1.55; }
+.procx-res { display: inline-block; padding: .25rem .7rem; border-radius: 999px; font-size: .8rem; font-weight: 700; line-height: 1.3; }
+.procx-res.is-ok { background: #e3f4ef; color: #0f6b55; }
+.procx-res.is-warn { background: #fdf1d6; color: #8a5a00; }
+.procx-res.is-high { background: #fbe2df; color: #a33224; }
+.procx-bar { display: none; position: absolute; inset-inline: .9rem; inset-block-end: .45rem; block-size: 3px; border-radius: 3px; overflow: hidden; background: #e2ece8; }
+.procx-bar i { display: block; block-size: 100%; background: linear-gradient(90deg, #3cc9ad, #0f8a6f); transform-origin: 0 50%; transform: scaleX(0); }
+[dir="rtl"] .procx-bar i { transform-origin: 100% 50%; background: linear-gradient(270deg, #3cc9ad, #0f8a6f); }
+.procx-decision { position: relative; display: flex; gap: .7rem; align-items: flex-start; margin: 1rem 0 0; padding: .95rem 1rem 1.1rem; border-radius: 1rem; font-size: .95rem; color: #163a33; border: 1px solid transparent; transition: box-shadow .3s ease, border-color .3s ease; }
+.procx-decision > .icon { flex: none; inline-size: 1.2rem; block-size: 1.2rem; margin-block-start: .15rem; }
+.procx-decision.is-ok { background: #eef8f4; } .procx-decision.is-ok > .icon { color: #0f8a6f; }
+.procx-decision.is-warn { background: #fdf6e7; } .procx-decision.is-warn > .icon { color: #b07a10; }
+.procx-decision.is-high { background: #fcefed; } .procx-decision.is-high > .icon { color: #c0392b; }
+
+/* Mode interactif (JS, sans mouvement réduit) : une étape ouverte à la fois, avancement automatique. */
+.procx.is-acc .procx-step-head { cursor: pointer; }
+.procx.is-acc .procx-step-head:hover .procx-step-t b { color: #0f6b55; }
+.procx.is-acc .procx-step-head:focus-visible { outline: 2px solid #0f6b55; outline-offset: 2px; }
+.procx.is-acc .procx-step:not(.is-current) .procx-step-body { display: none; }
+.procx.is-acc .procx-step:not(.is-current) .procx-step-t b { color: #4f6a64; }
+.procx.is-acc .procx-step:not(.is-current):not(.is-done) .procx-ico { background: #edf1ef; color: #93a49f; }
+.procx.is-acc .procx-step.is-current { background: #fff; border-color: rgb(22 58 51 / .1); border-radius: 1rem; box-shadow: 0 16px 36px -24px rgb(13 38 34 / .5); }
+.procx.is-acc .procx-step.is-current + .procx-step { border-block-start-color: transparent; }
+.procx.is-acc .procx-step.is-current .procx-ico { background: #163a33; color: #8fe0c8; }
+.procx.is-acc .procx-step.is-current .procx-step-body { animation: segx-row .45s cubic-bezier(.2, .8, .2, 1) both; }
+.procx.is-acc .procx-step.is-current .procx-step-body p { color: #163a33; }
+.procx.is-auto .proc-panel:not(.is-manual) .procx-step.is-current .procx-bar,
+.procx.is-auto .proc-panel:not(.is-manual) .procx-decision.is-current .procx-bar { display: block; }
+.procx.is-auto .proc-panel:not(.is-manual) .procx-step.is-current .procx-bar i { animation: procx-run 3.8s linear both; }
+.procx.is-auto .proc-panel:not(.is-manual) .procx-decision.is-current .procx-bar i { animation: procx-run 5s linear both; }
+.proc-cases.is-off .procx-bar i, .procx-panel.is-hold .procx-bar i { animation-play-state: paused !important; }
+.procx.is-acc .procx-decision.is-current { border-color: rgb(22 58 51 / .12); box-shadow: 0 16px 36px -24px rgb(13 38 34 / .5); animation: segx-pop .4s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes procx-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Colonne de droite : l’écran de dossier (même fiche que l’explorateur des segments) */
+.procx-ui { position: relative; overflow: hidden; margin: 0; padding: 1.3rem 1.3rem 1.1rem; border-radius: 1.3rem; color: #e8f3ef; background: radial-gradient(120% 90% at 100% 0%, #1f5a4c 0%, #12352e 45%, #0d2622 100%); box-shadow: 0 24px 60px -24px rgb(13 38 34 / .55), inset 0 1px 0 rgb(255 255 255 / .06); }
+.procx-ui-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; padding-block-end: .9rem; border-block-end: 1px solid rgb(255 255 255 / .1); }
+.procx-ui-head b { flex: 1; font-size: 1rem; color: #fff; }
+.procx-live { display: inline-flex; align-items: center; gap: .4rem; font-size: .68rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #9fb8b1; }
+.procx-live i { inline-size: .5rem; block-size: .5rem; border-radius: 50%; background: #3cc9ad; animation: segx-pulse 2s ease-out infinite; }
+.procx-ui-chip { padding: .15rem .6rem; border-radius: 999px; background: rgb(143 224 200 / .16); color: #8fe0c8; font-size: .74rem; font-weight: 750; }
+.procx-progress { display: grid; grid-template-columns: 1fr auto; gap: .35rem .6rem; margin: 1rem 0 .7rem; font-size: .78rem; color: #9fb8b1; }
+.procx-progress b { color: #fff; font-variant-numeric: tabular-nums; }
+.procx-track { grid-column: 1 / -1; block-size: 6px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / .1); }
+.procx-track i { display: block; block-size: 100%; border-radius: 3px; background: #3cc9ad; transform-origin: 0 50%; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+[dir="rtl"] .procx-track i { transform-origin: 100% 50%; }
+.procx-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.procx-rows li, .procx-final { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .6rem; padding: .5rem .65rem; border-radius: .65rem; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .06); font-size: .86rem; transition: background .3s ease, border-color .3s ease, opacity .3s ease; }
+.procx-tick { inline-size: 1.3rem; block-size: 1.3rem; border-radius: 50%; display: grid; place-items: center; background: #3cc9ad; color: #0d2622; font-size: .78rem; font-weight: 800; line-height: 1; }
+.procx-tick .icon { inline-size: .8rem; block-size: .8rem; }
+.procx-rows li.is-warn .procx-tick, .procx-final.is-warn .procx-tick { background: #f2b33d; }
+.procx-rows li.is-high .procx-tick, .procx-final.is-high .procx-tick { background: #ef7b6a; color: #2a0d09; }
+.procx-rows em, .procx-final em, .procx-level em { font-style: normal; font-size: .7rem; font-weight: 700; padding: .12rem .5rem; border-radius: 999px; white-space: nowrap; }
+.procx-ui em.is-ok, .procx-level .l-ok { background: rgb(60 201 173 / .16); color: #8fe0c8; }
+.procx-ui em.is-warn, .procx-level .l-warn { background: rgb(242 179 61 / .16); color: #f6cd7a; }
+.procx-ui em.is-high, .procx-level .l-high { background: rgb(239 123 106 / .18); color: #f7aa9d; }
+.procx-ui .procx-wait { display: none; background: rgb(255 255 255 / .08); color: #9fb8b1; }
+.procx-final.is-ok { border-color: rgb(60 201 173 / .3); }
+.procx-final.is-warn { border-color: rgb(242 179 61 / .35); }
+.procx-final.is-high { border-color: rgb(239 123 106 / .35); }
+.procx-final > span:not(.procx-tick) { font-weight: 700; color: #fff; }
+.procx-ui-label { margin: 1rem 0 .45rem; font-size: .68rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #9fb8b1; }
+.procx-meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .9rem; padding: .75rem .8rem; border-radius: .65rem; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .06); }
+.procx-scale { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.procx-scale i { block-size: 8px; border-radius: 4px; background: #3cc9ad; opacity: .3; transition: opacity .4s ease; }
+.procx-scale i:nth-child(2) { background: #f2b33d; }
+.procx-scale i:nth-child(3) { background: #ef7b6a; }
+.procx-marker { position: absolute; inset-block-start: 50%; inset-inline-start: 16.67%; inline-size: 14px; block-size: 14px; margin-block-start: -7px; margin-inline-start: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #12352e, 0 0 0 5px rgb(255 255 255 / .22); transition: inset-inline-start .8s cubic-bezier(.3, 1.3, .5, 1); }
+.procx-meter.lvl-warn .procx-marker { inset-inline-start: 50%; }
+.procx-meter.lvl-high .procx-marker { inset-inline-start: 83.33%; }
+.procx-meter.lvl-ok .procx-scale i:nth-child(1), .procx-meter.lvl-warn .procx-scale i:nth-child(2), .procx-meter.lvl-high .procx-scale i:nth-child(3) { opacity: 1; }
+.procx-level em { display: none; font-size: .8rem; padding: .2rem .65rem; }
+.procx-meter.lvl-ok .l-ok, .procx-meter.lvl-warn .l-warn, .procx-meter.lvl-high .l-high { display: inline-block; animation: segx-pop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.procx-ui-foot { margin: .9rem 0 0; font-size: .74rem; font-style: italic; color: #9fb8b1; }
+.procx-scan { position: absolute; inset-inline: 0; inset-block-start: -30%; block-size: 30%; pointer-events: none; background: linear-gradient(180deg, transparent, rgb(60 201 173 / .14), transparent); opacity: 0; }
+.procx-ui.is-scan .procx-scan { animation: segx-scan 1.5s ease-in-out both; }
+
+/* Écran en mode interactif : lignes à venir « en attente », ligne en cours surlignée. */
+.procx.is-acc .procx-rows li:not(.is-on), .procx.is-acc .proc-panel:not(.is-final) .procx-final { opacity: .45; }
+.procx.is-acc .procx-rows li:not(.is-on) .procx-tick, .procx.is-acc .proc-panel:not(.is-final) .procx-final .procx-tick { background: transparent; color: transparent; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .28); }
+.procx.is-acc .procx-rows li:not(.is-on) em:not(.procx-wait), .procx.is-acc .proc-panel:not(.is-final) .procx-final > span:not(.procx-tick) { visibility: hidden; }
+.procx.is-acc .procx-rows li:not(.is-on) em:not(.procx-wait) { display: none; }
+.procx.is-acc .procx-rows li:not(.is-on) .procx-wait, .procx.is-acc .proc-panel:not(.is-final) .procx-final .procx-wait { display: inline-block; }
+.procx.is-acc .procx-rows li.is-on .procx-tick, .procx.is-acc .proc-panel.is-final .procx-final .procx-tick { animation: segx-pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+.procx.is-acc .procx-rows li.is-on em:not(.procx-wait), .procx.is-acc .proc-panel.is-final .procx-final > span { animation: segx-fade .4s ease .12s both; }
+.procx.is-acc .procx-rows li.is-current { background: rgb(60 201 173 / .12); border-color: rgb(60 201 173 / .45); }
+.procx.is-acc .procx-rows li.is-current.is-warn { background: rgb(242 179 61 / .12); border-color: rgb(242 179 61 / .45); }
+.procx.is-acc .procx-rows li.is-current.is-high { background: rgb(239 123 106 / .14); border-color: rgb(239 123 106 / .5); }
+.procx.is-acc .proc-panel.is-final .procx-final { background: rgb(255 255 255 / .09); }
+
+/* Tablette : une colonne. Mobile : onglets pleine largeur, texte des étapes sous le titre. */
+/* Visuels des pièces (GeniKYC) : pièces reçues, pièce d’identité (image spécimen), extrait du registre.
+   Mode interactif : carte flottante sur l’écran de dossier pendant son étape. Sinon : sous l’écran. */
+.procx-visual { position: relative; }
+.procx-doc { margin-block-start: 1rem; padding: .85rem .95rem 1rem; border-radius: 1.1rem; background: #fff; border: 1px solid rgb(22 58 51 / .1); box-shadow: 0 30px 60px -30px rgb(13 38 34 / .6), 0 2px 6px rgb(13 38 34 / .06); color: #163a33; }
+.procx-doc-head { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; margin-block-end: .75rem; }
+.procx-doc-head b { flex: 1; font-size: .9rem; }
+.procx-doc-mod { padding: .1rem .5rem; border-radius: 999px; background: #eef5f2; color: #0f6b55; font-size: .7rem; font-weight: 750; }
+.procx-doc .procx-res { font-size: .72rem; padding: .18rem .55rem; }
+.procx-ok { display: grid; place-items: center; inline-size: 1.15rem; block-size: 1.15rem; border-radius: 50%; background: #0f8a6f; color: #fff; font-style: normal; }
+.procx-ok .icon { inline-size: .7rem; block-size: .7rem; stroke-width: 3; }
+.procx-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem .6rem; }
+.procx-tiles li { display: grid; justify-items: center; align-content: start; gap: .45rem; text-align: center; font-size: .72rem; line-height: 1.3; font-weight: 650; color: #36574f; }
+.procx-paper { position: relative; display: grid; place-items: center; inline-size: 2.9rem; block-size: 3.6rem; border-radius: .45rem; background: linear-gradient(180deg, #fff, #f1f7f4); border: 1px solid rgb(22 58 51 / .15); box-shadow: 0 8px 16px -10px rgb(13 38 34 / .4); color: #0f6b55; }
+.procx-paper > .icon { inline-size: 1.3rem; block-size: 1.3rem; }
+.procx-paper .procx-ok { position: absolute; inset-block-start: -.45rem; inset-inline-end: -.5rem; box-shadow: 0 0 0 2px #fff; }
+.procx-card { position: relative; overflow: hidden; max-inline-size: 24rem; margin-inline: auto; border-radius: .7rem; border: 1px solid rgb(22 58 51 / .12); box-shadow: 0 10px 24px -14px rgb(13 38 34 / .45); }
+.procx-card img { display: block; inline-size: 100%; block-size: auto; }
+.procx-frame { position: absolute; inset: .4rem; pointer-events: none; --c: #0f8a6f; background:
+  linear-gradient(var(--c), var(--c)) top left / 1.1rem 2.5px no-repeat, linear-gradient(var(--c), var(--c)) top left / 2.5px 1.1rem no-repeat,
+  linear-gradient(var(--c), var(--c)) top right / 1.1rem 2.5px no-repeat, linear-gradient(var(--c), var(--c)) top right / 2.5px 1.1rem no-repeat,
+  linear-gradient(var(--c), var(--c)) bottom left / 1.1rem 2.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom left / 2.5px 1.1rem no-repeat,
+  linear-gradient(var(--c), var(--c)) bottom right / 1.1rem 2.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom right / 2.5px 1.1rem no-repeat; }
+.procx-tag { padding: .12rem .45rem; border-radius: .3rem; background: #a33224; color: #fff; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.procx-card .procx-tag { position: absolute; inset-block-end: .7rem; inset-inline-start: .7rem; box-shadow: 0 4px 10px -4px rgb(0 0 0 / .4); }
+.procx-docscan { position: absolute; inset-inline: 0; top: -2.4rem; block-size: 2.4rem; pointer-events: none; opacity: 0; background: linear-gradient(180deg, transparent, rgb(60 201 173 / .28)); border-block-end: 2px solid rgb(60 201 173 / .9); }
+.procx-checks { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.procx-checks li { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .65rem .25rem .3rem; border-radius: 999px; background: #e3f4ef; color: #0f6b55; font-size: .74rem; font-weight: 700; }
+.procx-checks .icon { inline-size: 1.05rem; block-size: 1.05rem; padding: .18rem; border-radius: 50%; background: #0f8a6f; color: #fff; stroke-width: 3; }
+.procx-rc { position: relative; overflow: hidden; padding: .7rem .85rem .45rem; border-radius: .6rem; background: #fffdf8; border: 1px solid rgb(22 58 51 / .15); box-shadow: 0 10px 24px -14px rgb(13 38 34 / .4); }
+.procx-rc-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-block-end: .5rem; margin-block-end: .2rem; border-block-end: 1px dashed rgb(22 58 51 / .22); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; }
+.procx-rc-top b { font-weight: 800; }
+.procx-rc dl { margin: 0; display: grid; }
+.procx-rc dl div { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr) 1.15rem; align-items: center; gap: .5rem; min-block-size: 2rem; border-block-end: 1px solid rgb(22 58 51 / .06); }
+.procx-rc dl div:last-child { border-block-end: 0; }
+.procx-rc dt { font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 700; color: #6b7f79; }
+.procx-rc dd { margin: 0; font-size: .8rem; font-weight: 700; }
+.procx-rc dd i { display: block; block-size: .45rem; inline-size: 72%; border-radius: 3px; background: #b8cbc4; }
+.procx-rc dl div:nth-child(2) dd i { inline-size: 58%; }
+.procx-rc dl div:nth-child(4) dd i { inline-size: 46%; }
+.procx-note { display: flex; align-items: center; gap: .4rem; margin: .75rem 0 0; font-size: .76rem; font-weight: 700; color: #0f6b55; }
+.procx-note .icon { inline-size: 1rem; block-size: 1rem; }
+
+/* Mode interactif : la carte flotte sur l’écran pendant son étape ; scan, puis coches. */
+.procx.is-acc .procx-doc { position: absolute; z-index: 2; margin: 0; inset-inline-start: -1.4rem; inset-block-end: -5.5rem; inline-size: min(21rem, 88%); opacity: 0; visibility: hidden; transform: translateY(18px) scale(.97); transition: opacity .4s ease, transform .55s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .55s; }
+.procx.is-acc .procx-doc.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity .4s ease, transform .55s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+.procx.is-acc .procx-doc.is-shown .procx-docscan { animation: procx-docscan 1.5s ease-in-out .35s 2 both; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li { animation: segx-row .45s cubic-bezier(.2, .8, .2, 1) both; }
+.procx.is-acc .procx-doc.is-shown .procx-ok, .procx.is-acc .procx-doc.is-shown .procx-checks li { animation: segx-pop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.procx.is-acc .procx-doc.is-shown .procx-note { animation: segx-fade .4s ease 2.8s both; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(2) { animation-delay: .12s; } .procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(3) { animation-delay: .24s; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(4) { animation-delay: .36s; } .procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(5) { animation-delay: .48s; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(1) .procx-ok { animation-delay: .7s; } .procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(2) .procx-ok { animation-delay: 1s; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(3) .procx-ok { animation-delay: 1.3s; } .procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(4) .procx-ok { animation-delay: 1.6s; }
+.procx.is-acc .procx-doc.is-shown .procx-tiles li:nth-child(5) .procx-ok { animation-delay: 1.9s; }
+.procx.is-acc .procx-doc.is-shown .procx-checks li:nth-child(1) { animation-delay: 1.9s; } .procx.is-acc .procx-doc.is-shown .procx-checks li:nth-child(2) { animation-delay: 2.6s; }
+.procx.is-acc .procx-doc.is-shown .procx-rc dl div:nth-child(1) .procx-ok { animation-delay: .9s; } .procx.is-acc .procx-doc.is-shown .procx-rc dl div:nth-child(2) .procx-ok { animation-delay: 1.4s; }
+.procx.is-acc .procx-doc.is-shown .procx-rc dl div:nth-child(4) .procx-ok { animation-delay: 1.9s; }
+.procx.is-auto .proc-panel:not(.is-manual) .procx-step.has-doc.is-current .procx-bar i { animation-duration: 5.4s; }
+/* Pièce d’identité annotée : flèches vers Nom, Prénom, Date de naissance, N° du document, Date d’expiration.
+   La carte occupe les 2/3 de la boîte, les libellés le dernier tiers ; le SVG couvre la boîte (570 × 263). */
+.procx-anno { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); max-inline-size: 36rem; margin-inline: auto; }
+.procx-anno .procx-card { max-inline-size: none; margin: 0; }
+.procx-anno-lines { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
+.procx-anno-lines .halo { fill: none; stroke: #fff; stroke-width: 4.5; stroke-opacity: .9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.procx-anno-lines .ln { fill: none; stroke: #0f8a6f; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.procx-anno-lines marker path { fill: #0f8a6f; }
+.procx-anno-lines circle { fill: #0f8a6f; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.procx-anno-labels { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; pointer-events: none; }
+.procx-anno-labels li { position: absolute; left: 70.2%; transform: translateY(-50%); max-inline-size: 29.5%; padding: .14rem .5rem; border-radius: 999px; background: #e3f4ef; border: 1px solid rgb(15 138 111 / .25); color: #0f6b55; font-size: .68rem; font-weight: 750; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.procx-anno-labels .is-short { display: none; }
+.procx-anno-labels li:nth-child(1) { top: 19.77%; } .procx-anno-labels li:nth-child(2) { top: 34.22%; } .procx-anno-labels li:nth-child(3) { top: 48.67%; }
+.procx-anno-labels li:nth-child(4) { top: 63.12%; } .procx-anno-labels li:nth-child(5) { top: 81.37%; }
+.procx.is-acc .procx-doc.has-anno { inline-size: min(29rem, calc(100% + 1.4rem)); }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g { animation: segx-fade .25s ease both; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines .ln { stroke-dasharray: 1; animation: procx-draw .45s ease-out both; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-labels li { animation: segx-pop .35s cubic-bezier(.3, 1.5, .5, 1) both; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(2), .procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(2) .ln, .procx.is-acc .procx-doc.is-shown .procx-anno-labels li:nth-child(1) { animation-delay: 1s; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(3), .procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(3) .ln, .procx.is-acc .procx-doc.is-shown .procx-anno-labels li:nth-child(2) { animation-delay: 1.3s; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(4), .procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(4) .ln, .procx.is-acc .procx-doc.is-shown .procx-anno-labels li:nth-child(3) { animation-delay: 1.6s; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(5), .procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(5) .ln, .procx.is-acc .procx-doc.is-shown .procx-anno-labels li:nth-child(4) { animation-delay: 1.9s; }
+.procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(6), .procx.is-acc .procx-doc.is-shown .procx-anno-lines g:nth-child(6) .ln, .procx.is-acc .procx-doc.is-shown .procx-anno-labels li:nth-child(5) { animation-delay: 2.2s; }
+.procx.is-acc .procx-doc.is-shown.has-anno .procx-docscan { animation-iteration-count: 1; }
+.procx.is-acc .procx-doc.is-shown.has-anno .procx-checks li:nth-child(1) { animation-delay: 2.7s; }
+.procx.is-acc .procx-doc.is-shown.has-anno .procx-checks li:nth-child(2) { animation-delay: 3.1s; }
+@keyframes procx-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* La pièce d’identité bouge : elle arrive inclinée (présentée à la caméra), un reflet la traverse,
+   puis elle flotte légèrement. Flèches et libellés bougent avec elle (même boîte). */
+.procx-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 32%, rgb(255 255 255 / .6) 47%, transparent 62%); transform: translateX(-130%); }
+.procx.is-acc .procx-doc.is-shown .procx-anno { transform-origin: 45% 60%; animation: procx-present .95s cubic-bezier(.2, .8, .2, 1) .05s both, procx-float 4.2s ease-in-out 1s infinite alternate; }
+.procx.is-acc .procx-doc.is-shown .procx-anno .procx-card::after { animation: procx-glint 1.3s ease-in-out .75s both; }
+@keyframes procx-present { from { opacity: 0; transform: perspective(900px) rotateY(-26deg) rotateX(12deg) translateY(18px) scale(.9); } to { opacity: 1; transform: perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1); } }
+@keyframes procx-float { from { transform: perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0); } to { transform: perspective(900px) rotateY(-6deg) rotateX(3deg) translateY(-5px); } }
+@keyframes procx-glint { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+/* Ordinateur : la carte du contrôle documentaire commence sous la ligne en cours de l’écran. */
+@media (min-width: 62.01rem) { .procx.is-acc .procx-doc.is-check { inset-block-start: 13.6rem; inset-block-end: auto; } }
+@keyframes procx-docscan { 0% { top: -2.4rem; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+/* Tablette et mobile : une colonne ; l’écran de dossier passe sous le titre, avant les étapes. */
+@media (max-width: 62rem) {
+  .procx-panel { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .procx-text { display: contents; }
+  .procx-visual { order: 1; margin-block-end: 1.3rem; }
+  .procx.is-acc .procx-visual:has(.procx-doc) { margin-block-end: 3.2rem; }
+  .procx.is-acc .procx-doc { inset-inline-start: .7rem; inset-block-end: -2.4rem; inline-size: min(21rem, calc(100% - 1.4rem)); }
+  .procx-steps { order: 2; }
+  .procx-decision { order: 3; }
+}
+@media (max-width: 40rem) {
+  .procx-tabs { inline-size: auto; }
+  .procx-tab { flex: 1; padding: .55rem .8rem; }
+  .procx-step-head { grid-template-columns: 2.3rem minmax(0, 1fr); gap: .75rem; padding: .75rem .7rem; }
+  .procx-ico { inline-size: 2.3rem; block-size: 2.3rem; border-radius: .7rem; }
+  .procx-step-body { padding-inline: .7rem; }
+  .procx-bar { inset-inline: .7rem; }
+  .procx-ui { padding: 1.1rem 1rem 1rem; }
+  .procx-ui-head b { order: 3; flex-basis: 100%; }
+  .procx-ui-chip { margin-inline-start: auto; }
+  .procx-rows li, .procx-final { font-size: .82rem; }
+}
+/* Pièce d’identité annotée, tablette et mobile : carte compacte (sans en-tête), calée sous la ligne en cours. */
+@media (max-width: 62rem) {
+  .procx.is-acc .procx-doc.has-anno { inset-block-start: 13.6rem; inset-block-end: auto; inline-size: min(26rem, calc(100% - 1.4rem)); padding: .65rem .7rem .75rem; }
+  .procx.is-acc .procx-doc.has-anno .procx-doc-head { display: none; }
+  .procx-anno-labels .is-long { display: none; }
+  .procx-anno-labels .is-short { display: inline; }
+}
+@media (max-width: 40rem) {
+  .procx.is-acc .procx-doc.has-anno { inset-block-start: 15.4rem; }
+  .procx-anno-labels li { font-size: .6rem; padding: .1rem .38rem; }
+  .procx.is-acc .procx-doc.has-anno .procx-checks li { font-size: .66rem; }
+}
+@media (prefers-reduced-motion: reduce) { .proc-cases *, .proc-cases *::before, .proc-cases *::after { animation: none !important; transition: none !important; } }
+
+/* Schéma vertical des fiches : une seule colonne sous 62rem (la règle à deux colonnes plus haut l’emportait aussi en mobile). */
+@media (max-width: 62rem) { .screen-flow.is-vertical .sf-grid { grid-template-columns: minmax(0, 1fr); } }

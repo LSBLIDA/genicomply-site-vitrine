@@ -25,6 +25,7 @@ const paths = {
   document: '<path d="M6 2h8l4 4v16H6zm8 0v5h4M9 12h6m-6 4h6"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   loop: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8m0-5v5h5m-5 5a8 8 0 0 0 14.3 4.9L20 16m0 5v-5h-5"/>',
+  building: '<path d="M4 21V4.5L13 2v19M13 8l7 2.5V21M2.5 21h19M7.5 7h2M7.5 11h2M7.5 15h2M16 13.5h1.5M16 17h1.5"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 3.8-6 8-6s7.4 2 8 6"/>',
   lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>'
 };

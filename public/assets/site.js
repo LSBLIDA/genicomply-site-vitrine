@@ -610,3 +610,101 @@ initDemos(document);
   if (!canWatch) return;
   for (const wrap of document.querySelectorAll('.matrix-wrap')) { wrap.dataset.anim = ''; onVisible(wrap, () => wrap.classList.add('is-in')); }
 })();
+
+// Fiches GeniKYC et GeniRisk : traitement d'un particulier et d'une SARL, sur le modèle du sélecteur
+// de thèmes : onglets ; étapes qui avancent seules (barre de progression), écran de dossier synchronisé,
+// décision à la fin, puis reprise. Pause au survol, au focus et hors écran ; un clic sur une étape arrête
+// l'avancement automatique. Mouvement réduit ou sans JS : tout reste affiché, sans animation.
+(() => {
+  const RANK = { ok: 0, warn: 1, high: 2 };
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const box of document.querySelectorAll('.proc-cases')) {
+    const root = box.querySelector('.procx');
+    const tabs = [...box.querySelectorAll('.procx-tab')];
+    const restarts = new Map();
+    box.classList.add('is-ready');
+    if (!still && root) {
+      root.classList.add('is-acc', 'is-auto');
+      for (const panel of box.querySelectorAll('.procx-panel')) {
+        const steps = [...panel.querySelectorAll('.procx-step')];
+        const rows = [...panel.querySelectorAll('.procx-rows > li')];
+        const decision = panel.querySelector('.procx-decision');
+        const count = panel.querySelector('.procx-count');
+        const fill = panel.querySelector('.procx-track i');
+        const meter = panel.querySelector('.procx-meter');
+        const ui = panel.querySelector('.procx-ui');
+        const docs = [...panel.querySelectorAll('.procx-doc')];
+        const total = steps.length;
+        let manual = false;
+        const show = k => {
+          steps.forEach((step, i) => {
+            step.classList.toggle('is-current', i === k);
+            step.classList.toggle('is-done', i < k || k >= total);
+            step.querySelector('.procx-step-head').setAttribute('aria-expanded', String(i === k));
+          });
+          const shown = Math.min(k + 1, total);
+          rows.forEach((row, i) => { row.classList.toggle('is-on', i < shown); row.classList.toggle('is-current', i === k); });
+          panel.classList.toggle('is-final', k >= total);
+          if (decision) decision.classList.toggle('is-current', k >= total);
+          if (count) count.textContent = String(shown);
+          if (fill) fill.style.transform = `scaleX(${shown / total})`;
+          if (meter) {
+            const level = rows.slice(0, shown).reduce((max, row) => (RANK[row.dataset.kind] > RANK[max] ? row.dataset.kind : max), 'ok');
+            meter.classList.remove('lvl-ok', 'lvl-warn', 'lvl-high');
+            meter.classList.add(`lvl-${level}`);
+          }
+          docs.forEach(doc => doc.classList.toggle('is-shown', Number(doc.dataset.for) === k));
+          if (ui) { ui.classList.remove('is-scan'); void ui.offsetWidth; ui.classList.add('is-scan'); }
+        };
+        const restart = () => {
+          manual = false; panel.classList.remove('is-manual');
+          steps.forEach(step => step.classList.remove('is-current'));
+          if (decision) decision.classList.remove('is-current');
+          void panel.offsetWidth;
+          show(0);
+        };
+        steps.forEach((step, i) => {
+          const head = step.querySelector('.procx-step-head');
+          const body = step.querySelector('.procx-step-body');
+          head.setAttribute('role', 'button'); head.tabIndex = 0;
+          if (body) head.setAttribute('aria-controls', body.id);
+          const pick = () => { manual = true; panel.classList.add('is-manual'); show(i); };
+          head.addEventListener('click', pick);
+          head.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+          const bar = step.querySelector('.procx-bar i');
+          if (bar) bar.addEventListener('animationend', () => { if (!manual) show(i + 1); });
+        });
+        const endBar = decision && decision.querySelector('.procx-bar i');
+        if (endBar) endBar.addEventListener('animationend', () => { if (!manual) restart(); });
+        panel.addEventListener('mouseenter', () => panel.classList.add('is-hold'));
+        panel.addEventListener('mouseleave', () => panel.classList.remove('is-hold'));
+        panel.addEventListener('focusin', () => panel.classList.add('is-hold'));
+        panel.addEventListener('focusout', e => { if (!panel.contains(e.relatedTarget)) panel.classList.remove('is-hold'); });
+        restarts.set(panel, restart);
+        show(0);
+      }
+      // Hors écran, l'avancement s'arrête ; il reprend quand la section revient à l'écran.
+      box.classList.add('is-off');
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { for (const e of es) box.classList.toggle('is-off', !e.isIntersecting); }, { threshold: 0.2 }).observe(box);
+      else box.classList.remove('is-off');
+    }
+    const select = (tab, focus) => {
+      for (const t of tabs) {
+        const on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.classList.toggle('is-active', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        if (panel) { panel.classList.toggle('is-active', on); if (on && restarts.has(panel)) restarts.get(panel)(); }
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', e => {
+        const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!dir) return;
+        e.preventDefault(); const rtl = document.dir === 'rtl' ? -1 : 1;
+        select(tabs[(i + dir * rtl + tabs.length) % tabs.length], true);
+      });
+    });
+    const fromHash = () => { const tab = tabs.find(t => t.id === decodeURIComponent(location.hash.slice(1))); if (tab) { select(tab); box.scrollIntoView({ block: 'start' }); } };
+    fromHash(); window.addEventListener('hashchange', fromHash);
+  }
+})();

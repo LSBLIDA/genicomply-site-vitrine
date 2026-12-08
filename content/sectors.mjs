@@ -46,7 +46,7 @@ export default {
         insurance: [['Assurance vie', 'Comment GENI aide l’assurance vie', [['Souscripteur, assuré et bénéficiaire identifiés', 'genikyc'], ['Bénéficiaire filtré avant chaque règlement', 'geniscreen'], ['Rachats anticipés et changements de bénéficiaire', 'genirisk'], ['Pièces lues et vérifiées', 'geniocr']]],
           ['Assurance dommages', 'Comment GENI aide l’assurance dommages', [['Souscripteurs particuliers et entreprises', 'genikyc'], ['Représentants et bénéficiaires effectifs des sociétés', 'genikyc'], ['Filtrage à la souscription', 'geniscreen'], ['Grille de risque par type de contrat', 'genirisk'], ['Pièces contrôlées à la souscription', 'genifraud']]]]
       } },
-    labels: { menuMore: 'Pour aller plus loin', menuMatrix: ['Quel module pour mon secteur ?', 'Le tableau croisé des 5 modules'], menuDiag: ['Autodiagnostic LCB-FT', '10 questions, résultat immédiat'], regulator: 'Autorité de contrôle', mapTitle: 'Ce que demandent les textes, ce que fait GENI', need: 'Obligation', answer: 'Module GENI',
+    labels: { menuMore: 'Pour aller plus loin', menuMatrix: ['Quel module pour mon secteur ?', 'Le tableau croisé des 4 modules'], menuDiag: ['Autodiagnostic LCB-FT', '10 questions, résultat immédiat'], regulator: 'Autorité de contrôle', mapTitle: 'Ce que demandent les textes, ce que fait GENI', need: 'Obligation', answer: 'Module GENI',
       refs: 'Textes de référence du secteur', diagnostic: 'Situez votre dispositif en 10 questions', diagnosticCta: 'Faire l’autodiagnostic',
       matrixTitle: 'Quels modules pour quel secteur ?', matrixIntro: 'Chaque secteur a ses obligations : voici les modules GENI qui y répondent.', module: 'Module', yes: 'Utile', roadmap: 'Feuille de route' },
     cards: {
@@ -113,7 +113,7 @@ export default {
         insurance: [['Life insurance', 'How GENI helps life insurance', [['Policyholder, insured and beneficiary identified', 'genikyc'], ['Beneficiary screened before each payment', 'geniscreen'], ['Early surrenders and beneficiary changes', 'genirisk'], ['Documents read and checked', 'geniocr']]],
           ['Non-life insurance', 'How GENI helps non-life insurance', [['Individual and corporate policyholders', 'genikyc'], ['Company representatives and beneficial owners', 'genikyc'], ['Screening at subscription', 'geniscreen'], ['Risk grid by contract type', 'genirisk'], ['Documents checked at subscription', 'genifraud']]]]
       } },
-    labels: { menuMore: 'Go further', menuMatrix: ['Which module for my sector?', 'The 5-module cross-reference table'], menuDiag: ['AML/CFT self-assessment', '10 questions, instant result'], regulator: 'Supervisor', mapTitle: 'What the texts require, what GENI does', need: 'Obligation', answer: 'GENI module',
+    labels: { menuMore: 'Go further', menuMatrix: ['Which module for my sector?', 'The 4-module cross-reference table'], menuDiag: ['AML/CFT self-assessment', '10 questions, instant result'], regulator: 'Supervisor', mapTitle: 'What the texts require, what GENI does', need: 'Obligation', answer: 'GENI module',
       refs: 'Sector reference texts', diagnostic: 'Assess your framework in 10 questions', diagnosticCta: 'Take the self-assessment',
       matrixTitle: 'Which modules for which sector?', matrixIntro: 'Each sector has its own obligations: here are the GENI modules that address them.', module: 'Module', yes: 'Relevant', roadmap: 'Roadmap' },
     cards: {
@@ -180,7 +180,7 @@ export default {
         insurance: [['التأمين على الحياة', 'كيف يساعد GENI التأمين على الحياة', [['تحديد المكتتب والمؤمَّن له والمستفيد', 'genikyc'], ['فحص المستفيد قبل كل دفع', 'geniscreen'], ['الاسترداد المبكر وتغيير المستفيد', 'genirisk'], ['قراءة الوثائق والتحقق منها', 'geniocr']]],
           ['تأمين الأضرار', 'كيف يساعد GENI تأمين الأضرار', [['المكتتبون الأفراد والمؤسسات', 'genikyc'], ['ممثلو الشركات ومستفيدوها الفعليون', 'genikyc'], ['الفحص عند الاكتتاب', 'geniscreen'], ['شبكة مخاطر حسب نوع العقد', 'genirisk'], ['فحص الوثائق عند الاكتتاب', 'genifraud']]]]
       } },
-    labels: { menuMore: 'للمضيّ أبعد', menuMatrix: ['أي وحدة لقطاعي؟', 'الجدول المتقاطع للوحدات الخمس'], menuDiag: ['التشخيص الذاتي لمكافحة غسل الأموال', '10 أسئلة ونتيجة فورية'], regulator: 'سلطة الرقابة', mapTitle: 'ما تفرضه النصوص وما يقوم به GENI', need: 'الالتزام', answer: 'وحدة GENI',
+    labels: { menuMore: 'للمضيّ أبعد', menuMatrix: ['أي وحدة لقطاعي؟', 'الجدول المتقاطع للوحدات الأربع'], menuDiag: ['التشخيص الذاتي لمكافحة غسل الأموال', '10 أسئلة ونتيجة فورية'], regulator: 'سلطة الرقابة', mapTitle: 'ما تفرضه النصوص وما يقوم به GENI', need: 'الالتزام', answer: 'وحدة GENI',
       refs: 'النصوص المرجعية للقطاع', diagnostic: 'قيّم منظومتك في 10 أسئلة', diagnosticCta: 'ابدأ التشخيص الذاتي',
       matrixTitle: 'أي وحدات لأي قطاع؟', matrixIntro: 'لكل قطاع التزاماته: هذه وحدات GENI التي تستجيب لها.', module: 'الوحدة', yes: 'مفيدة', roadmap: 'خارطة الطريق' },
     cards: {

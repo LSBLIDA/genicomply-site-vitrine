@@ -9,7 +9,8 @@ import { references, productReferences, referenceGroups } from '../content/refer
 import { icon } from './icons.mjs';
 import { productVisual, uboSection } from './visuals.mjs';
 import { screenFlow, correspondentBlock } from './screen-flow.mjs';
-import { segmentSection, segmentTabs, segmentGroup } from './segment-cases.mjs';
+import { segmentGroup } from './segment-cases.mjs';
+import { processTables, processTabs } from './process-tables.mjs';
 import { homeKyc } from '../content/home-kyc.mjs';
 import { riskFlow } from './risk-flow.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
@@ -105,7 +106,7 @@ function header(site, t, locale, key, article) {
       const profile = (name, prof) => prof ? `<div class="seg-profile"><p class="seg-prof-head"><b>${esc(prof.group ? `${g.groups[prof.group]} · ${name}` : name)}</b><span class="seg-dil">${esc(prof.diligence)}</span></p>
           <dl><div><dt>${esc(g.profile[1])}</dt><dd>${esc(prof.base)}</dd></div><div><dt>${esc(g.profile[2])}</dt><dd>${esc(prof.vigilance)}</dd></div></dl>
           <p class="seg-policy">${esc(g.policy)}</p></div>` : '';
-      const anchor = (sector, prof, mod) => { const tab = sector === 'bank' && prof && segmentGroup[prof.id]; return tab && segmentTabs[mod]?.includes(tab) ? `#segment-${tab}` : ''; };
+      const anchor = (sector, prof, mod) => { const tab = sector === 'bank' && prof && ({ kyc: 'kyc', corporate: 'kyb' })[segmentGroup[prof.id]]; return tab && processTabs[mod]?.includes(tab) ? `#traitement-${tab}` : ''; };
       const sectorsCol = children.map((sector, i) => `<li${sector === 'bank' ? ' class="has-sub"' : ''}><a class="seg-sector${i ? '' : ' is-active'}" href="${route(locale, sector)}" data-seg-sector="${sector}"${key === sector ? ' aria-current="page"' : ''}>${esc(t.sectors[sector][0])}${sector === 'bank' ? icon('chevron') : ''}</a>${sector === 'bank' ? subList(sector, i) : ''}</li>`).join('');
       const segCol = children.filter(sector => sector !== 'bank').map(sector => `<ul class="seg-list" data-seg-pane="${sector}" hidden>${g.segments[sector].map(([name], k) =>
         `<li><button type="button" class="seg-item${k ? '' : ' is-active'}" data-seg-item="${sector}-${k}" aria-pressed="${k ? 'false' : 'true'}">${esc(name)}</button></li>`).join('')}</ul>`).join('');
@@ -376,11 +377,7 @@ function productPage(site, t, locale, product) {
     <section class="band soft"><div class="wrap"><h2>${esc(t.ui.features)}</h2>${featureBlocks(locale, product.id, product.name.replace(/^Geni/, '').toUpperCase())}</div></section>
     <section class="inline-cta"><div class="wrap inline-cta-inner"><p>${esc(t.ui.midCta.replace('{product}', product.name))}</p>
       ${link(locale, 'demo', t.ui.demo, 'button button-primary')}</div></section>
-    ${product.id === 'genikyc' ? `<section class="band"><div class="wrap"><div class="seg-integration"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div></section>` : `<section class="band"><div class="wrap split">
-      <div><h2>${esc(t.ui.use)}</h2><p class="lead">${esc(use)}</p>
-        <div class="subsection"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div>
-      <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
-    </div></section>`}` : '';
+    <section class="band"><div class="wrap"><div class="seg-integration"><h2>${esc(t.ui.integration)}</h2><p>${esc(integration)}</p></div></div></section>` : '';
   const rest = () => `${hasBlocks(locale, product.id) ? showcase : `
     <section class="band"><div class="wrap">
       <div class="panel-grid">${panels(sections)}</div>
@@ -388,7 +385,7 @@ function productPage(site, t, locale, product) {
     <section class="band soft"><div class="wrap split">
       <div><h2>${esc(t.ui.features)}</h2>${list(features, 'check-list')}</div>
       <div><h2>${esc(t.ui.flow)}</h2>${flowList}</div>
-    </div></section>`}${segmentSection(locale, product, { use, steps: flow, headings: [t.ui.use, t.ui.flow], flowList: flowSteps })}
+    </div></section>`}${processTables(locale, product)}
 
     ${cta(t, locale)}`;
   const clm = clmText[locale][product.id];

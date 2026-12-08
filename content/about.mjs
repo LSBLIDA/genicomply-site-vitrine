@@ -69,7 +69,7 @@ export default {
     },
     resources: {
       startTitle: ['Pour commencer', 'Explorez GENI à votre rythme', 'Trois parcours pour comprendre la gamme, et le cadre réglementaire à jour.'],
-      start: [['diagnostic', 'chart', 'Faire le point en 10 questions'], ['tour', 'search', 'Suivre un dossier en 7 étapes'], ['answers', 'document', 'Trouver une réponse précise'], ['regulation', 'bank', 'Lire les textes en vigueur']],
+      start: [['diagnostic', 'chart', 'Faire le point en 10 questions'], ['tour', 'search', 'Suivre un dossier en 5 étapes'], ['answers', 'document', 'Trouver une réponse précise'], ['regulation', 'bank', 'Lire les textes en vigueur']],
       fichesTitle: ['Fiches pratiques', 'L’essentiel en une page', 'Des repères concrets sur les obligations de vigilance, adossés aux textes algériens et au GAFI.'],
       labels: { steps: 'Ce qu’il faut faire', pitfalls: 'Erreurs fréquentes', refs: 'Textes', modules: 'Modules GENI', note: 'Fiches de sensibilisation : elles ne remplacent ni les textes ni un avis juridique.' },
       fiches: {
@@ -131,7 +131,7 @@ export default {
     },
     resources: {
       startTitle: ['Start here', 'Explore GENI at your own pace', 'Three journeys to understand the range, and the up-to-date regulatory framework.'],
-      start: [['diagnostic', 'chart', 'Assess yourself in 10 questions'], ['tour', 'search', 'Follow a file in 7 steps'], ['answers', 'document', 'Find a specific answer'], ['regulation', 'bank', 'Read the texts in force']],
+      start: [['diagnostic', 'chart', 'Assess yourself in 10 questions'], ['tour', 'search', 'Follow a file in 5 steps'], ['answers', 'document', 'Find a specific answer'], ['regulation', 'bank', 'Read the texts in force']],
       fichesTitle: ['Practical guides', 'The essentials on one page', 'Concrete pointers on due diligence obligations, grounded in Algerian texts and the FATF.'],
       labels: { steps: 'What to do', pitfalls: 'Common mistakes', refs: 'Texts', modules: 'GENI modules', note: 'Awareness guides: they replace neither the texts nor legal advice.' },
       fiches: {
@@ -193,7 +193,7 @@ export default {
     },
     resources: {
       startTitle: ['للبدء', 'اكتشف GENI على وتيرتك', 'ثلاثة مسارات لفهم المجموعة، والإطار التنظيمي المحدَّث.'],
-      start: [['diagnostic', 'chart', 'قيّم منظومتك في 10 أسئلة'], ['tour', 'search', 'تابع ملفًا في 7 مراحل'], ['answers', 'document', 'ابحث عن جواب محدد'], ['regulation', 'bank', 'اقرأ النصوص السارية']],
+      start: [['diagnostic', 'chart', 'قيّم منظومتك في 10 أسئلة'], ['tour', 'search', 'تابع ملفًا في 5 مراحل'], ['answers', 'document', 'ابحث عن جواب محدد'], ['regulation', 'bank', 'اقرأ النصوص السارية']],
       fichesTitle: ['بطاقات عملية', 'الأساسي في صفحة واحدة', 'معالم ملموسة حول التزامات اليقظة، تستند إلى النصوص الجزائرية ومجموعة العمل المالي.'],
       labels: { steps: 'ما يجب فعله', pitfalls: 'أخطاء شائعة', refs: 'النصوص', modules: 'وحدات GENI', note: 'بطاقات توعوية لا تحل محل النصوص ولا الاستشارة القانونية.' },
       fiches: {

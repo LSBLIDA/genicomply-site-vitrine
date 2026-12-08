@@ -4,8 +4,10 @@
 // dans l’onglet Correspondants. Données fictives.
 export default {
   fr: {
-    eyebrow: 'Banque · par segment', title: 'Ce que {product} change selon le segment',
-    tabs: { corporate: 'Banque Corporate', correspondants: 'Correspondants bancaires (KYB)' },
+    eyebrow: 'KYC et KYB', title: '{product} selon le type de client',
+    tabs: { kyc: 'KYC · Particulier', corporate: 'KYB · Société', correspondants: 'KYB · Correspondant bancaire' },
+    kycCase: ['Ouverture d’un compte pour un particulier. L’agence charge la pièce d’identité et le justificatif de domicile ; GeniKYC vérifie la check-list, GeniFraud contrôle les pièces et le client est filtré sur les listes avant l’ouverture. Le dossier part en validation avec son niveau de risque.',
+      ['Ouvrir le dossier', 'Collecter et vérifier les pièces', 'Filtrer le client sur les listes', 'Valider et planifier la révision']],
     corporate: {
       genikyc: { title: 'Les pièces d’une société',
         text: 'Pour une société, la liste de pièces change : statuts, registre du commerce, NIF, pièce d’identité du gérant et justificatif du siège. GeniKYC signale ce qui manque ou arrive à expiration.',
@@ -37,8 +39,10 @@ export default {
     }
   },
   en: {
-    eyebrow: 'Banking · by segment', title: 'What {product} changes by segment',
-    tabs: { corporate: 'Corporate banking', correspondants: 'Correspondent banks (KYB)' },
+    eyebrow: 'KYC and KYB', title: '{product} by type of customer',
+    tabs: { kyc: 'KYC · Individual', corporate: 'KYB · Company', correspondants: 'KYB · Correspondent bank' },
+    kycCase: ['Opening an account for an individual. The branch uploads the ID document and proof of address; GeniKYC checks the checklist, GeniFraud checks the documents and the customer is screened against the lists before opening. The file goes for approval with its risk level.',
+      ['Open the file', 'Collect and check documents', 'Screen the customer against the lists', 'Approve and schedule the review']],
     corporate: {
       genikyc: { title: 'The documents for a company',
         text: 'For a company, the document list changes: articles of association, trade register, NIF, the manager’s ID document and proof of registered office. GeniKYC flags what is missing or about to expire.',
@@ -70,8 +74,10 @@ export default {
     }
   },
   ar: {
-    eyebrow: 'البنوك · حسب الشريحة', title: 'ما يغيّره {product} حسب الشريحة',
-    tabs: { corporate: 'بنوك المؤسسات', correspondants: 'البنوك المراسلة (KYB)' },
+    eyebrow: 'KYC وKYB', title: '{product} حسب نوع العميل',
+    tabs: { kyc: 'KYC · شخص طبيعي', corporate: 'KYB · شركة', correspondants: 'KYB · بنك مراسل' },
+    kycCase: ['فتح حساب لشخص طبيعي. تحمّل الوكالة وثيقة الهوية وإثبات الإقامة؛ يتحقق GeniKYC من قائمة الوثائق، ويفحص GeniFraud الوثائق، ويُفحص العميل على القوائم قبل الفتح. ويُحال الملف إلى المصادقة مع مستوى مخاطره.',
+      ['فتح الملف', 'جمع الوثائق والتحقق منها', 'فحص العميل على القوائم', 'المصادقة وجدولة المراجعة']],
     corporate: {
       genikyc: { title: 'مستندات الشركة',
         text: 'تتغير قائمة المستندات بالنسبة إلى الشركة: القانون الأساسي، والسجل التجاري، ورقم التعريف الجبائي، ووثيقة هوية المسيّر، وإثبات المقر. وينبّه GeniKYC إلى ما ينقص أو ما يقترب انتهاء صلاحيته.',
@@ -106,9 +112,8 @@ export default {
 
 // Onglets disponibles sur chaque fiche (la partie générale reste KYC).
 export const segmentTabs = {
-  genikyc: ['corporate', 'correspondants'],
-  geniocr: ['corporate'],
-  genifraud: ['corporate', 'correspondants'],
-  genirisk: ['corporate'],
-  genirevision: ['corporate', 'correspondants']
+  geniocr: ['kyc', 'corporate'],
+  genifraud: ['kyc', 'corporate', 'correspondants'],
+  genirisk: ['kyc', 'corporate'],
+  genirevision: ['kyc', 'corporate', 'correspondants']
 };
