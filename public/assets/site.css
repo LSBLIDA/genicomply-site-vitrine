@@ -2787,3 +2787,66 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 .hero-latest li > span:last-child { grid-column: 1 / -1; color: white; font-size: .92rem; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .latest-cards h3 { color: #1a2733; }
 .latest-cards h3:not(:has(a)) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ------------------------------------------------------------------
+   Fiches GeniKYC et GeniRisk : tableaux de traitement (particulier / SARL).
+   Fiche de dossier : en-tête, étapes numérotées, résultat de chaque étape, décision.
+   ------------------------------------------------------------------ */
+.proc-cases .section-intro { max-inline-size: 50rem; }
+.proc-tabs { display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .35rem; margin: .4rem 0 1.4rem; border-radius: 999px; background: #fff; border: 1px solid rgb(22 58 51 / .12); }
+.proc-tab { border: 0; background: transparent; color: #36574f; font: inherit; font-weight: 700; font-size: .95rem; padding: .6rem 1.2rem; border-radius: 999px; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.proc-tab:hover { color: #0f6b55; background: #eef5f2; }
+.proc-tab.is-active { background: #163a33; color: #fff; box-shadow: 0 6px 16px rgb(22 58 51 / .22); }
+.proc-tab:focus-visible { outline: 2px solid #0f6b55; outline-offset: 2px; }
+.proc-cases.is-ready .proc-panel:not(.is-active) { display: none; }
+.proc-cases:not(.is-ready) .proc-panel + .proc-panel { margin-block-start: 1.4rem; }
+.proc-card { margin: 0; border-radius: 1.3rem; overflow: hidden; background: #fff; border: 1px solid rgb(22 58 51 / .12); box-shadow: 0 24px 54px -34px rgb(13 38 34 / .5); }
+.proc-head { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: 1rem 1.3rem; color: #e8f3ef; background: radial-gradient(120% 140% at 100% 0%, #1f5a4c 0%, #12352e 50%, #0d2622 100%); }
+.proc-head b { flex: 1; font-size: 1rem; color: #fff; }
+.proc-live { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; font-weight: 750; letter-spacing: .04em; color: #8fe0c8; }
+.proc-live i { inline-size: .5rem; block-size: .5rem; border-radius: 50%; background: #3cc9ad; animation: segx-pulse 2s ease-out infinite; }
+.proc-fictive { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9fb8b1; }
+.proc-scroll { overflow-x: auto; }
+.proc-table { inline-size: 100%; min-inline-size: 44rem; border-collapse: collapse; font-size: .92rem; line-height: 1.45; color: #163a33; }
+.proc-table thead th { text-align: start; padding: .7rem 1rem; font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; color: #6b7f79; background: #f3f8f6; border-block-end: 1px solid rgb(22 58 51 / .1); }
+.proc-table tbody th, .proc-table tbody td { text-align: start; vertical-align: top; padding: .9rem 1rem; border-block-end: 1px solid rgb(22 58 51 / .07); }
+.proc-table tbody tr { transition: background .2s ease; }
+.proc-table tbody tr:hover { background: #f7faf9; }
+.proc-table .proc-n { inline-size: 3rem; padding-inline-end: 0; }
+.proc-n span { display: grid; place-items: center; inline-size: 1.8rem; block-size: 1.8rem; border-radius: 50%; background: #e3f4ef; color: #0f6b55; font-weight: 750; font-size: .82rem; }
+.proc-table tbody th { inline-size: 13rem; font-weight: 400; }
+.proc-table tbody th b { display: block; font-weight: 700; }
+.proc-mod { display: inline-block; margin-block-start: .3rem; padding: .1rem .5rem; border-radius: 999px; background: #eef5f2; color: #0f6b55; font-size: .74rem; font-weight: 700; }
+.proc-table td:last-child { inline-size: 12rem; }
+.proc-pill { display: inline-block; padding: .25rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 700; line-height: 1.3; }
+.proc-pill.is-ok { background: #e3f4ef; color: #0f6b55; }
+.proc-pill.is-warn { background: #fdf1d6; color: #8a5a00; }
+.proc-pill.is-high { background: #fbe2df; color: #a33224; }
+.proc-table tr.is-warn .proc-n span { background: #fdf1d6; color: #8a5a00; }
+.proc-table tr.is-high .proc-n span { background: #fbe2df; color: #a33224; }
+.proc-decision { display: flex; gap: .7rem; align-items: flex-start; margin: 0; padding: 1rem 1.3rem; font-size: .95rem; color: #163a33; }
+.proc-decision .icon { flex: none; inline-size: 1.2rem; block-size: 1.2rem; margin-block-start: .15rem; }
+.proc-decision.is-ok { background: #eef8f4; } .proc-decision.is-ok .icon { color: #0f8a6f; }
+.proc-decision.is-warn { background: #fdf6e7; } .proc-decision.is-warn .icon { color: #b07a10; }
+.proc-decision.is-high { background: #fcefed; } .proc-decision.is-high .icon { color: #c0392b; }
+/* Animation : les étapes s’enchaînent, puis la décision. */
+[data-proc-anim] .proc-panel.is-in tbody tr { animation: segx-row .5s cubic-bezier(.2, .8, .2, 1) both; }
+[data-proc-anim] .proc-panel.is-in .proc-pill { animation: segx-pop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+[data-proc-anim] .proc-panel.is-in .proc-decision { animation: segx-row .5s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .proc-cases * { animation: none !important; transition: none !important; } }
+/* Mobile : chaque étape devient une fiche (numéro, étape et module, ce qui est fait, résultat). */
+@media (max-width: 720px) {
+  .proc-tabs { display: flex; border-radius: 1rem; }
+  .proc-tab { flex: 1; padding: .6rem .7rem; border-radius: .8rem; }
+  .proc-head b { order: 3; flex-basis: 100%; }
+  .proc-fictive { margin-inline-start: auto; }
+  .proc-table { min-inline-size: 0; }
+  .proc-table thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .proc-table tbody tr { display: grid; grid-template-columns: 2.3rem 1fr; gap: .45rem .7rem; padding: 1rem; border-block-end: 1px solid rgb(22 58 51 / .07); }
+  .proc-table tbody th, .proc-table tbody td, .proc-table td:last-child { padding: 0; border: 0; inline-size: auto; }
+  .proc-table .proc-n { grid-row: span 3; }
+  .proc-table tbody th b { display: inline; margin-inline-end: .4rem; }
+  .proc-mod { margin-block-start: 0; vertical-align: .1em; }
+}
+/* Schéma vertical des fiches : une seule colonne sous 62rem (la règle à deux colonnes plus haut l’emportait aussi en mobile). */
+@media (max-width: 62rem) { .screen-flow.is-vertical .sf-grid { grid-template-columns: minmax(0, 1fr); } }

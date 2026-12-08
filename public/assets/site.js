@@ -610,3 +610,44 @@ initDemos(document);
   if (!canWatch) return;
   for (const wrap of document.querySelectorAll('.matrix-wrap')) { wrap.dataset.anim = ''; onVisible(wrap, () => wrap.classList.add('is-in')); }
 })();
+
+// Fiches GeniKYC et GeniRisk : tableaux de traitement en onglets (particulier / SARL).
+// Les étapes apparaissent l'une après l'autre, puis la décision ; #traitement-kyc ou #traitement-kyb ouvre l'onglet.
+(() => {
+  for (const box of document.querySelectorAll('.proc-cases')) {
+    const tabs = [...box.querySelectorAll('.proc-tab')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.classList.add('is-ready');
+    if (!still) box.dataset.procAnim = '';
+    const play = panel => {
+      if (still || !panel) return;
+      panel.classList.remove('is-in'); void panel.offsetWidth;
+      const rows = [...panel.querySelectorAll('tbody tr')];
+      rows.forEach((row, i) => { row.style.animationDelay = `${i * 180}ms`; const pill = row.querySelector('.proc-pill'); if (pill) pill.style.animationDelay = `${i * 180 + 220}ms`; });
+      const decision = panel.querySelector('.proc-decision'); if (decision) decision.style.animationDelay = `${rows.length * 180 + 200}ms`;
+      panel.classList.add('is-in');
+    };
+    const select = (tab, focus) => {
+      for (const t of tabs) {
+        const on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.classList.toggle('is-active', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        if (panel) { panel.classList.toggle('is-active', on); if (on) play(panel); }
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', e => {
+        const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!dir) return;
+        e.preventDefault(); const rtl = document.dir === 'rtl' ? -1 : 1;
+        select(tabs[(i + dir * rtl + tabs.length) % tabs.length], true);
+      });
+    });
+    const fromHash = () => { const tab = tabs.find(t => t.id === decodeURIComponent(location.hash.slice(1))); if (tab) { select(tab); box.scrollIntoView({ block: 'start' }); } };
+    fromHash(); window.addEventListener('hashchange', fromHash);
+    if (!still && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); play(box.querySelector('.proc-panel.is-active')); } }, { threshold: 0.25 });
+      io.observe(box);
+    }
+  }
+})();

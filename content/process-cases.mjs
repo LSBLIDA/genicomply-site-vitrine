@@ -1,0 +1,132 @@
+// Fiches GeniKYC et GeniRisk : tableaux de traitement, un particulier (KYC) et une SARL (KYB).
+// Données fictives. Le principe de chaque étape est montré ; les réglages (pondérations,
+// indices de fraude, seuils) restent réservés aux démonstrations.
+// Ligne : [étape, module, ce qui est fait, résultat, état] ; état : ok, warn, high.
+export default {
+  fr: {
+    eyebrow: 'Le traitement, cas par cas',
+    tabs: { kyc: 'KYC · Particulier', kyb: 'KYB · SARL' },
+    cols: { kyc: ['Étape', 'Ce qui est fait', 'Résultat'], risk: ['Facteur', 'Constat', 'Effet sur le risque'] },
+    decision: 'Décision', fictive: 'Données fictives',
+    genikyc: {
+      title: 'Contrôle documentaire et filtrage : un particulier, une SARL',
+      intro: 'Le même circuit, adapté au client : les pièces sont contrôlées avant le filtrage, chaque personne concernée est filtrée, et l’analyste décide avec le motif tracé.',
+      kyc: { file: 'Dossier KYC-2041', who: 'Client particulier', rows: [
+        ['Collecte', 'GeniKYC', 'Pièce d’identité, justificatif de domicile et de revenus, selon la check-list du segment.', 'Dossier complet', 'ok'],
+        ['Contrôle documentaire', 'GeniFraud', 'Cohérence de la pièce d’identité et vérification de sa validité auprès de la source officielle.', 'Conforme', 'ok'],
+        ['Filtrage', 'GeniKYC', 'Nom, prénom et date de naissance comparés aux listes de sanctions nationales et internationales et aux PPE, variantes d’écriture comprises.', 'Correspondance partielle', 'warn'],
+        ['Examen', 'Analyste', 'Date de naissance et nationalité comparées à la fiche de la liste ; motif consigné.', 'Faux positif écarté', 'ok']],
+        decision: ['Dossier validé, transmis à GeniRisk pour le niveau de risque.', 'ok'] },
+      kyb: { file: 'Dossier KYB-0312', who: 'SARL · client entreprise', rows: [
+        ['Collecte', 'GeniKYC', 'Statuts, extrait du registre du commerce, NIF, pièce d’identité du gérant et liste des associés.', 'Dossier complet', 'ok'],
+        ['Contrôle documentaire', 'GeniFraud', 'Numéro du registre, raison sociale et gérant comparés à la source officielle ; cohérence entre les pièces.', 'Conforme', 'ok'],
+        ['Bénéficiaires effectifs', 'GeniKYC', 'Détention directe et indirecte calculée ; personnes à 25 % ou plus identifiées.', '2 bénéficiaires effectifs', 'ok'],
+        ['Filtrage', 'GeniKYC', 'La société, le gérant et chaque bénéficiaire effectif comparés aux listes de sanctions et aux PPE.', '1 PPE à examiner', 'warn'],
+        ['Examen', 'Conformité', 'Fonction publique confirmée ; vigilance renforcée proposée, avec son motif.', 'PPE confirmée', 'high']],
+        decision: ['Validation par la conformité puis par la direction ; dossier transmis à GeniRisk.', 'warn'] }
+    },
+    genirisk: {
+      title: 'Le niveau de risque : un particulier, une SARL',
+      intro: 'Les mêmes familles de facteurs, lues selon le client. Chaque constat est expliqué, et le niveau obtenu décide de la vigilance à appliquer, selon la politique de la banque.',
+      kyc: { file: 'Client P-2041', who: 'Client particulier', rows: [
+        ['Type de client', 'GeniRisk', 'Particulier salarié, ouverture en agence.', 'Faible', 'ok'],
+        ['Géographie', 'GeniRisk', 'Résidence en Algérie, aucun lien avec un pays à haut risque.', 'Faible', 'ok'],
+        ['Statut PPE et listes', 'GeniKYC', 'Aucune correspondance après examen.', 'Faible', 'ok'],
+        ['Produits et canal', 'GeniRisk', 'Compte courant et carte, opérations en agence et en ligne.', 'Faible', 'ok'],
+        ['Activité', 'GeniRisk', 'Opérations cohérentes avec les revenus déclarés.', 'Faible', 'ok']],
+        decision: ['Risque faible : vigilance selon la politique de la banque, prochaine révision planifiée.', 'ok'] },
+      kyb: { file: 'Client KYB-0312', who: 'SARL · client entreprise', rows: [
+        ['Type de client', 'GeniRisk', 'SARL, activité d’import.', 'Modéré', 'warn'],
+        ['Géographie', 'GeniRisk', 'Un fournisseur établi dans un pays classé à haut risque.', 'Élevé', 'high'],
+        ['Structure de détention', 'GeniKYC', 'Une société intermédiaire, deux bénéficiaires effectifs.', 'Modéré', 'warn'],
+        ['Statut PPE et listes', 'GeniKYC', 'Un bénéficiaire effectif est une PPE.', 'Élevé', 'high'],
+        ['Produits et canal', 'GeniRisk', 'Transferts internationaux, banque en ligne.', 'Modéré', 'warn']],
+        decision: ['Risque élevé : vigilance renforcée (EDD), validation par la direction, révision rapprochée.', 'high'] }
+    }
+  },
+  en: {
+    eyebrow: 'Processing, case by case',
+    tabs: { kyc: 'KYC · Individual', kyb: 'KYB · Limited company' },
+    cols: { kyc: ['Step', 'What is done', 'Result'], risk: ['Factor', 'Finding', 'Effect on risk'] },
+    decision: 'Decision', fictive: 'Fictitious data',
+    genikyc: {
+      title: 'Document checks and screening: an individual, a limited company',
+      intro: 'The same circuit, adapted to the customer: documents are checked before screening, every person concerned is screened, and the analyst decides with the reason recorded.',
+      kyc: { file: 'KYC file 2041', who: 'Individual customer', rows: [
+        ['Collection', 'GeniKYC', 'ID document, proof of address and of income, according to the segment checklist.', 'File complete', 'ok'],
+        ['Document check', 'GeniFraud', 'Consistency of the ID document and validity checked with the official source.', 'Compliant', 'ok'],
+        ['Screening', 'GeniKYC', 'Name and date of birth compared with national and international sanctions lists and PEPs, spelling variants included.', 'Partial match', 'warn'],
+        ['Review', 'Analyst', 'Date of birth and nationality compared with the list entry; reason recorded.', 'False positive cleared', 'ok']],
+        decision: ['File approved and sent to GeniRisk for the risk level.', 'ok'] },
+      kyb: { file: 'KYB file 0312', who: 'Limited company · business customer', rows: [
+        ['Collection', 'GeniKYC', 'Articles of association, trade register extract, NIF, manager’s ID document and list of shareholders.', 'File complete', 'ok'],
+        ['Document check', 'GeniFraud', 'Register number, company name and manager compared with the official source; consistency across documents.', 'Compliant', 'ok'],
+        ['Beneficial owners', 'GeniKYC', 'Direct and indirect ownership calculated; persons at 25 % or more identified.', '2 beneficial owners', 'ok'],
+        ['Screening', 'GeniKYC', 'The company, the manager and each beneficial owner compared with sanctions lists and PEPs.', '1 PEP to review', 'warn'],
+        ['Review', 'Compliance', 'Public function confirmed; enhanced due diligence proposed, with its reason.', 'PEP confirmed', 'high']],
+        decision: ['Approval by compliance then by senior management; file sent to GeniRisk.', 'warn'] }
+    },
+    genirisk: {
+      title: 'The risk level: an individual, a limited company',
+      intro: 'The same families of factors, read according to the customer. Each finding is explained, and the resulting level sets the due diligence to apply, according to the bank’s policy.',
+      kyc: { file: 'Customer P-2041', who: 'Individual customer', rows: [
+        ['Customer type', 'GeniRisk', 'Salaried individual, account opened in a branch.', 'Low', 'ok'],
+        ['Geography', 'GeniRisk', 'Resident in Algeria, no link with a high-risk country.', 'Low', 'ok'],
+        ['PEP status and lists', 'GeniKYC', 'No match after review.', 'Low', 'ok'],
+        ['Products and channel', 'GeniRisk', 'Current account and card, branch and online transactions.', 'Low', 'ok'],
+        ['Activity', 'GeniRisk', 'Transactions consistent with declared income.', 'Low', 'ok']],
+        decision: ['Low risk: due diligence according to the bank’s policy, next review scheduled.', 'ok'] },
+      kyb: { file: 'Customer KYB-0312', who: 'Limited company · business customer', rows: [
+        ['Customer type', 'GeniRisk', 'Limited company, import activity.', 'Moderate', 'warn'],
+        ['Geography', 'GeniRisk', 'One supplier based in a country rated high risk.', 'High', 'high'],
+        ['Ownership structure', 'GeniKYC', 'One intermediate company, two beneficial owners.', 'Moderate', 'warn'],
+        ['PEP status and lists', 'GeniKYC', 'One beneficial owner is a PEP.', 'High', 'high'],
+        ['Products and channel', 'GeniRisk', 'International transfers, online banking.', 'Moderate', 'warn']],
+        decision: ['High risk: enhanced due diligence (EDD), senior management approval, closer review.', 'high'] }
+    }
+  },
+  ar: {
+    eyebrow: 'المعالجة، حالة بحالة',
+    tabs: { kyc: 'KYC · شخص طبيعي', kyb: 'KYB · شركة ذات مسؤولية محدودة' },
+    cols: { kyc: ['المرحلة', 'ما يتم', 'النتيجة'], risk: ['العامل', 'المعاينة', 'الأثر على المخاطر'] },
+    decision: 'القرار', fictive: 'بيانات افتراضية',
+    genikyc: {
+      title: 'الفحص الوثائقي والتصفية: فرد وشركة ذات مسؤولية محدودة',
+      intro: 'المسار نفسه مكيَّف حسب العميل: تُفحص الوثائق قبل التصفية، ويُصفّى كل شخص معنيّ، ويقرّر المحلل مع تسجيل السبب.',
+      kyc: { file: 'ملف KYC-2041', who: 'عميل شخص طبيعي', rows: [
+        ['الجمع', 'GeniKYC', 'وثيقة الهوية وإثبات الإقامة والدخل، حسب قائمة وثائق الشريحة.', 'ملف كامل', 'ok'],
+        ['الفحص الوثائقي', 'GeniFraud', 'اتساق وثيقة الهوية والتحقق من صلاحيتها لدى المصدر الرسمي.', 'مطابق', 'ok'],
+        ['التصفية', 'GeniKYC', 'مقارنة الاسم واللقب وتاريخ الميلاد بقوائم العقوبات الوطنية والدولية وبالأشخاص المعرّضين سياسيًا، مع اختلافات الكتابة.', 'تطابق جزئي', 'warn'],
+        ['الفحص', 'المحلل', 'مقارنة تاريخ الميلاد والجنسية ببطاقة القائمة؛ تسجيل السبب.', 'استبعاد إنذار خاطئ', 'ok']],
+        decision: ['اعتماد الملف وإحالته إلى GeniRisk لتحديد مستوى المخاطر.', 'ok'] },
+      kyb: { file: 'ملف KYB-0312', who: 'شركة ذات مسؤولية محدودة · عميل مؤسسة', rows: [
+        ['الجمع', 'GeniKYC', 'القانون الأساسي، مستخرج السجل التجاري، رقم التعريف الجبائي، وثيقة هوية المسيّر وقائمة الشركاء.', 'ملف كامل', 'ok'],
+        ['الفحص الوثائقي', 'GeniFraud', 'مقارنة رقم السجل والتسمية والمسيّر بالمصدر الرسمي؛ اتساق الوثائق فيما بينها.', 'مطابق', 'ok'],
+        ['المستفيدون الفعليون', 'GeniKYC', 'حساب الملكية المباشرة وغير المباشرة؛ تحديد الأشخاص الذين يملكون 25 % أو أكثر.', 'مستفيدان فعليان', 'ok'],
+        ['التصفية', 'GeniKYC', 'مقارنة الشركة والمسيّر وكل مستفيد فعلي بقوائم العقوبات وبالأشخاص المعرّضين سياسيًا.', 'شخص معرّض سياسيًا للفحص', 'warn'],
+        ['الفحص', 'الامتثال', 'تأكيد الوظيفة العمومية؛ اقتراح يقظة معزّزة مع تعليلها.', 'تأكيد صفة الشخص المعرّض سياسيًا', 'high']],
+        decision: ['اعتماد من الامتثال ثم من الإدارة؛ إحالة الملف إلى GeniRisk.', 'warn'] }
+    },
+    genirisk: {
+      title: 'مستوى المخاطر: فرد وشركة ذات مسؤولية محدودة',
+      intro: 'عائلات العوامل نفسها، تُقرأ حسب العميل. تُشرح كل معاينة، ويحدّد المستوى الناتج اليقظة الواجب تطبيقها، حسب سياسة البنك.',
+      kyc: { file: 'العميل P-2041', who: 'عميل شخص طبيعي', rows: [
+        ['نوع العميل', 'GeniRisk', 'فرد أجير، فتح الحساب في الوكالة.', 'منخفض', 'ok'],
+        ['الجغرافيا', 'GeniRisk', 'مقيم في الجزائر، دون صلة ببلد عالي المخاطر.', 'منخفض', 'ok'],
+        ['صفة الشخص المعرّض سياسيًا والقوائم', 'GeniKYC', 'لا تطابق بعد الفحص.', 'منخفض', 'ok'],
+        ['المنتجات والقناة', 'GeniRisk', 'حساب جارٍ وبطاقة، عمليات في الوكالة وعبر الإنترنت.', 'منخفض', 'ok'],
+        ['النشاط', 'GeniRisk', 'عمليات متسقة مع الدخل المصرَّح به.', 'منخفض', 'ok']],
+        decision: ['مخاطر منخفضة: يقظة حسب سياسة البنك، وجدولة المراجعة التالية.', 'ok'] },
+      kyb: { file: 'العميل KYB-0312', who: 'شركة ذات مسؤولية محدودة · عميل مؤسسة', rows: [
+        ['نوع العميل', 'GeniRisk', 'شركة ذات مسؤولية محدودة، نشاط استيراد.', 'متوسط', 'warn'],
+        ['الجغرافيا', 'GeniRisk', 'مورّد مقيم في بلد مصنّف عالي المخاطر.', 'مرتفع', 'high'],
+        ['هيكل الملكية', 'GeniKYC', 'شركة وسيطة ومستفيدان فعليان.', 'متوسط', 'warn'],
+        ['صفة الشخص المعرّض سياسيًا والقوائم', 'GeniKYC', 'أحد المستفيدين الفعليين شخص معرّض سياسيًا.', 'مرتفع', 'high'],
+        ['المنتجات والقناة', 'GeniRisk', 'تحويلات دولية، خدمات بنكية عبر الإنترنت.', 'متوسط', 'warn']],
+        decision: ['مخاطر مرتفعة: يقظة معزّزة (EDD)، مصادقة الإدارة، ومراجعة أقرب.', 'high'] }
+    }
+  }
+};
+
+// Fiches qui ont un tableau de traitement, et leurs onglets (ancres #traitement-kyc, #traitement-kyb).
+export const processTabs = { genikyc: ['kyc', 'kyb'], genirisk: ['kyc', 'kyb'] };

@@ -12,7 +12,6 @@ import { serve } from './preview.mjs';
 import diagrams from '../content/diagrams.mjs';
 import { copy } from './site.mjs';
 import blocks from '../content/blocks.mjs';
-import { segmentTabs } from '../content/segment-views.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(repo, 'public');
@@ -179,7 +178,7 @@ test('Fiches illustrées : blocs et illustrations dans les trois langues', () =>
       assert.equal(blocks[locale][product.id].length, count, `${locale} ${product.id}`);
       blocks[locale][product.id].forEach((block, i) => assert.equal(block.visual, blocks.fr[product.id][i].visual, `${locale} ${product.id} ${i}`));
       const sheet = rendered.get(artifact(locale, product.id));
-      const extra = segmentTabs[product.id]?.includes('corporate') ? 1 : 0;
+      const extra = 0;
       assert.equal(sheet.match(/<article class="feature-block/g)?.length, count + extra, `${locale} ${product.id} rendu`);
       assert.equal(sheet.match(/class="fbv"/g)?.length, count + extra);
       assert.ok(sheet.includes(`<p class="product-tagline">`) && blocks[locale].taglines[product.id], `${locale} ${product.id} promesse`);
@@ -228,8 +227,12 @@ test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () =>
     assert.match(rendered.get(artifact(locale, 'genirisk')), /class="sf-figure kf-figure kf-live"/, `${locale} genirisk : schéma animé unique`);
     const kyc = rendered.get(artifact(locale, 'genikyc'));
     // GeniKYC : le tableau des segments remplace les onglets par segment (KYC particulier, KYB…).
-    assert.match(kyc, /id="segments-clientele"/);
-    assert.doesNotMatch(kyc, /class="band seg-cases"/);
+    for (const id of ['genikyc', 'genirisk']) {
+      const page = rendered.get(artifact(locale, id));
+      assert.equal(page.match(/class="proc-panel/g)?.length, 2, `${locale} ${id} : tableaux KYC et KYB`);
+      assert.ok(page.includes('id="traitement-kyc"') && page.includes('id="traitement-kyb"'));
+    }
+    for (const id of ['genikyc', 'genifraud', 'genirisk', 'genirevision']) assert.doesNotMatch(rendered.get(artifact(locale, id)), /class="band seg-cases"|id="segments-clientele"/, `${locale} ${id} : plus de section par segment`);
     const fraud = rendered.get(artifact(locale, 'genifraud'));
     assert.match(fraud, /<video autoplay muted loop playsinline controls[^>]*>\s*<source src="\/assets\/video\/genifraud-fr\.mp4"/);
   }
@@ -280,7 +283,7 @@ test('Segments : aucune capture KYB hors des onglets Corporate et Correspondants
   const tour = new Set(locales.map(locale => artifact(locale, 'tour')));
   for (const [key, html] of rendered) {
     if (!key.endsWith('.html') || tour.has(key)) continue;
-    const general = html.replace(/<section class="band seg-cases"[\s\S]*?<\/section>/g, '');
+    const general = html.replace(/<section class="band (?:seg-cases|proc-cases)"[\s\S]*?<\/section>/g, '');
     const hit = general.match(kyb);
     assert.ok(!hit, `${key} : capture KYB hors segment (${hit?.[0]})`);
   }
