@@ -283,7 +283,7 @@ test('Segments : aucune capture KYB hors des onglets Corporate et Correspondants
   const tour = new Set(locales.map(locale => artifact(locale, 'tour')));
   for (const [key, html] of rendered) {
     if (!key.endsWith('.html') || tour.has(key)) continue;
-    const general = html.replace(/<section class="band (?:seg-cases|proc-cases)"[\s\S]*?<\/section>/g, '');
+    const general = html.replace(/<section class="band (?:seg-cases|proc-cases)[^"]*"[\s\S]*?<\/section>/g, '');
     const hit = general.match(kyb);
     assert.ok(!hit, `${key} : capture KYB hors segment (${hit?.[0]})`);
   }
