@@ -59,10 +59,14 @@ export function route(locale, key, articleSlug) {
 }
 
 const label = (t, key) => t.ui[key] ?? t.pages[key]?.[0];
-function brandImage(site, src) {
-  const [width, height] = site.logoUsesSourceCanvas ? [1448, 1086] : [191, 38];
-  const logo = `<img src="${esc(src)}" alt="${esc(site.name)}" width="${width}" height="${height}">`;
-  return site.logoUsesSourceCanvas ? `<span class="brand-crop">${logo}</span>` : logo;
+// Logo GENI COMPLY en vectoriel : le G (même tracé que l’icône du site) et le nom en Poppins, aux couleurs
+// du site (vert profond, turquoise), sans mention dessous (comme les leaders du secteur).
+// Le G s’allume comme un bouton : éteint (gris clair), le vert le remplit de gauche à droite, puis la coche
+// s’allume comme un voyant ; ensuite un reflet le traverse de gauche à droite toutes les 8 s et au survol.
+// where : 'h' (en-tête) ou 'f' (pied de page), pour des identifiants uniques dans la page.
+function brandImage(site, where = 'h') {
+  const id = name => `brand-${name}-${where}`;
+  return `<span class="brand-logo" role="img" aria-label="${esc(site.name)}" lang="en" dir="ltr"><svg class="brand-g" viewBox="96 429 246 231" aria-hidden="true" focusable="false"><defs><clipPath id="${id('on')}"><rect class="brand-g-wipe" x="96" y="429" width="246" height="231"/></clipPath><clipPath id="${id('shape')}"><path d="M316 431H211c-62 0-113 51-113 113 0 63 50 114 113 114h67c34 0 62-27 62-61v-52h-53l-35 33h43v18c0 10-7 17-17 17h-65c-38 0-69-31-69-69 0-37 30-68 70-68h72q4 0 7-6z"/><path d="m189 530 12-11q4-4 8 1l23 23 47-46q4-4 8-4h26q7 0 4 6l-80 77q-6 5-12 0l-36-35q-5-5 0-11z"/></clipPath><linearGradient id="${id('glint')}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="brand-g-off" d="M316 431H211c-62 0-113 51-113 113 0 63 50 114 113 114h67c34 0 62-27 62-61v-52h-53l-35 33h43v18c0 10-7 17-17 17h-65c-38 0-69-31-69-69 0-37 30-68 70-68h72q4 0 7-6z"/><path class="brand-g-arc" d="M316 431H211c-62 0-113 51-113 113 0 63 50 114 113 114h67c34 0 62-27 62-61v-52h-53l-35 33h43v18c0 10-7 17-17 17h-65c-38 0-69-31-69-69 0-37 30-68 70-68h72q4 0 7-6z" clip-path="url(#${id('on')})"/><path class="brand-g-check" d="m189 530 12-11q4-4 8 1l23 23 47-46q4-4 8-4h26q7 0 4 6l-80 77q-6 5-12 0l-36-35q-5-5 0-11z"/><g clip-path="url(#${id('shape')})"><rect class="brand-g-glint" x="20" y="429" width="72" height="231" fill="url(#${id('glint')})"/></g></svg><span class="brand-word" aria-hidden="true"><span class="brand-name"><b>GENI</b> <b>COMPLY</b></span></span></span>`;
 }
 const link = (locale, key, title, className = '') =>
   `<a class="${className}" href="${route(locale, key)}">${esc(title)}</a>`;
@@ -143,7 +147,7 @@ function header(site, t, locale, key, article) {
   return `<a class="skip" href="#main">${esc(t.ui.skip)}</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="${route(locale, 'home')}" aria-label="${esc(site.name)} · ${esc(t.ui.home)}">
-      ${brandImage(site, site.logoLight)}
+      ${brandImage(site, 'h')}
     </a>
     <details class="mobile-menu" data-popover><summary aria-controls="main-nav">${icon('menu')}<span>${esc(t.ui.menu)}</span></summary></details>
     <nav class="main-nav" id="main-nav" aria-label="${esc(t.ui.nav)}">
@@ -173,7 +177,7 @@ function footer(site, t, locale) {
   ].filter(Boolean);
   return `<footer class="site-footer"><div class="wrap">
     <div class="footer-grid">
-      <div><a class="brand${site.logoUsesSourceCanvas ? ' brand-plaque' : ''}" href="${route(locale, 'home')}">${brandImage(site, site.logoDark)}</a>
+      <div><a class="brand${site.logoUsesSourceCanvas ? ' brand-plaque' : ''}" href="${route(locale, 'home')}">${brandImage(site, 'f')}</a>
         ${site.logoUsesSourceCanvas ? '' : `<p lang="en" dir="ltr">${esc(site.baseline)}</p>`}</div>
       <div><h2>${esc(t.ui.solutions)}</h2><div class="footer-products">${products.map(p => link(locale, p.id, p.name)).join('')}</div></div>
       <div><h2>${esc(t.ui.footer)}</h2>${['sectors', 'technology', 'security', 'regulation', 'diagnostic', 'answers', 'resources', 'about'].map(id => link(locale, id, label(t, id))).join('')}</div>

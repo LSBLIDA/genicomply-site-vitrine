@@ -108,7 +108,7 @@ try {
         lang: document.documentElement.lang,
         direction: getComputedStyle(document.body).direction,
         overflow: document.documentElement.scrollWidth - innerWidth,
-        logo: document.querySelector('.brand img').naturalWidth
+        logo: document.querySelector('.brand .brand-logo')?.getBoundingClientRect().width || 0
       })`);
       assert.equal(layout.lang, locale);
       assert.equal(layout.direction, locale === 'ar' ? 'rtl' : 'ltr');
