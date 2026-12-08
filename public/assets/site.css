@@ -3036,6 +3036,10 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 .procx-single small { font-size: .66rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: #8fe0c8; }
 .procx-single span { font-weight: 650; font-size: .95rem; }
 
+/* GeniKYC : un dossier par segment ; seule l’étiquette du dossier affiché est visible. */
+.procx-tabs.is-single .procx-tab:not(.is-active) { display: none; }
+.procx-tabs.is-single .procx-tab { cursor: default; }
+
 /* Tablette et mobile : une colonne ; l’écran de dossier passe sous le titre, avant les étapes. */
 @media (max-width: 62rem) {
   .procx-panel { grid-template-columns: minmax(0, 1fr); gap: 0; }
