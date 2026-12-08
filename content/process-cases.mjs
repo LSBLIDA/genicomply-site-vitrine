@@ -25,10 +25,10 @@ export default {
         ['Examen', 'Analyste', 'Date de naissance et nationalité comparées à la fiche de la liste ; motif consigné.', 'Faux positif écarté', 'ok']],
         decision: ['Dossier validé, transmis à GeniRisk pour le niveau de risque.', 'ok'] },
       kyb: { file: 'Dossier KYB-0312', who: 'SARL · client entreprise', rows: [
-        ['Collecte', 'GeniKYC', 'Statuts, extrait du registre du commerce, NIF, pièce d’identité du gérant et liste des associés.', 'Dossier complet', 'ok'],
+        ['Collecte', 'GeniKYB', 'Statuts, extrait du registre du commerce, NIF, pièce d’identité du gérant et liste des associés.', 'Dossier complet', 'ok'],
         ['Contrôle documentaire', 'GeniFraud', 'Numéro du registre, raison sociale et gérant comparés à la source officielle ; cohérence entre les pièces.', 'Conforme', 'ok'],
-        ['Bénéficiaires effectifs', 'GeniKYC', 'Détention directe et indirecte calculée ; personnes à 25 % ou plus identifiées.', '2 bénéficiaires effectifs', 'ok'],
-        ['Filtrage', 'GeniKYC', 'La société, le gérant et chaque bénéficiaire effectif comparés aux listes de sanctions et aux PPE.', '1 PPE à examiner', 'warn'],
+        ['Bénéficiaires effectifs', 'GeniKYB', 'Détention directe et indirecte calculée ; personnes à 25 % ou plus identifiées.', '2 bénéficiaires effectifs', 'ok'],
+        ['Filtrage', 'GeniKYB', 'La société, le gérant et chaque bénéficiaire effectif comparés aux listes de sanctions et aux PPE.', '1 PPE à examiner', 'warn'],
         ['Examen', 'Conformité', 'Fonction publique confirmée ; vigilance renforcée proposée, avec son motif.', 'PPE confirmée', 'high']],
         decision: ['Validation par la conformité puis par la direction ; dossier transmis à GeniRisk.', 'warn'] }
     },
@@ -45,8 +45,8 @@ export default {
       kyb: { file: 'Client KYB-0312', who: 'SARL · client entreprise', rows: [
         ['Type de client', 'GeniRisk', 'SARL, activité d’import.', 'Modéré', 'warn'],
         ['Géographie', 'GeniRisk', 'Un fournisseur établi dans un pays classé à haut risque.', 'Élevé', 'high'],
-        ['Structure de détention', 'GeniKYC', 'Une société intermédiaire, deux bénéficiaires effectifs.', 'Modéré', 'warn'],
-        ['Statut PPE et listes', 'GeniKYC', 'Un bénéficiaire effectif est une PPE.', 'Élevé', 'high'],
+        ['Structure de détention', 'GeniKYB', 'Une société intermédiaire, deux bénéficiaires effectifs.', 'Modéré', 'warn'],
+        ['Statut PPE et listes', 'GeniKYB', 'Un bénéficiaire effectif est une PPE.', 'Élevé', 'high'],
         ['Produits et canal', 'GeniRisk', 'Transferts internationaux, banque en ligne.', 'Modéré', 'warn']],
         decision: ['Risque élevé : vigilance renforcée (EDD), validation par la direction, révision rapprochée.', 'high'] }
     }
@@ -71,10 +71,10 @@ export default {
         ['Review', 'Analyst', 'Date of birth and nationality compared with the list entry; reason recorded.', 'False positive cleared', 'ok']],
         decision: ['File approved and sent to GeniRisk for the risk level.', 'ok'] },
       kyb: { file: 'KYB file 0312', who: 'Limited company · business customer', rows: [
-        ['Collection', 'GeniKYC', 'Articles of association, trade register extract, NIF, manager’s ID document and list of shareholders.', 'File complete', 'ok'],
+        ['Collection', 'GeniKYB', 'Articles of association, trade register extract, NIF, manager’s ID document and list of shareholders.', 'File complete', 'ok'],
         ['Document check', 'GeniFraud', 'Register number, company name and manager compared with the official source; consistency across documents.', 'Compliant', 'ok'],
-        ['Beneficial owners', 'GeniKYC', 'Direct and indirect ownership calculated; persons at 25 % or more identified.', '2 beneficial owners', 'ok'],
-        ['Screening', 'GeniKYC', 'The company, the manager and each beneficial owner compared with sanctions lists and PEPs.', '1 PEP to review', 'warn'],
+        ['Beneficial owners', 'GeniKYB', 'Direct and indirect ownership calculated; persons at 25 % or more identified.', '2 beneficial owners', 'ok'],
+        ['Screening', 'GeniKYB', 'The company, the manager and each beneficial owner compared with sanctions lists and PEPs.', '1 PEP to review', 'warn'],
         ['Review', 'Compliance', 'Public function confirmed; enhanced due diligence proposed, with its reason.', 'PEP confirmed', 'high']],
         decision: ['Approval by compliance then by senior management; file sent to GeniRisk.', 'warn'] }
     },
@@ -91,8 +91,8 @@ export default {
       kyb: { file: 'Customer KYB-0312', who: 'Limited company · business customer', rows: [
         ['Customer type', 'GeniRisk', 'Limited company, import activity.', 'Moderate', 'warn'],
         ['Geography', 'GeniRisk', 'One supplier based in a country rated high risk.', 'High', 'high'],
-        ['Ownership structure', 'GeniKYC', 'One intermediate company, two beneficial owners.', 'Moderate', 'warn'],
-        ['PEP status and lists', 'GeniKYC', 'One beneficial owner is a PEP.', 'High', 'high'],
+        ['Ownership structure', 'GeniKYB', 'One intermediate company, two beneficial owners.', 'Moderate', 'warn'],
+        ['PEP status and lists', 'GeniKYB', 'One beneficial owner is a PEP.', 'High', 'high'],
         ['Products and channel', 'GeniRisk', 'International transfers, online banking.', 'Moderate', 'warn']],
         decision: ['High risk: enhanced due diligence (EDD), senior management approval, closer review.', 'high'] }
     }
@@ -117,10 +117,10 @@ export default {
         ['الفحص', 'المحلل', 'مقارنة تاريخ الميلاد والجنسية ببطاقة القائمة؛ تسجيل السبب.', 'استبعاد إنذار خاطئ', 'ok']],
         decision: ['اعتماد الملف وإحالته إلى GeniRisk لتحديد مستوى المخاطر.', 'ok'] },
       kyb: { file: 'ملف KYB-0312', who: 'شركة ذات مسؤولية محدودة · عميل مؤسسة', rows: [
-        ['الجمع', 'GeniKYC', 'القانون الأساسي، مستخرج السجل التجاري، رقم التعريف الجبائي، وثيقة هوية المسيّر وقائمة الشركاء.', 'ملف كامل', 'ok'],
+        ['الجمع', 'GeniKYB', 'القانون الأساسي، مستخرج السجل التجاري، رقم التعريف الجبائي، وثيقة هوية المسيّر وقائمة الشركاء.', 'ملف كامل', 'ok'],
         ['الفحص الوثائقي', 'GeniFraud', 'مقارنة رقم السجل والتسمية والمسيّر بالمصدر الرسمي؛ اتساق الوثائق فيما بينها.', 'مطابق', 'ok'],
-        ['المستفيدون الفعليون', 'GeniKYC', 'حساب الملكية المباشرة وغير المباشرة؛ تحديد الأشخاص الذين يملكون 25 % أو أكثر.', 'مستفيدان فعليان', 'ok'],
-        ['التصفية', 'GeniKYC', 'مقارنة الشركة والمسيّر وكل مستفيد فعلي بقوائم العقوبات وبالأشخاص المعرّضين سياسيًا.', 'شخص معرّض سياسيًا للفحص', 'warn'],
+        ['المستفيدون الفعليون', 'GeniKYB', 'حساب الملكية المباشرة وغير المباشرة؛ تحديد الأشخاص الذين يملكون 25 % أو أكثر.', 'مستفيدان فعليان', 'ok'],
+        ['التصفية', 'GeniKYB', 'مقارنة الشركة والمسيّر وكل مستفيد فعلي بقوائم العقوبات وبالأشخاص المعرّضين سياسيًا.', 'شخص معرّض سياسيًا للفحص', 'warn'],
         ['الفحص', 'الامتثال', 'تأكيد الوظيفة العمومية؛ اقتراح يقظة معزّزة مع تعليلها.', 'تأكيد صفة الشخص المعرّض سياسيًا', 'high']],
         decision: ['اعتماد من الامتثال ثم من الإدارة؛ إحالة الملف إلى GeniRisk.', 'warn'] }
     },
@@ -137,8 +137,8 @@ export default {
       kyb: { file: 'العميل KYB-0312', who: 'شركة ذات مسؤولية محدودة · عميل مؤسسة', rows: [
         ['نوع العميل', 'GeniRisk', 'شركة ذات مسؤولية محدودة، نشاط استيراد.', 'متوسط', 'warn'],
         ['الجغرافيا', 'GeniRisk', 'مورّد مقيم في بلد مصنّف عالي المخاطر.', 'مرتفع', 'high'],
-        ['هيكل الملكية', 'GeniKYC', 'شركة وسيطة ومستفيدان فعليان.', 'متوسط', 'warn'],
-        ['صفة الشخص المعرّض سياسيًا والقوائم', 'GeniKYC', 'أحد المستفيدين الفعليين شخص معرّض سياسيًا.', 'مرتفع', 'high'],
+        ['هيكل الملكية', 'GeniKYB', 'شركة وسيطة ومستفيدان فعليان.', 'متوسط', 'warn'],
+        ['صفة الشخص المعرّض سياسيًا والقوائم', 'GeniKYB', 'أحد المستفيدين الفعليين شخص معرّض سياسيًا.', 'مرتفع', 'high'],
         ['المنتجات والقناة', 'GeniRisk', 'تحويلات دولية، خدمات بنكية عبر الإنترنت.', 'متوسط', 'warn']],
         decision: ['مخاطر مرتفعة: يقظة معزّزة (EDD)، مصادقة الإدارة، ومراجعة أقرب.', 'high'] }
     }

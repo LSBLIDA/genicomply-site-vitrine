@@ -120,7 +120,7 @@ function header(site, t, locale, key, article) {
             <p class="seg-policy">${esc(c.policy)}</p></div>
           <ul class="seg-elements">${moduleOrder.map(mod => { const p = enabled.get(mod); if (!p) return ''; const soon = p.status === 'upcoming';
             const anchor = to.tab && processTabs[mod]?.includes(to.tab) ? `#traitement-${to.tab}` : '';
-            return `<li><a class="seg-el${soon ? ' is-soon' : ''}" href="${route(locale, mod)}${anchor}"><span>${esc(c.modules[mod])}</span><span class="seg-tag${soon ? ' is-soon' : ''}"><bdi>${esc(p.name)}</bdi>${soon ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`; }).join('');
+            return `<li><a class="seg-el${soon ? ' is-soon' : ''}" href="${route(locale, mod)}${anchor}"><span>${esc(c.modules[mod])}</span><span class="seg-tag${soon ? ' is-soon' : ''}"><bdi>${esc(grp === 'kyb' && mod === 'genikyc' ? 'GeniKYB' : p.name)}</bdi>${soon ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`; }).join('');
       const byModule = familyMembers(site).map(([family, products]) => `<div class="popover-group">
           <p class="popover-label">${esc(t.families[family][0])}</p>${products.map(productLink).join('')}</div>`).join('');
       return `<details class="nav-item solutions sectors" data-popover>
