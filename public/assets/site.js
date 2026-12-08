@@ -611,20 +611,32 @@ initDemos(document);
   for (const wrap of document.querySelectorAll('.matrix-wrap')) { wrap.dataset.anim = ''; onVisible(wrap, () => wrap.classList.add('is-in')); }
 })();
 
-// Fiches GeniKYC et GeniRisk : tableaux de traitement en onglets (particulier / SARL).
-// Les étapes apparaissent l'une après l'autre, puis la décision ; #traitement-kyc ou #traitement-kyb ouvre l'onglet.
+// Fiches GeniKYC et GeniRisk : traitement d'un particulier et d'une SARL, en onglets.
+// Le fil se remplit, les étapes s'allument une à une, puis la synthèse (jauge, barre) et la décision ;
+// #traitement-kyc ou #traitement-kyb ouvre l'onglet.
 (() => {
   for (const box of document.querySelectorAll('.proc-cases')) {
     const tabs = [...box.querySelectorAll('.proc-tab')];
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     box.classList.add('is-ready');
     if (!still) box.dataset.procAnim = '';
+    const STEP = 260;
+    let played = false;
     const play = panel => {
       if (still || !panel) return;
+      played = true;
       panel.classList.remove('is-in'); void panel.offsetWidth;
-      const rows = [...panel.querySelectorAll('tbody tr')];
-      rows.forEach((row, i) => { row.style.animationDelay = `${i * 180}ms`; const pill = row.querySelector('.proc-pill'); if (pill) pill.style.animationDelay = `${i * 180 + 220}ms`; });
-      const decision = panel.querySelector('.proc-decision'); if (decision) decision.style.animationDelay = `${rows.length * 180 + 200}ms`;
+      const rows = [...panel.querySelectorAll('.proc-steps > li')];
+      rows.forEach((row, i) => {
+        row.style.animationDelay = `${i * STEP}ms`;
+        for (const el of row.querySelectorAll('.proc-node, .proc-pill')) el.style.animationDelay = `${i * STEP + 120}ms`;
+      });
+      const steps = panel.querySelector('.proc-steps'); if (steps) steps.style.setProperty('--proc-fill', `${Math.max(rows.length - 1, 1) * STEP}ms`);
+      const after = rows.length * STEP;
+      [...panel.querySelectorAll('.proc-side > *')].forEach((el, i) => { el.style.animationDelay = `${after + i * 90}ms`; });
+      panel.querySelectorAll('.proc-track i').forEach((el, i) => { el.style.animationDelay = `${i * STEP + 160}ms`; });
+      const needle = panel.querySelector('.proc-needle'); if (needle) needle.style.transitionDelay = `${after + 250}ms`;
+      const decision = panel.querySelector('.proc-decision'); if (decision) decision.style.animationDelay = `${after + 500}ms`;
       panel.classList.add('is-in');
     };
     const select = (tab, focus) => {
@@ -646,7 +658,7 @@ initDemos(document);
     const fromHash = () => { const tab = tabs.find(t => t.id === decodeURIComponent(location.hash.slice(1))); if (tab) { select(tab); box.scrollIntoView({ block: 'start' }); } };
     fromHash(); window.addEventListener('hashchange', fromHash);
     if (!still && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); play(box.querySelector('.proc-panel.is-active')); } }, { threshold: 0.25 });
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!played) play(box.querySelector('.proc-panel.is-active')); } }, { threshold: 0.25 });
       io.observe(box);
     }
   }

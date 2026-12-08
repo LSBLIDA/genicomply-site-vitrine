@@ -221,21 +221,86 @@
     <header class="section-intro"><p class="eyebrow">المعالجة، حالة بحالة</p><h2>الفحص الوثائقي والتصفية: فرد وشركة ذات مسؤولية محدودة</h2><p>المسار نفسه مكيَّف حسب العميل: تُفحص الوثائق قبل التصفية، ويُصفّى كل شخص معنيّ، ويقرّر المحلل مع تسجيل السبب.</p></header>
     <div class="proc-tabs" role="tablist"><button type="button" role="tab" class="proc-tab is-active" id="traitement-kyc" aria-controls="traitement-panel-kyc" aria-selected="true" tabindex="0">KYC · شخص طبيعي</button><button type="button" role="tab" class="proc-tab" id="traitement-kyb" aria-controls="traitement-panel-kyb" aria-selected="false" tabindex="-1">KYB · شركة ذات مسؤولية محدودة</button></div>
     <div class="proc-panel is-active" role="tabpanel" id="traitement-panel-kyc" aria-labelledby="traitement-kyc">
-      <figure class="proc-card">
-        <header class="proc-head"><span class="proc-live"><i aria-hidden="true"></i><bdi>ملف KYC-2041</bdi></span><b>عميل شخص طبيعي</b><span class="proc-fictive">بيانات افتراضية</span></header>
-        <div class="proc-scroll"><table class="proc-table">
-          <thead><tr><th scope="col" class="proc-n"><span class="sr-only">#</span></th><th scope="col">المرحلة</th><th scope="col">ما يتم</th><th scope="col">النتيجة</th></tr></thead>
-          <tbody><tr class="is-ok"><td class="proc-n"><span>1</span></td><th scope="row"><b>الجمع</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>وثيقة الهوية وإثبات الإقامة والدخل، حسب قائمة وثائق الشريحة.</td><td><span class="proc-pill is-ok">ملف كامل</span></td></tr><tr class="is-ok"><td class="proc-n"><span>2</span></td><th scope="row"><b>الفحص الوثائقي</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></th><td>اتساق وثيقة الهوية والتحقق من صلاحيتها لدى المصدر الرسمي.</td><td><span class="proc-pill is-ok">مطابق</span></td></tr><tr class="is-warn"><td class="proc-n"><span>3</span></td><th scope="row"><b>التصفية</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>مقارنة الاسم واللقب وتاريخ الميلاد بقوائم العقوبات الوطنية والدولية وبالأشخاص المعرّضين سياسيًا، مع اختلافات الكتابة.</td><td><span class="proc-pill is-warn">تطابق جزئي</span></td></tr><tr class="is-ok"><td class="proc-n"><span>4</span></td><th scope="row"><b>الفحص</b><span class="proc-mod"><bdi>المحلل</bdi></span></th><td>مقارنة تاريخ الميلاد والجنسية ببطاقة القائمة؛ تسجيل السبب.</td><td><span class="proc-pill is-ok">استبعاد إنذار خاطئ</span></td></tr></tbody>
-        </table></div>
+      <figure class="proc-app">
+        <header class="proc-bar"><span class="proc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="proc-live"><i aria-hidden="true"></i><bdi>ملف KYC-2041</bdi></span><b>عميل شخص طبيعي</b><span class="proc-fictive">بيانات افتراضية</span></header>
+        <div class="proc-body">
+          <div class="proc-main">
+            <p class="proc-label">مسار الملف</p>
+            <ol class="proc-steps">
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>الجمع</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>وثيقة الهوية وإثبات الإقامة والدخل، حسب قائمة وثائق الشريحة.</p></div>
+            <span class="proc-pill is-ok">ملف كامل</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>الفحص الوثائقي</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></p><p>اتساق وثيقة الهوية والتحقق من صلاحيتها لدى المصدر الرسمي.</p></div>
+            <span class="proc-pill is-ok">مطابق</span>
+          </li>
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">3</span>
+            <div class="proc-step"><p class="proc-step-h"><b>التصفية</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>مقارنة الاسم واللقب وتاريخ الميلاد بقوائم العقوبات الوطنية والدولية وبالأشخاص المعرّضين سياسيًا، مع اختلافات الكتابة.</p></div>
+            <span class="proc-pill is-warn">تطابق جزئي</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>الفحص</b><span class="proc-mod"><bdi>المحلل</bdi></span></p><p>مقارنة تاريخ الميلاد والجنسية ببطاقة القائمة؛ تسجيل السبب.</p></div>
+            <span class="proc-pill is-ok">استبعاد إنذار خاطئ</span>
+          </li>
+            </ol>
+          </div>
+          <aside class="proc-side" aria-label="الخلاصة">
+            <p class="proc-label">الخلاصة</p>
+            <div class="proc-client"><span class="proc-avatar" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 3.8-6 8-6s7.4 2 8 6"/></svg></span><span><b>عميل شخص طبيعي</b><bdi>ملف KYC-2041</bdi></span></div>
+            <div class="proc-meter"><small>مسار الملف</small><span class="proc-track" aria-hidden="true"><i class="is-ok"></i><i class="is-ok"></i><i class="is-warn"></i><i class="is-ok"></i></span></div>
+            <dl class="proc-stats"><div><dt>المراحل</dt><dd>4</dd></div><div class="is-alert"><dt>نقاط تستدعي الانتباه</dt><dd>1</dd></div></dl>
+            <p class="proc-status is-ok"><small>الحالة</small><b>ملف معتمد</b></p>
+          </aside>
+        </div>
         <p class="proc-decision is-ok"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span><b>القرار :</b> اعتماد الملف وإحالته إلى GeniRisk لتحديد مستوى المخاطر.</span></p>
       </figure></div>
     <div class="proc-panel" role="tabpanel" id="traitement-panel-kyb" aria-labelledby="traitement-kyb">
-      <figure class="proc-card">
-        <header class="proc-head"><span class="proc-live"><i aria-hidden="true"></i><bdi>ملف KYB-0312</bdi></span><b>شركة ذات مسؤولية محدودة · عميل مؤسسة</b><span class="proc-fictive">بيانات افتراضية</span></header>
-        <div class="proc-scroll"><table class="proc-table">
-          <thead><tr><th scope="col" class="proc-n"><span class="sr-only">#</span></th><th scope="col">المرحلة</th><th scope="col">ما يتم</th><th scope="col">النتيجة</th></tr></thead>
-          <tbody><tr class="is-ok"><td class="proc-n"><span>1</span></td><th scope="row"><b>الجمع</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>القانون الأساسي، مستخرج السجل التجاري، رقم التعريف الجبائي، وثيقة هوية المسيّر وقائمة الشركاء.</td><td><span class="proc-pill is-ok">ملف كامل</span></td></tr><tr class="is-ok"><td class="proc-n"><span>2</span></td><th scope="row"><b>الفحص الوثائقي</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></th><td>مقارنة رقم السجل والتسمية والمسيّر بالمصدر الرسمي؛ اتساق الوثائق فيما بينها.</td><td><span class="proc-pill is-ok">مطابق</span></td></tr><tr class="is-ok"><td class="proc-n"><span>3</span></td><th scope="row"><b>المستفيدون الفعليون</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>حساب الملكية المباشرة وغير المباشرة؛ تحديد الأشخاص الذين يملكون 25 % أو أكثر.</td><td><span class="proc-pill is-ok">مستفيدان فعليان</span></td></tr><tr class="is-warn"><td class="proc-n"><span>4</span></td><th scope="row"><b>التصفية</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>مقارنة الشركة والمسيّر وكل مستفيد فعلي بقوائم العقوبات وبالأشخاص المعرّضين سياسيًا.</td><td><span class="proc-pill is-warn">شخص معرّض سياسيًا للفحص</span></td></tr><tr class="is-high"><td class="proc-n"><span>5</span></td><th scope="row"><b>الفحص</b><span class="proc-mod"><bdi>الامتثال</bdi></span></th><td>تأكيد الوظيفة العمومية؛ اقتراح يقظة معزّزة مع تعليلها.</td><td><span class="proc-pill is-high">تأكيد صفة الشخص المعرّض سياسيًا</span></td></tr></tbody>
-        </table></div>
+      <figure class="proc-app">
+        <header class="proc-bar"><span class="proc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="proc-live"><i aria-hidden="true"></i><bdi>ملف KYB-0312</bdi></span><b>شركة ذات مسؤولية محدودة · عميل مؤسسة</b><span class="proc-fictive">بيانات افتراضية</span></header>
+        <div class="proc-body">
+          <div class="proc-main">
+            <p class="proc-label">مسار الملف</p>
+            <ol class="proc-steps">
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>الجمع</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>القانون الأساسي، مستخرج السجل التجاري، رقم التعريف الجبائي، وثيقة هوية المسيّر وقائمة الشركاء.</p></div>
+            <span class="proc-pill is-ok">ملف كامل</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>الفحص الوثائقي</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></p><p>مقارنة رقم السجل والتسمية والمسيّر بالمصدر الرسمي؛ اتساق الوثائق فيما بينها.</p></div>
+            <span class="proc-pill is-ok">مطابق</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>المستفيدون الفعليون</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>حساب الملكية المباشرة وغير المباشرة؛ تحديد الأشخاص الذين يملكون 25 % أو أكثر.</p></div>
+            <span class="proc-pill is-ok">مستفيدان فعليان</span>
+          </li>
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">4</span>
+            <div class="proc-step"><p class="proc-step-h"><b>التصفية</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>مقارنة الشركة والمسيّر وكل مستفيد فعلي بقوائم العقوبات وبالأشخاص المعرّضين سياسيًا.</p></div>
+            <span class="proc-pill is-warn">شخص معرّض سياسيًا للفحص</span>
+          </li>
+          <li class="is-high">
+            <span class="proc-node" aria-hidden="true">5</span>
+            <div class="proc-step"><p class="proc-step-h"><b>الفحص</b><span class="proc-mod"><bdi>الامتثال</bdi></span></p><p>تأكيد الوظيفة العمومية؛ اقتراح يقظة معزّزة مع تعليلها.</p></div>
+            <span class="proc-pill is-high">تأكيد صفة الشخص المعرّض سياسيًا</span>
+          </li>
+            </ol>
+          </div>
+          <aside class="proc-side" aria-label="الخلاصة">
+            <p class="proc-label">الخلاصة</p>
+            <div class="proc-client"><span class="proc-avatar" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4.5L13 2v19M13 8l7 2.5V21M2.5 21h19M7.5 7h2M7.5 11h2M7.5 15h2M16 13.5h1.5M16 17h1.5"/></svg></span><span><b>شركة ذات مسؤولية محدودة · عميل مؤسسة</b><bdi>ملف KYB-0312</bdi></span></div>
+            <div class="proc-meter"><small>مسار الملف</small><span class="proc-track" aria-hidden="true"><i class="is-ok"></i><i class="is-ok"></i><i class="is-ok"></i><i class="is-warn"></i><i class="is-high"></i></span></div>
+            <dl class="proc-stats"><div><dt>المراحل</dt><dd>5</dd></div><div class="is-alert"><dt>نقاط تستدعي الانتباه</dt><dd>2</dd></div></dl>
+            <p class="proc-status is-warn"><small>الحالة</small><b>يقظة معزّزة</b></p>
+          </aside>
+        </div>
         <p class="proc-decision is-warn"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9z"/><path d="m9 12 2 2 4-4"/></svg><span><b>القرار :</b> اعتماد من الامتثال ثم من الإدارة؛ إحالة الملف إلى GeniRisk.</span></p>
       </figure></div>
   </div></section>

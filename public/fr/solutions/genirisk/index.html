@@ -255,25 +255,101 @@
     <p class="pv-caption"><span class="indicator"></span>Illustrations conceptuelles · Données fictives</p></div></section>
     <section class="inline-cta"><div class="wrap inline-cta-inner"><p>GeniRisk vous intéresse ? Présentez-nous vos parcours et vos contraintes.</p>
       <a class="button button-primary" href="/fr/demonstration/">Demander une démonstration</a></div></section>
-    <section class="band"><div class="wrap"><div class="seg-integration"><h2>Architecture et intégration</h2><p>GeniRisk reçoit les données et les résultats de filtrage du dossier GeniKYC, puis restitue un niveau de risque détaillé. La grille et ses pondérations sont celles que votre établissement approuve.</p></div></div></section><section class="band proc-cases" id="traitement"><div class="wrap">
+    <section class="band"><div class="wrap"><div class="seg-integration"><h2>Architecture et intégration</h2><p>GeniRisk reçoit les données et les résultats de filtrage du dossier GeniKYC, puis restitue un niveau de risque détaillé. La grille et ses pondérations sont celles que votre établissement approuve.</p></div></div></section><section class="band proc-cases is-risk" id="traitement"><div class="wrap">
     <header class="section-intro"><p class="eyebrow">Le traitement, cas par cas</p><h2>Le niveau de risque : un particulier, une SARL</h2><p>Les mêmes familles de facteurs, lues selon le client. Chaque constat est expliqué, et le niveau obtenu décide de la vigilance à appliquer, selon la politique de la banque.</p></header>
     <div class="proc-tabs" role="tablist"><button type="button" role="tab" class="proc-tab is-active" id="traitement-kyc" aria-controls="traitement-panel-kyc" aria-selected="true" tabindex="0">KYC · Particulier</button><button type="button" role="tab" class="proc-tab" id="traitement-kyb" aria-controls="traitement-panel-kyb" aria-selected="false" tabindex="-1">KYB · SARL</button></div>
     <div class="proc-panel is-active" role="tabpanel" id="traitement-panel-kyc" aria-labelledby="traitement-kyc">
-      <figure class="proc-card">
-        <header class="proc-head"><span class="proc-live"><i aria-hidden="true"></i><bdi>Client P-2041</bdi></span><b>Client particulier</b><span class="proc-fictive">Données fictives</span></header>
-        <div class="proc-scroll"><table class="proc-table">
-          <thead><tr><th scope="col" class="proc-n"><span class="sr-only">#</span></th><th scope="col">Facteur</th><th scope="col">Constat</th><th scope="col">Effet sur le risque</th></tr></thead>
-          <tbody><tr class="is-ok"><td class="proc-n"><span>1</span></td><th scope="row"><b>Type de client</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>Particulier salarié, ouverture en agence.</td><td><span class="proc-pill is-ok">Faible</span></td></tr><tr class="is-ok"><td class="proc-n"><span>2</span></td><th scope="row"><b>Géographie</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>Résidence en Algérie, aucun lien avec un pays à haut risque.</td><td><span class="proc-pill is-ok">Faible</span></td></tr><tr class="is-ok"><td class="proc-n"><span>3</span></td><th scope="row"><b>Statut PPE et listes</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>Aucune correspondance après examen.</td><td><span class="proc-pill is-ok">Faible</span></td></tr><tr class="is-ok"><td class="proc-n"><span>4</span></td><th scope="row"><b>Produits et canal</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>Compte courant et carte, opérations en agence et en ligne.</td><td><span class="proc-pill is-ok">Faible</span></td></tr><tr class="is-ok"><td class="proc-n"><span>5</span></td><th scope="row"><b>Activité</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>Opérations cohérentes avec les revenus déclarés.</td><td><span class="proc-pill is-ok">Faible</span></td></tr></tbody>
-        </table></div>
+      <figure class="proc-app">
+        <header class="proc-bar"><span class="proc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="proc-live"><i aria-hidden="true"></i><bdi>Client P-2041</bdi></span><b>Client particulier</b><span class="proc-fictive">Données fictives</span></header>
+        <div class="proc-body">
+          <div class="proc-main">
+            <p class="proc-label">Facteurs analysés</p>
+            <ol class="proc-steps">
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Type de client</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>Particulier salarié, ouverture en agence.</p></div>
+            <span class="proc-pill is-ok">Faible</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Géographie</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>Résidence en Algérie, aucun lien avec un pays à haut risque.</p></div>
+            <span class="proc-pill is-ok">Faible</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Statut PPE et listes</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>Aucune correspondance après examen.</p></div>
+            <span class="proc-pill is-ok">Faible</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Produits et canal</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>Compte courant et carte, opérations en agence et en ligne.</p></div>
+            <span class="proc-pill is-ok">Faible</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Activité</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>Opérations cohérentes avec les revenus déclarés.</p></div>
+            <span class="proc-pill is-ok">Faible</span>
+          </li>
+            </ol>
+          </div>
+          <aside class="proc-side" aria-label="Synthèse">
+            <p class="proc-label">Synthèse</p>
+            <div class="proc-client"><span class="proc-avatar" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 3.8-6 8-6s7.4 2 8 6"/></svg></span><span><b>Client particulier</b><bdi>Client P-2041</bdi></span></div>
+            <div class="proc-gauge is-ok" role="img" aria-label="Niveau de risque : Faible">
+          <svg viewBox="0 0 120 68" aria-hidden="true" focusable="false"><path class="z-ok" d="M10.03 58.26A50 50 0 0 1 33.5 17.6"/><path class="z-warn" d="M36.53 15.85A50 50 0 0 1 83.47 15.85"/><path class="z-high" d="M86.5 17.6A50 50 0 0 1 109.97 58.26"/><g class="proc-needle"><line x1="60" y1="60" x2="60" y2="20"/><circle cx="60" cy="60" r="5"/></g></svg>
+          <p><small>Niveau de risque</small><b>Faible</b></p>
+        </div>
+            <dl class="proc-stats"><div><dt>Facteurs</dt><dd>5</dd></div><div class=""><dt>Facteurs élevés</dt><dd>0</dd></div></dl>
+
+          </aside>
+        </div>
         <p class="proc-decision is-ok"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span><b>Décision :</b> Risque faible : vigilance selon la politique de la banque, prochaine révision planifiée.</span></p>
       </figure></div>
     <div class="proc-panel" role="tabpanel" id="traitement-panel-kyb" aria-labelledby="traitement-kyb">
-      <figure class="proc-card">
-        <header class="proc-head"><span class="proc-live"><i aria-hidden="true"></i><bdi>Client KYB-0312</bdi></span><b>SARL · client entreprise</b><span class="proc-fictive">Données fictives</span></header>
-        <div class="proc-scroll"><table class="proc-table">
-          <thead><tr><th scope="col" class="proc-n"><span class="sr-only">#</span></th><th scope="col">Facteur</th><th scope="col">Constat</th><th scope="col">Effet sur le risque</th></tr></thead>
-          <tbody><tr class="is-warn"><td class="proc-n"><span>1</span></td><th scope="row"><b>Type de client</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>SARL, activité d’import.</td><td><span class="proc-pill is-warn">Modéré</span></td></tr><tr class="is-high"><td class="proc-n"><span>2</span></td><th scope="row"><b>Géographie</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>Un fournisseur établi dans un pays classé à haut risque.</td><td><span class="proc-pill is-high">Élevé</span></td></tr><tr class="is-warn"><td class="proc-n"><span>3</span></td><th scope="row"><b>Structure de détention</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>Une société intermédiaire, deux bénéficiaires effectifs.</td><td><span class="proc-pill is-warn">Modéré</span></td></tr><tr class="is-high"><td class="proc-n"><span>4</span></td><th scope="row"><b>Statut PPE et listes</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>Un bénéficiaire effectif est une PPE.</td><td><span class="proc-pill is-high">Élevé</span></td></tr><tr class="is-warn"><td class="proc-n"><span>5</span></td><th scope="row"><b>Produits et canal</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>Transferts internationaux, banque en ligne.</td><td><span class="proc-pill is-warn">Modéré</span></td></tr></tbody>
-        </table></div>
+      <figure class="proc-app">
+        <header class="proc-bar"><span class="proc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="proc-live"><i aria-hidden="true"></i><bdi>Client KYB-0312</bdi></span><b>SARL · client entreprise</b><span class="proc-fictive">Données fictives</span></header>
+        <div class="proc-body">
+          <div class="proc-main">
+            <p class="proc-label">Facteurs analysés</p>
+            <ol class="proc-steps">
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">1</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Type de client</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>SARL, activité d’import.</p></div>
+            <span class="proc-pill is-warn">Modéré</span>
+          </li>
+          <li class="is-high">
+            <span class="proc-node" aria-hidden="true">2</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Géographie</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>Un fournisseur établi dans un pays classé à haut risque.</p></div>
+            <span class="proc-pill is-high">Élevé</span>
+          </li>
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">3</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Structure de détention</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>Une société intermédiaire, deux bénéficiaires effectifs.</p></div>
+            <span class="proc-pill is-warn">Modéré</span>
+          </li>
+          <li class="is-high">
+            <span class="proc-node" aria-hidden="true">4</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Statut PPE et listes</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>Un bénéficiaire effectif est une PPE.</p></div>
+            <span class="proc-pill is-high">Élevé</span>
+          </li>
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">5</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Produits et canal</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>Transferts internationaux, banque en ligne.</p></div>
+            <span class="proc-pill is-warn">Modéré</span>
+          </li>
+            </ol>
+          </div>
+          <aside class="proc-side" aria-label="Synthèse">
+            <p class="proc-label">Synthèse</p>
+            <div class="proc-client"><span class="proc-avatar" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4.5L13 2v19M13 8l7 2.5V21M2.5 21h19M7.5 7h2M7.5 11h2M7.5 15h2M16 13.5h1.5M16 17h1.5"/></svg></span><span><b>SARL · client entreprise</b><bdi>Client KYB-0312</bdi></span></div>
+            <div class="proc-gauge is-high" role="img" aria-label="Niveau de risque : Élevé">
+          <svg viewBox="0 0 120 68" aria-hidden="true" focusable="false"><path class="z-ok" d="M10.03 58.26A50 50 0 0 1 33.5 17.6"/><path class="z-warn" d="M36.53 15.85A50 50 0 0 1 83.47 15.85"/><path class="z-high" d="M86.5 17.6A50 50 0 0 1 109.97 58.26"/><g class="proc-needle"><line x1="60" y1="60" x2="60" y2="20"/><circle cx="60" cy="60" r="5"/></g></svg>
+          <p><small>Niveau de risque</small><b>Élevé</b></p>
+        </div>
+            <dl class="proc-stats"><div><dt>Facteurs</dt><dd>5</dd></div><div class="is-alert"><dt>Facteurs élevés</dt><dd>2</dd></div></dl>
+
+          </aside>
+        </div>
         <p class="proc-decision is-high"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Décision :</b> Risque élevé : vigilance renforcée (EDD), validation par la direction, révision rapprochée.</span></p>
       </figure></div>
   </div></section>

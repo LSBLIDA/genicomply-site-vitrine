@@ -255,25 +255,101 @@
     <p class="pv-caption"><span class="indicator"></span>Concept illustrations · Fictional data</p></div></section>
     <section class="inline-cta"><div class="wrap inline-cta-inner"><p>Interested in GeniRisk? Tell us about your workflows and constraints.</p>
       <a class="button button-primary" href="/en/demo/">Request a demo</a></div></section>
-    <section class="band"><div class="wrap"><div class="seg-integration"><h2>Architecture and integration</h2><p>GeniRisk receives data and screening results from the GeniKYC file, then returns a detailed risk rating. The grid and its weightings are those your institution approves.</p></div></div></section><section class="band proc-cases" id="traitement"><div class="wrap">
+    <section class="band"><div class="wrap"><div class="seg-integration"><h2>Architecture and integration</h2><p>GeniRisk receives data and screening results from the GeniKYC file, then returns a detailed risk rating. The grid and its weightings are those your institution approves.</p></div></div></section><section class="band proc-cases is-risk" id="traitement"><div class="wrap">
     <header class="section-intro"><p class="eyebrow">Processing, case by case</p><h2>The risk level: an individual, a limited company</h2><p>The same families of factors, read according to the customer. Each finding is explained, and the resulting level sets the due diligence to apply, according to the bank’s policy.</p></header>
     <div class="proc-tabs" role="tablist"><button type="button" role="tab" class="proc-tab is-active" id="traitement-kyc" aria-controls="traitement-panel-kyc" aria-selected="true" tabindex="0">KYC · Individual</button><button type="button" role="tab" class="proc-tab" id="traitement-kyb" aria-controls="traitement-panel-kyb" aria-selected="false" tabindex="-1">KYB · Limited company</button></div>
     <div class="proc-panel is-active" role="tabpanel" id="traitement-panel-kyc" aria-labelledby="traitement-kyc">
-      <figure class="proc-card">
-        <header class="proc-head"><span class="proc-live"><i aria-hidden="true"></i><bdi>Customer P-2041</bdi></span><b>Individual customer</b><span class="proc-fictive">Fictitious data</span></header>
-        <div class="proc-scroll"><table class="proc-table">
-          <thead><tr><th scope="col" class="proc-n"><span class="sr-only">#</span></th><th scope="col">Factor</th><th scope="col">Finding</th><th scope="col">Effect on risk</th></tr></thead>
-          <tbody><tr class="is-ok"><td class="proc-n"><span>1</span></td><th scope="row"><b>Customer type</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>Salaried individual, account opened in a branch.</td><td><span class="proc-pill is-ok">Low</span></td></tr><tr class="is-ok"><td class="proc-n"><span>2</span></td><th scope="row"><b>Geography</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>Resident in Algeria, no link with a high-risk country.</td><td><span class="proc-pill is-ok">Low</span></td></tr><tr class="is-ok"><td class="proc-n"><span>3</span></td><th scope="row"><b>PEP status and lists</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>No match after review.</td><td><span class="proc-pill is-ok">Low</span></td></tr><tr class="is-ok"><td class="proc-n"><span>4</span></td><th scope="row"><b>Products and channel</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>Current account and card, branch and online transactions.</td><td><span class="proc-pill is-ok">Low</span></td></tr><tr class="is-ok"><td class="proc-n"><span>5</span></td><th scope="row"><b>Activity</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>Transactions consistent with declared income.</td><td><span class="proc-pill is-ok">Low</span></td></tr></tbody>
-        </table></div>
+      <figure class="proc-app">
+        <header class="proc-bar"><span class="proc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="proc-live"><i aria-hidden="true"></i><bdi>Customer P-2041</bdi></span><b>Individual customer</b><span class="proc-fictive">Fictitious data</span></header>
+        <div class="proc-body">
+          <div class="proc-main">
+            <p class="proc-label">Factors analysed</p>
+            <ol class="proc-steps">
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Customer type</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>Salaried individual, account opened in a branch.</p></div>
+            <span class="proc-pill is-ok">Low</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Geography</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>Resident in Algeria, no link with a high-risk country.</p></div>
+            <span class="proc-pill is-ok">Low</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>PEP status and lists</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>No match after review.</p></div>
+            <span class="proc-pill is-ok">Low</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Products and channel</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>Current account and card, branch and online transactions.</p></div>
+            <span class="proc-pill is-ok">Low</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Activity</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>Transactions consistent with declared income.</p></div>
+            <span class="proc-pill is-ok">Low</span>
+          </li>
+            </ol>
+          </div>
+          <aside class="proc-side" aria-label="Summary">
+            <p class="proc-label">Summary</p>
+            <div class="proc-client"><span class="proc-avatar" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 3.8-6 8-6s7.4 2 8 6"/></svg></span><span><b>Individual customer</b><bdi>Customer P-2041</bdi></span></div>
+            <div class="proc-gauge is-ok" role="img" aria-label="Risk level : Low">
+          <svg viewBox="0 0 120 68" aria-hidden="true" focusable="false"><path class="z-ok" d="M10.03 58.26A50 50 0 0 1 33.5 17.6"/><path class="z-warn" d="M36.53 15.85A50 50 0 0 1 83.47 15.85"/><path class="z-high" d="M86.5 17.6A50 50 0 0 1 109.97 58.26"/><g class="proc-needle"><line x1="60" y1="60" x2="60" y2="20"/><circle cx="60" cy="60" r="5"/></g></svg>
+          <p><small>Risk level</small><b>Low</b></p>
+        </div>
+            <dl class="proc-stats"><div><dt>Factors</dt><dd>5</dd></div><div class=""><dt>High-risk factors</dt><dd>0</dd></div></dl>
+
+          </aside>
+        </div>
         <p class="proc-decision is-ok"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span><b>Decision :</b> Low risk: due diligence according to the bank’s policy, next review scheduled.</span></p>
       </figure></div>
     <div class="proc-panel" role="tabpanel" id="traitement-panel-kyb" aria-labelledby="traitement-kyb">
-      <figure class="proc-card">
-        <header class="proc-head"><span class="proc-live"><i aria-hidden="true"></i><bdi>Customer KYB-0312</bdi></span><b>Limited company · business customer</b><span class="proc-fictive">Fictitious data</span></header>
-        <div class="proc-scroll"><table class="proc-table">
-          <thead><tr><th scope="col" class="proc-n"><span class="sr-only">#</span></th><th scope="col">Factor</th><th scope="col">Finding</th><th scope="col">Effect on risk</th></tr></thead>
-          <tbody><tr class="is-warn"><td class="proc-n"><span>1</span></td><th scope="row"><b>Customer type</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>Limited company, import activity.</td><td><span class="proc-pill is-warn">Moderate</span></td></tr><tr class="is-high"><td class="proc-n"><span>2</span></td><th scope="row"><b>Geography</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>One supplier based in a country rated high risk.</td><td><span class="proc-pill is-high">High</span></td></tr><tr class="is-warn"><td class="proc-n"><span>3</span></td><th scope="row"><b>Ownership structure</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>One intermediate company, two beneficial owners.</td><td><span class="proc-pill is-warn">Moderate</span></td></tr><tr class="is-high"><td class="proc-n"><span>4</span></td><th scope="row"><b>PEP status and lists</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>One beneficial owner is a PEP.</td><td><span class="proc-pill is-high">High</span></td></tr><tr class="is-warn"><td class="proc-n"><span>5</span></td><th scope="row"><b>Products and channel</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></th><td>International transfers, online banking.</td><td><span class="proc-pill is-warn">Moderate</span></td></tr></tbody>
-        </table></div>
+      <figure class="proc-app">
+        <header class="proc-bar"><span class="proc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="proc-live"><i aria-hidden="true"></i><bdi>Customer KYB-0312</bdi></span><b>Limited company · business customer</b><span class="proc-fictive">Fictitious data</span></header>
+        <div class="proc-body">
+          <div class="proc-main">
+            <p class="proc-label">Factors analysed</p>
+            <ol class="proc-steps">
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">1</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Customer type</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>Limited company, import activity.</p></div>
+            <span class="proc-pill is-warn">Moderate</span>
+          </li>
+          <li class="is-high">
+            <span class="proc-node" aria-hidden="true">2</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Geography</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>One supplier based in a country rated high risk.</p></div>
+            <span class="proc-pill is-high">High</span>
+          </li>
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">3</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Ownership structure</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>One intermediate company, two beneficial owners.</p></div>
+            <span class="proc-pill is-warn">Moderate</span>
+          </li>
+          <li class="is-high">
+            <span class="proc-node" aria-hidden="true">4</span>
+            <div class="proc-step"><p class="proc-step-h"><b>PEP status and lists</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>One beneficial owner is a PEP.</p></div>
+            <span class="proc-pill is-high">High</span>
+          </li>
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">5</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Products and channel</b><span class="proc-mod"><bdi>GeniRisk</bdi></span></p><p>International transfers, online banking.</p></div>
+            <span class="proc-pill is-warn">Moderate</span>
+          </li>
+            </ol>
+          </div>
+          <aside class="proc-side" aria-label="Summary">
+            <p class="proc-label">Summary</p>
+            <div class="proc-client"><span class="proc-avatar" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4.5L13 2v19M13 8l7 2.5V21M2.5 21h19M7.5 7h2M7.5 11h2M7.5 15h2M16 13.5h1.5M16 17h1.5"/></svg></span><span><b>Limited company · business customer</b><bdi>Customer KYB-0312</bdi></span></div>
+            <div class="proc-gauge is-high" role="img" aria-label="Risk level : High">
+          <svg viewBox="0 0 120 68" aria-hidden="true" focusable="false"><path class="z-ok" d="M10.03 58.26A50 50 0 0 1 33.5 17.6"/><path class="z-warn" d="M36.53 15.85A50 50 0 0 1 83.47 15.85"/><path class="z-high" d="M86.5 17.6A50 50 0 0 1 109.97 58.26"/><g class="proc-needle"><line x1="60" y1="60" x2="60" y2="20"/><circle cx="60" cy="60" r="5"/></g></svg>
+          <p><small>Risk level</small><b>High</b></p>
+        </div>
+            <dl class="proc-stats"><div><dt>Factors</dt><dd>5</dd></div><div class="is-alert"><dt>High-risk factors</dt><dd>2</dd></div></dl>
+
+          </aside>
+        </div>
         <p class="proc-decision is-high"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Decision :</b> High risk: enhanced due diligence (EDD), senior management approval, closer review.</span></p>
       </figure></div>
   </div></section>

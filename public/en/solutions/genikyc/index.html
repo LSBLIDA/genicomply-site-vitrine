@@ -221,21 +221,86 @@
     <header class="section-intro"><p class="eyebrow">Processing, case by case</p><h2>Document checks and screening: an individual, a limited company</h2><p>The same circuit, adapted to the customer: documents are checked before screening, every person concerned is screened, and the analyst decides with the reason recorded.</p></header>
     <div class="proc-tabs" role="tablist"><button type="button" role="tab" class="proc-tab is-active" id="traitement-kyc" aria-controls="traitement-panel-kyc" aria-selected="true" tabindex="0">KYC · Individual</button><button type="button" role="tab" class="proc-tab" id="traitement-kyb" aria-controls="traitement-panel-kyb" aria-selected="false" tabindex="-1">KYB · Limited company</button></div>
     <div class="proc-panel is-active" role="tabpanel" id="traitement-panel-kyc" aria-labelledby="traitement-kyc">
-      <figure class="proc-card">
-        <header class="proc-head"><span class="proc-live"><i aria-hidden="true"></i><bdi>KYC file 2041</bdi></span><b>Individual customer</b><span class="proc-fictive">Fictitious data</span></header>
-        <div class="proc-scroll"><table class="proc-table">
-          <thead><tr><th scope="col" class="proc-n"><span class="sr-only">#</span></th><th scope="col">Step</th><th scope="col">What is done</th><th scope="col">Result</th></tr></thead>
-          <tbody><tr class="is-ok"><td class="proc-n"><span>1</span></td><th scope="row"><b>Collection</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>ID document, proof of address and of income, according to the segment checklist.</td><td><span class="proc-pill is-ok">File complete</span></td></tr><tr class="is-ok"><td class="proc-n"><span>2</span></td><th scope="row"><b>Document check</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></th><td>Consistency of the ID document and validity checked with the official source.</td><td><span class="proc-pill is-ok">Compliant</span></td></tr><tr class="is-warn"><td class="proc-n"><span>3</span></td><th scope="row"><b>Screening</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>Name and date of birth compared with national and international sanctions lists and PEPs, spelling variants included.</td><td><span class="proc-pill is-warn">Partial match</span></td></tr><tr class="is-ok"><td class="proc-n"><span>4</span></td><th scope="row"><b>Review</b><span class="proc-mod"><bdi>Analyst</bdi></span></th><td>Date of birth and nationality compared with the list entry; reason recorded.</td><td><span class="proc-pill is-ok">False positive cleared</span></td></tr></tbody>
-        </table></div>
+      <figure class="proc-app">
+        <header class="proc-bar"><span class="proc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="proc-live"><i aria-hidden="true"></i><bdi>KYC file 2041</bdi></span><b>Individual customer</b><span class="proc-fictive">Fictitious data</span></header>
+        <div class="proc-body">
+          <div class="proc-main">
+            <p class="proc-label">File processing</p>
+            <ol class="proc-steps">
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Collection</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>ID document, proof of address and of income, according to the segment checklist.</p></div>
+            <span class="proc-pill is-ok">File complete</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Document check</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></p><p>Consistency of the ID document and validity checked with the official source.</p></div>
+            <span class="proc-pill is-ok">Compliant</span>
+          </li>
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">3</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Screening</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>Name and date of birth compared with national and international sanctions lists and PEPs, spelling variants included.</p></div>
+            <span class="proc-pill is-warn">Partial match</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Review</b><span class="proc-mod"><bdi>Analyst</bdi></span></p><p>Date of birth and nationality compared with the list entry; reason recorded.</p></div>
+            <span class="proc-pill is-ok">False positive cleared</span>
+          </li>
+            </ol>
+          </div>
+          <aside class="proc-side" aria-label="Summary">
+            <p class="proc-label">Summary</p>
+            <div class="proc-client"><span class="proc-avatar" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 3.8-6 8-6s7.4 2 8 6"/></svg></span><span><b>Individual customer</b><bdi>KYC file 2041</bdi></span></div>
+            <div class="proc-meter"><small>File processing</small><span class="proc-track" aria-hidden="true"><i class="is-ok"></i><i class="is-ok"></i><i class="is-warn"></i><i class="is-ok"></i></span></div>
+            <dl class="proc-stats"><div><dt>Steps</dt><dd>4</dd></div><div class="is-alert"><dt>Points to review</dt><dd>1</dd></div></dl>
+            <p class="proc-status is-ok"><small>Status</small><b>File approved</b></p>
+          </aside>
+        </div>
         <p class="proc-decision is-ok"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span><b>Decision :</b> File approved and sent to GeniRisk for the risk level.</span></p>
       </figure></div>
     <div class="proc-panel" role="tabpanel" id="traitement-panel-kyb" aria-labelledby="traitement-kyb">
-      <figure class="proc-card">
-        <header class="proc-head"><span class="proc-live"><i aria-hidden="true"></i><bdi>KYB file 0312</bdi></span><b>Limited company · business customer</b><span class="proc-fictive">Fictitious data</span></header>
-        <div class="proc-scroll"><table class="proc-table">
-          <thead><tr><th scope="col" class="proc-n"><span class="sr-only">#</span></th><th scope="col">Step</th><th scope="col">What is done</th><th scope="col">Result</th></tr></thead>
-          <tbody><tr class="is-ok"><td class="proc-n"><span>1</span></td><th scope="row"><b>Collection</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>Articles of association, trade register extract, NIF, manager’s ID document and list of shareholders.</td><td><span class="proc-pill is-ok">File complete</span></td></tr><tr class="is-ok"><td class="proc-n"><span>2</span></td><th scope="row"><b>Document check</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></th><td>Register number, company name and manager compared with the official source; consistency across documents.</td><td><span class="proc-pill is-ok">Compliant</span></td></tr><tr class="is-ok"><td class="proc-n"><span>3</span></td><th scope="row"><b>Beneficial owners</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>Direct and indirect ownership calculated; persons at 25 % or more identified.</td><td><span class="proc-pill is-ok">2 beneficial owners</span></td></tr><tr class="is-warn"><td class="proc-n"><span>4</span></td><th scope="row"><b>Screening</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>The company, the manager and each beneficial owner compared with sanctions lists and PEPs.</td><td><span class="proc-pill is-warn">1 PEP to review</span></td></tr><tr class="is-high"><td class="proc-n"><span>5</span></td><th scope="row"><b>Review</b><span class="proc-mod"><bdi>Compliance</bdi></span></th><td>Public function confirmed; enhanced due diligence proposed, with its reason.</td><td><span class="proc-pill is-high">PEP confirmed</span></td></tr></tbody>
-        </table></div>
+      <figure class="proc-app">
+        <header class="proc-bar"><span class="proc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="proc-live"><i aria-hidden="true"></i><bdi>KYB file 0312</bdi></span><b>Limited company · business customer</b><span class="proc-fictive">Fictitious data</span></header>
+        <div class="proc-body">
+          <div class="proc-main">
+            <p class="proc-label">File processing</p>
+            <ol class="proc-steps">
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Collection</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>Articles of association, trade register extract, NIF, manager’s ID document and list of shareholders.</p></div>
+            <span class="proc-pill is-ok">File complete</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Document check</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></p><p>Register number, company name and manager compared with the official source; consistency across documents.</p></div>
+            <span class="proc-pill is-ok">Compliant</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Beneficial owners</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>Direct and indirect ownership calculated; persons at 25 % or more identified.</p></div>
+            <span class="proc-pill is-ok">2 beneficial owners</span>
+          </li>
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">4</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Screening</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>The company, the manager and each beneficial owner compared with sanctions lists and PEPs.</p></div>
+            <span class="proc-pill is-warn">1 PEP to review</span>
+          </li>
+          <li class="is-high">
+            <span class="proc-node" aria-hidden="true">5</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Review</b><span class="proc-mod"><bdi>Compliance</bdi></span></p><p>Public function confirmed; enhanced due diligence proposed, with its reason.</p></div>
+            <span class="proc-pill is-high">PEP confirmed</span>
+          </li>
+            </ol>
+          </div>
+          <aside class="proc-side" aria-label="Summary">
+            <p class="proc-label">Summary</p>
+            <div class="proc-client"><span class="proc-avatar" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4.5L13 2v19M13 8l7 2.5V21M2.5 21h19M7.5 7h2M7.5 11h2M7.5 15h2M16 13.5h1.5M16 17h1.5"/></svg></span><span><b>Limited company · business customer</b><bdi>KYB file 0312</bdi></span></div>
+            <div class="proc-meter"><small>File processing</small><span class="proc-track" aria-hidden="true"><i class="is-ok"></i><i class="is-ok"></i><i class="is-ok"></i><i class="is-warn"></i><i class="is-high"></i></span></div>
+            <dl class="proc-stats"><div><dt>Steps</dt><dd>5</dd></div><div class="is-alert"><dt>Points to review</dt><dd>2</dd></div></dl>
+            <p class="proc-status is-warn"><small>Status</small><b>Enhanced due diligence</b></p>
+          </aside>
+        </div>
         <p class="proc-decision is-warn"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Decision :</b> Approval by compliance then by senior management; file sent to GeniRisk.</span></p>
       </figure></div>
   </div></section>

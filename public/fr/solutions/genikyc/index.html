@@ -221,21 +221,86 @@
     <header class="section-intro"><p class="eyebrow">Le traitement, cas par cas</p><h2>Contrôle documentaire et filtrage : un particulier, une SARL</h2><p>Le même circuit, adapté au client : les pièces sont contrôlées avant le filtrage, chaque personne concernée est filtrée, et l’analyste décide avec le motif tracé.</p></header>
     <div class="proc-tabs" role="tablist"><button type="button" role="tab" class="proc-tab is-active" id="traitement-kyc" aria-controls="traitement-panel-kyc" aria-selected="true" tabindex="0">KYC · Particulier</button><button type="button" role="tab" class="proc-tab" id="traitement-kyb" aria-controls="traitement-panel-kyb" aria-selected="false" tabindex="-1">KYB · SARL</button></div>
     <div class="proc-panel is-active" role="tabpanel" id="traitement-panel-kyc" aria-labelledby="traitement-kyc">
-      <figure class="proc-card">
-        <header class="proc-head"><span class="proc-live"><i aria-hidden="true"></i><bdi>Dossier KYC-2041</bdi></span><b>Client particulier</b><span class="proc-fictive">Données fictives</span></header>
-        <div class="proc-scroll"><table class="proc-table">
-          <thead><tr><th scope="col" class="proc-n"><span class="sr-only">#</span></th><th scope="col">Étape</th><th scope="col">Ce qui est fait</th><th scope="col">Résultat</th></tr></thead>
-          <tbody><tr class="is-ok"><td class="proc-n"><span>1</span></td><th scope="row"><b>Collecte</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>Pièce d’identité, justificatif de domicile et de revenus, selon la check-list du segment.</td><td><span class="proc-pill is-ok">Dossier complet</span></td></tr><tr class="is-ok"><td class="proc-n"><span>2</span></td><th scope="row"><b>Contrôle documentaire</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></th><td>Cohérence de la pièce d’identité et vérification de sa validité auprès de la source officielle.</td><td><span class="proc-pill is-ok">Conforme</span></td></tr><tr class="is-warn"><td class="proc-n"><span>3</span></td><th scope="row"><b>Filtrage</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>Nom, prénom et date de naissance comparés aux listes de sanctions nationales et internationales et aux PPE, variantes d’écriture comprises.</td><td><span class="proc-pill is-warn">Correspondance partielle</span></td></tr><tr class="is-ok"><td class="proc-n"><span>4</span></td><th scope="row"><b>Examen</b><span class="proc-mod"><bdi>Analyste</bdi></span></th><td>Date de naissance et nationalité comparées à la fiche de la liste ; motif consigné.</td><td><span class="proc-pill is-ok">Faux positif écarté</span></td></tr></tbody>
-        </table></div>
+      <figure class="proc-app">
+        <header class="proc-bar"><span class="proc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="proc-live"><i aria-hidden="true"></i><bdi>Dossier KYC-2041</bdi></span><b>Client particulier</b><span class="proc-fictive">Données fictives</span></header>
+        <div class="proc-body">
+          <div class="proc-main">
+            <p class="proc-label">Parcours du dossier</p>
+            <ol class="proc-steps">
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Collecte</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>Pièce d’identité, justificatif de domicile et de revenus, selon la check-list du segment.</p></div>
+            <span class="proc-pill is-ok">Dossier complet</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Contrôle documentaire</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></p><p>Cohérence de la pièce d’identité et vérification de sa validité auprès de la source officielle.</p></div>
+            <span class="proc-pill is-ok">Conforme</span>
+          </li>
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">3</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Filtrage</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>Nom, prénom et date de naissance comparés aux listes de sanctions nationales et internationales et aux PPE, variantes d’écriture comprises.</p></div>
+            <span class="proc-pill is-warn">Correspondance partielle</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Examen</b><span class="proc-mod"><bdi>Analyste</bdi></span></p><p>Date de naissance et nationalité comparées à la fiche de la liste ; motif consigné.</p></div>
+            <span class="proc-pill is-ok">Faux positif écarté</span>
+          </li>
+            </ol>
+          </div>
+          <aside class="proc-side" aria-label="Synthèse">
+            <p class="proc-label">Synthèse</p>
+            <div class="proc-client"><span class="proc-avatar" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 3.8-6 8-6s7.4 2 8 6"/></svg></span><span><b>Client particulier</b><bdi>Dossier KYC-2041</bdi></span></div>
+            <div class="proc-meter"><small>Parcours du dossier</small><span class="proc-track" aria-hidden="true"><i class="is-ok"></i><i class="is-ok"></i><i class="is-warn"></i><i class="is-ok"></i></span></div>
+            <dl class="proc-stats"><div><dt>Étapes</dt><dd>4</dd></div><div class="is-alert"><dt>Points d’attention</dt><dd>1</dd></div></dl>
+            <p class="proc-status is-ok"><small>Statut</small><b>Dossier validé</b></p>
+          </aside>
+        </div>
         <p class="proc-decision is-ok"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span><b>Décision :</b> Dossier validé, transmis à GeniRisk pour le niveau de risque.</span></p>
       </figure></div>
     <div class="proc-panel" role="tabpanel" id="traitement-panel-kyb" aria-labelledby="traitement-kyb">
-      <figure class="proc-card">
-        <header class="proc-head"><span class="proc-live"><i aria-hidden="true"></i><bdi>Dossier KYB-0312</bdi></span><b>SARL · client entreprise</b><span class="proc-fictive">Données fictives</span></header>
-        <div class="proc-scroll"><table class="proc-table">
-          <thead><tr><th scope="col" class="proc-n"><span class="sr-only">#</span></th><th scope="col">Étape</th><th scope="col">Ce qui est fait</th><th scope="col">Résultat</th></tr></thead>
-          <tbody><tr class="is-ok"><td class="proc-n"><span>1</span></td><th scope="row"><b>Collecte</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>Statuts, extrait du registre du commerce, NIF, pièce d’identité du gérant et liste des associés.</td><td><span class="proc-pill is-ok">Dossier complet</span></td></tr><tr class="is-ok"><td class="proc-n"><span>2</span></td><th scope="row"><b>Contrôle documentaire</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></th><td>Numéro du registre, raison sociale et gérant comparés à la source officielle ; cohérence entre les pièces.</td><td><span class="proc-pill is-ok">Conforme</span></td></tr><tr class="is-ok"><td class="proc-n"><span>3</span></td><th scope="row"><b>Bénéficiaires effectifs</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>Détention directe et indirecte calculée ; personnes à 25 % ou plus identifiées.</td><td><span class="proc-pill is-ok">2 bénéficiaires effectifs</span></td></tr><tr class="is-warn"><td class="proc-n"><span>4</span></td><th scope="row"><b>Filtrage</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></th><td>La société, le gérant et chaque bénéficiaire effectif comparés aux listes de sanctions et aux PPE.</td><td><span class="proc-pill is-warn">1 PPE à examiner</span></td></tr><tr class="is-high"><td class="proc-n"><span>5</span></td><th scope="row"><b>Examen</b><span class="proc-mod"><bdi>Conformité</bdi></span></th><td>Fonction publique confirmée ; vigilance renforcée proposée, avec son motif.</td><td><span class="proc-pill is-high">PPE confirmée</span></td></tr></tbody>
-        </table></div>
+      <figure class="proc-app">
+        <header class="proc-bar"><span class="proc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="proc-live"><i aria-hidden="true"></i><bdi>Dossier KYB-0312</bdi></span><b>SARL · client entreprise</b><span class="proc-fictive">Données fictives</span></header>
+        <div class="proc-body">
+          <div class="proc-main">
+            <p class="proc-label">Parcours du dossier</p>
+            <ol class="proc-steps">
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Collecte</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>Statuts, extrait du registre du commerce, NIF, pièce d’identité du gérant et liste des associés.</p></div>
+            <span class="proc-pill is-ok">Dossier complet</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Contrôle documentaire</b><span class="proc-mod"><bdi>GeniFraud</bdi></span></p><p>Numéro du registre, raison sociale et gérant comparés à la source officielle ; cohérence entre les pièces.</p></div>
+            <span class="proc-pill is-ok">Conforme</span>
+          </li>
+          <li class="is-ok">
+            <span class="proc-node" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div class="proc-step"><p class="proc-step-h"><b>Bénéficiaires effectifs</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>Détention directe et indirecte calculée ; personnes à 25 % ou plus identifiées.</p></div>
+            <span class="proc-pill is-ok">2 bénéficiaires effectifs</span>
+          </li>
+          <li class="is-warn">
+            <span class="proc-node" aria-hidden="true">4</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Filtrage</b><span class="proc-mod"><bdi>GeniKYC</bdi></span></p><p>La société, le gérant et chaque bénéficiaire effectif comparés aux listes de sanctions et aux PPE.</p></div>
+            <span class="proc-pill is-warn">1 PPE à examiner</span>
+          </li>
+          <li class="is-high">
+            <span class="proc-node" aria-hidden="true">5</span>
+            <div class="proc-step"><p class="proc-step-h"><b>Examen</b><span class="proc-mod"><bdi>Conformité</bdi></span></p><p>Fonction publique confirmée ; vigilance renforcée proposée, avec son motif.</p></div>
+            <span class="proc-pill is-high">PPE confirmée</span>
+          </li>
+            </ol>
+          </div>
+          <aside class="proc-side" aria-label="Synthèse">
+            <p class="proc-label">Synthèse</p>
+            <div class="proc-client"><span class="proc-avatar" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4.5L13 2v19M13 8l7 2.5V21M2.5 21h19M7.5 7h2M7.5 11h2M7.5 15h2M16 13.5h1.5M16 17h1.5"/></svg></span><span><b>SARL · client entreprise</b><bdi>Dossier KYB-0312</bdi></span></div>
+            <div class="proc-meter"><small>Parcours du dossier</small><span class="proc-track" aria-hidden="true"><i class="is-ok"></i><i class="is-ok"></i><i class="is-ok"></i><i class="is-warn"></i><i class="is-high"></i></span></div>
+            <dl class="proc-stats"><div><dt>Étapes</dt><dd>5</dd></div><div class="is-alert"><dt>Points d’attention</dt><dd>2</dd></div></dl>
+            <p class="proc-status is-warn"><small>Statut</small><b>Vigilance renforcée</b></p>
+          </aside>
+        </div>
         <p class="proc-decision is-warn"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Décision :</b> Validation par la conformité puis par la direction ; dossier transmis à GeniRisk.</span></p>
       </figure></div>
   </div></section>
