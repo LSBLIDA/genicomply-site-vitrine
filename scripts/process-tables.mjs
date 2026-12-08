@@ -1,60 +1,77 @@
 // Fiches GeniKYC et GeniRisk : traitement d’un particulier (KYC) et d’une SARL (KYB).
-// Présentation en écran de dossier : barre d’application, parcours des étapes reliées
-// (points d’attention mis en avant), panneau de synthèse (jauge de risque pour GeniRisk,
-// barre des étapes pour GeniKYC), décision. L’animation est pilotée par site.js.
+// Même modèle que l’explorateur des segments de la page Banques (sélecteur de thèmes) :
+// onglets ; à gauche, les étapes avec leur icône (l’étape en cours s’ouvre, une barre de
+// progression la fait avancer, la décision arrive à la fin) ; à droite, l’écran de dossier
+// synchronisé (compteur, lignes cochées une à une, niveau de risque pour GeniRisk).
+// Sans JavaScript ou avec mouvement réduit : tout est affiché, l’écran montre l’état final.
 import { icon } from './icons.mjs';
 import cases, { processTabs } from '../content/process-cases.mjs';
 
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-  .replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« ');
+  .replace(/ ([:;?!»%])/g, ' $1').replace(/« /g, '« ');
 
 export { processTabs };
 
-// Jauge en demi-cercle : trois zones (faible, modéré, élevé) et une aiguille.
-const gauge = (state, label, value) => `<div class="proc-gauge is-${state}" role="img" aria-label="${esc(label)} : ${esc(value)}">
-          <svg viewBox="0 0 120 68" aria-hidden="true" focusable="false"><path class="z-ok" d="M10.03 58.26A50 50 0 0 1 33.5 17.6"/><path class="z-warn" d="M36.53 15.85A50 50 0 0 1 83.47 15.85"/><path class="z-high" d="M86.5 17.6A50 50 0 0 1 109.97 58.26"/><g class="proc-needle"><line x1="60" y1="60" x2="60" y2="20"/><circle cx="60" cy="60" r="5"/></g></svg>
-          <p><small>${esc(label)}</small><b>${esc(value)}</b></p>
-        </div>`;
+// Icône de chaque étape (même ordre que les lignes de content/process-cases.mjs).
+const ICONS = {
+  genikyc: { kyc: ['document', 'scan', 'search', 'user'], kyb: ['document', 'scan', 'layers', 'search', 'shield'] },
+  genirisk: { kyc: ['user', 'globe', 'search', 'payment', 'chart'], kyb: ['user', 'globe', 'layers', 'search', 'payment'] }
+};
+const RANK = { ok: 0, warn: 1, high: 2 };
+const tick = kind => `<span class="procx-tick">${kind === 'ok' ? icon('check') : '!'}</span>`;
 
 export function processTables(locale, product) {
   const tabs = processTabs[product.id];
   if (!tabs) return '';
   const c = cases[locale], data = c[product.id], risk = product.id === 'genirisk';
+  const colon = locale === 'fr' ? '\u00a0:' : ':';
+  const unit = risk ? c.cols.risk[0] : c.cols.kyc[0];
+  // Libellés des niveaux de risque (faible, modéré, élevé), repris des résultats des facteurs.
+  const levels = {};
+  for (const tab of tabs) for (const [, , , result, kind] of data[tab].rows) levels[kind] ??= result;
+  const tabLabel = tab => c.tabs[tab].split(' · ');
+
   const panel = (tab, i) => {
     const { file, who, rows, decision: [decision, state] } = data[tab];
+    const [group] = tabLabel(tab);
     const status = c.status[product.id][tab];
-    const alerts = rows.filter(r => risk ? r[4] === 'high' : r[4] !== 'ok').length;
-    const steps = rows.map(([step, module, what, result, kind], n) => `<li class="is-${kind}">
-            <span class="proc-node" aria-hidden="true">${kind === 'ok' ? icon('check') : n + 1}</span>
-            <div class="proc-step"><p class="proc-step-h"><b>${esc(step)}</b><span class="proc-mod"><bdi>${esc(module)}</bdi></span></p><p>${esc(what)}</p></div>
-            <span class="proc-pill is-${kind}">${esc(result)}</span>
+    const final = rows.reduce((max, r) => RANK[r[4]] > RANK[max] ? r[4] : max, 'ok');
+    const steps = rows.map(([step, module, what, result, kind], n) => `<li class="procx-step is-${kind}">
+            <div class="procx-step-head"><span class="procx-ico" aria-hidden="true">${icon(ICONS[product.id][tab][n] || 'check')}</span><span class="procx-step-t"><small>${esc(unit)} ${n + 1} · <bdi>${esc(module)}</bdi></small><b>${esc(step)}</b></span></div>
+            <div class="procx-step-body" id="traitement-${tab}-${n + 1}"><p>${esc(what)}</p><span class="procx-res is-${kind}">${esc(result)}</span></div>
+            <span class="procx-bar" aria-hidden="true"><i></i></span>
           </li>`).join('\n          ');
-    const meter = risk ? gauge(state, c.side.level, status)
-      : `<div class="proc-meter"><small>${esc(c.side.path)}</small><span class="proc-track" aria-hidden="true">${rows.map(r => `<i class="is-${r[4]}"></i>`).join('')}</span></div>`;
-    return `<div class="proc-panel${i ? '' : ' is-active'}" role="tabpanel" id="traitement-panel-${tab}" aria-labelledby="traitement-${tab}">
-      <figure class="proc-app">
-        <header class="proc-bar"><span class="proc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="proc-live"><i aria-hidden="true"></i><bdi>${esc(file)}</bdi></span><b>${esc(who)}</b><span class="proc-fictive">${esc(c.fictive)}</span></header>
-        <div class="proc-body">
-          <div class="proc-main">
-            <p class="proc-label">${esc(risk ? c.side.factorsPath : c.side.path)}</p>
-            <ol class="proc-steps">
+    const uiRows = rows.map(([step, , , result, kind]) => `<li class="is-${kind}" data-kind="${kind}">${tick(kind)}<span>${esc(step)}</span><em class="is-${kind}">${esc(result)}</em><em class="procx-wait">${esc(c.side.pending)}</em></li>`).join('');
+    const end = risk
+      ? `<p class="procx-ui-label">${esc(c.side.level)}</p>
+        <div class="procx-meter lvl-${final}"><span class="procx-scale"><i></i><i></i><i></i><b class="procx-marker"></b></span><span class="procx-level">${['ok', 'warn', 'high'].map(k => `<em class="l-${k}">${esc(levels[k] || '')}</em>`).join('')}</span></div>`
+      : `<p class="procx-ui-label">${esc(c.decision)}</p>
+        <div class="procx-final is-${state}">${tick(state)}<span>${esc(status)}</span><em class="procx-wait">${esc(c.side.pending)}</em></div>`;
+    return `<div class="proc-panel procx-panel${i ? '' : ' is-active'}" role="tabpanel" id="traitement-panel-${tab}" aria-labelledby="traitement-${tab}">
+      <div class="procx-text">
+        <p class="procx-kicker">${esc(group)}</p><h3>${esc(who)}</h3>
+        <p class="procx-meta"><bdi>${esc(file)}</bdi> · ${esc(c.fictive)}</p>
+        <ol class="procx-steps">
           ${steps}
-            </ol>
-          </div>
-          <aside class="proc-side" aria-label="${esc(c.side.summary)}">
-            <p class="proc-label">${esc(c.side.summary)}</p>
-            <div class="proc-client"><span class="proc-avatar" aria-hidden="true">${icon(tab === 'kyb' ? 'building' : 'user')}</span><span><b>${esc(who)}</b><bdi>${esc(file)}</bdi></span></div>
-            ${meter}
-            <dl class="proc-stats"><div><dt>${esc(risk ? c.side.factors : c.side.steps)}</dt><dd>${rows.length}</dd></div><div class="${alerts ? 'is-alert' : ''}"><dt>${esc(risk ? c.side.high : c.side.alerts)}</dt><dd>${alerts}</dd></div></dl>
-            ${risk ? '' : `<p class="proc-status is-${state}"><small>${esc(c.side.status)}</small><b>${esc(status)}</b></p>`}
-          </aside>
-        </div>
-        <p class="proc-decision is-${state}">${icon(state === 'ok' ? 'check' : 'shield')}<span><b>${esc(c.decision)} :</b> ${esc(decision)}</span></p>
-      </figure></div>`;
+        </ol>
+        <p class="procx-decision is-${state}">${icon(state === 'ok' ? 'check' : 'shield')}<span><b>${esc(c.decision)}${colon}</b> ${esc(decision)}</span><span class="procx-bar" aria-hidden="true"><i></i></span></p>
+      </div>
+      <figure class="procx-ui" aria-hidden="true">
+        <div class="procx-ui-head"><span class="procx-live"><i></i><bdi>${esc(file)}</bdi></span><b>${esc(who)}</b><span class="procx-ui-chip">${esc(group)}</span></div>
+        <div class="procx-progress"><span>${esc(risk ? c.side.factors : c.side.steps)}</span><b><span class="procx-count">${rows.length}</span> / ${rows.length}</b><span class="procx-track"><i></i></span></div>
+        <ul class="procx-rows">${uiRows}</ul>
+        ${end}
+        <p class="procx-ui-foot">${esc(c.fictive)}</p><span class="procx-scan"></span>
+      </figure>
+    </div>`;
   };
-  return `<section class="band proc-cases${risk ? ' is-risk' : ''}" id="traitement"><div class="wrap">
-    <header class="section-intro"><p class="eyebrow">${esc(c.eyebrow)}</p><h2>${esc(data.title)}</h2><p>${esc(data.intro)}</p></header>
-    <div class="proc-tabs" role="tablist">${tabs.map((tab, i) => `<button type="button" role="tab" class="proc-tab${i ? '' : ' is-active'}" id="traitement-${tab}" aria-controls="traitement-panel-${tab}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}">${esc(c.tabs[tab])}</button>`).join('')}</div>
+
+  return `<section class="band proc-cases${risk ? ' is-risk' : ''}" id="traitement"><div class="wrap"><div class="procx">
+    <header class="procx-head"><p class="eyebrow">${esc(c.eyebrow)}</p><h2>${esc(data.title)}</h2><p>${esc(data.intro)}</p></header>
+    <div class="procx-tabs" role="tablist">${tabs.map((tab, i) => {
+      const [small, label] = tabLabel(tab);
+      return `<button type="button" role="tab" class="procx-tab${i ? '' : ' is-active'}" id="traitement-${tab}" aria-controls="traitement-panel-${tab}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}"><small>${esc(small)}</small><span>${esc(label)}</span></button>`;
+    }).join('')}</div>
     ${tabs.map(panel).join('\n    ')}
-  </div></section>`;
+  </div></div></section>`;
 }

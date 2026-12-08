@@ -2790,133 +2790,155 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 
 /* ------------------------------------------------------------------
    Fiches GeniKYC et GeniRisk : traitement d’un particulier (KYC) et d’une SARL (KYB).
-   Écran de dossier : barre d’application, parcours des étapes reliées, points
-   d’attention mis en avant, panneau de synthèse (jauge ou barre des étapes), décision.
+   Même modèle que l’explorateur des segments (page Banques) : cadre clair, onglets,
+   étapes à icône qui avancent seules (barre de progression), écran de dossier sombre
+   synchronisé, décision à la fin. Sans JS ou mouvement réduit : tout est affiché.
    ------------------------------------------------------------------ */
-.proc-cases .section-intro { max-inline-size: 50rem; }
-.proc-tabs { display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .35rem; margin: .4rem 0 1.4rem; border-radius: 999px; background: #fff; border: 1px solid rgb(22 58 51 / .12); }
-.proc-tab { border: 0; background: transparent; color: #36574f; font: inherit; font-weight: 700; font-size: .95rem; padding: .6rem 1.2rem; border-radius: 999px; cursor: pointer; transition: background .2s ease, color .2s ease; }
-.proc-tab:hover { color: #0f6b55; background: #eef5f2; }
-.proc-tab.is-active { background: #163a33; color: #fff; box-shadow: 0 6px 16px rgb(22 58 51 / .22); }
-.proc-tab:focus-visible { outline: 2px solid #0f6b55; outline-offset: 2px; }
+.procx { padding: clamp(1.4rem, 3.5vw, 2.6rem); border-radius: 1.6rem; background: linear-gradient(180deg, #f3f8f6 0%, #fbfaf6 100%); border: 1px solid rgb(22 58 51 / .08); }
+.procx-head { max-inline-size: 48rem; margin-block-end: 1.6rem; }
+.procx-head h2 { margin: .5rem 0 .6rem; }
+.procx-head > p:last-child { color: #4f6a64; margin: 0; }
+.procx-tabs { display: flex; gap: .45rem; inline-size: fit-content; max-inline-size: 100%; padding: .35rem; margin-block-end: 1.8rem; border-radius: 1.1rem; background: #fff; border: 1px solid rgb(22 58 51 / .1); }
+.procx-tab { display: grid; gap: .1rem; text-align: start; border: 0; border-radius: .8rem; padding: .6rem 1.15rem; background: transparent; color: #36574f; font: inherit; cursor: pointer; transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+.procx-tab small { font-size: .66rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: #7b8f89; transition: color .25s ease; }
+.procx-tab span { font-weight: 650; font-size: .95rem; }
+.procx-tab:hover { background: #eef5f2; color: #0f6b55; }
+.procx-tab.is-active { background: #163a33; color: #fff; box-shadow: 0 6px 18px rgb(22 58 51 / .22); }
+.procx-tab.is-active small { color: #8fe0c8; }
+.procx-tab:focus-visible { outline: 2px solid #0f6b55; outline-offset: 2px; }
 .proc-cases.is-ready .proc-panel:not(.is-active) { display: none; }
-.proc-cases:not(.is-ready) .proc-panel + .proc-panel { margin-block-start: 1.4rem; }
+.proc-cases:not(.is-ready) .proc-panel + .proc-panel { margin-block-start: 2.6rem; }
+.procx-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.4rem, 4vw, 3.2rem); align-items: start; }
 
-.proc-app { margin: 0; border-radius: 1.4rem; overflow: hidden; background: #fff; border: 1px solid rgb(22 58 51 / .12); box-shadow: 0 34px 70px -40px rgb(13 38 34 / .55), 0 2px 6px rgb(13 38 34 / .05); }
-.proc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .85rem 1.2rem; color: #e8f3ef; background: radial-gradient(120% 160% at 100% 0%, #1f5a4c 0%, #12352e 52%, #0d2622 100%); }
-.proc-dots { display: inline-flex; gap: .35rem; }
-.proc-dots i { inline-size: .6rem; block-size: .6rem; border-radius: 50%; background: rgb(255 255 255 / .18); }
-.proc-bar b { flex: 1; font-size: .98rem; color: #fff; }
-.proc-live { display: inline-flex; align-items: center; gap: .45rem; padding: .22rem .65rem; border-radius: 999px; background: rgb(60 201 173 / .12); font-size: .78rem; font-weight: 750; letter-spacing: .04em; color: #8fe0c8; }
-.proc-live i { inline-size: .45rem; block-size: .45rem; border-radius: 50%; background: #3cc9ad; animation: segx-pulse 2s ease-out infinite; }
-.proc-fictive { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9fb8b1; }
+/* Colonne de gauche : les étapes */
+.procx-kicker { margin: 0; font-size: .74rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #0f8a6f; }
+.procx-text h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: .3rem 0 .35rem; color: #163a33; }
+.procx-meta { margin: 0 0 1.1rem; font-size: .85rem; color: #6b7f79; }
+.procx-meta bdi { font-weight: 700; color: #0f6b55; }
+.procx-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.procx-step { position: relative; border-radius: 1rem; border: 1px solid transparent; transition: background .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.procx-step + .procx-step { border-block-start-color: rgb(22 58 51 / .1); border-start-start-radius: 0; border-start-end-radius: 0; }
+.procx-step-head { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .9rem; align-items: center; padding: .8rem .9rem; border-radius: 1rem; }
+.procx-ico { inline-size: 2.6rem; block-size: 2.6rem; border-radius: .8rem; display: grid; place-items: center; background: #e3f4ef; color: #0f6b55; transition: background .3s ease, color .3s ease; }
+.procx-ico .icon { inline-size: 1.2rem; block-size: 1.2rem; }
+.procx-step.is-warn .procx-ico { background: #fdf1d6; color: #8a5a00; }
+.procx-step.is-high .procx-ico { background: #fbe2df; color: #a33224; }
+.procx-step-t { display: grid; gap: .12rem; min-inline-size: 0; }
+.procx-step-t small { font-size: .68rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #6b7f79; }
+.procx-step-t b { font-size: 1.02rem; color: #163a33; transition: color .25s ease; }
+.procx-step-body { padding-block: 0 1rem; padding-inline: calc(.9rem + 2.6rem + .9rem) .9rem; }
+.procx-step-body p { margin: 0 0 .6rem; color: #36574f; line-height: 1.55; }
+.procx-res { display: inline-block; padding: .25rem .7rem; border-radius: 999px; font-size: .8rem; font-weight: 700; line-height: 1.3; }
+.procx-res.is-ok { background: #e3f4ef; color: #0f6b55; }
+.procx-res.is-warn { background: #fdf1d6; color: #8a5a00; }
+.procx-res.is-high { background: #fbe2df; color: #a33224; }
+.procx-bar { display: none; position: absolute; inset-inline: .9rem; inset-block-end: .45rem; block-size: 3px; border-radius: 3px; overflow: hidden; background: #e2ece8; }
+.procx-bar i { display: block; block-size: 100%; background: linear-gradient(90deg, #3cc9ad, #0f8a6f); transform-origin: 0 50%; transform: scaleX(0); }
+[dir="rtl"] .procx-bar i { transform-origin: 100% 50%; background: linear-gradient(270deg, #3cc9ad, #0f8a6f); }
+.procx-decision { position: relative; display: flex; gap: .7rem; align-items: flex-start; margin: 1rem 0 0; padding: .95rem 1rem 1.1rem; border-radius: 1rem; font-size: .95rem; color: #163a33; border: 1px solid transparent; transition: box-shadow .3s ease, border-color .3s ease; }
+.procx-decision > .icon { flex: none; inline-size: 1.2rem; block-size: 1.2rem; margin-block-start: .15rem; }
+.procx-decision.is-ok { background: #eef8f4; } .procx-decision.is-ok > .icon { color: #0f8a6f; }
+.procx-decision.is-warn { background: #fdf6e7; } .procx-decision.is-warn > .icon { color: #b07a10; }
+.procx-decision.is-high { background: #fcefed; } .procx-decision.is-high > .icon { color: #c0392b; }
 
-.proc-body { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; }
-.proc-main { padding: 1.4rem 1.5rem 1.5rem; background: #fff radial-gradient(circle at 1px 1px, rgb(22 58 51 / .07) 1px, transparent 0) 0 0 / 18px 18px; }
-.proc-label { margin: 0 0 1rem; font-size: .7rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: #6b7f79; }
+/* Mode interactif (JS, sans mouvement réduit) : une étape ouverte à la fois, avancement automatique. */
+.procx.is-acc .procx-step-head { cursor: pointer; }
+.procx.is-acc .procx-step-head:hover .procx-step-t b { color: #0f6b55; }
+.procx.is-acc .procx-step-head:focus-visible { outline: 2px solid #0f6b55; outline-offset: 2px; }
+.procx.is-acc .procx-step:not(.is-current) .procx-step-body { display: none; }
+.procx.is-acc .procx-step:not(.is-current) .procx-step-t b { color: #4f6a64; }
+.procx.is-acc .procx-step:not(.is-current):not(.is-done) .procx-ico { background: #edf1ef; color: #93a49f; }
+.procx.is-acc .procx-step.is-current { background: #fff; border-color: rgb(22 58 51 / .1); border-radius: 1rem; box-shadow: 0 16px 36px -24px rgb(13 38 34 / .5); }
+.procx.is-acc .procx-step.is-current + .procx-step { border-block-start-color: transparent; }
+.procx.is-acc .procx-step.is-current .procx-ico { background: #163a33; color: #8fe0c8; }
+.procx.is-acc .procx-step.is-current .procx-step-body { animation: segx-row .45s cubic-bezier(.2, .8, .2, 1) both; }
+.procx.is-acc .procx-step.is-current .procx-step-body p { color: #163a33; }
+.procx.is-auto .proc-panel:not(.is-manual) .procx-step.is-current .procx-bar,
+.procx.is-auto .proc-panel:not(.is-manual) .procx-decision.is-current .procx-bar { display: block; }
+.procx.is-auto .proc-panel:not(.is-manual) .procx-step.is-current .procx-bar i { animation: procx-run 3.8s linear both; }
+.procx.is-auto .proc-panel:not(.is-manual) .procx-decision.is-current .procx-bar i { animation: procx-run 5s linear both; }
+.proc-cases.is-off .procx-bar i, .procx-panel.is-hold .procx-bar i { animation-play-state: paused !important; }
+.procx.is-acc .procx-decision.is-current { border-color: rgb(22 58 51 / .12); box-shadow: 0 16px 36px -24px rgb(13 38 34 / .5); animation: segx-pop .4s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes procx-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* Parcours : étapes reliées par un fil qui se remplit. */
-.proc-steps { --node: 2.1rem; position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
-.proc-steps::before, .proc-steps::after { content: ""; position: absolute; inset-inline-start: calc(.75rem + var(--node) / 2 - 1px); inset-block: calc(.75rem + var(--node) / 2) calc(.75rem + var(--node) / 2); inline-size: 2px; border-radius: 2px; background: #e2ece8; }
-.proc-steps::after { background: linear-gradient(#3cc9ad, #0f8a6f); transform-origin: top; }
-.proc-steps li { position: relative; z-index: 1; display: grid; grid-template-columns: var(--node) minmax(0, 1fr) auto; gap: .9rem; align-items: start; padding: .75rem; border-radius: 1rem; border: 1px solid transparent; transition: background .2s ease, border-color .2s ease; }
-.proc-steps li:hover { background: #f7faf9; border-color: rgb(22 58 51 / .08); }
-.proc-steps li.is-warn { background: #fffaf0; border-color: #f4e2b6; }
-.proc-steps li.is-high { background: #fff6f5; border-color: #f3cfc9; }
-.proc-node { display: grid; place-items: center; inline-size: var(--node); block-size: var(--node); border-radius: 50%; background: #0f8a6f; color: #fff; font-weight: 750; font-size: .85rem; box-shadow: 0 0 0 4px #fff, 0 4px 10px rgb(15 138 111 / .3); }
-.proc-node .icon { inline-size: 1rem; block-size: 1rem; stroke-width: 2.6; }
-.proc-steps li.is-warn .proc-node { background: #e0a21b; box-shadow: 0 0 0 4px #fffaf0, 0 0 0 7px rgb(224 162 27 / .22); }
-.proc-steps li.is-high .proc-node { background: #c0392b; box-shadow: 0 0 0 4px #fff6f5, 0 0 0 7px rgb(192 57 43 / .2); }
-.proc-step p { margin: 0; color: #4f6a64; font-size: .92rem; line-height: 1.5; }
-.proc-step .proc-step-h { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; margin-block-end: .2rem; color: #163a33; font-size: .98rem; }
-.proc-mod { display: inline-block; padding: .08rem .5rem; border-radius: 999px; background: #eef5f2; color: #0f6b55; font-size: .72rem; font-weight: 700; }
-.proc-pill { justify-self: end; align-self: center; max-inline-size: 11rem; padding: .3rem .7rem; border-radius: 999px; font-size: .8rem; font-weight: 700; line-height: 1.3; text-align: center; }
-.proc-pill.is-ok { background: #e3f4ef; color: #0f6b55; }
-.proc-pill.is-warn { background: #fdf1d6; color: #8a5a00; }
-.proc-pill.is-high { background: #fbe2df; color: #a33224; }
+/* Colonne de droite : l’écran de dossier (même fiche que l’explorateur des segments) */
+.procx-ui { position: relative; overflow: hidden; margin: 0; padding: 1.3rem 1.3rem 1.1rem; border-radius: 1.3rem; color: #e8f3ef; background: radial-gradient(120% 90% at 100% 0%, #1f5a4c 0%, #12352e 45%, #0d2622 100%); box-shadow: 0 24px 60px -24px rgb(13 38 34 / .55), inset 0 1px 0 rgb(255 255 255 / .06); }
+.procx-ui-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; padding-block-end: .9rem; border-block-end: 1px solid rgb(255 255 255 / .1); }
+.procx-ui-head b { flex: 1; font-size: 1rem; color: #fff; }
+.procx-live { display: inline-flex; align-items: center; gap: .4rem; font-size: .68rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #9fb8b1; }
+.procx-live i { inline-size: .5rem; block-size: .5rem; border-radius: 50%; background: #3cc9ad; animation: segx-pulse 2s ease-out infinite; }
+.procx-ui-chip { padding: .15rem .6rem; border-radius: 999px; background: rgb(143 224 200 / .16); color: #8fe0c8; font-size: .74rem; font-weight: 750; }
+.procx-progress { display: grid; grid-template-columns: 1fr auto; gap: .35rem .6rem; margin: 1rem 0 .7rem; font-size: .78rem; color: #9fb8b1; }
+.procx-progress b { color: #fff; font-variant-numeric: tabular-nums; }
+.procx-track { grid-column: 1 / -1; block-size: 6px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / .1); }
+.procx-track i { display: block; block-size: 100%; border-radius: 3px; background: #3cc9ad; transform-origin: 0 50%; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+[dir="rtl"] .procx-track i { transform-origin: 100% 50%; }
+.procx-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.procx-rows li, .procx-final { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .6rem; padding: .5rem .65rem; border-radius: .65rem; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .06); font-size: .86rem; transition: background .3s ease, border-color .3s ease, opacity .3s ease; }
+.procx-tick { inline-size: 1.3rem; block-size: 1.3rem; border-radius: 50%; display: grid; place-items: center; background: #3cc9ad; color: #0d2622; font-size: .78rem; font-weight: 800; line-height: 1; }
+.procx-tick .icon { inline-size: .8rem; block-size: .8rem; }
+.procx-rows li.is-warn .procx-tick, .procx-final.is-warn .procx-tick { background: #f2b33d; }
+.procx-rows li.is-high .procx-tick, .procx-final.is-high .procx-tick { background: #ef7b6a; color: #2a0d09; }
+.procx-rows em, .procx-final em, .procx-level em { font-style: normal; font-size: .7rem; font-weight: 700; padding: .12rem .5rem; border-radius: 999px; white-space: nowrap; }
+.procx-ui em.is-ok, .procx-level .l-ok { background: rgb(60 201 173 / .16); color: #8fe0c8; }
+.procx-ui em.is-warn, .procx-level .l-warn { background: rgb(242 179 61 / .16); color: #f6cd7a; }
+.procx-ui em.is-high, .procx-level .l-high { background: rgb(239 123 106 / .18); color: #f7aa9d; }
+.procx-ui .procx-wait { display: none; background: rgb(255 255 255 / .08); color: #9fb8b1; }
+.procx-final.is-ok { border-color: rgb(60 201 173 / .3); }
+.procx-final.is-warn { border-color: rgb(242 179 61 / .35); }
+.procx-final.is-high { border-color: rgb(239 123 106 / .35); }
+.procx-final > span:not(.procx-tick) { font-weight: 700; color: #fff; }
+.procx-ui-label { margin: 1rem 0 .45rem; font-size: .68rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #9fb8b1; }
+.procx-meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .9rem; padding: .75rem .8rem; border-radius: .65rem; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .06); }
+.procx-scale { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.procx-scale i { block-size: 8px; border-radius: 4px; background: #3cc9ad; opacity: .3; transition: opacity .4s ease; }
+.procx-scale i:nth-child(2) { background: #f2b33d; }
+.procx-scale i:nth-child(3) { background: #ef7b6a; }
+.procx-marker { position: absolute; inset-block-start: 50%; inset-inline-start: 16.67%; inline-size: 14px; block-size: 14px; margin-block-start: -7px; margin-inline-start: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #12352e, 0 0 0 5px rgb(255 255 255 / .22); transition: inset-inline-start .8s cubic-bezier(.3, 1.3, .5, 1); }
+.procx-meter.lvl-warn .procx-marker { inset-inline-start: 50%; }
+.procx-meter.lvl-high .procx-marker { inset-inline-start: 83.33%; }
+.procx-meter.lvl-ok .procx-scale i:nth-child(1), .procx-meter.lvl-warn .procx-scale i:nth-child(2), .procx-meter.lvl-high .procx-scale i:nth-child(3) { opacity: 1; }
+.procx-level em { display: none; font-size: .8rem; padding: .2rem .65rem; }
+.procx-meter.lvl-ok .l-ok, .procx-meter.lvl-warn .l-warn, .procx-meter.lvl-high .l-high { display: inline-block; animation: segx-pop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.procx-ui-foot { margin: .9rem 0 0; font-size: .74rem; font-style: italic; color: #9fb8b1; }
+.procx-scan { position: absolute; inset-inline: 0; inset-block-start: -30%; block-size: 30%; pointer-events: none; background: linear-gradient(180deg, transparent, rgb(60 201 173 / .14), transparent); opacity: 0; }
+.procx-ui.is-scan .procx-scan { animation: segx-scan 1.5s ease-in-out both; }
 
-/* Synthèse. */
-.proc-side { display: flex; flex-direction: column; gap: 1rem; padding: 1.4rem 1.3rem; background: #f5f9f7; border-inline-start: 1px solid rgb(22 58 51 / .08); }
-.proc-side .proc-label { margin: 0; }
-.proc-client { display: flex; align-items: center; gap: .7rem; padding: .75rem; border-radius: .9rem; background: #fff; border: 1px solid rgb(22 58 51 / .08); }
-.proc-client > span:last-child { display: grid; gap: .1rem; min-inline-size: 0; }
-.proc-client b { font-size: .9rem; color: #163a33; }
-.proc-client bdi { font-size: .76rem; color: #6b7f79; font-weight: 650; }
-.proc-avatar { flex: none; display: grid; place-items: center; inline-size: 2.4rem; block-size: 2.4rem; border-radius: .75rem; background: #163a33; color: #8fe0c8; }
-.proc-avatar .icon { inline-size: 1.2rem; block-size: 1.2rem; }
-.proc-meter { display: grid; gap: .5rem; padding: .85rem .8rem; border-radius: .9rem; background: #fff; border: 1px solid rgb(22 58 51 / .08); }
-.proc-meter small, .proc-gauge small, .proc-status small { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b7f79; }
-.proc-track { display: flex; gap: .3rem; }
-.proc-track i { flex: 1; block-size: .5rem; border-radius: 999px; background: #3cc9ad; transform-origin: inline-start; }
-.proc-track i.is-warn { background: #e0a21b; } .proc-track i.is-high { background: #c0392b; }
-.proc-gauge { display: grid; justify-items: center; padding: .9rem .8rem .8rem; border-radius: .9rem; background: #fff; border: 1px solid rgb(22 58 51 / .08); }
-.proc-gauge svg { inline-size: 100%; max-inline-size: 12rem; overflow: visible; }
-.proc-gauge path { fill: none; stroke-width: 11; stroke-linecap: round; }
-.proc-gauge .z-ok { stroke: #3cc9ad; } .proc-gauge .z-warn { stroke: #f0c24f; } .proc-gauge .z-high { stroke: #e06a5a; }
-.proc-gauge line { stroke: #163a33; stroke-width: 4; stroke-linecap: round; }
-.proc-gauge circle { fill: #163a33; stroke: #fff; stroke-width: 2.5; }
-.proc-needle { transform-box: view-box; transform-origin: 60px 60px; transition: transform 1.1s cubic-bezier(.3, 1.4, .5, 1); }
-.proc-gauge.is-ok .proc-needle { transform: rotate(-62deg); }
-.proc-gauge.is-warn .proc-needle { transform: rotate(0deg); }
-.proc-gauge.is-high .proc-needle { transform: rotate(66deg); }
-.proc-gauge p { display: grid; justify-items: center; gap: .1rem; margin: .4rem 0 0; }
-.proc-gauge b { font-size: 1.35rem; line-height: 1.1; }
-.proc-gauge.is-ok b { color: #0f6b55; } .proc-gauge.is-warn b { color: #8a5a00; } .proc-gauge.is-high b { color: #a33224; }
-.proc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0; }
-.proc-stats div { padding: .7rem .75rem; border-radius: .9rem; background: #fff; border: 1px solid rgb(22 58 51 / .08); }
-.proc-stats dt { font-size: .72rem; font-weight: 650; color: #6b7f79; line-height: 1.3; }
-.proc-stats dd { margin: .2rem 0 0; font-size: 1.5rem; font-weight: 700; color: #163a33; line-height: 1; }
-.proc-stats .is-alert dd { color: #b07a10; }
-.proc-cases.is-risk .proc-stats .is-alert dd { color: #a33224; }
-/* GeniRisk : seuls les facteurs élevés sont mis en avant. */
-.proc-cases.is-risk .proc-steps li.is-warn { background: transparent; border-color: transparent; }
-.proc-cases.is-risk .proc-steps li.is-warn:hover { background: #f7faf9; border-color: rgb(22 58 51 / .08); }
-.proc-cases.is-risk .proc-steps li.is-warn .proc-node { box-shadow: 0 0 0 4px #fff, 0 4px 10px rgb(224 162 27 / .3); }
-.proc-status { display: grid; gap: .2rem; margin: 0; padding: .8rem .85rem; border-radius: .9rem; border: 1px solid transparent; }
-.proc-status b { font-size: 1.05rem; }
-.proc-status.is-ok { background: #e3f4ef; } .proc-status.is-ok b { color: #0f6b55; }
-.proc-status.is-warn { background: #fdf1d6; } .proc-status.is-warn b { color: #8a5a00; }
-.proc-status.is-high { background: #fbe2df; } .proc-status.is-high b { color: #a33224; }
+/* Écran en mode interactif : lignes à venir « en attente », ligne en cours surlignée. */
+.procx.is-acc .procx-rows li:not(.is-on), .procx.is-acc .proc-panel:not(.is-final) .procx-final { opacity: .45; }
+.procx.is-acc .procx-rows li:not(.is-on) .procx-tick, .procx.is-acc .proc-panel:not(.is-final) .procx-final .procx-tick { background: transparent; color: transparent; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .28); }
+.procx.is-acc .procx-rows li:not(.is-on) em:not(.procx-wait), .procx.is-acc .proc-panel:not(.is-final) .procx-final > span:not(.procx-tick) { visibility: hidden; }
+.procx.is-acc .procx-rows li:not(.is-on) em:not(.procx-wait) { display: none; }
+.procx.is-acc .procx-rows li:not(.is-on) .procx-wait, .procx.is-acc .proc-panel:not(.is-final) .procx-final .procx-wait { display: inline-block; }
+.procx.is-acc .procx-rows li.is-on .procx-tick, .procx.is-acc .proc-panel.is-final .procx-final .procx-tick { animation: segx-pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+.procx.is-acc .procx-rows li.is-on em:not(.procx-wait), .procx.is-acc .proc-panel.is-final .procx-final > span { animation: segx-fade .4s ease .12s both; }
+.procx.is-acc .procx-rows li.is-current { background: rgb(60 201 173 / .12); border-color: rgb(60 201 173 / .45); }
+.procx.is-acc .procx-rows li.is-current.is-warn { background: rgb(242 179 61 / .12); border-color: rgb(242 179 61 / .45); }
+.procx.is-acc .procx-rows li.is-current.is-high { background: rgb(239 123 106 / .14); border-color: rgb(239 123 106 / .5); }
+.procx.is-acc .proc-panel.is-final .procx-final { background: rgb(255 255 255 / .09); }
 
-.proc-decision { display: flex; gap: .7rem; align-items: flex-start; margin: 0; padding: 1rem 1.4rem; font-size: .95rem; color: #163a33; border-block-start: 1px solid rgb(22 58 51 / .08); }
-.proc-decision .icon { flex: none; inline-size: 1.2rem; block-size: 1.2rem; margin-block-start: .15rem; }
-.proc-decision.is-ok { background: #eef8f4; } .proc-decision.is-ok .icon { color: #0f8a6f; }
-.proc-decision.is-warn { background: #fdf6e7; } .proc-decision.is-warn .icon { color: #b07a10; }
-.proc-decision.is-high { background: #fcefed; } .proc-decision.is-high .icon { color: #c0392b; }
-
-/* Animation : le fil se remplit, les étapes s’allument une à une, puis la synthèse et la décision. */
-@keyframes proc-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes proc-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-[data-proc-anim] .proc-panel:not(.is-in) .proc-steps::after { transform: scaleY(0); }
-[data-proc-anim] .proc-panel.is-in .proc-steps::after { animation: proc-fill var(--proc-fill, 1s) linear both; }
-[data-proc-anim] .proc-panel.is-in .proc-steps li { animation: segx-row .5s cubic-bezier(.2, .8, .2, 1) both; }
-[data-proc-anim] .proc-panel.is-in .proc-node, [data-proc-anim] .proc-panel.is-in .proc-pill { animation: segx-pop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
-[data-proc-anim] .proc-panel.is-in .proc-track i { animation: proc-bar .35s ease-out both; }
-[data-proc-anim] .proc-panel.is-in .proc-side > *, [data-proc-anim] .proc-panel.is-in .proc-decision { animation: segx-row .5s cubic-bezier(.2, .8, .2, 1) both; }
-[data-proc-anim] .proc-panel:not(.is-in) .proc-needle { transform: rotate(-90deg); transition: none; }
-
-/* Tablette : la synthèse passe sous le parcours. Mobile : le résultat passe sous le texte. */
+/* Tablette : une colonne. Mobile : onglets pleine largeur, texte des étapes sous le titre. */
+/* Tablette et mobile : une colonne ; l’écran de dossier passe sous le titre, avant les étapes. */
 @media (max-width: 62rem) {
-  .proc-body { grid-template-columns: minmax(0, 1fr); }
-  .proc-side { border-inline-start: 0; border-block-start: 1px solid rgb(22 58 51 / .08); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .proc-side .proc-label { grid-column: 1 / -1; }
-  .proc-side .proc-gauge { grid-row: span 2; }
+  .procx-panel { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .procx-text { display: contents; }
+  .procx-ui { order: 1; margin-block-end: 1.3rem; }
+  .procx-steps { order: 2; }
+  .procx-decision { order: 3; }
 }
-@media (max-width: 720px) {
-  .proc-tabs { display: flex; border-radius: 1rem; }
-  .proc-tab { flex: 1; padding: .6rem .7rem; border-radius: .8rem; }
-  .proc-dots { display: none; }
-  .proc-bar b { order: 3; flex-basis: 100%; }
-  .proc-fictive { margin-inline-start: auto; }
-  .proc-main { padding: 1.1rem .8rem 1.2rem; }
-  .proc-steps { --node: 1.9rem; }
-  .proc-steps li { grid-template-columns: var(--node) minmax(0, 1fr); gap: .45rem .75rem; padding: .7rem .6rem; }
-  .proc-steps::before, .proc-steps::after { inset-inline-start: calc(.6rem + var(--node) / 2 - 1px); }
-  .proc-pill { grid-column: 2; justify-self: start; max-inline-size: none; }
-  .proc-side { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 1rem; }
-  .proc-side .proc-gauge { grid-row: auto; }
+@media (max-width: 40rem) {
+  .procx-tabs { inline-size: auto; }
+  .procx-tab { flex: 1; padding: .55rem .8rem; }
+  .procx-step-head { grid-template-columns: 2.3rem minmax(0, 1fr); gap: .75rem; padding: .75rem .7rem; }
+  .procx-ico { inline-size: 2.3rem; block-size: 2.3rem; border-radius: .7rem; }
+  .procx-step-body { padding-inline: .7rem; }
+  .procx-bar { inset-inline: .7rem; }
+  .procx-ui { padding: 1.1rem 1rem 1rem; }
+  .procx-ui-head b { order: 3; flex-basis: 100%; }
+  .procx-ui-chip { margin-inline-start: auto; }
+  .procx-rows li, .procx-final { font-size: .82rem; }
 }
-@media (prefers-reduced-motion: reduce) { .proc-cases *, .proc-cases *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .proc-cases *, .proc-cases *::before, .proc-cases *::after { animation: none !important; transition: none !important; } }
 
 /* Schéma vertical des fiches : une seule colonne sous 62rem (la règle à deux colonnes plus haut l’emportait aussi en mobile). */
 @media (max-width: 62rem) { .screen-flow.is-vertical .sf-grid { grid-template-columns: minmax(0, 1fr); } }

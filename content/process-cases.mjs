@@ -8,7 +8,7 @@ export default {
     tabs: { kyc: 'KYC · Particulier', kyb: 'KYB · SARL' },
     cols: { kyc: ['Étape', 'Ce qui est fait', 'Résultat'], risk: ['Facteur', 'Constat', 'Effet sur le risque'] },
     decision: 'Décision', fictive: 'Données fictives',
-    side: { path: 'Parcours du dossier', factorsPath: 'Facteurs analysés', summary: 'Synthèse', steps: 'Étapes', factors: 'Facteurs', alerts: 'Points d’attention', high: 'Facteurs élevés', status: 'Statut', level: 'Niveau de risque' },
+    side: { pending: 'En attente', path: 'Parcours du dossier', factorsPath: 'Facteurs analysés', summary: 'Synthèse', steps: 'Étapes', factors: 'Facteurs', alerts: 'Points d’attention', high: 'Facteurs élevés', status: 'Statut', level: 'Niveau de risque' },
     status: { genikyc: { kyc: 'Dossier validé', kyb: 'Vigilance renforcée' }, genirisk: { kyc: 'Faible', kyb: 'Élevé' } },
     genikyc: {
       title: 'Contrôle documentaire et filtrage : un particulier, une SARL',
@@ -51,7 +51,7 @@ export default {
     tabs: { kyc: 'KYC · Individual', kyb: 'KYB · Limited company' },
     cols: { kyc: ['Step', 'What is done', 'Result'], risk: ['Factor', 'Finding', 'Effect on risk'] },
     decision: 'Decision', fictive: 'Fictitious data',
-    side: { path: 'File processing', factorsPath: 'Factors analysed', summary: 'Summary', steps: 'Steps', factors: 'Factors', alerts: 'Points to review', high: 'High-risk factors', status: 'Status', level: 'Risk level' },
+    side: { pending: 'Pending', path: 'File processing', factorsPath: 'Factors analysed', summary: 'Summary', steps: 'Steps', factors: 'Factors', alerts: 'Points to review', high: 'High-risk factors', status: 'Status', level: 'Risk level' },
     status: { genikyc: { kyc: 'File approved', kyb: 'Enhanced due diligence' }, genirisk: { kyc: 'Low', kyb: 'High' } },
     genikyc: {
       title: 'Document checks and screening: an individual, a limited company',
@@ -94,7 +94,7 @@ export default {
     tabs: { kyc: 'KYC · شخص طبيعي', kyb: 'KYB · شركة ذات مسؤولية محدودة' },
     cols: { kyc: ['المرحلة', 'ما يتم', 'النتيجة'], risk: ['العامل', 'المعاينة', 'الأثر على المخاطر'] },
     decision: 'القرار', fictive: 'بيانات افتراضية',
-    side: { path: 'مسار الملف', factorsPath: 'العوامل المحلَّلة', summary: 'الخلاصة', steps: 'المراحل', factors: 'العوامل', alerts: 'نقاط تستدعي الانتباه', high: 'عوامل مرتفعة المخاطر', status: 'الحالة', level: 'مستوى المخاطر' },
+    side: { pending: 'قيد الانتظار', path: 'مسار الملف', factorsPath: 'العوامل المحلَّلة', summary: 'الخلاصة', steps: 'المراحل', factors: 'العوامل', alerts: 'نقاط تستدعي الانتباه', high: 'عوامل مرتفعة المخاطر', status: 'الحالة', level: 'مستوى المخاطر' },
     status: { genikyc: { kyc: 'ملف معتمد', kyb: 'يقظة معزّزة' }, genirisk: { kyc: 'منخفض', kyb: 'مرتفع' } },
     genikyc: {
       title: 'الفحص الوثائقي والتصفية: فرد وشركة ذات مسؤولية محدودة',
