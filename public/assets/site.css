@@ -3074,21 +3074,23 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 .brand-logo, .brand-logo * { text-decoration: none; }
 .brand-logo { display: inline-flex; align-items: center; gap: .42em; inline-size: var(--brand-width); font-family: "Poppins", "Segoe UI", system-ui, sans-serif; font-size: calc(var(--brand-width) / 12.95); line-height: 1; color: #163a33; white-space: nowrap; }
 .brand-g { flex: none; block-size: 1.85em; inline-size: auto; overflow: visible; }
+.brand-g-off { fill: #cfdcd7; }
 .brand-g-arc { fill: #163a33; }
-.brand-g-check { fill: #0b9e86; }
-.brand-g-spin, .brand-g-arc, .brand-g-check { transform-box: fill-box; transform-origin: 50% 50%; }
+.brand-g-check { fill: #0b9e86; transform-box: fill-box; transform-origin: 50% 50%; }
+.brand-g-wipe { transform-box: fill-box; transform-origin: 0 50%; }
 .brand-word { display: grid; gap: .32em; min-inline-size: 0; }
 .brand-name { font-size: 1.55em; font-weight: 700; letter-spacing: -.005em; line-height: .95; }
 .brand-name b { font-weight: 700; }
 .brand-name b + b { color: #0b9e86; }
 .site-footer .brand-plaque { --brand-width: 12.5rem; padding: .5rem .65rem; }
-/* Le G : il entre en tournant, la coche apparaît, puis il bouge légèrement toutes les 7 s ; tour complet au survol. */
-.brand-g-arc { animation: brand-g-in .85s cubic-bezier(.2, .8, .2, 1) .1s both, brand-g-wiggle 7s ease-in-out 1.4s infinite; }
-.brand-g-check { animation: brand-check-in 1.1s cubic-bezier(.3, 1.4, .5, 1) .1s both, brand-check-pulse 7s ease-in-out 1.4s infinite; }
-.brand-g-spin { transition: transform 0s; }
-.brand:hover .brand-g-spin, .brand:focus-visible .brand-g-spin { transform: rotate(360deg); transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
-@keyframes brand-g-in { from { opacity: 0; transform: rotate(-110deg) scale(.6); } to { opacity: 1; transform: none; } }
-@keyframes brand-check-in { 0%, 35% { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.18); } 100% { opacity: 1; transform: scale(1); } }
-@keyframes brand-g-wiggle { 0%, 82%, 100% { transform: rotate(0deg); } 86% { transform: rotate(-16deg); } 91% { transform: rotate(9deg); } 95% { transform: rotate(-3deg); } }
-@keyframes brand-check-pulse { 0%, 84%, 100% { transform: scale(1); } 90% { transform: scale(.7); } 95% { transform: scale(1.15); } }
-@media (prefers-reduced-motion: reduce) { .brand-g-arc, .brand-g-check { animation: none !important; } .brand:hover .brand-g-spin, .brand:focus-visible .brand-g-spin { transform: none; transition: none; } }
+/* Le G s’allume comme un bouton, de gauche à droite : éteint (gris clair), le vert le remplit, puis la coche
+   s’allume comme un voyant ; ensuite un reflet le traverse de gauche à droite toutes les 8 s, et au survol. */
+.brand-g-wipe { animation: brand-g-on 1.1s cubic-bezier(.65, 0, .35, 1) .2s both; }
+.brand-g-check { animation: brand-g-led .65s ease-out 1.25s both; }
+.brand-g-glint { animation: brand-g-glint 8s ease-in-out 2.4s infinite; }
+.brand:hover .brand-g-glint, .brand:focus-visible .brand-g-glint { animation: brand-g-glint-now .9s ease-in-out both; }
+@keyframes brand-g-on { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes brand-g-led { 0% { fill: #cfdcd7; transform: scale(.9); } 55% { fill: #3cc9ad; transform: scale(1.14); } 100% { fill: #0b9e86; transform: scale(1); } }
+@keyframes brand-g-glint { 0%, 80% { transform: translateX(0); } 100% { transform: translateX(330px); } }
+@keyframes brand-g-glint-now { from { transform: translateX(0); } to { transform: translateX(330px); } }
+@media (prefers-reduced-motion: reduce) { .brand-g-wipe, .brand-g-check, .brand-g-glint { animation: none !important; } }
