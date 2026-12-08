@@ -12,7 +12,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 export { segmentTabs };
 
 // Onglet de fiche visé par un segment du menu Banques (aucun pour les segments Retail).
-export const segmentGroup = { particuliers: 'kyc', occasionnels: 'kyc', independants: 'corporate', societes: 'corporate', associations: 'corporate', correspondants: 'correspondants' };
+export const segmentGroup = { particuliers: 'kyc', occasionnels: 'kyc', independants: 'kyc', societes: 'corporate', associations: 'corporate', correspondants: 'correspondants' };
 
 export function segmentSection(locale, product, kyc = {}) {
   const tabs = segmentTabs[product.id];
