@@ -227,11 +227,16 @@ test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () =>
     assert.match(rendered.get(artifact(locale, 'genirisk')), /class="sf-figure kf-figure kf-live"/, `${locale} genirisk : schéma animé unique`);
     const kyc = rendered.get(artifact(locale, 'genikyc'));
     // GeniKYC : le tableau des segments remplace les onglets par segment (KYC particulier, KYB…).
-    for (const id of ['genikyc', 'genirisk']) {
-      const page = rendered.get(artifact(locale, id));
-      assert.equal(page.match(/class="proc-panel/g)?.length, 2, `${locale} ${id} : tableaux KYC et KYB`);
-      assert.ok(page.includes('id="traitement-kyc"') && page.includes('id="traitement-kyb"'));
-    }
+    const risk = rendered.get(artifact(locale, 'genirisk'));
+    assert.equal(risk.match(/class="proc-panel/g)?.length, 2, `${locale} genirisk : tableaux KYC et KYB`);
+    assert.ok(risk.includes('id="traitement-kyc"') && risk.includes('id="traitement-kyb"'));
+    // GeniKYC : traitement KYC des particuliers uniquement, pas de KYB dans le KYC.
+    assert.equal(kyc.match(/class="proc-panel/g)?.length, 1, `${locale} genikyc : un seul traitement, KYC`);
+    assert.ok(kyc.includes('id="traitement-kyc"') && !kyc.includes('id="traitement-kyb"') && !kyc.includes('traitement-panel-kyb'), `${locale} genikyc : pas de KYB`);
+    for (const page of rendered.values()) assert.ok(!/genikyc\/#traitement-kyb/.test(page), 'aucun lien vers un KYB de GeniKYC');
+    // Chaque dossier dans son segment : dans le menu, le particulier seulement pour Particuliers, la SARL pour Sociétés.
+    const home = rendered.get(artifact(locale, 'home'));
+    for (const [mod, tab] of [['genikyc', 'kyc'], ['genirisk', 'kyc'], ['genirisk', 'kyb']]) assert.equal((home.match(new RegExp(`/${mod}/#traitement-${tab}"`, 'g')) || []).length, 1, `${locale} : ${mod} ${tab} proposé une seule fois`);
     for (const id of ['genikyc', 'genifraud', 'genirisk', 'genirevision']) assert.doesNotMatch(rendered.get(artifact(locale, id)), /class="band seg-cases"|id="segments-clientele"/, `${locale} ${id} : plus de section par segment`);
     const fraud = rendered.get(artifact(locale, 'genifraud'));
     assert.match(fraud, /<video autoplay muted loop playsinline controls[^>]*>\s*<source src="\/assets\/video\/genifraud-fr\.mp4"/);

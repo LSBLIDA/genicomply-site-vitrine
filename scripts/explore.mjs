@@ -2,7 +2,8 @@
 // et bas de fiche produit. Le HTML fonctionne sans JavaScript (tout est affiché) ; site.js
 // ajoute le calcul du diagnostic, la navigation pas à pas et la recherche.
 import { processTabs } from '../content/process-cases.mjs';
-const PROC_TAB = { particuliers: 'kyc', occasionnels: 'kyc', independants: 'kyc', societes: 'kyb', associations: 'kyb' };
+// Dossiers d’exemple des modules, proposés seulement dans leur segment (chaque dossier dans son segment).
+const PROC_TAB = { particuliers: 'kyc', societes: 'kyb' };
 import text from '../content/explore.mjs';
 import { icon } from './icons.mjs';
 import { blockVisual } from './blocks.mjs';
