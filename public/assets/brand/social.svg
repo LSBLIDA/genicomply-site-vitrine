@@ -7,6 +7,5 @@
     <path fill="#0b9e86" d="m189 530 12-11q4-4 8 1l23 23 47-46q4-4 8-4h26q7 0 4 6l-80 77q-6 5-12 0l-36-35q-5-5 0-11z"/>
   </g>
   <text x="102" y="355" fill="#fff" font-family="Arial,sans-serif" font-size="92" font-weight="bold">GENI<tspan fill="#5eead4"> COMPLY</tspan></text>
-  <text x="107" y="423" fill="#c6d5e2" font-family="Arial,sans-serif" font-size="35">RegTech</text>
   <g fill="none" stroke="#2dd4bf" stroke-width="2"><path d="M940 128v91l-87 50v107l87 50v87m0-294 87 50v107l-87 50m-87-157 87 53 87-53m-87 53v104"/><circle cx="940" cy="128" r="5"/><circle cx="940" cy="513" r="5"/></g>
 </svg>

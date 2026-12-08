@@ -3069,11 +3069,11 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 /* Schéma vertical des fiches : une seule colonne sous 62rem (la règle à deux colonnes plus haut l’emportait aussi en mobile). */
 @media (max-width: 62rem) { .screen-flow.is-vertical .sf-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* Logo GENI COMPLY vectoriel : couleurs du site (vert profond, turquoise), « RegTech » ; le G bouge. */
+/* Logo GENI COMPLY vectoriel : couleurs du site (vert profond, turquoise), sans mention dessous ; le G bouge. */
 .brand, .brand:hover, .brand:focus-visible { text-decoration: none; }
 .brand-logo, .brand-logo * { text-decoration: none; }
-.brand-logo { display: inline-flex; align-items: center; gap: .42em; inline-size: var(--brand-width); font-family: "Poppins", "Segoe UI", system-ui, sans-serif; font-size: calc(var(--brand-width) / 13.4); line-height: 1; color: #163a33; white-space: nowrap; }
-.brand-g { flex: none; block-size: 2.3em; inline-size: auto; overflow: visible; }
+.brand-logo { display: inline-flex; align-items: center; gap: .42em; inline-size: var(--brand-width); font-family: "Poppins", "Segoe UI", system-ui, sans-serif; font-size: calc(var(--brand-width) / 12.95); line-height: 1; color: #163a33; white-space: nowrap; }
+.brand-g { flex: none; block-size: 1.85em; inline-size: auto; overflow: visible; }
 .brand-g-arc { fill: #163a33; }
 .brand-g-check { fill: #0b9e86; }
 .brand-g-spin, .brand-g-arc, .brand-g-check { transform-box: fill-box; transform-origin: 50% 50%; }
@@ -3081,8 +3081,6 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 .brand-name { font-size: 1.55em; font-weight: 700; letter-spacing: -.005em; line-height: .95; }
 .brand-name b { font-weight: 700; }
 .brand-name b + b { color: #0b9e86; }
-.brand-tag { display: flex; align-items: center; gap: .6em; font-size: .62em; font-weight: 500; letter-spacing: .04em; color: #4f6a64; }
-.brand-tag::before, .brand-tag::after { content: ""; flex: 1; block-size: 1px; background: currentColor; opacity: .5; }
 .site-footer .brand-plaque { --brand-width: 12.5rem; padding: .5rem .65rem; }
 /* Le G : il entre en tournant, la coche apparaît, puis il bouge légèrement toutes les 7 s ; tour complet au survol. */
 .brand-g-arc { animation: brand-g-in .85s cubic-bezier(.2, .8, .2, 1) .1s both, brand-g-wiggle 7s ease-in-out 1.4s infinite; }

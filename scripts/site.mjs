@@ -60,10 +60,10 @@ export function route(locale, key, articleSlug) {
 
 const label = (t, key) => t.ui[key] ?? t.pages[key]?.[0];
 // Logo GENI COMPLY en vectoriel : le G (même tracé que l’icône du site) et le nom en Poppins, aux couleurs
-// du site (vert profond, turquoise), « RegTech » dessous. Le G s’anime : entrée, léger mouvement régulier,
+// du site (vert profond, turquoise), sans mention dessous (comme les leaders du secteur). Le G s’anime : entrée, léger mouvement régulier,
 // tour complet au survol (rien avec le mouvement réduit).
 function brandImage(site) {
-  return `<span class="brand-logo" role="img" aria-label="${esc(site.name)}" lang="en" dir="ltr"><svg class="brand-g" viewBox="96 429 246 231" aria-hidden="true" focusable="false"><g class="brand-g-spin"><path class="brand-g-arc" d="M316 431H211c-62 0-113 51-113 113 0 63 50 114 113 114h67c34 0 62-27 62-61v-52h-53l-35 33h43v18c0 10-7 17-17 17h-65c-38 0-69-31-69-69 0-37 30-68 70-68h72q4 0 7-6z"/><path class="brand-g-check" d="m189 530 12-11q4-4 8 1l23 23 47-46q4-4 8-4h26q7 0 4 6l-80 77q-6 5-12 0l-36-35q-5-5 0-11z"/></g></svg><span class="brand-word" aria-hidden="true"><span class="brand-name"><b>GENI</b> <b>COMPLY</b></span><span class="brand-tag">${esc(site.baseline)}</span></span></span>`;
+  return `<span class="brand-logo" role="img" aria-label="${esc(site.name)}" lang="en" dir="ltr"><svg class="brand-g" viewBox="96 429 246 231" aria-hidden="true" focusable="false"><g class="brand-g-spin"><path class="brand-g-arc" d="M316 431H211c-62 0-113 51-113 113 0 63 50 114 113 114h67c34 0 62-27 62-61v-52h-53l-35 33h43v18c0 10-7 17-17 17h-65c-38 0-69-31-69-69 0-37 30-68 70-68h72q4 0 7-6z"/><path class="brand-g-check" d="m189 530 12-11q4-4 8 1l23 23 47-46q4-4 8-4h26q7 0 4 6l-80 77q-6 5-12 0l-36-35q-5-5 0-11z"/></g></svg><span class="brand-word" aria-hidden="true"><span class="brand-name"><b>GENI</b> <b>COMPLY</b></span></span></span>`;
 }
 const link = (locale, key, title, className = '') =>
   `<a class="${className}" href="${route(locale, key)}">${esc(title)}</a>`;
