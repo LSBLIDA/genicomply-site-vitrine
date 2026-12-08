@@ -104,11 +104,10 @@ function header(site, t, locale, key, article) {
       const l = sectorLabels(locale), g = segMenuText(locale), c = g.client;
       const enabled = new Map(site.products.filter(p => p.enabled).map(p => [p.id, p]));
       const aside = ([title, text], href, symbol) => `<a class="popover-feature" href="${href}"><span class="icon-box">${icon(symbol)}</span><span><b>${esc(title)}</b><small>${esc(text)}</small></span></a>`;
-      // KYC : le dossier traité sur GeniKYC ; KYB (pas de KYB dans le KYC) : le détail du segment sur la page
-      // Banques. tab : ancre des tableaux de traitement des modules (GeniRisk garde un cas KYB, une SARL).
-      const target = (grp, id2) => grp === 'kyc'
-        ? { href: `${route(locale, 'genikyc')}#traitement-kyc`, label: c.see.kyc, tab: 'kyc' }
-        : { href: `${route(locale, 'bank')}#segx-tab-${id2}`, label: c.see.detail, tab: id2 === 'correspondants' ? '' : 'kyb' };
+      // Chaque segment ouvre son propre dossier, dans son onglet de la page Banques. Les dossiers d’exemple des
+      // modules ne sont proposés que dans leur segment : le particulier (GeniKYC, GeniRisk) pour Particuliers,
+      // la SARL (GeniRisk) pour Sociétés.
+      const target = (grp, id2) => ({ href: `${route(locale, 'bank')}#segx-tab-${id2}`, label: c.see.segment, tab: ({ particuliers: 'kyc', societes: 'kyb' })[id2] || '' });
       const clientsCol = ['kyc', 'kyb'].map(grp => `<li class="seg-group"><span><b>${esc(c.groups[grp][0])}</b> · ${esc(c.groups[grp][1])}</span></li>${c.entries.filter(e => e[0] === grp).map(([, id2, name]) => {
         const on = grp === c.entries[0][0] && id2 === c.entries[0][1];
         return `<li><a class="seg-item seg-subitem${on ? ' is-active' : ''}" href="${target(grp, id2).href}" data-seg-item="${grp}-${id2}">${esc(name)}</a></li>`; }).join('')}`).join('');
