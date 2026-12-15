@@ -60,9 +60,10 @@ export function route(locale, key, articleSlug) {
 }
 
 const label = (t, key) => t.ui[key] ?? t.pages[key]?.[0];
-// GeniKYC couvre aussi les entreprises sous le nom GeniKYB : la fiche affiche les deux noms (KYC / KYB).
+// GeniKYC couvre aussi les entreprises sous le nom GeniKYB : un seul nom à la fois, GeniKYC par défaut,
+// GeniKYB quand on arrive sur le dossier entreprise (#traitement-kyb…) ou qu’on l’affiche.
 const productTitle = product => product.id === 'genikyc'
-  ? `<span lang="en" dir="ltr">GeniKYC</span> <span class="h1-pair" lang="en" dir="ltr">· GeniKYB</span>`
+  ? `<span class="kyc-name" lang="en" dir="ltr"><span class="kyc-name-kyc">GeniKYC</span><span class="kyc-name-kyb">GeniKYB</span></span>`
   : esc(product.name);
 // Logo GENI COMPLY en vectoriel : le G (même tracé que l’icône du site) et le nom en Poppins, aux couleurs
 // du site (vert profond, turquoise), sans mention dessous (comme les leaders du secteur).

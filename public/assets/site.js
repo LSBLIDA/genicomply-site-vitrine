@@ -630,6 +630,8 @@ initDemos(document);
         t.classList.toggle('is-active', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
         if (panel) { panel.classList.toggle('is-active', on); if (on && restarts.has(panel)) restarts.get(panel)(); }
       }
+      // Fiche GeniKYC : le titre suit le dossier affiché (GeniKYC pour un particulier, GeniKYB pour une entreprise).
+      if (box.contains(document.getElementById('traitement-kyb'))) for (const name of document.querySelectorAll('.kyc-name')) name.classList.toggle('is-kyb', tab.id === 'traitement-kyb');
       if (focus) tab.focus();
     };
     tabs.forEach((tab, i) => {
