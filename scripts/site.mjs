@@ -9,7 +9,8 @@ import { references, productReferences, referenceGroups } from '../content/refer
 import { icon } from './icons.mjs';
 import { productVisual, uboSection } from './visuals.mjs';
 import { screenFlow, correspondentBlock } from './screen-flow.mjs';
-import { processTables, processTabs } from './process-tables.mjs';
+import { processTables } from './process-tables.mjs';
+import { megaText, solutionCols, platformItems } from '../content/mega-menu.mjs';
 import { homeKyc } from '../content/home-kyc.mjs';
 import { riskFlow } from './risk-flow.mjs';
 import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
@@ -37,6 +38,7 @@ const languages = { fr: 'Français', en: 'English', ar: 'العربية' };
 const sectorIds = sectorOrder;
 const menus = [
   ['solutions', sectorOrder],
+  ['sectors', sectorOrder],
   ['technology', ['security']],
   ['resources', ['regulation', 'diagnostic', 'tour', 'answers']]
 ];
@@ -100,43 +102,40 @@ function header(site, t, locale, key, article) {
       ${link(locale, id, t.pages[id][0], 'popover-index')}</div>
     </details>`;
     }
-    if (id === 'solutions') {
-      // Un seul menu « Solutions » : par client (KYC · personnes physiques / KYB · personnes morales, comme
-      // la procédure KYC de l’instruction 04-2026), ou par module. Textes courts ; les pages par secteur
-      // restent accessibles par les pastilles « Secteurs » et par le lien « Secteurs d’activité ».
-      // Sur mobile, le panneau est masqué : chaque entrée est un lien vers le dossier traité (KYC ou KYB).
-      const l = sectorLabels(locale), g = segMenuText(locale), c = g.client;
+    if (id === 'solutions' || id === 'sectors') {
+      // Menus organisés par usage, comme chez les leaders du secteur : deux colonnes d’entrées courtes, puis un
+      // panneau en couleur. « Solutions » nomme des fonctions, pas des modules ; chaque entrée mène à la fiche,
+      // ou à l’étape du dossier d’exemple, qui la montre. « Secteurs » réunit les secteurs, les types de client
+      // (KYC · personnes physiques, KYB · personnes morales, chacun vers son dossier) et l’orientation.
+      // Sur mobile, les colonnes s’empilent.
       const enabled = new Map(site.products.filter(p => p.enabled).map(p => [p.id, p]));
-      const aside = ([title, text], href, symbol) => `<a class="popover-feature" href="${href}"><span class="icon-box">${icon(symbol)}</span><span><b>${esc(title)}</b><small>${esc(text)}</small></span></a>`;
-      // Chaque segment ouvre son propre dossier, dans son onglet de la page Banques. Les dossiers d’exemple des
-      // modules ne sont proposés que dans leur segment : le particulier (GeniKYC, GeniRisk) pour Particuliers,
-      // la SARL (GeniRisk) pour Sociétés.
-      const target = (grp, id2) => ({ href: `${route(locale, 'bank')}#segx-tab-${id2}`, label: c.see.segment, tab: ({ particuliers: 'kyc', societes: 'kyb' })[id2] || '' });
-      const clientsCol = ['kyc', 'kyb'].map(grp => `<li class="seg-group"><span><b>${esc(c.groups[grp][0])}</b> · ${esc(c.groups[grp][1])}</span></li>${c.entries.filter(e => e[0] === grp).map(([, id2, name]) => {
-        const on = grp === c.entries[0][0] && id2 === c.entries[0][1];
-        return `<li><a class="seg-item seg-subitem${on ? ' is-active' : ''}" href="${target(grp, id2).href}" data-seg-item="${grp}-${id2}">${esc(name)}</a></li>`; }).join('')}`).join('');
-      const solCol = c.entries.map(([grp, id2, name, dil, base, sectors], k) => { const to = target(grp, id2);
-        return `<div class="seg-sol" data-seg-sol="${grp}-${id2}"${k ? ' hidden' : ''}>
-          <a class="seg-how" href="${to.href}">${esc(to.label)}${icon('arrow')}</a>
-          <div class="seg-profile"><p class="seg-prof-head"><b>${esc(name)}</b><span class="seg-dil">${esc(dil)}</span></p>
-            <p class="seg-base">${esc(base)}</p>
-            <p class="seg-chips"><span>${esc(c.sectors)}</span>${sectors.map(s2 => `<a href="${route(locale, s2)}">${esc(t.sectors[s2][0])}</a>`).join('')}</p>
-            <p class="seg-policy">${esc(c.policy)}</p></div>
-          <ul class="seg-elements">${moduleOrder.map(mod => { const p = enabled.get(mod); if (!p) return ''; const soon = p.status === 'upcoming';
-            const anchor = to.tab && processTabs[mod]?.includes(to.tab) ? `#traitement-${to.tab}` : '';
-            return `<li><a class="seg-el${soon ? ' is-soon' : ''}" href="${route(locale, mod)}${anchor}"><span>${esc(c.modules[mod])}</span><span class="seg-tag${soon ? ' is-soon' : ''}"><bdi>${esc(grp === 'kyb' && mod === 'genikyc' ? 'GeniKYB' : p.name)}</bdi>${soon ? ` · ${esc(g.soon)}` : ''}${icon('arrow')}</span></a></li>`; }).join('')}</ul></div>`; }).join('');
-      const byModule = familyMembers(site).map(([family, products]) => `<div class="popover-group">
-          <p class="popover-label">${esc(t.families[family][0])}</p>${products.map(productLink).join('')}</div>`).join('');
-      return `<details class="nav-item solutions sectors" data-popover>
-      <summary>${esc(t.ui.solutions)}${icon('chevron')}</summary>
-      <div class="popover seg-menu is-clients" data-seg-menu>
-        <div class="seg-tabs">${c.tabs.map((name, i) => `<button type="button" class="seg-tab${i ? '' : ' is-active'}" data-seg-view="${i ? 'module' : 'client'}" aria-pressed="${i ? 'false' : 'true'}">${esc(name)}</button>`).join('')}</div>
-        <div class="seg-view" data-seg-view-pane="client">
-        <div class="seg-col"><p class="seg-label">${esc(c.label)}</p><ul class="seg-clients">${clientsCol}</ul>
-          <div class="seg-more">${aside(l.menuMatrix, `${route(locale, 'sectors')}#matrix`, 'grid')}${aside(l.menuDiag, route(locale, 'diagnostic'), 'chart')}</div></div>
-        <div class="seg-col seg-panel"><p class="seg-label">${esc(g.solutions)}</p>${solCol}</div></div>
-        <div class="seg-view seg-modules-view" data-seg-view-pane="module" hidden><div class="popover-items">${byModule}</div></div>
-        <div class="seg-foot">${link(locale, 'sectors', t.pages.sectors[0], 'popover-index')}${link(locale, 'solutions', t.ui.allSolutions, 'popover-index')}</div></div>
+      const known = new Set(site.products.map(p => p.id));
+      const g = segMenuText(locale), m = megaText[locale];
+      const entry = (symbol, text, url, extra = '', current = false) => `<li><a href="${url}"${current ? ' aria-current="page"' : ''}>${symbol ? icon(symbol) : ''}<span>${esc(text)}</span>${extra}</a></li>`;
+      const fromPage = ([symbol, page, anchor], text) => {
+        if (known.has(page) && !enabled.has(page)) return '';
+        const soon = enabled.get(page)?.status === 'upcoming';
+        return entry(symbol, text, route(locale, page) + (anchor ? `#${anchor}` : ''), soon ? `<span class="mega-soon">${esc(g.soon)}</span>` : '');
+      };
+      const col = (symbol, title, body, extra = '') => `<div class="mega-col${extra}"><p class="mega-head"><span class="mega-tile">${icon(symbol)}</span><span>${esc(title)}</span></p>${body}</div>`;
+      let cols, foot;
+      if (id === 'solutions') {
+        cols = solutionCols.map((c2, i) => col(c2.icon, t.families[c2.family][0], `<ul class="mega-list">${c2.items.map((it, k) => fromPage(it, m.solutions[i][k])).join('')}</ul>`)).join('')
+          + col('grid', m.platform[0], `<p class="mega-lead">${esc(m.platform[1])}</p><ul class="mega-list mega-two">${platformItems.map((it, k) => fromPage(it, m.platform[2][k])).join('')}</ul>`, ' mega-panel');
+        foot = link(locale, 'solutions', t.ui.allSolutions, 'popover-index');
+      } else {
+        const l = sectorLabels(locale), c = g.client;
+        const clients = ['kyc', 'kyb'].map(grp => `<li class="mega-sub"><b>${esc(c.groups[grp][0])}</b> · ${esc(c.groups[grp][1])}</li>${c.entries.filter(e => e[0] === grp)
+          .map(([, id2, name]) => entry('', name, `${route(locale, 'bank')}#segx-tab-${id2}`)).join('')}`).join('');
+        const guide = ([title, text], url, symbol) => `<li><a class="popover-feature" href="${url}">${icon(symbol)}<span><b>${esc(title)}</b><small>${esc(text)}</small></span></a></li>`;
+        cols = col('building', m.sectors[0], `<ul class="mega-list">${sectorOrder.map(s2 => entry(s2, t.sectors[s2][0], route(locale, s2), '', key === s2)).join('')}</ul>`)
+          + col('user', m.sectors[1], `<ul class="mega-list mega-clients">${clients}</ul>`)
+          + col('pin', m.sectors[2], `<p class="mega-lead">${esc(m.sectors[3])}</p><ul class="mega-list">${guide(l.menuMatrix, `${route(locale, 'sectors')}#matrix`, 'grid')}${guide(l.menuDiag, route(locale, 'diagnostic'), 'chart')}</ul>`, ' mega-panel');
+        foot = link(locale, 'sectors', t.pages.sectors[0], 'popover-index');
+      }
+      return `<details class="nav-item ${id === 'sectors' ? 'industries' : id} mega-item" data-popover>
+      <summary>${esc(t.ui[id])}${icon('chevron')}</summary>
+      <div class="popover mega"><div class="mega-body">${cols}</div>${foot}</div>
     </details>`;
     }
     const items = id === 'solutions'
