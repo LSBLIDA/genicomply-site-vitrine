@@ -3105,3 +3105,8 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
   .duty-table .ds-what .ds-label { display: none; }
 }
 .nb { white-space: nowrap; }
+
+/* Menus Solutions et Secteurs : ouverture au survol, flèche inutile sur ordinateur */
+@media (hover: hover) and (pointer: fine) and (min-width: 66.01rem) {
+  .mega-item > summary > .icon { display: none; }
+}
