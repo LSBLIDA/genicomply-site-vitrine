@@ -3107,7 +3107,7 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 }
 .nb { white-space: nowrap; }
 
-/* Menus Solutions et Secteurs : ouverture au survol, flèche inutile sur ordinateur */
+/* Menus du haut (Solutions, Secteurs, Technologie, Ressources) : ouverture au survol, flèche inutile sur ordinateur */
 @media (hover: hover) and (pointer: fine) and (min-width: 66.01rem) {
-  .mega-item > summary > .icon { display: none; }
+  :is(.mega-item, .nav-item.technology, .nav-item.resources) > summary > .icon { display: none; }
 }
