@@ -5,7 +5,7 @@
 // synchronisé (compteur, lignes cochées une à une, niveau de risque pour GeniRisk).
 // Sans JavaScript ou avec mouvement réduit : tout est affiché, l’écran montre l’état final.
 import { icon } from './icons.mjs';
-import cases, { processTabs } from '../content/process-cases.mjs';
+import cases, { processTabs, singleView } from '../content/process-cases.mjs';
 
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
   .replace(/ ([:;?!»%])/g, ' $1').replace(/« /g, '« ');
@@ -98,7 +98,7 @@ export function processTables(locale, product) {
 
   return `<section class="band proc-cases${risk ? ' is-risk' : ''}" id="traitement"><div class="wrap"><div class="procx">
     <header class="procx-head"><p class="eyebrow">${esc(c.eyebrow)}</p><h2>${esc(data.title)}</h2><p>${esc(data.intro)}</p></header>
-    ${tabs.length > 1 ? `<div class="procx-tabs" role="tablist">${tabs.map((tab, i) => {
+    ${tabs.length > 1 ? `<div class="procx-tabs${singleView[product.id] ? ' is-single' : ''}" role="tablist">${tabs.map((tab, i) => {
       const [small, label] = tabLabel(tab);
       return `<button type="button" role="tab" class="procx-tab${i ? '' : ' is-active'}" id="traitement-${tab}" aria-controls="traitement-panel-${tab}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}"><small>${esc(small)}</small><span>${esc(label)}</span></button>`;
     }).join('')}</div>` : `<div class="procx-tabs is-single"><p class="procx-single" id="traitement-${tabs[0]}"><small>${esc(tabLabel(tabs[0])[0])}</small><span>${esc(tabLabel(tabs[0])[1])}</span></p></div>`}
