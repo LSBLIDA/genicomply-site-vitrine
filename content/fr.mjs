@@ -119,7 +119,7 @@ export default {
       ['Continuité', 'Sauvegardes, plan de reprise et responsabilités d’exploitation sont fixés avec chaque établissement, selon le mode de déploiement retenu.'],
       ['Revue et qualification', 'Les contrôles sensibles restent soumis à la revue des équipes habilitées. Les mesures de sécurité sont qualifiées avec chaque établissement, selon son contexte et ses exigences.']]],
     resources: ['Ressources et actualités', 'Parcours, fiches pratiques et veille réglementaire algérienne et internationale : de quoi comprendre vos obligations et voir ce qui a changé.'],
-    regulation: ['Contexte réglementaire', 'Les textes algériens qui structurent la connaissance client et la LCB-FT, et ce qu’ils impliquent pour les équipes conformité.'],
+    regulation: ['Contexte réglementaire', 'Qui fait quoi, les obligations des établissements, et les textes algériens et internationaux qui les fondent.'],
     about: ['À propos de GENI COMPLY', 'GENI COMPLY conçoit des solutions technologiques pour la conformité bancaire et financière. GENI est la marque principale de sa gamme.', [
       ['Notre point de départ', 'Le marché algérien guide la conception des parcours, le choix des documents d’étude et l’approche multilingue. Notre ambition est d’adapter progressivement la gamme à d’autres marchés africains et internationaux.'],
       ['Développement de la gamme', 'La gamme est en cours de développement et d’industrialisation. Les échanges métiers servent à qualifier les cas d’usage, les prérequis d’intégration et les étapes de validation.']]],

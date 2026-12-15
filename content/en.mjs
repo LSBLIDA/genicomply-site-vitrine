@@ -119,7 +119,7 @@ export default {
       ['Continuity', 'Backups, recovery plan and operating responsibilities are set with each institution, according to the chosen deployment option.'],
       ['Review and validation', 'Sensitive checks remain subject to review by authorised teams. Security measures are assessed with each institution according to its context and requirements.']]],
     resources: ['Resources and news', 'Guided paths, practical guides and Algerian and international regulatory watch: understand your obligations and see what has changed.'],
-    regulation: ['Regulatory context', 'The Algerian texts that shape customer due diligence and AML/CFT, and what they mean for compliance teams.'],
+    regulation: ['Regulatory context', 'Who does what, the obligations of institutions, and the Algerian and international texts behind them.'],
     about: ['About GENI COMPLY', 'GENI COMPLY designs technology for banking and financial compliance. GENI is the main brand for its range.', [
       ['Where we start', 'The Algerian market guides the workflows, reference documents and multilingual approach. We aim to adapt the range over time to other African and international markets.'],
       ['Developing the range', 'The range is under development and being prepared for wider use. Discussions with practitioners help define use cases, integration prerequisites and validation milestones.']]],

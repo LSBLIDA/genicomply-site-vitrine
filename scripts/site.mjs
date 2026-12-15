@@ -13,14 +13,13 @@ import { processTables } from './process-tables.mjs';
 import { megaText, solutionCols, platformItems } from '../content/mega-menu.mjs';
 import { homeKyc } from '../content/home-kyc.mjs';
 import { riskFlow } from './risk-flow.mjs';
-import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram, hierarchyDiagram } from './diagrams.mjs';
+import { homeDashboard, lifecycleDiagram, architectureDiagram, rolesDiagram } from './diagrams.mjs';
 import diagramText from '../content/diagrams.mjs';
 import exploreText from '../content/explore.mjs';
 import clmText from '../content/clm.mjs';
 import peopleText from '../content/people.mjs';
-import authorityText from '../content/authorities.mjs';
 import { watchSecondary } from '../content/about.mjs';
-import { REG_UI, regTimeline, regAuthorities, regRecap } from './regulation-recap.mjs';
+import regulationText from '../content/regulation.mjs';
 import photoText from '../content/clm-photo.mjs';
 import { credit } from '../content/photo-credits.mjs';
 import glossaryText from '../content/glossary.mjs';
@@ -501,31 +500,41 @@ function generic(site, t, locale, key, articles) {
     (legalPages.includes(key) || ['contact', 'demo'].includes(key) ? '' : cta(t, locale));
 }
 
+// Contexte réglementaire : l’essentiel, qui fait quoi, les obligations en clair, puis les textes algériens
+// et les références internationales, cités par leur numéro avec une phrase simple, sans lien.
 function regulationPage(site, t, locale) {
-  const r = t.regulation, ui = REG_UI[locale];
+  const r = regulationText[locale];
   const [title, intro] = t.pages.regulation;
-  const productLink = id => {
-    const product = site.products.find(p => p.id === id && p.enabled);
-    return product ? link(locale, id, product.name, 'pill') : '';
+  // Français : espaces insécables avant : ; ? ! % », après « et n°, et entre le jour et le mois.
+  // Un numéro de texte (24-03, 2024/1624) ne se coupe pas en fin de ligne ; en arabe, il garde sa lecture
+  // de gauche à droite.
+  const months = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre';
+  const tx = value => {
+    const text = locale === 'fr' ? value.replace(/ ([:;?!»%])/g, ' $1').replace(/« /g, '« ').replace(/n° /g, 'n° ')
+      .replace(new RegExp(`(\\d) (${months})`, 'g'), '$1 $2') : value;
+    return esc(text).replace(/\d+(?:[-/]\d+)+/g, number => locale === 'ar' ? `<bdi dir="ltr" class="nb">${number}</bdi>` : `<span class="nb">${number}</span>`);
   };
-  const a = authorityText[locale];
-  // Ordre : l’essentiel (en bref, ce que cela implique), puis le temps (chronologie), les acteurs
-  // (autorités), l’articulation des textes et enfin le récapitulatif, sans lien externe.
-  const jumps = `<p class="as-of">${esc(r.asOf)}</p><p class="reg-jumps"><a class="button button-primary" href="#chronologie">${esc(ui.jumps[0])}</a><a class="button button-outline" href="#recapitulatif">${esc(ui.jumps[1])}</a></p>`;
-  return pageHero(t, locale, title, intro, t.ui.institution, jumps, 'document') +
-    `<section class="band brief-band"><div class="wrap"><div class="country-brief"><h2>${esc(r.brief[0])}</h2>
-      <dl>${r.brief[1].map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></div></div></section>
-    <section class="band soft"><div class="wrap">${sectionIntro(r.impactIntro)}
-      <div class="panel-grid reg-impacts">${r.impacts.map(([heading, text, ids], i) => `<article class="panel"><span class="reg-impact-n" aria-hidden="true">${i + 1}</span><h3>${esc(heading)}</h3><p>${esc(text)}</p>
-        <p class="pill-row">${ids.map(productLink).join('')}</p></article>`).join('')}</div>
-    </div></section>
-    <section class="band" id="chronologie"><div class="wrap split">${sectionIntro(r.timelineIntro)}
-      ${regTimeline(locale, r, `<p><a class="text-link" href="${route(locale, 'resources')}#veille">${esc(r.watchLink)}</a></p>`)}
-    </div></section>
-    <section class="band authorities"><div class="wrap">${sectionIntro([a.eyebrow, a.title, a.intro])}${regAuthorities(locale)}</div></section>
-    <section class="band soft"><div class="wrap">${sectionIntro(r.textsIntro)}${hierarchyDiagram(locale)}</div></section>
-    <section class="band" id="recapitulatif"><div class="wrap">${sectionIntro([ui.recap.eyebrow, ui.recap.title, ui.recap.intro])}${regRecap(locale, r.groups, r.disclaimer)}</div></section>
-    ${cta(t, locale)}`;
+  const head = ([eyebrow, heading, lead]) => `<header class="section-intro"><p class="eyebrow">${tx(eyebrow)}</p><h2>${tx(heading)}</h2><p>${tx(lead)}</p></header>`;
+  const band = (id, extra, body) => `<section class="band${extra}" id="${id}"><div class="wrap">${body}</div></section>`;
+  // Qui fait quoi : une carte par acteur, la dernière pour l’établissement lui-même.
+  const [, , , actors] = r.who;
+  const who = `<div class="who-grid">${actors.map(([symbol, name, role, texts], i) => `<article class="who-card${i === actors.length - 1 ? ' is-you' : ''}">
+        <span class="icon-box">${icon(symbol)}</span><h3>${tx(name)}</h3><p>${tx(role)}</p><p class="who-texts">${tx(texts)}</p></article>`).join('')}</div>`;
+  // Les obligations : un tableau (une ligne par obligation, sans ordre d’étapes) qui devient des cartes sur mobile.
+  const [, , , cols, rows] = r.duties;
+  const cell = (k, value, cls) => `<td class="${cls}"><span class="ds-label">${tx(cols[k])}</span>${tx(value)}</td>`;
+  const duties = `<div class="ds-wrap"><table class="duty-table"><thead><tr>${cols.map(c => `<th scope="col">${tx(c)}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(([duty, what, texts]) => `<tr class="duty"><th scope="row">${tx(duty)}</th>${cell(1, what, 'ds-what')}${cell(2, texts, 'ds-texts')}</tr>`).join('')}</tbody></table></div>`;
+  const group = ([id, name, note, items]) => `<div class="law-group" id="${id}"><h3>${tx(name)}</h3>${note ? `<p class="law-note">${tx(note)}</p>` : ''}
+        <ul class="law-list">${items.map(([ref, text]) => `<li><p class="law-ref"><b>${tx(ref)}</b></p><p>${tx(text)}</p></li>`).join('')}</ul></div>`;
+  const texts = (part, after = '') => head(part) + `<div class="law-groups">${part[3].map(group).join('')}</div>${after}`;
+  return pageHero(t, locale, title, intro, t.ui.institution, `<p class="as-of">${tx(r.asOf)}</p>`, 'document') +
+    `<section class="band"><div class="wrap law-intro"><h2>${tx(r.essential[0])}</h2>${r.essential[1].map(text => `<p>${tx(text)}</p>`).join('')}</div></section>` +
+    band('qui-fait-quoi', ' soft', head(r.who) + who) +
+    band('obligations', '', head(r.duties) + duties) +
+    band('textes-algeriens', ' soft', texts(r.algeria)) +
+    band('references-internationales', '', texts(r.intl, `<p class="scope law-scope">${icon('document')}${tx(r.disclaimer)}</p>`)) +
+    cta(t, locale);
 }
 
 // Assistante Lina : base de réponses tirée des contenus du site (aucun serveur).
