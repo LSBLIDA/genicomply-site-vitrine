@@ -234,9 +234,23 @@ test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () =>
     // GeniKYC : un dossier par segment (particulier en KYC, SARL en KYB), une seule étiquette visible.
     assert.equal(kyc.match(/class="proc-panel/g)?.length, 2, `${locale} genikyc : dossiers KYC et KYB`);
     assert.match(kyc, /class="procx-tabs is-single"/);
-    // Chaque dossier dans son segment : dans le menu, le particulier seulement pour Particuliers, la SARL pour Sociétés.
+    // Menus Solutions et Secteurs par usage : des fonctions, pas des noms de modules ; chaque entrée mène à une
+    // page qui existe et, s’il y en a une, à l’ancre visée (onglet ou étape d’un dossier d’exemple).
     const home = rendered.get(artifact(locale, 'home'));
-    for (const [mod, tab] of [['genikyc', 'kyc'], ['genikyc', 'kyb'], ['genirisk', 'kyc'], ['genirisk', 'kyb']]) assert.equal((home.match(new RegExp(`/${mod}/#traitement-${tab}"`, 'g')) || []).length, 1, `${locale} : ${mod} ${tab} proposé une seule fois`);
+    const menu = name => home.match(new RegExp(`<details class="nav-item ${name} mega-item"[\\s\\S]*?</details>`))?.[0] ?? '';
+    const sol = menu('solutions'), sec = menu('industries');
+    assert.equal(sol.match(/class="mega-col/g)?.length, 3, `${locale} : Solutions en trois colonnes`);
+    // Chaque entrée nomme une fonction ; l’outil GENI qui la couvre s’affiche en petit, sauf dans le panneau Plateforme.
+    assert.deepEqual([...sol.matchAll(/class="mega-tag[^"]*"><bdi>([^<]+)<\/bdi>/g)].map(m => m[1]),
+      ['GeniKYC', 'GeniKYB', 'GeniKYB', 'GeniFraud', 'GeniFraud', 'GeniKYC', 'GeniRisk', 'GeniRisk', 'GeniRevision'], `${locale} : étiquettes des outils`);
+    assert.doesNotMatch(sol.slice(sol.indexOf('mega-panel')), /mega-tag/, `${locale} : pas d’étiquette dans le panneau Plateforme`);
+    for (const id of ['genikyc', 'genifraud', 'genirisk', 'genirevision']) assert.ok(sol.includes(`href="${route(locale, id)}`), `${locale} : Solutions mène à ${id}`);
+    assert.equal(sec.match(/#segx-tab-/g)?.length, 6, `${locale} : Secteurs, six types de client`);
+    for (const [, path, anchor] of (sol + sec).matchAll(/href="([^"#]+)(?:#([^"]+))?"/g)) {
+      const page = rendered.get(decodeURIComponent(path.slice(1)) + 'index.html');
+      assert.ok(page, `${locale} : ${path} existe`);
+      if (anchor) assert.ok(page.includes(`id="${anchor}"`), `${locale} : ${path}#${anchor} existe`);
+    }
     for (const id of ['genikyc', 'genifraud', 'genirisk', 'genirevision']) assert.doesNotMatch(rendered.get(artifact(locale, id)), /class="band seg-cases"|id="segments-clientele"/, `${locale} ${id} : plus de section par segment`);
     const fraud = rendered.get(artifact(locale, 'genifraud'));
     assert.match(fraud, /<video autoplay muted loop playsinline controls[^>]*>\s*<source src="\/assets\/video\/genifraud-fr\.mp4"/);

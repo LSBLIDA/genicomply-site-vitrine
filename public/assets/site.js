@@ -441,43 +441,6 @@ initDemos(document);
   for (const video of document.querySelectorAll('video[autoplay]')) { video.removeAttribute('autoplay'); video.pause(); }
 })();
 
-// Menu Secteurs : un clic sur un secteur bascule sur ses segments, un clic sur un segment bascule sur ses solutions.
-// (Le survol ne change plus rien ; la page du secteur reste accessible par le lien « Comment GENI aide… ».)
-(() => {
-  for (const menu of document.querySelectorAll('[data-seg-menu]')) {
-    const show = (sector, item) => {
-      for (const a of menu.querySelectorAll('[data-seg-sector]')) { const on = a.dataset.segSector === sector; a.classList.toggle('is-active', on); a.setAttribute('aria-pressed', String(on)); }
-      for (const pane of menu.querySelectorAll('[data-seg-pane]')) pane.hidden = pane.dataset.segPane !== sector;
-      const target = item || `${sector}-0`;
-      for (const b of menu.querySelectorAll('[data-seg-item]')) { const on = b.dataset.segItem === target; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); }
-      for (const sol of menu.querySelectorAll('[data-seg-sol]')) sol.hidden = sol.dataset.segSol !== target;
-    };
-    for (const a of menu.querySelectorAll('[data-seg-sector]')) {
-      a.setAttribute('role', 'button');
-      a.setAttribute('aria-pressed', String(a.classList.contains('is-active')));
-      a.addEventListener('click', event => { event.preventDefault(); show(a.dataset.segSector); });
-    }
-    // Entrées KYC / KYB : sur ordinateur, elles affichent leur panneau ; sur mobile, le panneau est
-    // masqué et elles restent des liens vers le dossier traité.
-    const wide = window.matchMedia('(min-width: 66.01rem)');
-    for (const b of menu.querySelectorAll('[data-seg-item]')) {
-      if (b.tagName === 'A' && wide.matches) { b.setAttribute('role', 'button'); b.setAttribute('aria-pressed', String(b.classList.contains('is-active'))); }
-      b.addEventListener('click', event => {
-        if (b.tagName === 'A' && !wide.matches) return;
-        event.preventDefault();
-        show(b.dataset.segItem.split('-')[0], b.dataset.segItem);
-      });
-    }
-    // Onglets « Par client » / « Par module »
-    for (const tab of menu.querySelectorAll('[data-seg-view]')) {
-      tab.addEventListener('click', () => {
-        for (const t of menu.querySelectorAll('[data-seg-view]')) { const on = t === tab; t.classList.toggle('is-active', on); t.setAttribute('aria-pressed', String(on)); }
-        for (const pane of menu.querySelectorAll('[data-seg-view-pane]')) pane.hidden = pane.dataset.segViewPane !== tab.dataset.segView;
-      });
-    }
-  }
-})();
-
 // Contexte réglementaire : chronologie filtrable, autorités en onglets, récapitulatif filtrable.
 // Le lien d'une page Secteur (#textes-banque…) ouvre le récapitulatif filtré sur ce secteur.
 (() => {
@@ -633,6 +596,7 @@ initDemos(document);
     const root = box.querySelector('.procx');
     const tabs = [...box.querySelectorAll('.procx-tab')];
     const restarts = new Map();
+    const picks = new Map(); // étape (id de son texte) → l’afficher, comme un clic
     box.classList.add('is-ready');
     if (!still && root) {
       root.classList.add('is-acc', 'is-auto');
@@ -681,6 +645,7 @@ initDemos(document);
           if (body) head.setAttribute('aria-controls', body.id);
           const pick = () => { manual = true; panel.classList.add('is-manual'); show(i); };
           head.addEventListener('click', pick);
+          if (body) picks.set(body.id, pick);
           head.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
           const bar = step.querySelector('.procx-bar i');
           if (bar) bar.addEventListener('animationend', () => { if (!manual) show(i + 1); });
@@ -715,7 +680,20 @@ initDemos(document);
         select(tabs[(i + dir * rtl + tabs.length) % tabs.length], true);
       });
     });
-    const fromHash = () => { const tab = tabs.find(t => t.id === decodeURIComponent(location.hash.slice(1))); if (tab) { select(tab); box.scrollIntoView({ block: 'start' }); } };
+    // #traitement-kyb ouvre l’onglet ; #traitement-kyb-3 ouvre aussi l’étape 3 (liens du menu Solutions).
+    const fromHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const target = id && document.getElementById(id);
+      const step = target && box.contains(target) ? target.closest('.procx-step') : null;
+      const panel = step && step.closest('.procx-panel');
+      const tab = tabs.find(t => t.id === id) || (panel && tabs.find(t => t.getAttribute('aria-controls') === panel.id));
+      if (!tab) return;
+      select(tab);
+      if (step && picks.has(id)) picks.get(id)();
+      (step && still ? step : box).scrollIntoView({ block: 'start' });
+    };
     fromHash(); window.addEventListener('hashchange', fromHash);
+    // À l’ouverture de la page, le navigateur descend ensuite jusqu’au texte de l’étape : on recadre sur le dossier.
+    if (document.readyState !== 'complete') window.addEventListener('load', () => { if (picks.has(decodeURIComponent(location.hash.slice(1)))) box.scrollIntoView({ block: 'start' }); }, { once: true });
   }
 })();
