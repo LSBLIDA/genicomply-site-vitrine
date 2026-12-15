@@ -3121,9 +3121,9 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 .mega .mega-list a > .icon { color: #0b9e86; inline-size: 1.25rem; block-size: 1.25rem; }
 .mega .mega-list a:hover, .mega .mega-list a[aria-current] { background: #eaf8f5; color: #0b6f5f; }
 .mega-soon { margin-inline-start: auto; padding: .1rem .5rem; border-radius: 999px; background: #eef0d9; color: #5d6624; font-size: .7rem; font-weight: 700; white-space: nowrap; }
-.mega-panel { margin-inline-start: .6rem; padding: 1.1rem 1.3rem 1rem; border-radius: .85rem; background: linear-gradient(160deg, #e2f5ef, #f3fbf8 75%); border: 1px solid #cfe8e0; }
+.mega-panel { margin-inline-start: .6rem; padding: 1.1rem 1.1rem 1rem; border-radius: .85rem; background: linear-gradient(160deg, #e2f5ef, #f3fbf8 75%); border: 1px solid #cfe8e0; }
 .mega-lead { margin: -.3rem 0 .9rem; font-size: 1.12rem; font-weight: 600; line-height: 1.35; color: #163a33; }
-.mega-two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; }
+.mega-two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .9rem; }
 .mega .mega-panel .mega-list a:hover { background: rgb(255 255 255 / .75); }
 .mega-clients .mega-sub { padding: .45rem 0 .1rem; font-size: .7rem; font-weight: 700; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: #6b7f79; }
 .mega-clients .mega-sub:first-child { padding-block-start: 0; }
