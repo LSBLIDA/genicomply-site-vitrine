@@ -125,16 +125,17 @@ test('Familles de produits, textes de référence et contexte réglementaire', (
       const sheet = rendered.get(artifact(locale, product.id));
       assert.doesNotMatch(sheet, /<details class="faq"/, `${locale} ${product.id} : questions retirées des fiches`);
       assert.doesNotMatch(sheet, /class="reference-list"|<ol class="obligation-map">/, `${locale} ${product.id} : textes de loi regroupés dans le contexte réglementaire`);
-      const regulationPage = rendered.get(artifact(locale, 'regulation'));
-      for (const id of productReferences[product.id]) assert.ok(regulationPage.includes(`id="ref-${id}"`), `${locale} ${product.id} : ${id} présent dans le récapitulatif`);
       assert.doesNotMatch(sheet, /<ol class="roadmap">/, `${locale} ${product.id} : « Où en est » retiré des fiches`);
     }
     const regulation = rendered.get(artifact(locale, 'regulation'));
-    // Récapitulatif des textes : chaque texte du cadre de référence, une seule fois, sans lien externe.
-    for (const id of referenceGroups.flatMap(([, ids]) => ids)) assert.equal(regulation.split(`id="ref-${id}"`).length, 2, `${locale} ${id} : une fiche dans le récapitulatif`);
+    // Contexte réglementaire : les textes essentiels, algériens puis internationaux, cités par leur numéro,
+    // sans lien externe ; les groupes des autorités sont des ancres (lien « textes de ce secteur »).
     const content = regulation.slice(regulation.indexOf('<main'), regulation.indexOf('</main>'));
     assert.doesNotMatch(content, /href="https?:\/\//, `${locale} : aucun lien externe dans le contexte réglementaire`);
-    for (const key of ['bank', 'finance', 'fintech', 'insurance']) assert.ok(regulation.includes(`id="textes-${key}"`), `${locale} : filtre ${key}`);
+    for (const id of ['textes-algeriens', 'references-internationales']) assert.ok(content.includes(`id="${id}"`), `${locale} : section ${id}`);
+    assert.equal(content.match(/class="law-group"/g)?.length, 8, `${locale} : quatre groupes algériens et quatre internationaux`);
+    assert.equal(content.match(/class="law-ref"/g)?.length, 24, `${locale} : 24 textes essentiels`);
+    for (const id of ['banque-algerie', 'assurances']) assert.ok(content.includes(`id="${id}"`), `${locale} : groupe ${id} (lien des pages Secteurs)`);
     const home = rendered.get(artifact(locale, 'home'));
     assert.ok(home.includes(`href="${route(locale, 'regulation')}"`));
     assert.doesNotMatch(home, /class="empty"/);
@@ -166,7 +167,6 @@ test('Tableau de bord de l’accueil et schémas explicatifs', () => {
     }
     assert.equal(lifecycle.match(/dg-module is-upcoming/g)?.length ?? 0, enabled.filter(p => p.status === 'upcoming').length);
     assert.equal(block(rendered.get(artifact(locale, 'security')), 'roles').match(/class="role-line /g)?.length, 3, `${locale} rôles`);
-    assert.equal(block(rendered.get(artifact(locale, 'regulation')), 'hierarchy').match(/class="hier-level /g)?.length, 4, `${locale} hiérarchie`);
   }
 });
 
