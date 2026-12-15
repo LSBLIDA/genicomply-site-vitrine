@@ -3004,7 +3004,8 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 @keyframes brand-g-glint-now { from { transform: translateX(0); } to { transform: translateX(330px); } }
 @media (prefers-reduced-motion: reduce) { .brand-g-wipe, .brand-g-check, .brand-g-glint { animation: none !important; } }
 /* Fiche GeniKYC : second nom GeniKYB (entreprises), en turquoise. */
-.h1-pair { color: #0b9e86; }
+.kyc-name-kyb, .kyc-name.is-kyb .kyc-name-kyc { display: none; }
+.kyc-name.is-kyb .kyc-name-kyb { display: inline; }
 /* Menus « Solutions » et « Secteurs » : par usage, deux colonnes d’entrées courtes et un panneau en couleur
    (comme chez les leaders du secteur). Centrés sous l’en-tête sur ordinateur, empilés sur mobile. */
 .nav-item > .popover.mega { inline-size: min(80rem, calc(100vw - 3rem)); padding: 0; overflow: hidden; border: 1px solid #e3ebe8; border-radius: 1rem; box-shadow: 0 1.4rem 3rem rgb(11 36 32 / .16); }
