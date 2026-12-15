@@ -1,11 +1,11 @@
 // Contexte réglementaire, dans l’ordre de lecture :
 // 1. L’essentiel (deux paragraphes) ; 2. Qui fait quoi (autorités et votre établissement) ;
-// 3. Le traitement d’un dossier, étape par étape (à faire, qui, textes) ;
+// 3. Les obligations, en clair (ce que cela veut dire, textes) ;
 // 4. Les textes algériens puis 5. les références internationales, cités par leur type et leur numéro
 //    (pas leur titre complet), avec une phrase simple chacun, sans lien.
 // Faits vérifiés sur les textes publiés et les sites officiels (Journal officiel, Banque d’Algérie, GAFI,
 // Commission européenne) ; rôles des autorités repris de content/authorities.mjs. À jour au 15 décembre 2026.
-// who : [icône, acteur, rôle, textes]. steps : [étape, à faire, qui, textes]. Groupes : [ancre, titre, note, [[texte, phrase]]].
+// who : [icône, acteur, rôle, textes]. duties : [obligation, ce que cela veut dire, textes]. Groupes : [ancre, titre, note, [[texte, phrase]]].
 
 export default {
   fr: {
@@ -24,15 +24,15 @@ export default {
       ['lock', 'Autorité nationale de protection des données (ANPDP)', 'Veille à la protection des données personnelles. Tout transfert de données hors d’Algérie est soumis à son autorisation, sauf exceptions prévues par la loi.', 'Loi n° 18-07'],
       ['user', 'Votre établissement', 'Connaît ses clients et leurs bénéficiaires effectifs, adapte sa vigilance au risque, déclare ses soupçons à la CTRF et organise son contrôle interne.', 'Loi n° 05-01 · Décret exécutif n° 24-242 · Règlement n° 11-08']
     ]],
-    steps: ['Récapitulatif', 'Le traitement d’un dossier, étape par étape', 'Ce que les textes demandent à chaque étape, qui s’en charge et sur quelle base.', ['Étape', 'Ce qu’il faut faire', 'Qui', 'Textes'], [
-      ['Identifier', 'Identifier le client et son représentant avant toute entrée en relation, et réunir leurs pièces d’identité et d’adresse.', 'Agence', 'Instruction n° 04-2026'],
-      ['Vérifier', 'Contrôler que le dossier est complet et cohérent, et vérifier les pièces.', 'Agence et conformité', 'Instruction n° 04-2026'],
-      ['Bénéficiaires effectifs', 'Pour une société, identifier les personnes qui détiennent 25 % ou plus ou qui la contrôlent, et les comparer au registre du CNRC.', 'Conformité', 'Décret exécutif n° 23-429 · Lignes directrices n° 02/2024'],
-      ['Filtrer', 'Comparer le client, son représentant et ses bénéficiaires effectifs aux listes des Nations unies et à la liste nationale ; geler sans délai si la correspondance est confirmée.', 'Conformité', 'Décrets exécutifs n° 25-101 à 25-103'],
-      ['Évaluer le risque', 'Repérer les personnes politiquement exposées et classer le client : vigilance allégée, standard ou renforcée.', 'Conformité', 'Lignes directrices n° 03/2025 et n° 04/2025'],
-      ['Décider', 'Valider l’entrée en relation et motiver la décision. Pour une personne politiquement exposée, la direction approuve la relation.', 'Conformité et direction', 'Règlement n° 24-03 · Lignes directrices n° 04/2025'],
-      ['Déclarer', 'En cas de soupçon, transmettre une déclaration à la CTRF, sans jamais en informer le client.', 'Conformité', 'Loi n° 05-01'],
-      ['Suivre', 'Tenir le dossier à jour pendant toute la relation, et conserver les documents au moins cinq ans après sa fin.', 'Conformité', 'Loi n° 05-01 · Instruction n° 04-2026']
+    duties: ['Ce que les textes imposent', 'Les obligations, en clair', 'Ce que les établissements doivent faire, et les textes qui le prévoient.', ['Obligation', 'Ce que cela veut dire', 'Textes'], [
+      ['Identifier le client', 'Identifier et vérifier le client et son représentant avant toute entrée en relation ; aucun compte anonyme ou sous un nom fictif.', 'Instruction n° 04-2026 · Règlement n° 24-03'],
+      ['Bénéficiaires effectifs', 'Pour une personne morale, identifier les personnes qui détiennent 25 % ou plus ou qui la contrôlent, et les vérifier, notamment auprès du registre du CNRC.', 'Décret exécutif n° 23-429 · Lignes directrices n° 02/2024'],
+      ['Filtrage et gel des fonds', 'Vérifier en permanence les clients et leurs bénéficiaires effectifs au regard des listes des Nations unies et de la liste nationale ; geler sans délai si la correspondance est confirmée.', 'Décrets exécutifs n° 25-101 à 25-103 · Lignes directrices n° 01/2025'],
+      ['Vigilance selon le risque', 'Évaluer les risques de l’établissement et de chaque client, et adapter la vigilance : allégée, standard ou renforcée.', 'Lignes directrices n° 03/2025 · Instruction n° 03-2024'],
+      ['PPE et pays à haut risque', 'Appliquer une vigilance renforcée ; pour une personne politiquement exposée, la direction approuve la relation et l’origine des fonds est établie.', 'Lignes directrices n° 04/2025 et n° 05/2025'],
+      ['Déclaration de soupçon', 'Déclarer tout soupçon à la CTRF, sans jamais en informer le client.', 'Loi n° 05-01'],
+      ['Conservation et mise à jour', 'Tenir le dossier à jour pendant toute la relation ; conserver les documents d’identité au moins cinq ans après la fin de la relation, et ceux des opérations au moins cinq ans après leur exécution.', 'Loi n° 05-01 · Instruction n° 04-2026'],
+      ['Contrôle interne', 'Mettre en place un programme de contrôle interne et une fonction conformité, proportionnés à la taille et aux risques de l’établissement.', 'Décret exécutif n° 24-242 · Règlement n° 11-08']
     ]],
     algeria: ['En Algérie', 'Les textes algériens', 'Du plus général au plus précis : les lois, leurs décrets d’application, puis les textes des autorités de contrôle.', [
       ['lois', 'Les lois', '', [
@@ -92,15 +92,15 @@ export default {
       ['lock', 'National Personal Data Protection Authority (ANPDP)', 'Oversees the protection of personal data. Any transfer of personal data outside Algeria requires its authorisation, save for exceptions set by law.', 'Law No. 18-07'],
       ['user', 'Your institution', 'Knows its customers and their beneficial owners, matches due diligence to risk, reports suspicions to the CTRF and organises its internal control.', 'Law No. 05-01 · Executive Decree No. 24-242 · Regulation No. 11-08']
     ]],
-    steps: ['Summary', 'Processing a file, step by step', 'What the texts require at each step, who handles it and on what basis.', ['Step', 'What to do', 'Who', 'Texts'], [
-      ['Identify', 'Identify the customer and their representative before any relationship begins, and collect their identity and address documents.', 'Branch', 'Instruction No. 04-2026'],
-      ['Check', 'Make sure the file is complete and consistent, and check the documents.', 'Branch and compliance', 'Instruction No. 04-2026'],
-      ['Beneficial owners', 'For a company, identify the people who hold 25% or more or who control it, and compare them with the CNRC register.', 'Compliance', 'Executive Decree No. 23-429 · Guidelines No. 02/2024'],
-      ['Screen', 'Check the customer, their representative and beneficial owners against United Nations lists and the national list; freeze without delay if a match is confirmed.', 'Compliance', 'Executive Decrees Nos. 25-101 to 25-103'],
-      ['Assess the risk', 'Spot politically exposed persons and classify the customer: simplified, standard or enhanced due diligence.', 'Compliance', 'Guidelines No. 03/2025 and No. 04/2025'],
-      ['Decide', 'Approve the relationship and record the reasons. For a politically exposed person, senior management approves the relationship.', 'Compliance and senior management', 'Regulation No. 24-03 · Guidelines No. 04/2025'],
-      ['Report', 'If there is a suspicion, send a report to the CTRF, without ever informing the customer.', 'Compliance', 'Law No. 05-01'],
-      ['Monitor', 'Keep the file up to date throughout the relationship, and keep the documents for at least five years after it ends.', 'Compliance', 'Law No. 05-01 · Instruction No. 04-2026']
+    duties: ['What the texts require', 'Obligations in plain words', 'What institutions must do, and the texts that require it.', ['Obligation', 'What it means', 'Texts'], [
+      ['Identify the customer', 'Identify and verify the customer and their representative before any relationship begins; no anonymous or fictitious-name accounts.', 'Instruction No. 04-2026 · Regulation No. 24-03'],
+      ['Beneficial owners', 'For a legal entity, identify the people who hold 25% or more or who control it, and verify them, notably against the CNRC register.', 'Executive Decree No. 23-429 · Guidelines No. 02/2024'],
+      ['Screening and asset freezing', 'Check customers and their beneficial owners continuously against United Nations lists and the national list; freeze without delay when a match is confirmed.', 'Executive Decrees Nos. 25-101 to 25-103 · Guidelines No. 01/2025'],
+      ['Risk-based due diligence', 'Assess the institution’s and each customer’s risks, and adjust due diligence: simplified, standard or enhanced.', 'Guidelines No. 03/2025 · Instruction No. 03-2024'],
+      ['PEPs and high-risk countries', 'Apply enhanced due diligence; for a politically exposed person, senior management approves the relationship and the source of funds is established.', 'Guidelines No. 04/2025 and No. 05/2025'],
+      ['Suspicious transaction reporting', 'Report any suspicion to the CTRF, without ever informing the customer.', 'Law No. 05-01'],
+      ['Record keeping and updates', 'Keep the file up to date throughout the relationship; keep identity documents for at least five years after the relationship ends, and transaction records for at least five years after execution.', 'Law No. 05-01 · Instruction No. 04-2026'],
+      ['Internal control', 'Put in place an internal control programme and a compliance function, proportionate to the institution’s size and risks.', 'Executive Decree No. 24-242 · Regulation No. 11-08']
     ]],
     algeria: ['In Algeria', 'Algerian texts', 'From the most general to the most specific: laws, their implementing decrees, then the texts of the supervisory authorities.', [
       ['lois', 'Laws', '', [
@@ -160,15 +160,15 @@ export default {
       ['lock', 'السلطة الوطنية لحماية المعطيات ذات الطابع الشخصي', 'تسهر على حماية المعطيات الشخصية. ويخضع كل نقل لهذه المعطيات خارج الجزائر لترخيصها، إلا في الاستثناءات التي ينص عليها القانون.', 'القانون رقم 18-07'],
       ['user', 'مؤسستكم', 'تعرف عملاءها ومستفيديهم الحقيقيين، وتكيّف يقظتها مع المخاطر، وتصرّح بشبهاتها لخلية معالجة الاستعلام المالي، وتنظّم رقابتها الداخلية.', 'القانون رقم 05-01 · المرسوم التنفيذي رقم 24-242 · النظام رقم 11-08']
     ]],
-    steps: ['ملخص', 'معالجة الملف خطوة بخطوة', 'ما تطلبه النصوص في كل خطوة، ومن يتولاها، وعلى أي أساس.', ['الخطوة', 'ما يجب فعله', 'من', 'النصوص'], [
-      ['التعرّف', 'تحديد هوية العميل وممثله قبل أي دخول في علاقة، وجمع وثائق الهوية والعنوان.', 'الوكالة', 'التعليمة رقم 04-2026'],
-      ['التحقق', 'التأكد من اكتمال الملف وانسجامه، والتحقق من الوثائق.', 'الوكالة والامتثال', 'التعليمة رقم 04-2026'],
-      ['المستفيدون الحقيقيون', 'بالنسبة للشركة، تحديد الأشخاص الذين يملكون 25% أو أكثر أو يسيطرون عليها، ومقارنتهم بسجل المركز الوطني للسجل التجاري.', 'الامتثال', 'المرسوم التنفيذي رقم 23-429 · الخطوط التوجيهية رقم 02/2024'],
-      ['الفحص', 'مقارنة العميل وممثله ومستفيديه الحقيقيين بقوائم الأمم المتحدة والقائمة الوطنية، والتجميد دون تأخير عند تأكيد التطابق.', 'الامتثال', 'المراسيم التنفيذية رقم 25-101 إلى 25-103'],
-      ['تقييم المخاطر', 'رصد الأشخاص المعرّضين سياسيًا وتصنيف العميل: يقظة مخففة أو عادية أو مشددة.', 'الامتثال', 'الخطوط التوجيهية رقم 03/2025 ورقم 04/2025'],
-      ['القرار', 'اعتماد الدخول في العلاقة وتعليل القرار. وبالنسبة لشخص معرّض سياسيًا، توافق الإدارة العليا على العلاقة.', 'الامتثال والإدارة', 'النظام رقم 24-03 · الخطوط التوجيهية رقم 04/2025'],
-      ['التصريح', 'عند وجود شبهة، إرسال تصريح إلى خلية معالجة الاستعلام المالي، دون إعلام العميل أبدًا.', 'الامتثال', 'القانون رقم 05-01'],
-      ['المتابعة', 'تحيين الملف طوال مدة العلاقة، وحفظ الوثائق خمس سنوات على الأقل بعد انتهائها.', 'الامتثال', 'القانون رقم 05-01 · التعليمة رقم 04-2026']
+    duties: ['ما تفرضه النصوص', 'الالتزامات بوضوح', 'ما يجب على المؤسسات القيام به، والنصوص التي تنص عليه.', ['الالتزام', 'ما يعنيه', 'النصوص'], [
+      ['التعرّف على العميل', 'تحديد هوية العميل وممثله والتحقق منها قبل أي دخول في علاقة؛ ولا حسابات مجهولة أو بأسماء وهمية.', 'التعليمة رقم 04-2026 · النظام رقم 24-03'],
+      ['المستفيدون الحقيقيون', 'بالنسبة للشخص المعنوي، تحديد الأشخاص الذين يملكون 25% أو أكثر أو يسيطرون عليه، والتحقق منهم، لا سيما من خلال سجل المركز الوطني للسجل التجاري.', 'المرسوم التنفيذي رقم 23-429 · الخطوط التوجيهية رقم 02/2024'],
+      ['الفحص وتجميد الأموال', 'التحقق باستمرار من العملاء ومستفيديهم الحقيقيين في ضوء قوائم الأمم المتحدة والقائمة الوطنية، والتجميد دون تأخير عند تأكيد التطابق.', 'المراسيم التنفيذية رقم 25-101 إلى 25-103 · الخطوط التوجيهية رقم 01/2025'],
+      ['اليقظة حسب المخاطر', 'تقييم مخاطر المؤسسة وكل عميل، وتكييف اليقظة: مخففة أو عادية أو مشددة.', 'الخطوط التوجيهية رقم 03/2025 · التعليمة رقم 03-2024'],
+      ['الأشخاص المعرّضون سياسيًا والبلدان عالية المخاطر', 'تطبيق يقظة مشددة؛ وبالنسبة لشخص معرّض سياسيًا، توافق الإدارة العليا على العلاقة ويُحدَّد مصدر الأموال.', 'الخطوط التوجيهية رقم 04/2025 ورقم 05/2025'],
+      ['التصريح بالشبهة', 'التصريح بكل شبهة لخلية معالجة الاستعلام المالي، دون إعلام العميل أبدًا.', 'القانون رقم 05-01'],
+      ['الحفظ والتحيين', 'تحيين الملف طوال مدة العلاقة، وحفظ وثائق الهوية خمس سنوات على الأقل بعد انتهاء العلاقة، ووثائق العمليات خمس سنوات على الأقل بعد تنفيذها.', 'القانون رقم 05-01 · التعليمة رقم 04-2026'],
+      ['الرقابة الداخلية', 'وضع برنامج للرقابة الداخلية ووظيفة امتثال، بما يتناسب مع حجم المؤسسة ومخاطرها.', 'المرسوم التنفيذي رقم 24-242 · النظام رقم 11-08']
     ]],
     algeria: ['في الجزائر', 'النصوص الجزائرية', 'من الأعمّ إلى الأدقّ: القوانين، ثم مراسيمها التطبيقية، ثم نصوص سلطات الرقابة.', [
       ['lois', 'القوانين', '', [

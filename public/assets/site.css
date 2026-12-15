@@ -3083,27 +3083,25 @@ a.segx-mod:hover { background: #0f6b55; color: #fff; }
 .who-card.is-you { background: linear-gradient(160deg, #e2f5ef, #f3fbf8 75%); border-color: #cfe8e0; }
 @media (max-width: 75rem) { .who-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .who-grid { grid-template-columns: minmax(0, 1fr); } }
-/* Le traitement d’un dossier : tableau sur ordinateur, cartes empilées sur mobile. */
+/* Les obligations : tableau sur ordinateur, cartes empilées sur mobile. */
 .ds-wrap { margin-block-start: 1.8rem; border: 1px solid #e3ebe8; border-radius: 1rem; overflow: hidden; background: #fff; }
-.dossier-steps { inline-size: 100%; border-collapse: collapse; }
-.dossier-steps th, .dossier-steps td { padding: .9rem 1.1rem; text-align: start; vertical-align: top; border-block-start: 1px solid #edf2f0; font-size: .94rem; line-height: 1.55; }
-.dossier-steps thead th { border-block-start: 0; background: #f3f8f6; font-size: .72rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #5d756f; }
-[dir="rtl"] .dossier-steps thead th { letter-spacing: normal; font-size: .82rem; }
-.dossier-steps tbody th { inline-size: 13rem; font-weight: 650; color: #163a33; }
-.ds-n { display: inline-grid; place-items: center; inline-size: 1.65rem; block-size: 1.65rem; margin-inline-end: .6rem; border-radius: 50%; background: #163a33; color: #8fe0c8; font-size: .78rem; font-weight: 700; vertical-align: middle; }
-.dossier-steps .ds-what { color: #33483f; }
-.dossier-steps .ds-who { inline-size: 11rem; color: #0b6f5f; font-weight: 600; }
-.dossier-steps .ds-texts { inline-size: 15rem; color: #3e5a53; font-size: .86rem; }
+.duty-table { inline-size: 100%; border-collapse: collapse; }
+.duty-table th, .duty-table td { padding: .95rem 1.15rem; text-align: start; vertical-align: top; border-block-start: 1px solid #edf2f0; font-size: .94rem; line-height: 1.55; }
+.duty-table thead th { border-block-start: 0; background: #f3f8f6; font-size: .72rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #5d756f; }
+[dir="rtl"] .duty-table thead th { letter-spacing: normal; font-size: .82rem; }
+.duty-table tbody th { inline-size: 15rem; font-weight: 650; color: #163a33; }
+.duty-table .ds-what { color: #33483f; }
+.duty-table .ds-texts { inline-size: 17rem; color: #0b6f5f; font-size: .86rem; font-weight: 600; }
 .ds-label { display: none; }
 @media (max-width: 52rem) {
-  .dossier-steps, .dossier-steps tbody, .dossier-steps tr, .dossier-steps th, .dossier-steps td { display: block; inline-size: auto; }
-  .dossier-steps thead { display: none; }
-  .dossier-steps tr { padding: 1rem 1.1rem; border-block-start: 1px solid #edf2f0; }
-  .dossier-steps tr:first-child { border-block-start: 0; }
-  .dossier-steps tbody th, .dossier-steps td { padding: .2rem 0; border: 0; }
-  .dossier-steps tbody th { margin-block-end: .3rem; }
+  .duty-table, .duty-table tbody, .duty-table tr, .duty-table th, .duty-table td { display: block; inline-size: auto; }
+  .duty-table thead { display: none; }
+  .duty-table tr { padding: 1rem 1.1rem; border-block-start: 1px solid #edf2f0; }
+  .duty-table tr:first-child { border-block-start: 0; }
+  .duty-table tbody th, .duty-table td { padding: .2rem 0; border: 0; }
+  .duty-table tbody th { margin-block-end: .3rem; }
   .ds-label { display: block; margin-block-start: .35rem; font-size: .7rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #6b7f79; }
   [dir="rtl"] .ds-label { letter-spacing: normal; font-size: .8rem; }
-  .dossier-steps .ds-what .ds-label { display: none; }
+  .duty-table .ds-what .ds-label { display: none; }
 }
 .nb { white-space: nowrap; }
