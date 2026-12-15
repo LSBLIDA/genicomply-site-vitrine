@@ -240,7 +240,10 @@ test('Maquettes produits, bénéficiaires effectifs et scan documentaire', () =>
     const menu = name => home.match(new RegExp(`<details class="nav-item ${name} mega-item"[\\s\\S]*?</details>`))?.[0] ?? '';
     const sol = menu('solutions'), sec = menu('industries');
     assert.equal(sol.match(/class="mega-col/g)?.length, 3, `${locale} : Solutions en trois colonnes`);
-    assert.doesNotMatch(sol, /GeniKYC|GeniKYB|GeniFraud|GeniRisk|GeniRevision/, `${locale} : pas de noms de modules dans Solutions`);
+    // Chaque entrée nomme une fonction ; l’outil GENI qui la couvre s’affiche en petit, sauf dans le panneau Plateforme.
+    assert.deepEqual([...sol.matchAll(/class="mega-tag[^"]*"><bdi>([^<]+)<\/bdi>/g)].map(m => m[1]),
+      ['GeniKYC', 'GeniKYB', 'GeniKYB', 'GeniFraud', 'GeniFraud', 'GeniKYC', 'GeniRisk', 'GeniRisk', 'GeniRevision'], `${locale} : étiquettes des outils`);
+    assert.doesNotMatch(sol.slice(sol.indexOf('mega-panel')), /mega-tag/, `${locale} : pas d’étiquette dans le panneau Plateforme`);
     for (const id of ['genikyc', 'genifraud', 'genirisk', 'genirevision']) assert.ok(sol.includes(`href="${route(locale, id)}`), `${locale} : Solutions mène à ${id}`);
     assert.equal(sec.match(/#segx-tab-/g)?.length, 6, `${locale} : Secteurs, six types de client`);
     for (const [, path, anchor] of (sol + sec).matchAll(/href="([^"#]+)(?:#([^"]+))?"/g)) {

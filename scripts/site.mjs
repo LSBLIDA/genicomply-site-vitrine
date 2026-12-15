@@ -111,11 +111,15 @@ function header(site, t, locale, key, article) {
       const enabled = new Map(site.products.filter(p => p.enabled).map(p => [p.id, p]));
       const known = new Set(site.products.map(p => p.id));
       const g = segMenuText(locale), m = megaText[locale];
-      const entry = (symbol, text, url, extra = '', current = false) => `<li><a href="${url}"${current ? ' aria-current="page"' : ''}>${symbol ? icon(symbol) : ''}<span>${esc(text)}</span>${extra}</a></li>`;
-      const fromPage = ([symbol, page, anchor], text) => {
-        if (known.has(page) && !enabled.has(page)) return '';
-        const soon = enabled.get(page)?.status === 'upcoming';
-        return entry(symbol, text, route(locale, page) + (anchor ? `#${anchor}` : ''), soon ? `<span class="mega-soon">${esc(g.soon)}</span>` : '');
+      const entry = (symbol, text, url, extra = '', current = false) => `<li><a href="${url}"${current ? ' aria-current="page"' : ''}>${symbol ? icon(symbol) : ''}<span class="mega-text">${esc(text)}</span>${extra}</a></li>`;
+      // L’outil GENI qui couvre l’entrée, en petit à droite ; « à venir » s’il n’est pas encore disponible.
+      const fromPage = ([symbol, page, anchor, tool], text) => {
+        const p = tool && enabled.get(tool === 'genikyb' ? 'genikyc' : tool);
+        if ((known.has(page) && !enabled.has(page)) || (tool && !p)) return '';
+        const soon = (p || enabled.get(page))?.status === 'upcoming';
+        const tag = p ? `<span class="mega-tag${soon ? ' is-soon' : ''}"><bdi>${esc(tool === 'genikyb' ? 'GeniKYB' : p.name)}</bdi>${soon ? ` · ${esc(g.soon)}` : ''}</span>`
+          : soon ? `<span class="mega-soon">${esc(g.soon)}</span>` : '';
+        return entry(symbol, text, route(locale, page) + (anchor ? `#${anchor}` : ''), tag);
       };
       const col = (symbol, title, body, extra = '') => `<div class="mega-col${extra}"><p class="mega-head"><span class="mega-tile">${icon(symbol)}</span><span>${esc(title)}</span></p>${body}</div>`;
       let cols, foot;
