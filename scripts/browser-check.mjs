@@ -18,6 +18,8 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const child = spawn(browser, [
   '--headless=new', '--remote-debugging-port=0', '--disable-background-networking',
   '--no-first-run', '--disable-default-apps', '--no-default-browser-check', '--disable-extensions',
+  // Sans écran, Chromium ne déclare ni souris ni survol : on les déclare pour tester l’ouverture des menus au survol.
+  '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4',
   `--user-data-dir=${profile}`, 'about:blank'
 ], { stdio: 'ignore', windowsHide: true });
 let startupError;
@@ -131,6 +133,22 @@ try {
   assert.ok(await evaluate("document.querySelector('.solutions .popover a[href*=\"/genirevision/\"]').checkVisibility()"));
   await keyboard('Escape', 'Escape');
   assert.equal(await evaluate("document.querySelector('.solutions').open"), false);
+  // Survol : sur ordinateur, les menus du haut s’ouvrent au passage de la souris, passent directement de l’un
+  // à l’autre et se referment quand la souris s’éloigne.
+  const centre = selector => evaluate(`(r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 }))(document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect())`);
+  const move = ({ x, y }) => send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+  await move(await centre('.main-nav .industries > summary'));
+  await setTimeout(400);
+  assert.ok(await evaluate("document.querySelector('.main-nav .industries').open"), 'Survol : le menu Secteurs s’ouvre');
+  await move(await centre('.main-nav .solutions > summary'));
+  await setTimeout(300);
+  assert.ok(await evaluate("document.querySelector('.main-nav .solutions').open && !document.querySelector('.main-nav .industries').open"), 'Survol : passage direct de Secteurs à Solutions');
+  await move(await centre('.main-nav .solutions .mega-list a'));
+  await setTimeout(400);
+  assert.ok(await evaluate("document.querySelector('.main-nav .solutions').open"), 'Survol : le menu reste ouvert dans son panneau');
+  await move({ x: 30, y: 900 });
+  await setTimeout(600);
+  assert.equal(await evaluate("document.querySelector('.main-nav .solutions').open"), false, 'Survol : le menu se referme quand la souris s’éloigne');
   await evaluate("document.querySelectorAll('.flow-step summary')[6].focus()");
   await keyboard('Enter', 'Enter');
   assert.equal(await evaluate("document.querySelectorAll('.flow-step[open]').length"), 1);

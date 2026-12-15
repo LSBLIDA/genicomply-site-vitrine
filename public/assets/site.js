@@ -21,6 +21,46 @@ document.addEventListener('keydown', event => {
   }
 });
 
+// Menus du haut (Solutions, Secteurs, Technologie, Ressources) : sur ordinateur, ils s’ouvrent au passage de
+// la souris et se referment quand elle s’en éloigne. Un court délai évite les ouvertures involontaires et
+// laisse le temps de rejoindre le panneau ; d’un menu à l’autre, le passage est immédiat. Le clic, le clavier
+// (Entrée, Échap) et le tactile ne changent pas. Écoute sur le document : vaut aussi pour la maquette.
+(() => {
+  const desk = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 66.01rem)');
+  const menuOf = node => node instanceof Element ? node.closest('.main-nav > details.nav-item') : null;
+  const openMenu = menu => {
+    for (const other of document.querySelectorAll('details[data-popover][open]')) if (other !== menu && !other.classList.contains('mobile-menu')) other.open = false;
+    menu.open = true;
+  };
+  let openTimer = 0, closeTimer = 0, current = null;
+  document.addEventListener('mouseover', event => {
+    if (!desk.matches) return;
+    const menu = menuOf(event.target);
+    if (menu) {
+      clearTimeout(closeTimer); closeTimer = 0;
+      if (menu !== current || !menu.open) {
+        clearTimeout(openTimer);
+        const switching = Boolean(document.querySelector('.main-nav > details.nav-item[open]'));
+        current = menu;
+        openTimer = setTimeout(() => openMenu(menu), switching ? 0 : 90);
+      }
+      return;
+    }
+    clearTimeout(openTimer);
+    const open = document.querySelector('.main-nav > details.nav-item[open]');
+    // Ne referme pas un panneau qu’on parcourt au clavier.
+    if (open && !closeTimer && !open.querySelector('.popover :focus-visible')) {
+      closeTimer = setTimeout(() => { open.open = false; closeTimer = 0; current = null; }, 250);
+    }
+  });
+  // Un clic de souris sur l’intitulé d’un menu ouvert au survol le laisse ouvert (au clavier, Entrée bascule).
+  document.addEventListener('click', event => {
+    if (!desk.matches || event.detail === 0) return;
+    const summary = event.target instanceof Element ? event.target.closest('.main-nav > details.nav-item > summary') : null;
+    if (summary && summary.parentElement.open) event.preventDefault();
+  });
+})();
+
 for (const node of document.querySelectorAll('[data-year]')) {
   node.textContent = String(new Date().getFullYear());
 }
