@@ -500,28 +500,40 @@ function generic(site, t, locale, key, articles) {
     (legalPages.includes(key) || ['contact', 'demo'].includes(key) ? '' : cta(t, locale));
 }
 
-// Contexte réglementaire : l’essentiel en deux paragraphes, puis les textes algériens et les références
-// internationales, cités par leur numéro avec une phrase simple, sans lien externe.
+// Contexte réglementaire : l’essentiel, qui fait quoi, le traitement d’un dossier étape par étape, puis les
+// textes algériens et les références internationales, cités par leur numéro avec une phrase simple, sans lien.
 function regulationPage(site, t, locale) {
   const r = regulationText[locale];
   const [title, intro] = t.pages.regulation;
   // Français : espaces insécables avant : ; ? ! % », après « et n°, et entre le jour et le mois.
-  // Arabe : un numéro de texte (24-03, 2024/1624) garde sa lecture de gauche à droite.
+  // Un numéro de texte (24-03, 2024/1624) ne se coupe pas en fin de ligne ; en arabe, il garde sa lecture
+  // de gauche à droite.
   const months = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre';
   const tx = value => {
     const text = locale === 'fr' ? value.replace(/ ([:;?!»%])/g, ' $1').replace(/« /g, '« ').replace(/n° /g, 'n° ')
       .replace(new RegExp(`(\\d) (${months})`, 'g'), '$1 $2') : value;
-    return locale === 'ar' ? esc(text).replace(/\d+(?:[-/]\d+)+/g, number => `<bdi dir="ltr">${number}</bdi>`) : esc(text);
+    return esc(text).replace(/\d+(?:[-/]\d+)+/g, number => locale === 'ar' ? `<bdi dir="ltr" class="nb">${number}</bdi>` : `<span class="nb">${number}</span>`);
   };
+  const head = ([eyebrow, heading, lead]) => `<header class="section-intro"><p class="eyebrow">${tx(eyebrow)}</p><h2>${tx(heading)}</h2><p>${tx(lead)}</p></header>`;
+  const band = (id, extra, body) => `<section class="band${extra}" id="${id}"><div class="wrap">${body}</div></section>`;
+  // Qui fait quoi : une carte par acteur, la dernière pour l’établissement lui-même.
+  const [, , , actors] = r.who;
+  const who = `<div class="who-grid">${actors.map(([symbol, name, role, texts], i) => `<article class="who-card${i === actors.length - 1 ? ' is-you' : ''}">
+        <span class="icon-box">${icon(symbol)}</span><h3>${tx(name)}</h3><p>${tx(role)}</p><p class="who-texts">${tx(texts)}</p></article>`).join('')}</div>`;
+  // Le traitement d’un dossier : un tableau (une ligne par étape) qui devient une liste de cartes sur mobile.
+  const [, , , cols, rows] = r.steps;
+  const cell = (k, value, cls) => `<td class="${cls}"><span class="ds-label">${tx(cols[k])}</span>${tx(value)}</td>`;
+  const steps = `<div class="ds-wrap"><table class="dossier-steps"><thead><tr>${cols.map(c => `<th scope="col">${tx(c)}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(([step, what, actor, texts], i) => `<tr><th scope="row"><span class="ds-n">${i + 1}</span>${tx(step)}</th>${cell(1, what, 'ds-what')}${cell(2, actor, 'ds-who')}${cell(3, texts, 'ds-texts')}</tr>`).join('')}</tbody></table></div>`;
   const group = ([id, name, note, items]) => `<div class="law-group" id="${id}"><h3>${tx(name)}</h3>${note ? `<p class="law-note">${tx(note)}</p>` : ''}
-        <ul class="law-list">${items.map(([ref, year, text]) => `<li><p class="law-ref"><b>${tx(ref)}</b>${year ? `<span class="law-year">${tx(year)}</span>` : ''}</p><p>${tx(text)}</p></li>`).join('')}</ul></div>`;
-  const part = ([eyebrow, heading, lead, groups], id, extra = '', after = '') => `<section class="band${extra}" id="${id}"><div class="wrap">
-      <header class="section-intro"><p class="eyebrow">${tx(eyebrow)}</p><h2>${tx(heading)}</h2><p>${tx(lead)}</p></header>
-      <div class="law-groups">${groups.map(group).join('')}</div>${after}</div></section>`;
+        <ul class="law-list">${items.map(([ref, text]) => `<li><p class="law-ref"><b>${tx(ref)}</b></p><p>${tx(text)}</p></li>`).join('')}</ul></div>`;
+  const texts = (part, after = '') => head(part) + `<div class="law-groups">${part[3].map(group).join('')}</div>${after}`;
   return pageHero(t, locale, title, intro, t.ui.institution, `<p class="as-of">${tx(r.asOf)}</p>`, 'document') +
     `<section class="band"><div class="wrap law-intro"><h2>${tx(r.essential[0])}</h2>${r.essential[1].map(text => `<p>${tx(text)}</p>`).join('')}</div></section>` +
-    part(r.algeria, 'textes-algeriens', ' soft') +
-    part(r.intl, 'references-internationales', '', `<p class="scope law-scope">${icon('document')}${tx(r.disclaimer)}</p>`) +
+    band('qui-fait-quoi', ' soft', head(r.who) + who) +
+    band('traitement-dossier', '', head(r.steps) + steps) +
+    band('textes-algeriens', ' soft', texts(r.algeria)) +
+    band('references-internationales', '', texts(r.intl, `<p class="scope law-scope">${icon('document')}${tx(r.disclaimer)}</p>`)) +
     cta(t, locale);
 }
 

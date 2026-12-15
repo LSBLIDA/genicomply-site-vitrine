@@ -132,9 +132,12 @@ test('Familles de produits, textes de référence et contexte réglementaire', (
     // sans lien externe ; les groupes des autorités sont des ancres (lien « textes de ce secteur »).
     const content = regulation.slice(regulation.indexOf('<main'), regulation.indexOf('</main>'));
     assert.doesNotMatch(content, /href="https?:\/\//, `${locale} : aucun lien externe dans le contexte réglementaire`);
-    for (const id of ['textes-algeriens', 'references-internationales']) assert.ok(content.includes(`id="${id}"`), `${locale} : section ${id}`);
-    assert.equal(content.match(/class="law-group"/g)?.length, 8, `${locale} : quatre groupes algériens et quatre internationaux`);
-    assert.equal(content.match(/class="law-ref"/g)?.length, 24, `${locale} : 24 textes essentiels`);
+    for (const id of ['qui-fait-quoi', 'traitement-dossier', 'textes-algeriens', 'references-internationales']) assert.ok(content.includes(`id="${id}"`), `${locale} : section ${id}`);
+    assert.equal(content.match(/class="who-card/g)?.length, 8, `${locale} : sept autorités et votre établissement`);
+    assert.equal(content.match(/class="ds-n"/g)?.length, 8, `${locale} : traitement d’un dossier en huit étapes`);
+    assert.equal(content.match(/class="law-group"/g)?.length, 7, `${locale} : quatre groupes algériens et trois internationaux`);
+    assert.equal(content.match(/class="law-ref"/g)?.length, 22, `${locale} : 22 textes essentiels`);
+    assert.doesNotMatch(content, /law-year|Bâle|Basel|بازل/, `${locale} : ni années en pastille ni Comité de Bâle`);
     for (const id of ['banque-algerie', 'assurances']) assert.ok(content.includes(`id="${id}"`), `${locale} : groupe ${id} (lien des pages Secteurs)`);
     const home = rendered.get(artifact(locale, 'home'));
     assert.ok(home.includes(`href="${route(locale, 'regulation')}"`));
